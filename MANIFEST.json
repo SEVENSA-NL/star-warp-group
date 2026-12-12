@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "created_utc": "2026-12-12",
-  "scope": "Initial-release source/data files, excluding this manifest itself, transient run-output and Python caches",
+  "scope": "Current source/data files, excluding this manifest itself, transient run-output and Python caches",
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/finding.md",
@@ -30,8 +30,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5660,
-      "sha256": "8156d0578a47d10f52441b9353c10f200e663a9955b5cc2e71f062000bc570d4"
+      "bytes": 6152,
+      "sha256": "69ca84092551d05e1e82cdbd0ec0da45a248d92d2efb4118c05654e6bc6619fe"
     },
     {
       "path": "data/experiments.csv",
@@ -65,8 +65,8 @@
     },
     {
       "path": "docs/PRIOR_RESEARCH.md",
-      "bytes": 3066,
-      "sha256": "db6e03c105a3ed6829905513fa5dd585e23c0b932f412adc1d8d7ffb970a24ab"
+      "bytes": 3945,
+      "sha256": "edbcb517a3c74b480796cb8bda8c28d64f8339998b5cabdbf59edddd3f6e1810"
     },
     {
       "path": "docs/PROGRAMMA_NL.md",
@@ -144,9 +144,19 @@
       "sha256": "e13d7d1cd65ce361a8e41b9a541e9d4e2a6b62eb5d89a6737646719a4bf4a134"
     },
     {
+      "path": "results/BACKFILL_REPORT.json",
+      "bytes": 11442,
+      "sha256": "9766a8bb7251d73484d27411fc978c2a809027755a847ff92d3de6857e045ba4"
+    },
+    {
       "path": "results/DELIVERY_VALIDATION.json",
       "bytes": 762,
       "sha256": "db9e63cdd7571f3534f2bfa4b2d5060cef7547196231413683e4047c407d0280"
+    },
+    {
+      "path": "results/PUBLICATION_RECEIPT.json",
+      "bytes": 1174,
+      "sha256": "dd680a4b30ae8a1aae127c5e2c254db7e512c03c2d2b0b1ffb927c77fd59ed88"
     },
     {
       "path": "results/integration_run_receipt.json",

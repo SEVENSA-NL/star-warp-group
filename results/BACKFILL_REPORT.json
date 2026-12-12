@@ -1,0 +1,269 @@
+{
+  "archive_integrity": {
+    "crc_verified": 138,
+    "encrypted_members": 0,
+    "manifest_entries": 137,
+    "manifest_passes": 137,
+    "members": 138,
+    "symlinks": 0,
+    "uncompressed_bytes": 162128901,
+    "unsafe_paths": 0
+  },
+  "experiment": "LOCAL-PUMP-01D",
+  "exports": {
+    "compression": "ZIP_STORED with fixed timestamps and modes for portable deterministic bytes",
+    "full_release_all_original_scientific_bytes_unchanged": true,
+    "full_release_bytes": 162207093,
+    "full_release_name": "LOCAL_PUMP_01D_PUBLIC_SANITIZED.zip",
+    "full_release_original_members": 138,
+    "full_release_sha256": "821a39863ce303b200507a108fecab082bb5365d1036f9ea328892e692832d9f",
+    "full_release_total_members": 141,
+    "manifest_notice": "Original manifests preserved as historical evidence; use PUBLIC_EXPORT_MANIFEST and verify_public_export.py for sanitized bytes.",
+    "omitted_from_small_selection": [
+      {
+        "bytes": 188408,
+        "path": "local_pump_01d/causal/CAUSAL_PHASE.png",
+        "reason": "binary plot preview",
+        "sha256": "5ad47cedfb07d71c6fff3b580d4f70d3aacf60cf6ab983affda9e8b6b5fa306c"
+      },
+      {
+        "bytes": 13348413,
+        "path": "local_pump_01d/geometry/target_components.csv",
+        "reason": "large numeric payload",
+        "sha256": "3f3d5e17565fb36824cb566debf680994bb98f4aaad97a9b8496ebe60371f2fe"
+      },
+      {
+        "bytes": 25352207,
+        "path": "local_pump_01d/stress/ADJOINT_K64_R3.npz",
+        "reason": "large numeric payload",
+        "sha256": "a5350db6b956f2be47b89db56539c4f7dd0e84fbedadee23141ebea589a37f11"
+      },
+      {
+        "bytes": 3981491,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K48_H.npz",
+        "reason": "large numeric payload",
+        "sha256": "63abc12a82cdb251f13c4763cae5a02f708bc762c072c819dbc170f00a9a1cbe"
+      },
+      {
+        "bytes": 3982063,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K56_H.npz",
+        "reason": "large numeric payload",
+        "sha256": "249cf6de4b39df01bb0f10c41eb981ea1aaf477ca53719462324db26f8baf838"
+      },
+      {
+        "bytes": 4628168,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_F1.npz",
+        "reason": "large numeric payload",
+        "sha256": "545b71524e8f22eb9fda0a1f3ccf41dd1239d720c8a3dd419dbef238b8d5aad5"
+      },
+      {
+        "bytes": 5177093,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_F2.npz",
+        "reason": "large numeric payload",
+        "sha256": "3704d4a8439620a532af417823f6da00b3b33e1e6c82be737f7c2031629566d2"
+      },
+      {
+        "bytes": 3984990,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_H.npz",
+        "reason": "large numeric payload",
+        "sha256": "201118dbe0c26d1583e0baf7d08c4665709e12375fc45cbdec460c489c46fa72"
+      },
+      {
+        "bytes": 13347049,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_I.npz",
+        "reason": "large numeric payload",
+        "sha256": "5e8c6b47164df11bcf2c370433b8b3e85691283938127642eccf709c31fa2713"
+      },
+      {
+        "bytes": 36636118,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_J.npz",
+        "reason": "large numeric payload",
+        "sha256": "8ab37dc79cc0d8d85215478f21aff054eb2de852b518b288878ee99ba431952e"
+      },
+      {
+        "bytes": 7096876,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_R1.npz",
+        "reason": "large numeric payload",
+        "sha256": "5ebfc251944e03afc19f53272ec923b37ac6178c64b75a8d830033cdeb2c1ae3"
+      },
+      {
+        "bytes": 11961977,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_R2.npz",
+        "reason": "large numeric payload",
+        "sha256": "70ae3833cc197039bb84b6c970fdd1907cfded5471d58fef8f7343f974c8147e"
+      },
+      {
+        "bytes": 6799672,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_U1.npz",
+        "reason": "large numeric payload",
+        "sha256": "95b0719db54c50d177cf67f3b153b925993162f26033f89f50a5b6c99e5728ed"
+      },
+      {
+        "bytes": 10337696,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_U2.npz",
+        "reason": "large numeric payload",
+        "sha256": "90d357c2812c3098be670ed9eb1ee403178d174d1c8cb1730c400a80792cad90"
+      },
+      {
+        "bytes": 13349681,
+        "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K80_I.npz",
+        "reason": "large numeric payload",
+        "sha256": "312935452cc620a88a352e0ca58c9001628fea1cdf313ffba879277bf6ad254c"
+      }
+    ],
+    "small_selection_original_members": 123,
+    "small_selection_original_payload_bytes": 1956915,
+    "small_selection_total_bytes": 2009195,
+    "small_selection_total_files": 126
+  },
+  "inspection_date": "2026-12-12",
+  "next_actions": [
+    "Publish small source/results selection with historical/not-rerun notice.",
+    "Publish complete sanitized ZIP as versioned release asset with SHA-256.",
+    "Verify remote asset bytes/hash before marking delivery complete.",
+    "Keep original archive private and preserve prior failed checks, protocols and run counters."
+  ],
+  "privacy_review": {
+    "affected_markdown_files": 3,
+    "binary_review": "13 NPZ archives contain only float64/int64 arrays; PNG metadata only software/DPI; SVG contains no external href.",
+    "concrete_historical_workspace_paths": 4,
+    "customer_records_identified": 0,
+    "email_regex_false_positive": "One Python matrix-product expression; no email address identified.",
+    "generic_absolute_root_examples": 3,
+    "host_path_references_rewritten": 7,
+    "limitation": "Inspection and defined pattern screening, not an unrestricted semantic/security audit.",
+    "redactions": [
+      {
+        "generic_absolute_root_example_count": 0,
+        "historical_workspace_path_count": 2,
+        "original_sha256": "218fd18270b9719dbc7bce3f381fe8893afc4c70aa1a78e435a1f5387f80d745",
+        "path": "local_pump_01d/audit/AUDIT_01D.md",
+        "replacement_count": 2,
+        "sanitized_sha256": "01029af7618c0d2d6534fd99c959e1eb696aec8cb97ce4fcd37377cbbbd9f5c9",
+        "scope": "host-path references only; original values intentionally omitted"
+      },
+      {
+        "generic_absolute_root_example_count": 3,
+        "historical_workspace_path_count": 0,
+        "original_sha256": "04c6125c4ad43f14f8bd8093f5dbdfcd60d94262b83de64cc748181c894d243a",
+        "path": "local_pump_01d/audit/DELIVERY_DEPENDENCIES.md",
+        "replacement_count": 3,
+        "sanitized_sha256": "3c9afaf254d73cf74d08c41d180a83c54b0c873b5bbf53e6f1062b982477b036",
+        "scope": "host-path references only; original values intentionally omitted"
+      },
+      {
+        "generic_absolute_root_example_count": 0,
+        "historical_workspace_path_count": 2,
+        "original_sha256": "74f81158996878d4f9ee9c0db21fecfe322500f6a399b712bb653637c2b4819b",
+        "path": "local_pump_01d/geometry/README.md",
+        "replacement_count": 2,
+        "sanitized_sha256": "d78d8614cab0b3f11c22ff463937d32b797f70809bc5c3d7c4e0c0fe12236ff5",
+        "scope": "host-path references only; original values intentionally omitted"
+      }
+    ],
+    "restricted_paper_fulltexts_identified": 0,
+    "secret_pattern_hits": 0
+  },
+  "read_only_review": {
+    "archive_code_executed_or_imported": false,
+    "baseline_provenance_limit": "This inspection verifies the 31 delivered recovered_01c files through the delivery manifest. The older complete 333-file baseline claim is inherited provenance, not independently rechecked here.",
+    "json_parse_passes": 72,
+    "new_scientific_experiments_executed": 0,
+    "numeric_array_headers": {
+      "array_count": 849,
+      "dtype_counts": {
+        "<f8": 823,
+        "<i8": 26
+      },
+      "files": [
+        {
+          "array_count": 61,
+          "path": "local_pump_01d/stress/ADJOINT_K64_R3.npz"
+        },
+        {
+          "array_count": 61,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K48_H.npz"
+        },
+        {
+          "array_count": 61,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K56_H.npz"
+        },
+        {
+          "array_count": 69,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_F1.npz"
+        },
+        {
+          "array_count": 77,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_F2.npz"
+        },
+        {
+          "array_count": 61,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_H.npz"
+        },
+        {
+          "array_count": 69,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_I.npz"
+        },
+        {
+          "array_count": 77,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_J.npz"
+        },
+        {
+          "array_count": 61,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_R1.npz"
+        },
+        {
+          "array_count": 61,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_R2.npz"
+        },
+        {
+          "array_count": 61,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_U1.npz"
+        },
+        {
+          "array_count": 61,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K64_U2.npz"
+        },
+        {
+          "array_count": 69,
+          "path": "recovered_01c/source/local_pump_01c/output_filter/ADJOINT_K80_I.npz"
+        }
+      ],
+      "npz_files": 13,
+      "object_or_string_arrays": 0,
+      "scope": "headers only; arrays not re-evaluated"
+    },
+    "python_syntax_passes": 32,
+    "scientific_results_independently_recomputed": false
+  },
+  "scientific_findings_as_recorded_not_rerun": {
+    "interpretation": "Positive difference: pump does not improve the selected probe squeezing; pump-off baseline is already squeezed.",
+    "natario_target_count": 27,
+    "no_claim_of": [
+      "working warp engine",
+      "FTL signaling or transport",
+      "laboratory validation",
+      "new independent replication"
+    ],
+    "original_status": "feasible_computations_completed_physical_acceptance_not_reached",
+    "physical_acceptance_reached": false,
+    "probe_cases": 16,
+    "pump_on_minus_off_minimum_variance_bath0": 4.0729113126580785e-07,
+    "remaining": [
+      "explicit material/pump/filter/reservoir source",
+      "full conserved apparatus tensor",
+      "retarded device metric",
+      "independent physical realization"
+    ],
+    "source_constraint": "Selected Natario targets require nonzero source trace; modeled free Maxwell stress has zero trace."
+  },
+  "source": {
+    "actual_bytes": 149715840,
+    "actual_sha256": "d57f453068468abd0ee988172d1647cc6b906d8823b830805b40ab15eb19d577",
+    "expected_hash_matches": true,
+    "historical_results_date": "2026-12-09",
+    "name": "LOCAL_PUMP_01D_COMPLEET.zip"
+  },
+  "status": "retrieved_verified_and_sanitized_for_review; not_published_by_this_script",
+  "transfer_capability": "Documented Library materialization supports the known original on another authorized computer using complete prepared transfer and official helper; no undocumented ephemeral upload route used."
+}

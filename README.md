@@ -6,6 +6,10 @@ Open, reproducible research on trace models, emergent spacetime, warp-drive prop
 
 The intended long-term capability is controllable transport that beats an explicitly defined reference light-trip time while keeping traveller and Earth elapsed times close. The first release builds the evidence and replication infrastructure needed to test that ambition.
 
+## Public historical corpus
+
+The full LOCAL-PUMP-01D scientific archive is now available in the [research release](https://github.com/SEVENSA-NL/star-warp-group/releases/tag/v0.1.0-research-20261212). Its public download was read without authentication and verified byte for byte. Historical calculations were not rerun. See the [backfill report](results/BACKFILL_REPORT.json), [publication receipt](results/PUBLICATION_RECEIPT.json) and updated [prior-work status](docs/PRIOR_RESEARCH.md).
+
 ## Start here
 
 | Resource | Purpose |
