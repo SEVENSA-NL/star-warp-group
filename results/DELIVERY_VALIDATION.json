@@ -1,0 +1,21 @@
+{
+  "as_of_utc": "2026-12-12T09:13:15.263684+00:00",
+  "guard_test_command": "python3 -m unittest discover -s tests -v",
+  "guard_tests": 25,
+  "guard_test_failures": 0,
+  "scientific_integration_command": "python3 scripts/reproduce.py --output-dir run-output/integration-20261212",
+  "integration_attempts": 1,
+  "integration_status": "succeeded",
+  "trace_investigations": 12,
+  "physics_investigations": 4,
+  "quantum_investigations": 5,
+  "quantum_guards_not_experiment_count": 3,
+  "catalog_experiments_total": 100,
+  "executed_model_experiments": 21,
+  "laboratory_experiments": 0,
+  "physical_ftl_demonstrated": false,
+  "github_actions_minutes_used": 0,
+  "runtime_deployments": 0,
+  "scientific_truth_certified": false,
+  "external_paid_api_calls": 0
+}

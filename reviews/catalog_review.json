@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0.0",
+  "reviewed_at_utc": "2026-12-12T09:10:48.051164+00:00",
+  "reviewer": "hoffman_literature subagent; independent catalog integration review; also author of trace and quantum source components",
+  "scope": "Read-only review of all100 experiment entries, combined source metadata and Hoffman report. No new experiment execution or package mutation.",
+  "verdict": "GO_FOR_SCIENTIFIC_CLAIM_SCOPE_WITH_METADATA_FOLLOWUP",
+  "reviewed_hashes": {
+    "data/experiments.json": "b3d054d558897c2b22f53b828595905971a054774544e54bc86bd6c7f6f69108",
+    "data/sources.json": "9cf4c1d4b1857a71646f6e492c71796c5ce718b2c1a8217b152929c8be58b994",
+    "docs/HOFFMAN_REVIEW.md": "8e381c9da8d4a74e7a2e2e7d71d914d30b8788e4a68ca321bc104a68f52830bb"
+  },
+  "counts": {
+    "experiments": 100,
+    "unique_experiment_ids": 100,
+    "sources": 47,
+    "unique_source_ids": 47,
+    "executed_model": 21,
+    "proposed": 79,
+    "laboratory_experiments": 0
+  },
+  "checks": [
+    {
+      "check": "IDs E001 through E100 occur exactly once",
+      "status": "PASS"
+    },
+    {
+      "check": "All100 read manually; each has a distinct question, method, control, acceptance criterion and stop rule",
+      "status": "PASS",
+      "qualification": "Proposals are concrete research directions, not all finalized laboratory protocols; many intentionally require a model, parameters or preregistration before execution."
+    },
+    {
+      "check": "No actual physics proof, operating warp engine, FTL channel or laboratory validation is claimed",
+      "status": "PASS"
+    },
+    {
+      "check": "21 executed_model records are separated from79 proposed records; no fixture-count inflation into whole theorem completion",
+      "status": "PASS"
+    },
+    {
+      "check": "All21 result references resolve, including four JSON pointers into physics-baseline output",
+      "status": "PASS",
+      "references": [
+        {
+          "id": "E001",
+          "resolves": true
+        },
+        {
+          "id": "E002",
+          "resolves": true
+        },
+        {
+          "id": "E003",
+          "resolves": true
+        },
+        {
+          "id": "E004",
+          "resolves": true
+        },
+        {
+          "id": "E005",
+          "resolves": true
+        },
+        {
+          "id": "E006",
+          "resolves": true
+        },
+        {
+          "id": "E007",
+          "resolves": true
+        },
+        {
+          "id": "E008",
+          "resolves": true
+        },
+        {
+          "id": "E009",
+          "resolves": true
+        },
+        {
+          "id": "E010",
+          "resolves": true
+        },
+        {
+          "id": "E011",
+          "resolves": true
+        },
+        {
+          "id": "E012",
+          "resolves": true
+        },
+        {
+          "id": "E023",
+          "resolves": true
+        },
+        {
+          "id": "E024",
+          "resolves": true
+        },
+        {
+          "id": "E025",
+          "resolves": true
+        },
+        {
+          "id": "E026",
+          "resolves": true
+        },
+        {
+          "id": "E027",
+          "resolves": true
+        },
+        {
+          "id": "E054",
+          "resolves": true
+        },
+        {
+          "id": "E091",
+          "resolves": true
+        },
+        {
+          "id": "E092",
+          "resolves": true
+        },
+        {
+          "id": "E093",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "check": "All source_ids found in the catalog and result files resolve to registered source IDs",
+      "status": "PASS",
+      "unknown_source_ids": []
+    },
+    {
+      "check": "Eq8/9 arithmetic report is scoped to the September5,2025 displayed matrix and row-stochastic first-return formula",
+      "status": "PASS",
+      "detail": "Rows(19/45,26/45),(61/90,29/90) follow from Eq8/12. Printed Eq9 second row differs beyond rounding. This is not a global theory-refutation claim."
+    },
+    {
+      "check": "Eq54 report uses the stated two-state transition kernel and commute T12=M12+M21",
+      "status": "PASS",
+      "detail": "For Eq51 P=[[1-x,x],[y,1-y]], expected commute1/x+1/y=45/7 at x1/5,y7/10; the displayed Eq54 expression gives3240/259. A different definition would need an explicit source clarification; current report restricts this to the displayed formula."
+    },
+    {
+      "check": "Known entropy correction is credited; hidden padding does not count as physical speedup",
+      "status": "PASS"
+    },
+    {
+      "check": "Preprint, working paper, interpretation, established quantum baseline and empirical result remain distinct",
+      "status": "PASS"
+    }
+  ],
+  "metadata_followups": [
+    {
+      "severity": "minor",
+      "item": "Three exact source_urls are aliases of already registered works",
+      "urls": [
+        "https://arxiv.org/abs/1005.3035",
+        "https://arxiv.org/abs/2105.03079",
+        "https://www.mdpi.com/1099-4300/25/1/129"
+      ],
+      "action": "Normalize to the existing registered URL or add an aliases field; do not duplicate scientific works."
+    },
+    {
+      "severity": "minor",
+      "item": "One cited DOI URL has no corresponding source record",
+      "url": "https://doi.org/10.1103/PhysRevLett.61.1446",
+      "action": "Add source metadata for the cited1988 wormhole paper after primary verification. The DOI open attempt in this review was inaccessible; no newly verified metadata is claimed."
+    },
+    {
+      "severity": "minor",
+      "item": "Combined sources use status/publication_status and claim/claim_summary aliases; seven EXTRA_* entries lack either claim field",
+      "action": "Normalize schema or document accepted aliases; provide concise claim fields for EXTRA_* entries if downstream tooling requires them."
+    }
+  ],
+  "optional_wording": "For maximal clarity, add \"under Eq.(51)'s row-stochastic convention and its stated commute-time definition\" to the H11 sentence. Current surrounding scope is already adequate; no scientific blocker found.",
+  "not_done": [
+    "No external independent laboratory replication",
+    "No complete proof audit of every source",
+    "No repeat of experiment runs",
+    "No modification of the publishable package"
+  ],
+  "publication_note": "Precise replication discrepancies may be shared. Avoid attributing intent, declaring the whole theory false or labeling standard baselines as a discovery."
+}

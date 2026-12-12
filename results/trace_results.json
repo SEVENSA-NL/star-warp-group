@@ -1,0 +1,711 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "hoffman-first-return-audit",
+  "execution_date_utc": "2026-12-12",
+  "classification": "mathematical_replication_only",
+  "physical_FTL_demonstrated": false,
+  "input_sha256": "8187571ded363f5a610384d7c8968bc7a9db1d1981e7172fcd5cdc2258e8382b",
+  "code_sha256": {
+    "trace_core.py": "096a3bb9e5f4abcf5bb995fed4688c63acd89d12274a9ec7dc40a61210dd13bf",
+    "run_trace_suite.py": "571dc86310877d715abfb1405a1a11e9760ba6318d4ba7f2ad0653e6810011ed"
+  },
+  "passed": 12,
+  "total": 12,
+  "records": [
+    {
+      "id": "H01",
+      "status": "PASS",
+      "claim": "Eq. (8)/(12) gives an arithmetic discrepancy with printed Eq. (9).",
+      "protocol": "Compute first-return trace from frozen Eq. (8), compare exact Eq. (12) with printed Eq. (9).",
+      "expected": "Exact second row 61/90,29/90; printed second row differs beyond four-decimal rounding.",
+      "actual": {
+        "exact_trace": [
+          [
+            "19/45",
+            "26/45"
+          ],
+          [
+            "61/90",
+            "29/90"
+          ]
+        ],
+        "printed_minus_derived": [
+          [
+            "-1/45000",
+            "1/45000"
+          ],
+          [
+            "2639/90000",
+            "-2639/90000"
+          ]
+        ],
+        "max_abs_difference": "2639/90000",
+        "interpretation": "Illustrative arithmetic error; not a refutation of trace theory."
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "HOFFMAN_TRACES_2025"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "exact_trace": [
+          [
+            "19/45",
+            "26/45"
+          ],
+          [
+            "61/90",
+            "29/90"
+          ]
+        ],
+        "printed_minus_derived": [
+          [
+            "-1/45000",
+            "1/45000"
+          ],
+          [
+            "2639/90000",
+            "-2639/90000"
+          ]
+        ],
+        "max_abs_difference": "2639/90000",
+        "interpretation": "Illustrative arithmetic error; not a refutation of trace theory."
+      },
+      "source_ids": [
+        "HOFFMAN_TRACES_2025"
+      ]
+    },
+    {
+      "id": "H02",
+      "status": "PASS",
+      "claim": "The working-paper Example 2.1 trace is reproduced exactly.",
+      "protocol": "Compute the first-return trace of the separate working-paper Example 2.1 using rational arithmetic.",
+      "expected": "Matrix equals [[7/12,5/12],[1/4,3/4]].",
+      "actual": {
+        "exact_trace": [
+          [
+            "7/12",
+            "5/12"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ]
+        ]
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "TRACE_COMPUTATION_WORKING"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "exact_trace": [
+          [
+            "7/12",
+            "5/12"
+          ],
+          [
+            "1/4",
+            "3/4"
+          ]
+        ]
+      },
+      "source_ids": [
+        "TRACE_COMPUTATION_WORKING"
+      ]
+    },
+    {
+      "id": "H03",
+      "status": "PASS",
+      "claim": "Nested first-return traces equal the direct trace for this fixture.",
+      "protocol": "Trace a four-state fixture first to three states, then to two; compare with direct reduction.",
+      "expected": "Exact matrices agree.",
+      "actual": {
+        "direct": [
+          [
+            "23/38",
+            "15/38"
+          ],
+          [
+            "35/76",
+            "41/76"
+          ]
+        ],
+        "nested": [
+          [
+            "23/38",
+            "15/38"
+          ],
+          [
+            "35/76",
+            "41/76"
+          ]
+        ]
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "HOFFMAN_TRACES_2025"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "direct": [
+          [
+            "23/38",
+            "15/38"
+          ],
+          [
+            "35/76",
+            "41/76"
+          ]
+        ],
+        "nested": [
+          [
+            "23/38",
+            "15/38"
+          ],
+          [
+            "35/76",
+            "41/76"
+          ]
+        ]
+      },
+      "source_ids": [
+        "HOFFMAN_TRACES_2025"
+      ]
+    },
+    {
+      "id": "H04",
+      "status": "PASS",
+      "claim": "Stationary restriction and mean return time retain the parent clock.",
+      "protocol": "Solve stationary laws and linear first-return times independently; normalize original stationary mass.",
+      "expected": "Trace stationary law is normalized restriction; mean return = 1/pi(visible).",
+      "actual": {
+        "stationary_parent": [
+          "14/41",
+          "12/41",
+          "15/82",
+          "15/82"
+        ],
+        "stationary_trace": [
+          "7/13",
+          "6/13"
+        ],
+        "visible_stationary_mass": "26/41",
+        "mean_parent_steps_per_trace_step": "41/26",
+        "kac_reciprocal": "41/26"
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "HOFFMAN_TRACES_2025",
+          "TRACE_COMPUTATION_WORKING"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "stationary_parent": [
+          "14/41",
+          "12/41",
+          "15/82",
+          "15/82"
+        ],
+        "stationary_trace": [
+          "7/13",
+          "6/13"
+        ],
+        "visible_stationary_mass": "26/41",
+        "mean_parent_steps_per_trace_step": "41/26",
+        "kac_reciprocal": "41/26"
+      },
+      "source_ids": [
+        "HOFFMAN_TRACES_2025",
+        "TRACE_COMPUTATION_WORKING"
+      ]
+    },
+    {
+      "id": "H05",
+      "status": "PASS",
+      "claim": "The already published working-paper entropy counterexample is replicated.",
+      "protocol": "Use the working-paper Example 6.7 and evaluate entropy with each chain's native step.",
+      "expected": "Parent 2/5 bits/step; trace 2/3 bits/trace-step; no novelty claim.",
+      "actual": {
+        "trace": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "parent_bits_per_parent_step": 0.4,
+        "trace_bits_per_trace_step": 0.6666666666666666,
+        "mean_parent_steps_per_trace_step": "5/3",
+        "visible_bits_per_parent_step": 0.39999999999999997,
+        "novelty": "Known result, working paper section 6.6."
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "TRACE_COMPUTATION_WORKING"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "trace": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "parent_bits_per_parent_step": 0.4,
+        "trace_bits_per_trace_step": 0.6666666666666666,
+        "mean_parent_steps_per_trace_step": "5/3",
+        "visible_bits_per_parent_step": 0.39999999999999997,
+        "novelty": "Known result, working paper section 6.6."
+      },
+      "source_ids": [
+        "TRACE_COMPUTATION_WORKING"
+      ]
+    },
+    {
+      "id": "H06",
+      "status": "PASS",
+      "claim": "An additional irreducible aperiodic example confirms clock-dependent entropy rates.",
+      "protocol": "Repeat entropy and return-time calculations for a distinct aperiodic three-state fixture.",
+      "expected": "Trace 1 bit/trace-step, mean11 parent steps; parent entropy about0.5172687214.",
+      "actual": {
+        "trace": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "stationary_parent": [
+          "1/22",
+          "1/22",
+          "10/11"
+        ],
+        "parent_bits_per_parent_step": 0.5172687214448011,
+        "trace_bits_per_trace_step": 1.0,
+        "mean_parent_steps_per_trace_step": "11",
+        "visible_bits_per_parent_step": 0.09090909090909091,
+        "novelty": "Additional example of an already known result, not a discovery."
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "TRACE_COMPUTATION_WORKING",
+          "SWG_LOCAL_ANALYSIS_20261212"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "trace": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "stationary_parent": [
+          "1/22",
+          "1/22",
+          "10/11"
+        ],
+        "parent_bits_per_parent_step": 0.5172687214448011,
+        "trace_bits_per_trace_step": 1.0,
+        "mean_parent_steps_per_trace_step": "11",
+        "visible_bits_per_parent_step": 0.09090909090909091,
+        "novelty": "Additional example of an already known result, not a discovery."
+      },
+      "source_ids": [
+        "TRACE_COMPUTATION_WORKING",
+        "SWG_LOCAL_ANALYSIS_20261212"
+      ]
+    },
+    {
+      "id": "H07",
+      "status": "PASS",
+      "claim": "Hidden padding leaves the visible trace unchanged while increasing actual steps.",
+      "protocol": "Insert 0,1,3,7 deterministic hidden states per visible state and recompute traces and clocks.",
+      "expected": "Same trace, mean raw steps1,2,4,8 respectively.",
+      "actual": {
+        "cases": [
+          {
+            "padding": 1,
+            "trace_unchanged": true,
+            "mean_parent_steps_per_trace_step": "1",
+            "trace_bits_per_trace_step": 1.0,
+            "parent_bits_per_parent_step": 1.0
+          },
+          {
+            "padding": 2,
+            "trace_unchanged": true,
+            "mean_parent_steps_per_trace_step": "2",
+            "trace_bits_per_trace_step": 1.0,
+            "parent_bits_per_parent_step": 0.5
+          },
+          {
+            "padding": 4,
+            "trace_unchanged": true,
+            "mean_parent_steps_per_trace_step": "4",
+            "trace_bits_per_trace_step": 1.0,
+            "parent_bits_per_parent_step": 0.25
+          },
+          {
+            "padding": 8,
+            "trace_unchanged": true,
+            "mean_parent_steps_per_trace_step": "8",
+            "trace_bits_per_trace_step": 1.0,
+            "parent_bits_per_parent_step": 0.125
+          }
+        ],
+        "physical_FTL_demonstrated": false
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "TRACE_COMPUTATION_WORKING"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "cases": [
+          {
+            "padding": 1,
+            "trace_unchanged": true,
+            "mean_parent_steps_per_trace_step": "1",
+            "trace_bits_per_trace_step": 1.0,
+            "parent_bits_per_parent_step": 1.0
+          },
+          {
+            "padding": 2,
+            "trace_unchanged": true,
+            "mean_parent_steps_per_trace_step": "2",
+            "trace_bits_per_trace_step": 1.0,
+            "parent_bits_per_parent_step": 0.5
+          },
+          {
+            "padding": 4,
+            "trace_unchanged": true,
+            "mean_parent_steps_per_trace_step": "4",
+            "trace_bits_per_trace_step": 1.0,
+            "parent_bits_per_parent_step": 0.25
+          },
+          {
+            "padding": 8,
+            "trace_unchanged": true,
+            "mean_parent_steps_per_trace_step": "8",
+            "trace_bits_per_trace_step": 1.0,
+            "parent_bits_per_parent_step": 0.125
+          }
+        ],
+        "physical_FTL_demonstrated": false
+      },
+      "source_ids": [
+        "TRACE_COMPUTATION_WORKING"
+      ]
+    },
+    {
+      "id": "H08",
+      "status": "PASS",
+      "claim": "Coarse observations of a local ring do not accelerate its underlying propagation.",
+      "protocol": "Observe only nodes0,4 in an eight-node deterministic directed ring with one edge/raw step.",
+      "expected": "Four edges per visible jump still require four underlying steps.",
+      "actual": {
+        "visible_distance_edges": 4,
+        "naive_edges_per_trace_step": 4,
+        "parent_steps_to_cover_distance": [
+          "4",
+          "4"
+        ],
+        "actual_edges_per_parent_step": 1,
+        "physical_FTL_demonstrated": false
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "SWG_LOCAL_ANALYSIS_20261212",
+          "TRACE_COMPUTATION_WORKING"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "visible_distance_edges": 4,
+        "naive_edges_per_trace_step": 4,
+        "parent_steps_to_cover_distance": [
+          "4",
+          "4"
+        ],
+        "actual_edges_per_parent_step": 1,
+        "physical_FTL_demonstrated": false
+      },
+      "source_ids": [
+        "SWG_LOCAL_ANALYSIS_20261212",
+        "TRACE_COMPUTATION_WORKING"
+      ]
+    },
+    {
+      "id": "H09",
+      "status": "PASS",
+      "claim": "A non-returning hidden trap is rejected, never renormalized into a fake trace.",
+      "protocol": "Pass a two-state kernel with an absorbing hidden trap into the finite-return trace solver.",
+      "expected": "Reject unsupported non-return case rather than normalize away lost probability.",
+      "actual": {
+        "trap_rejected": true
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "SWG_LOCAL_ANALYSIS_20261212"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "trap_rejected": true
+      },
+      "source_ids": [
+        "SWG_LOCAL_ANALYSIS_20261212"
+      ]
+    },
+    {
+      "id": "H10",
+      "status": "PASS",
+      "claim": "A return-time generating matrix retains the hidden clock discarded by a plain trace.",
+      "protocol": "Evaluate clock-generating matrix K(1) and analytic first derivative K'(1) with exact rational arithmetic; test ring at z=1/2.",
+      "expected": "K(1)=trace; derivative row sums equal independent mean return times; ring off-diagonal K(1/2)=1/16.",
+      "actual": {
+        "K_at_1": [
+          [
+            "23/38",
+            "15/38"
+          ],
+          [
+            "35/76",
+            "41/76"
+          ]
+        ],
+        "Kprime_at_1": [
+          [
+            "557/722",
+            "225/361"
+          ],
+          [
+            "1145/1444",
+            "1439/1444"
+          ]
+        ],
+        "row_sum_first_moments": [
+          "53/38",
+          "34/19"
+        ],
+        "independent_return_steps": [
+          "53/38",
+          "34/19"
+        ],
+        "ring_K_at_half": [
+          [
+            "0",
+            "1/16"
+          ],
+          [
+            "1/16",
+            "0"
+          ]
+        ],
+        "interpretation": "Mathematical probability-generating extension; no identified physical hidden clock."
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "SWG_LOCAL_ANALYSIS_20261212",
+          "TRACE_COMPUTATION_WORKING"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "K_at_1": [
+          [
+            "23/38",
+            "15/38"
+          ],
+          [
+            "35/76",
+            "41/76"
+          ]
+        ],
+        "Kprime_at_1": [
+          [
+            "557/722",
+            "225/361"
+          ],
+          [
+            "1145/1444",
+            "1439/1444"
+          ]
+        ],
+        "row_sum_first_moments": [
+          "53/38",
+          "34/19"
+        ],
+        "independent_return_steps": [
+          "53/38",
+          "34/19"
+        ],
+        "ring_K_at_half": [
+          [
+            "0",
+            "1/16"
+          ],
+          [
+            "1/16",
+            "0"
+          ]
+        ],
+        "interpretation": "Mathematical probability-generating extension; no identified physical hidden clock."
+      },
+      "source_ids": [
+        "SWG_LOCAL_ANALYSIS_20261212",
+        "TRACE_COMPUTATION_WORKING"
+      ]
+    },
+    {
+      "id": "H11",
+      "status": "PASS",
+      "claim": "The displayed Eq. (54) disagrees with direct first-hitting calculations for the stated kernel.",
+      "protocol": "Compare printed Eq. (54) at x=1/5,y=7/10 with independent first-hitting linear equations and geometric waiting times.",
+      "expected": "Correct commute45/7; printed expression3240/259; discrepancy under stated convention.",
+      "actual": {
+        "x": "1/5",
+        "y": "7/10",
+        "linear_system_commute": "45/7",
+        "geometric_wait_commute": "45/7",
+        "printed_expression_commute": "3240/259",
+        "interpretation": "Reproducible displayed-formula discrepancy; request author review, no global refutation claim."
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "HOFFMAN_TRACES_2025"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "x": "1/5",
+        "y": "7/10",
+        "linear_system_commute": "45/7",
+        "geometric_wait_commute": "45/7",
+        "printed_expression_commute": "3240/259",
+        "interpretation": "Reproducible displayed-formula discrepancy; request author review, no global refutation claim."
+      },
+      "source_ids": [
+        "HOFFMAN_TRACES_2025"
+      ]
+    },
+    {
+      "id": "H12",
+      "status": "PASS",
+      "claim": "Reachability on cyclic states is not yet a causal partial order on spacetime events.",
+      "protocol": "Compute transitive reachability on a three-state directed cycle and on the corresponding finite event-time unwrapping.",
+      "expected": "State reachability violates antisymmetry; event-time unwrapping removes cycles. This is a scope check, not a full theorem audit.",
+      "actual": {
+        "state_reachability_antisymmetry_failures": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "event_unwrapping_antisymmetric": true,
+        "interpretation": "A causal embedding requires an additional construction; only the naive state-reachability reading is tested."
+      },
+      "seed": null,
+      "deterministic": true,
+      "provenance": {
+        "source_ids": [
+          "HOFFMAN_TRACES_2025",
+          "SWG_LOCAL_ANALYSIS_20261212"
+        ],
+        "inputs": "frozen_inputs.json",
+        "implementation": "trace_core.py"
+      },
+      "metrics": {
+        "state_reachability_antisymmetry_failures": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "event_unwrapping_antisymmetric": true,
+        "interpretation": "A causal embedding requires an additional construction; only the naive state-reachability reading is tested."
+      },
+      "source_ids": [
+        "HOFFMAN_TRACES_2025",
+        "SWG_LOCAL_ANALYSIS_20261212"
+      ]
+    }
+  ],
+  "limitations": [
+    "Finite rational Markov kernels; no laboratory observations.",
+    "First-return counts are not physical spacetime measurements.",
+    "Passing reproduces stated checks, not all theorems or the conscious-realism interpretation.",
+    "Native-clock entropy comparisons use different time units; raw-step-normalized rates are reported.",
+    "General non-returning/substochastic trace kernels are not implemented; such hidden blocks are rejected."
+  ]
+}

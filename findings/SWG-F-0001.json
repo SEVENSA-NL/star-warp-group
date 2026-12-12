@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0001",
+  "title": "Clock-aware first-return traces and two version-specific arithmetic discrepancies",
+  "created_at": "2026-12-12T09:10:37Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer; no claim of personal scientific endorsement"
+  },
+  "claim_level": "numerical_replication",
+  "result_status": "correction",
+  "method": {
+    "summary": "Twelve finite trace investigations passed their declared assertions. Eq.8/9 of the inspected September 2025 Traces preprint gives the exact second row 61/90,29/90, differing from its displayed values. The specified two-state commute fixture gives 45/7, while the displayed Eq.54 expression gives 3240/259. Both discrepancies are version- and convention-scoped. The working paper already reports the entropy-monotonicity counterexample. Hidden padding preserves a visible kernel with different parent durations; an eight-node local ring still needs four parent steps. The return-time generating matrix retains the omitted clock. No mapping to physical seconds or actuator was demonstrated.",
+    "command": "python3 scripts/reproduce.py --output-dir run-output/integration-20261212",
+    "environment": "CPython3.12.16; NumPy2.3.5 for quantum; standard library for trace and physics; offline Linux",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+      "title": "Traces of Consciousness",
+      "version": "Official PDF dated 5 September 2025, pp.7-8 and 24; submitted/preprint status",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf",
+      "title": "Trace Logic and Theory of Computation",
+      "version": "Official undated working paper retrieved 12 December 2026; Example2.1, Sections6.5-6.6",
+      "publication_status": "working_paper"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/trace_results.json",
+      "sha256": "915eb45cbc39315cd6378efb22bf6915cfaa9708cc052b159ab9baa44b7753a7",
+      "description": "Twelve exact/fixed-input trace records"
+    },
+    {
+      "path": "experiments/trace/frozen_inputs.json",
+      "sha256": "8187571ded363f5a610384d7c8968bc7a9db1d1981e7172fcd5cdc2258e8382b",
+      "description": "Frozen matrices and version-specific printed expressions"
+    },
+    {
+      "path": "results/integration_run_receipt.json",
+      "sha256": "d644720e2989322c8697c0570341667877cd90bccf529d0c8905271efeb3325c",
+      "description": "Exact supported-wrapper execution and implementation/output hashes"
+    }
+  ],
+  "limitations": [
+    "All outputs are mathematical or numerical models. No laboratory signal, transported payload, physical FTL or working engine was demonstrated.",
+    "Separate AI agents reviewed this work in the same session. This is not external scientific review or independent laboratory replication.",
+    "Run counts refer to distinct catalogue experiments, not to assertions, reruns, guards or all consequences of a theory.",
+    "Finite-state fixture checks are not general theorem proofs. Parent steps, trace steps and physical proper time are different quantities.",
+    "A discounted clock kernel may have deficient row mass where return is not certain; ordinary trace construction rejects nonreturning hidden blocks.",
+    "No claim that these arithmetic discrepancies were previously unknown to the authors; author confirmation and later-version reconciliation remain open."
+  ],
+  "independent_review": {
+    "state": "reviewed_same_session",
+    "reviewers": [
+      "experiment_redteam: trace and exchange-contract review",
+      "warp_physics: physics, trace and quantum cross-check"
+    ],
+    "evidence_urls": [
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/main/docs/REVIEW_RECEIPT.md"
+    ]
+  },
+  "publication": {
+    "status": "reviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

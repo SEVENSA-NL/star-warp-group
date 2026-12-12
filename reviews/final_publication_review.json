@@ -1,0 +1,152 @@
+{
+  "review_id": "SWG-STATIC-PUBLICATION-REVIEW-20261212",
+  "reviewed_at_utc": "2026-12-12T09:14:12Z",
+  "reviewer": "experiment_redteam",
+  "scope": "Narrow static publication/redaction and claim-contract review; no science rerun or optional test expansion.",
+  "review_kind": "same_session_ai_review",
+  "independent_laboratory_replication": false,
+  "verdict": "GO_FOR_PUBLIC_SOURCE_DATA_BOOTSTRAP",
+  "findings": [
+    {
+      "id": "PUB-001",
+      "severity": "minor_contract_clarification",
+      "path": "data/experiments.json",
+      "record": "E026",
+      "observed": "Acceptance wording suggests closed energy bookkeeping; the raw output explicitly has total_energy_balance_evaluated=false. Existing raw-result and finding limitations correctly disclose this.",
+      "required_action": "Narrow E026 acceptance to dephasing Phi*(H)=H and damping Phi*(H)=0.63H / subsystem energy0.63E0; explicitly leave full system-plus-environment energy balance OPEN. Update generated CSV/Markdown mirrors. No model rerun needed.",
+      "resolution": "Resolved by root: acceptance and scope_note explicitly limit E026 to reduced-system channel-energy controls; full system-plus-environment energy balance remains OPEN. CSV and Markdown mirrors regenerated. No science rerun.",
+      "status": "resolved"
+    }
+  ],
+  "confirmed": [
+    "No actual credentials, private host paths, Library identifiers or customer material found in the targeted static scan.",
+    "Sensitive-pattern hits were detector definitions and synthetic test markers, not disclosed credentials.",
+    "All eight artifact references in the three finding records match their six distinct local artifact hashes.",
+    "All three findings explicitly set physical_ftl_demonstrated=false and disclose same-session AI review.",
+    "The 21 executed model investigations are distinguished from laboratory experiments and software guards.",
+    "Known entropy correction is not presented as a new discovery; source arithmetic issues are version-scoped.",
+    "Historical results are labelled reported/unreplicated and outstanding historical work is not silently reopened.",
+    "The previously missing review-receipt document now exists and correctly scopes internal review and bootstrap."
+  ],
+  "publication_scope": "New public GitHub source/data bootstrap under explicit user direction; no runtime service, scheduler or external laboratory claim.",
+  "limits": [
+    "This is a targeted static review, not a complete secret/privacy audit.",
+    "New documents outside the named reviewed_files are covered only by other reviewers, not by this receipt.",
+    "Hash consistency does not prove a scientific theory."
+  ],
+  "reviewed_files": [
+    {
+      "path": "README.md",
+      "sha256": "8156d0578a47d10f52441b9353c10f200e663a9955b5cc2e71f062000bc570d4"
+    },
+    {
+      "path": "docs/HOFFMAN_REVIEW.md",
+      "sha256": "8e381c9da8d4a74e7a2e2e7d71d914d30b8788e4a68ca321bc104a68f52830bb"
+    },
+    {
+      "path": "docs/PHYSICS_REVIEW.md",
+      "sha256": "5b6ccf31f70bdf958f93046565eb2377e89796706e5dc639baa7fc4cb23d7980"
+    },
+    {
+      "path": "docs/PROGRAMMA_NL.md",
+      "sha256": "c7d0512e1d16a765830bcdbc3114a7f1e4c5d4253b80e8b97da2bf0e1006cd79"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "217b21335a7875c9982e49102b4bb7895446d9393e03bf2cd931777a87e3b34c"
+    },
+    {
+      "path": "docs/PRIOR_RESEARCH.md",
+      "sha256": "db6e03c105a3ed6829905513fa5dd585e23c0b932f412adc1d8d7ffb970a24ab"
+    },
+    {
+      "path": "docs/REPRODUCTION.md",
+      "sha256": "25613a898c0ef0743d900b3b4567da59fcfb550483bae53e6ddbcc3a919bad0c"
+    },
+    {
+      "path": "docs/REVIEW_RECEIPT.md",
+      "sha256": "837559dabbf2e2a347b00e2393b39981af8cffa66fe7673cca140424a422b7a6"
+    },
+    {
+      "path": "findings/SWG-F-0001.json",
+      "sha256": "8a780b986fdfee8968eaf37315554712dc58e0ee9b8bf56a83fb12e2a77fecc4"
+    },
+    {
+      "path": "findings/SWG-F-0002.json",
+      "sha256": "8aa8525c1bc799ec03f68b6ab0308af148b24f7729d208ad19e17ce7f1c640b6"
+    },
+    {
+      "path": "findings/SWG-F-0003.json",
+      "sha256": "e13d7d1cd65ce361a8e41b9a541e9d4e2a6b62eb5d89a6737646719a4bf4a134"
+    },
+    {
+      "path": "data/experiments.json",
+      "sha256": "62d336cf6969ac98319a83f9ee6d7aa3d8c44d5a3f6f6faab31f0ed11390a769"
+    }
+  ],
+  "initial_reviewed_files": [
+    {
+      "path": "README.md",
+      "sha256": "8156d0578a47d10f52441b9353c10f200e663a9955b5cc2e71f062000bc570d4"
+    },
+    {
+      "path": "docs/HOFFMAN_REVIEW.md",
+      "sha256": "8e381c9da8d4a74e7a2e2e7d71d914d30b8788e4a68ca321bc104a68f52830bb"
+    },
+    {
+      "path": "docs/PHYSICS_REVIEW.md",
+      "sha256": "5b6ccf31f70bdf958f93046565eb2377e89796706e5dc639baa7fc4cb23d7980"
+    },
+    {
+      "path": "docs/PROGRAMMA_NL.md",
+      "sha256": "c7d0512e1d16a765830bcdbc3114a7f1e4c5d4253b80e8b97da2bf0e1006cd79"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha256": "217b21335a7875c9982e49102b4bb7895446d9393e03bf2cd931777a87e3b34c"
+    },
+    {
+      "path": "docs/PRIOR_RESEARCH.md",
+      "sha256": "db6e03c105a3ed6829905513fa5dd585e23c0b932f412adc1d8d7ffb970a24ab"
+    },
+    {
+      "path": "docs/REPRODUCTION.md",
+      "sha256": "25613a898c0ef0743d900b3b4567da59fcfb550483bae53e6ddbcc3a919bad0c"
+    },
+    {
+      "path": "docs/REVIEW_RECEIPT.md",
+      "sha256": "837559dabbf2e2a347b00e2393b39981af8cffa66fe7673cca140424a422b7a6"
+    },
+    {
+      "path": "findings/SWG-F-0001.json",
+      "sha256": "8a780b986fdfee8968eaf37315554712dc58e0ee9b8bf56a83fb12e2a77fecc4"
+    },
+    {
+      "path": "findings/SWG-F-0002.json",
+      "sha256": "8aa8525c1bc799ec03f68b6ab0308af148b24f7729d208ad19e17ce7f1c640b6"
+    },
+    {
+      "path": "findings/SWG-F-0003.json",
+      "sha256": "e13d7d1cd65ce361a8e41b9a541e9d4e2a6b62eb5d89a6737646719a4bf4a134"
+    },
+    {
+      "path": "data/experiments.json",
+      "sha256": "62d336cf6969ac98319a83f9ee6d7aa3d8c44d5a3f6f6faab31f0ed11390a769"
+    }
+  ],
+  "resolved_at_utc": "2026-12-12T09:14:20Z",
+  "resolution_files": [
+    {
+      "path": "data/experiments.json",
+      "sha256": "62d336cf6969ac98319a83f9ee6d7aa3d8c44d5a3f6f6faab31f0ed11390a769"
+    },
+    {
+      "path": "data/experiments.csv",
+      "sha256": "768abbafe442d6f2bcf3d82208a8aad2dc11d9ed8fe000e5192a6ea43393b5bd"
+    },
+    {
+      "path": "docs/EXPERIMENTS_100.md",
+      "sha256": "b0caaf3515a57ef7af0fada65628f6bf276feb2b1d37d820592831a7f73079ad"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "frozen_date_utc": "2026-12-12",
+  "classification": "standard_quantum_model_baselines_not_hoffman_derivation",
+  "tolerance": 1e-12,
+  "deterministic": true,
+  "random_seed": null,
+  "rerun_policy": "One bounded run; at most one repair and rerun for an identified implementation error. No automatic retries.",
+  "basis_convention": "Two-qubit order A tensor B; computational basis 00,01,10,11. Dilation order system tensor environment.",
+  "choi_convention": "Unnormalized J=sum_ij |i><j| tensor Phi(|i><j|); input then output; trace(J)=input dimension for TP maps.",
+  "parameters": {
+    "amplitude_damping_gamma": "37/100",
+    "depolarization_probability": "3/10",
+    "energy_excited_level": "1",
+    "energy_unit": "arbitrary fixed E0; no conversion to joules claimed",
+    "mixed_fixture": {"real": [[0.6, 0.2], [0.2, 0.4]], "imag": [[0.0, 0.1], [-0.1, 0.0]]}
+  },
+  "protocols": {
+    "E023": {
+      "title": "CHSH local strategies and singlet baseline",
+      "protocol": "Enumerate all16 deterministic choices(A0,A1,B0,B1) in {-1,+1}^4. Compute S=A0B0+A0B1+A1B0-A1B1. Then compute the same correlator for the singlet, A0=Z,A1=X,B0=(Z+X)/sqrt2,B1=(Z-X)/sqrt2.",
+      "expected": "Local maximum absolute S=2; singlet S=-2sqrt2, absolute value2sqrt2. No signalling claim.",
+      "source_ids": ["IBM_CHSH"]
+    },
+    "E024": {
+      "title": "Remote marginal and postselection baseline",
+      "protocol": "For Bell Phi+, act on Alice alone with Hadamard, nonselective Z measurement and amplitude damping(gamma37/100). Trace out Alice. Separately compute Alice-Z outcome-conditioned Bob states and their probability-weighted mixture.",
+      "expected": "Every trace-preserving local operation leaves Bob at I/2. Conditional branches differ but their unlabelled mixture isI/2; exploiting the labels requires an extra communication channel.",
+      "source_ids": ["IBM_CHANNEL_REPRESENTATIONS", "IBM_MEASUREMENTS"]
+    },
+    "E025": {
+      "title": "Choi complete-positivity and trace-preservation baseline",
+      "protocol": "Build the Choi matrix of depolarization(Phi(X)=(1-p)X+pTr(X)I/2,p3/10) and matrix transposition. Compute Hermitian eigenvalues and trace over the output subsystem.",
+      "expected": "Depolarization eigenvalues[0.15,0.15,0.15,1.55],TP true. Transpose eigenvalues[-1,1,1,1],TP true but CP false.",
+      "source_ids": ["IBM_CHANNEL_EQUIVALENCE"]
+    },
+    "E026": {
+      "title": "System-energy conservation under two channels",
+      "protocol": "Use H=diag(0,1)E0. Compare Phi*(H)=sum Kdagger H K with H for energy-basis dephasing and amplitude damping. Evaluate system energy for an initially excited state.",
+      "expected": "Dephasing preservesH and system energy. Amplitude damping gives(1-gamma)H and system energy0.63E0. Environment energy is absent from this reduced model; no total-energy violation conclusion.",
+      "source_ids": ["IBM_NOISE_CHANNELS", "PRENTNER_QIT_2026"]
+    },
+    "E027": {
+      "title": "Stinespring dilation and Kraus equivalence",
+      "protocol": "Construct a4x4 unitary rotation on the|01>,|10>subspace with environment initially|0>. Compare reduced system outputs with amplitude-damping Kraus outputs for ground,excited,and fixed coherent mixed states.",
+      "expected": "Unitary residual and each reduced-output mismatch below1e-12; valid density matrices throughout. This is a finite model calculation,not hardware or a new theory.",
+      "source_ids": ["IBM_CHANNEL_REPRESENTATIONS", "IBM_CHANNEL_EQUIVALENCE", "IBM_NOISE_CHANNELS"]
+    }
+  }
+}

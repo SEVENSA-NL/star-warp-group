@@ -1,0 +1,3018 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-12-12",
+  "physical_ftl_demonstrated": false,
+  "experiments": [
+    {
+      "id": "E001",
+      "track": 1,
+      "title_nl": "Kleurenvoorbeeld exact narekenen",
+      "question": "Volgt de afgedrukte tweestatenmatrix uit de gegeven driestatenmatrix?",
+      "method": "Gebruik rationale getallen voor vergelijking 8 en de eerste-terugkeerformule; vergelijk met vergelijking 9.",
+      "control": "Bereken iedere verborgen geometrische reeks apart.",
+      "acceptance": "Beide rekenroutes stemmen exact overeen; rapporteer iedere afwijking van de afdruk.",
+      "stop_rule": "Stop bij versie- of conventieonzekerheid; geen globale theorieclaim.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H01"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E002",
+      "track": 1,
+      "title_nl": "Nieuw werkdocument reproduceren",
+      "question": "Is het afzonderlijke kleurenvoorbeeld uit het werkdocument intern consistent?",
+      "method": "Bereken Example 2.1 en de zichtbare matrix op rood/groen exact.",
+      "control": "Som van alle uitgaande kansen blijft één.",
+      "acceptance": "Verkrijg exact [[7/12,5/12],[1/4,3/4]].",
+      "stop_rule": "Een andere matrix is een replicatiefout die eerst moet worden verklaard.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H02"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E003",
+      "track": 1,
+      "title_nl": "Geneste traces vergelijken",
+      "question": "Levert eerst drie en daarna twee zichtbare toestanden hetzelfde als direct twee?",
+      "method": "Reduceer één bevroren vierstatenkernel langs beide routes.",
+      "control": "Directe eerste-terugkeeroplossing uit het oorspronkelijke model.",
+      "acceptance": "Exacte gelijkheid voor de vooraf gekozen fixture.",
+      "stop_rule": "Bij afwijking geen compositieclaims; één causale reparatie.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E002"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H03"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E004",
+      "track": 1,
+      "title_nl": "Stationaire kansen en terugkeertijd",
+      "question": "Blijven stationaire kansen en gemiddelde wachttijden consistent?",
+      "method": "Los stationaire lineaire vergelijkingen en hitting-timevergelijkingen afzonderlijk op.",
+      "control": "Genormaliseerde beperking van de oorspronkelijke stationaire verdeling.",
+      "acceptance": "Traceverdeling is exact de beperking; gemiddelde terugkeertijd is 1/pi(A).",
+      "stop_rule": "Niet-ergodische modellen krijgen geen ongekwalificeerde Kac-toepassing.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E002"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H04"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E005",
+      "track": 1,
+      "title_nl": "Bekend entropietegenvoorbeeld",
+      "question": "Reproduceert het werkdocument zijn correctie van entropiemonotoniciteit?",
+      "method": "Bereken Example 6.7 met stationaire verdelingen en afzonderlijke tijdseenheden.",
+      "control": "Rapporteer tevens bits per oorspronkelijke stap.",
+      "acceptance": "Oorspronkelijk 2/5 en trace 2/3 bits per eigen stap, fout <1e-12.",
+      "stop_rule": "Een verschil tussen tijdseenheden mag niet als informatiecreatie gelden.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E004"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H05"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E006",
+      "track": 1,
+      "title_nl": "Aperiodieke entropiecontrole",
+      "question": "Blijft het klokonderscheid bestaan zonder periodieke keten?",
+      "method": "Gebruik verborgen zelflus 0,9 en twee terugkeerkansen 0,05; bereken entropie en wachttijd.",
+      "control": "Stationaire verdeling (1/22,1/22,10/11) exact.",
+      "acceptance": "1 bit per trace-stap, 11 oorspronkelijke stappen per terugkeer; beide rates gerapporteerd.",
+      "stop_rule": "Geen nieuwtheoreemclaim: dit is een extra voorbeeld van een bekende correctie.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E005"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H06"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E007",
+      "track": 1,
+      "title_nl": "Verborgen vertraging toevoegen",
+      "question": "Kunnen gelijke traces verschillende onderliggende looptijden hebben?",
+      "method": "Voeg deterministische verborgen ketens toe met totale staplengtes 1,2,4,8.",
+      "control": "Ongewijzigde tweestatenuitgangskansen.",
+      "acceptance": "Exact gelijke traces en exact verschillende gemiddelde looptijden.",
+      "stop_rule": "Concludeer uitsluitend niet-identificeerbare klok; geen fysische onmogelijkheid.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E004"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H07"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E008",
+      "track": 1,
+      "title_nl": "Niet-terugkerende toestanden bewaken",
+      "question": "Wordt verloren kansmassa ten onrechte wegge-normaliseerd?",
+      "method": "Bied een verborgen absorberende val aan de beperkte solver aan.",
+      "control": "Volledig terugkerende controlekernel.",
+      "acceptance": "Weiger het onondersteunde geval expliciet.",
+      "stop_rule": "Geen stochasticiteitsclaim na conditioneren op alleen succesvolle terugkeer.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H09"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E009",
+      "track": 1,
+      "title_nl": "Commute-timeformule toetsen",
+      "question": "Klopt de afgedrukte vergelijking 54 voor een eenvoudige tweestatenketen?",
+      "method": "Vergelijk x=1/5,y=7/10 met geometrische wachttijden en onafhankelijke lineaire hitting times.",
+      "control": "Rechtstreeks 1/x+1/y.",
+      "acceptance": "Beide directe routes geven 45/7; ieder verschil met de afdruk blijft zichtbaar.",
+      "stop_rule": "Bij afwijkende definitie van reistijd eerst auteursinterpretatie vastleggen.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H11"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E010",
+      "track": 1,
+      "title_nl": "Toestanden versus causale gebeurtenissen",
+      "question": "Is bereikbaarheid op een cyclische keten al een causale partiële orde?",
+      "method": "Vergelijk transitieve bereikbaarheid op drie cyclische toestanden met tien tijdgelabelde gebeurtenissen.",
+      "control": "Controleer antisymmetrie op het ontrolde gebeurtenisdiagram.",
+      "acceptance": "Laat zien waar antisymmetrie faalt en welke extra tijdstructuur nodig is.",
+      "stop_rule": "Een terugkeer naar dezelfde toestand is geen tijdreis.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H12"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E011",
+      "track": 2,
+      "title_nl": "Verborgen lokale route met echte stappenteller",
+      "question": "Verdwijnt schijnbare versnelling als alle lokale tussenstappen meetellen?",
+      "method": "Volg een gerichte ring met acht knopen en zichtbare knopen 0 en 4.",
+      "control": "Eén rand per oorspronkelijke stap.",
+      "acceptance": "Iedere zichtbare sprong over vier randen vereist vier stappen.",
+      "stop_rule": "Geen identificatie van grafiekranden met meters zonder kalibratiemodel.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E007"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H08"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E012",
+      "track": 2,
+      "title_nl": "Trace aanvullen met een klok",
+      "question": "Kan een genererende matrix terugkeertijden behouden?",
+      "method": "Bereken K(z)=z*A+z²*B*(I-z*C)^-1*D en K-prime(1) exact.",
+      "control": "Onafhankelijke hitting times; ring bij z=1/2.",
+      "acceptance": "K(1)=trace; rijsommen van K-prime(1) zijn gemiddelde stappen; ringwaarde 1/16.",
+      "stop_rule": "Dit is kansrekening, nog geen fysieke tijdswet.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E004",
+        "E011"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/trace_results.json",
+        "record_id": "H10"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E013",
+      "track": 2,
+      "title_nl": "Continue wachttijden",
+      "question": "Blijft de conclusie overeind bij exponentiële in plaats van discrete wachttijden?",
+      "method": "Bouw een kleine continuous-time Markovketen met twee verschillende verborgen overgangsrates.",
+      "control": "Gelijke embedded trace maar analytisch bekende wachttijdverdelingen.",
+      "acceptance": "Laplace-getransformeerde terugkeerwetten en simulatie stemmen binnen vooraf vastgelegde Monte-Carlo-intervallen overeen.",
+      "stop_rule": "Geen tijdwinst rapporteren als alleen de observatiecadans verandert.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E012"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E014",
+      "track": 2,
+      "title_nl": "Verborgen modellen uit interventies onderscheiden",
+      "question": "Kunnen twee observationally gelijke modellen door toegestane ingrepen worden onderscheiden?",
+      "method": "Construeer gelijke traces; verander een expliciete lokale invoerparameter; voorspel output en duur op ongeziene invoeren.",
+      "control": "Nulinterventie en geblindeerde modelidentiteit.",
+      "acceptance": "Vooraf vastgelegde voorspellingen onderscheiden modellen met dezelfde ongestuurde trace.",
+      "stop_rule": "Geen verborgen ingreep als uitvoerbaar presenteren zonder fysieke actuator.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E007",
+        "E012"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E015",
+      "track": 2,
+      "title_nl": "Meetkaart naar seconden en meters",
+      "question": "Is een hypothese volledig genoeg om een klok of detector te voorspellen?",
+      "method": "Specificeer één expliciete map van agenttoestanden naar klokrecords, detectorcounts en interventies.",
+      "control": "Standaard Markov-detectormodel op dezelfde dataset.",
+      "acceptance": "Alle grootheden hebben eenheden; voorspelling voor ongeziene metingen zonder nieuwe vrije parameters.",
+      "stop_rule": "Zonder map blijft de richting formeel; geen hardwareontwerp op baseren.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E012",
+        "E014"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E016",
+      "track": 2,
+      "title_nl": "Lokale sturing versus globale herschrijving",
+      "question": "Komt vermeende niet-lokaliteit uit een verborgen globale programmeeractie?",
+      "method": "Beperk de invoer tot één subblok; vergelijk globale-kernelupdates met lokale updates.",
+      "control": "Log per tijdstap alle gewijzigde matrixelementen.",
+      "acceptance": "Effecten buiten het gekozen bereik blijven afwezig totdat toegestane invloed arriveert.",
+      "stop_rule": "Een globale rewrite wordt als simulatieaanname gemarkeerd.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E014",
+        "E015"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E017",
+      "track": 2,
+      "title_nl": "Conditioneren op succesvolle uitkomsten",
+      "question": "Kan selectie achteraf een FTL-achtig signaal fabriceren?",
+      "method": "Vergelijk volledige records met traces geselecteerd op toekomstige detectorhits.",
+      "control": "Bevroren onafhankelijke zendbits en alle mislukte trials.",
+      "acceptance": "Rapporteer verschil tussen conditionele en onvoorwaardelijke voorspellende informatie.",
+      "stop_rule": "Een alleen achteraf geselecteerd effect telt niet als communicatie.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E015"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E018",
+      "track": 2,
+      "title_nl": "Geheugen na beperkte observatie",
+      "question": "Wanneer is een zichtbare beschrijving niet meer Markov?",
+      "method": "Vergelijk eerste-terugkeerobservatie met vaste-tijdsampling en aggregatie van meerdere verborgen toestanden.",
+      "control": "Een aantoonbaar lumpable kernel.",
+      "acceptance": "Conditionele kansen worden met één en twee eerdere observaties vergeleken op een vast holdout.",
+      "stop_rule": "Bij aantoonbaar geheugen een passend hidden-state-, hogere-orde- of semi-Markovmodel kiezen; niet ieder geheugenproces is semi-Markov.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E013"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E019",
+      "track": 2,
+      "title_nl": "Parametergevoeligheid van de verborgen duur",
+      "question": "Worden voorspelde tijden instabiel nabij bijna-absorberende toestanden?",
+      "method": "Varieer terugkeerkans op een vooraf vastgelegd logaritmisch rooster; vergelijk exact en double-precision.",
+      "control": "Rationale inversie op kleine kernels.",
+      "acceptance": "Relatieve fout, conditiegetal en divergentie worden gezamenlijk gerapporteerd.",
+      "stop_rule": "Stop bij numerieke onbetrouwbaarheid; geen extreme snelheden uit bijna-singuliere inverses.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E012",
+        "E013"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E020",
+      "track": 2,
+      "title_nl": "Nieuwe voorspelling tegenover bekende kansrekening",
+      "question": "Voegt de tracehypothese testbare informatie toe aan een gewoon verborgen-toestandsmodel?",
+      "method": "Leg beide modellen en complexiteitskosten vast; voorspel een bevroren onafhankelijke dataset.",
+      "control": "Hidden Markov- of semi-Markovbaseline met gelijk aantal parameters.",
+      "acceptance": "Vooraf gekozen likelihood- of predictiefoutcriterium en alle negatieve uitkomsten.",
+      "stop_rule": "Bij gelijke voorspellingen claimen we representatie-equivalentie, geen nieuwe natuurwet.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E015",
+        "E018"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf",
+        "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E021",
+      "track": 3,
+      "title_nl": "Born-kansen expliciet reconstrueren",
+      "question": "Volgen quantummeetkansen uit het model of worden ze ingevoerd?",
+      "method": "Schrijf de keten van axioma naar tweedimensionale meetkans uit en markeer iedere externe quantumaanname.",
+      "control": "Klassieke kansvector en gewone qubit.",
+      "acceptance": "Eén kwantitatieve voorspelling zonder verborgen gebruik van de te verklaren regel.",
+      "stop_rule": "Een ingevoerde Born-regel heet een modelaanname, geen afleiding.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E015"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E022",
+      "track": 3,
+      "title_nl": "Dubbele-spleetfase als modeltest",
+      "question": "Levert het model interferentie in plaats van alleen klassieke menging?",
+      "method": "Voorspel faseafhankelijke tweepadkansen met één vaste parameterisatie.",
+      "control": "Volledig gedephaseerde controledataset.",
+      "acceptance": "Correcte faseverschuiving en zichtbaarheid op ongeziene fases binnen vastgelegde foutmarge.",
+      "stop_rule": "Geen bewijs voor bewustzijn of FTL uit gewone interferentie.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E021"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E023",
+      "track": 3,
+      "title_nl": "CHSH-grenzen vergelijken",
+      "question": "Welke lokaliteits- en onafhankelijkheidsaannames gebruikt het model?",
+      "method": "Enumeratie van lokale deterministische strategieën en vergelijking met een expliciet quantumkanaal.",
+      "control": "Lokale CHSH-grens 2 en quantumreferentie 2*sqrt(2).",
+      "acceptance": "Afwijkingen zijn herleid tot expliciete modelaannames; geen verborgen setting leakage.",
+      "stop_rule": "Een geprogrammeerde PR-box is geen fysieke detector.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E021"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/quantum_baselines.json",
+        "record_id": "E023"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "scope_note": "Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN."
+    },
+    {
+      "id": "E024",
+      "track": 3,
+      "title_nl": "Geen-signaaltest voor lokale operaties",
+      "question": "Kan een lokale quantumoperatie de onvoorwaardelijke statistiek elders wijzigen?",
+      "method": "Pas lokale unitary-, meet- en verlieskanalen toe op een verstrengelde tweequbittoestand.",
+      "control": "Partiële trace vóór de operatie; alle uitkomsten behouden.",
+      "acceptance": "Andere lokale instellingen veranderen de remote marginale verdeling maximaal 1e-12.",
+      "stop_rule": "Bij afwijking eerst CPTP, normalisatie en conditionering controleren.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E021"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/quantum_baselines.json",
+        "record_id": "E024"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "scope_note": "Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN."
+    },
+    {
+      "id": "E025",
+      "track": 3,
+      "title_nl": "Quantum-instrumenten op geldigheid toetsen",
+      "question": "Zijn de gebruikte meetkaarten volledig positief en spoorbehoudend in totaal?",
+      "method": "Bereken Choi-eigenwaarden en som van Kraus-adjoints voor een kleine voorgestelde interface.",
+      "control": "Geldige depolarisatie en een opzettelijk ongeldige transpose-map.",
+      "acceptance": "Geldige en ongeldige kaarten worden correct gescheiden met vastgelegde toleranties.",
+      "stop_rule": "Geen voorspellingen op basis van een onfysieke kaart.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E021"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/quantum_baselines.json",
+        "record_id": "E025"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "scope_note": "Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN."
+    },
+    {
+      "id": "E026",
+      "track": 3,
+      "title_nl": "Energie van zelfmeting",
+      "question": "Wanneer behoudt een quantum-instrument de gemiddelde energie?",
+      "method": "Toets dual-channel(H)=H met een gegeven Hamiltoniaan en ook een niet-commuterende tegenproef.",
+      "control": "Energiebehoudend dephasingkanaal in de energiebasis.",
+      "acceptance": "Toets Phi*(H)=H voor dephasing; toon dat damping bij gamma=0,37 Phi*(H)=0,63H en subsysteemenergie 0,63E0 geeft. Totale energie inclusief omgeving is niet geëvalueerd en blijft OPEN.",
+      "stop_rule": "Unitair betekent zonder verdere voorwaarden niet automatisch energiebehoud.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E025"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/quantum_baselines.json",
+        "record_id": "E026"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "scope_note": "Uitgevoerde standaard quantumcontrole van de subsysteemenergie. De totale energiebalans inclusief omgeving en een afleiding uit Hoffmans theorie zijn niet aangetoond."
+    },
+    {
+      "id": "E027",
+      "track": 3,
+      "title_nl": "Unitair totaalmodel versus open subsysteem",
+      "question": "Kan de interface als unitair systeem plus omgeving worden gerealiseerd?",
+      "method": "Construeer een kleine Stinespring-dilatatie en traceer de omgeving uit.",
+      "control": "Rechtstreekse Kraus-evolutie.",
+      "acceptance": "Beide toestanden stemmen overeen binnen 1e-12, met het omgevingsresource expliciet.",
+      "stop_rule": "Een verborgen omgeving mag niet kosteloos worden verondersteld.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E025",
+        "E026"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/quantum_baselines.json",
+        "record_id": "E027"
+      },
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "scope_note": "Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN."
+    },
+    {
+      "id": "E028",
+      "track": 3,
+      "title_nl": "Compositie van quantuminterfaces",
+      "question": "Blijven geldigheid en geen-signaalgedrag bestaan na compositie?",
+      "method": "Combineer drie geldige instrumenten met geheugenregisters en vergelijk volgordevarianten.",
+      "control": "Identity-kanaal en afzonderlijk gevalideerde bouwblokken.",
+      "acceptance": "CPTP-contracten en onvoorwaardelijke marginalen blijven correct.",
+      "stop_rule": "Bij fout wordt alleen de betreffende compositieregel verworpen.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E024",
+        "E025",
+        "E027"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E029",
+      "track": 3,
+      "title_nl": "Thermodynamische boekhouding van de controller",
+      "question": "Verbruikt de vermeende winst geheugenreset, werk of een niet-evenwichtsreservoir?",
+      "method": "Voeg controller, geheugen en warmtebad toe aan een kleine trace-interventie.",
+      "control": "Gesloten cyclus en uitgezette actuator.",
+      "acceptance": "Volledige cyclusbalans met dezelfde begin- en eindtoestand van hulpbronnen.",
+      "stop_rule": "Achterblijvende controllerenergie geldt als verbruik, niet als gratis voortstuwing.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E016",
+        "E026"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E030",
+      "track": 3,
+      "title_nl": "Quantum-interfacevoorspelling op holdout",
+      "question": "Onderscheidt het interfacevoorstel zich van standaard open-quantumsysteemdynamica?",
+      "method": "Kies vooraf één afwijkende voorspelling en evalueer op gesimuleerde nulls plus onafhankelijke meetdata indien beschikbaar.",
+      "control": "Standaard quantum-instrumentmodel met dezelfde complexiteit.",
+      "acceptance": "Vooraf geregistreerde effectgrootte en onzekerheid; geen achteraf gekozen subgroep.",
+      "stop_rule": "Zonder onderscheidende voorspelling blijft het een interpretatief kader.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E024",
+        "E026",
+        "E028"
+      ],
+      "source_urls": [
+        "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E031",
+      "track": 4,
+      "title_nl": "Markovcellen naar gedecoreerde permutaties",
+      "question": "Is de voorgestelde combinatorische koppeling reproduceerbaar en volledig?",
+      "method": "Enumereer kleine Markovpolytoopvertices en publiceer de exacte afbeeldingsregel.",
+      "control": "Handmatig gecontroleerde 2- en 3-toestandsgevallen.",
+      "acceptance": "Iedere input heeft een reproduceerbare output; ontbrekende en veel-op-één gevallen expliciet.",
+      "stop_rule": "Een diagramovereenkomst is nog geen amplitudevoorspelling.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E003"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E032",
+      "track": 4,
+      "title_nl": "Positieve geometrie en grenzen",
+      "question": "Respecteert de afbeelding de juiste grenzen van de positieve Grassmanniaan?",
+      "method": "Bereken minors en grensovergangen voor lage dimensie.",
+      "control": "Bekende positieve matrices en bewust negatieve minor.",
+      "acceptance": "Positiviteit, rank en grenscodimensie zijn consistent.",
+      "stop_rule": "Een negatieve of ontbrekende minor wordt niet weggefit.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E031"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E033",
+      "track": 4,
+      "title_nl": "Vierpuntsamplitude berekenen",
+      "question": "Levert de agent-afbeelding een volledige amplitude inclusief gewichten?",
+      "method": "Voer één gekozen vierpuntsproces uit, inclusief kinematica en canonical form.",
+      "control": "Bestaande onafhankelijke amplitude in dezelfde theoretische sector.",
+      "acceptance": "Exacte symbolische gelijkheid of vooraf vastgelegde numerieke tolerantie.",
+      "stop_rule": "Ontbrekende normalisatie, spin of momentum blokkeert een fysische claim.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E031",
+        "E032"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E034",
+      "track": 4,
+      "title_nl": "Vijfpuntsvoorspelling zonder opnieuw fitten",
+      "question": "Generaliseert de vierpuntsconstructie?",
+      "method": "Bevries de parameters uit E033 en bereken een vijfpuntsgeval.",
+      "control": "Onafhankelijke standaardberekening.",
+      "acceptance": "Overeenstemming op ongeziene kinematische punten zonder extra fitparameters.",
+      "stop_rule": "Bij extra vrijheid eerst modelcomplexiteit rapporteren.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E033"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E035",
+      "track": 4,
+      "title_nl": "Factorisatie en unitariteit",
+      "question": "Heeft de kandidaatamplitude de juiste residuen op fysieke polen?",
+      "method": "Neem lage-dimensie factorisatielimieten en vergelijk met producten van lagere amplitudes.",
+      "control": "Bekende pool en gecontroleerde vervormde foutamplitude.",
+      "acceptance": "Alle vooraf gekozen residuen kloppen; onfysieke polen ontbreken.",
+      "stop_rule": "Een mooie geometrie met verkeerde polen wordt afgewezen.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E033",
+        "E034"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E036",
+      "track": 4,
+      "title_nl": "Lorentzsymmetrie van de projectie",
+      "question": "Zijn voorspellingen onafhankelijk van een gekozen inertiaalframe?",
+      "method": "Transformeer dezelfde kinematische configuraties en vergelijk invarianten.",
+      "control": "Bekende Lorentz-invariante amplitude.",
+      "acceptance": "Verschillen onder vooraf gespecificeerde precisie voor een vast boostrooster.",
+      "stop_rule": "Een voorkeursframe is een extra toetsbare aanname, niet stilzwijgend toegestaan.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E033"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E037",
+      "track": 4,
+      "title_nl": "Lokaliteit van observeerbare commutatoren",
+      "question": "Herstelt de nieuwe beschrijving gewone microcausaliteit waar die getest is?",
+      "method": "Construeer observeerbaren uit de projectie en bereken spacelike commutatoren in een beperkte sector.",
+      "control": "Lokale vrije-veldreferentie.",
+      "acceptance": "Correcte nulstructuur en expliciete domeinbeperking.",
+      "stop_rule": "Geen algemene causaliteitsclaim uit alleen gelijke verstrooiingskansen.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E035",
+        "E036"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E038",
+      "track": 4,
+      "title_nl": "Afstand reconstrueren uit relaties",
+      "question": "Levert het model een robuuste meetbare afstand in plaats van willekeurige layout?",
+      "method": "Reconstrueer lage-dimensie afstandsmatrices uit vooraf gedefinieerde correlaties of commute times.",
+      "control": "Bekend rooster, permutaties van labels en ruisnulls.",
+      "acceptance": "Geometrische fouten op holdout en invariantie onder herlabeling gekwantificeerd.",
+      "stop_rule": "Een grafiekafstand wordt pas meter na E015-kalibratie.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E009",
+        "E015",
+        "E031"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E039",
+      "track": 4,
+      "title_nl": "Verborgen verbinding bestuurbaar maken",
+      "question": "Kan één lokale toegestane interventie een nieuwe effectieve verbinding creëren?",
+      "method": "Definieer een energiekost en bereikbare controller; vergelijk bestaande en gewijzigde grafiek.",
+      "control": "Globale rewrite uitgesloten; alle ouderklokstappen worden geteld.",
+      "acceptance": "Nieuwe verbinding heeft expliciete ontstaansdynamica, resourcekosten en voorspelbare output.",
+      "stop_rule": "Zonder actuator of lokaal ontstaan blijft dit een grafiekbewerking.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E016",
+        "E029",
+        "E037",
+        "E038"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E040",
+      "track": 4,
+      "title_nl": "Identificeerbaarheid en nieuwe natuurkunde",
+      "question": "Zijn verschillende ontologieën experimenteel onderscheidbaar?",
+      "method": "Zoek parameterdegeneraties en pas likelihoodprofielen toe op bevroren scatteringdata.",
+      "control": "Standaardtheorie en gepermuteerde dataset.",
+      "acceptance": "Eén vooraf gedefinieerd onderscheidend effect overleeft complexiteit en onzekerheid.",
+      "stop_rule": "Volledig gelijke waarneembare voorspellingen leveren geen nieuwe voortstuwingsroute.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E034",
+        "E036",
+        "E037"
+      ],
+      "source_urls": [
+        "https://www.mdpi.com/1099-4300/25/1/129",
+        "https://arxiv.org/abs/1312.2007"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E041",
+      "track": 5,
+      "title_nl": "Tensor-netwerkgeometrie onder lokale sturing",
+      "question": "Verandert een bestuurbare grensinteractie de gereconstrueerde bulkafstand?",
+      "method": "Gebruik een klein tensor-netwerk met expliciete Hamiltoniaan en klok; varieer alleen lokale koppelingen.",
+      "control": "Ongewijzigd netwerk en gewone lokale excitatiepropagatie.",
+      "acceptance": "Afstandseffect en werk/kanaalkosten worden apart gemeten.",
+      "stop_rule": "Gereconstrueerde bulkafstand is geen bewezen ruimtevaartafstand.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E015",
+        "E024",
+        "E029"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/1005.3035"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E042",
+      "track": 5,
+      "title_nl": "Causale verzamelingen en voortplanting",
+      "question": "Blijft een emergent rooster lokaal bij verfijning?",
+      "method": "Simuleer een kleine causale verzameling; bepaal retarded propagator en dimensieschatting.",
+      "control": "Bekend Minkowski-sprinkling en expliciet acausale rand.",
+      "acceptance": "Lichtkegelstructuur en schaalgedrag binnen vooraf vastgelegde grenzen.",
+      "stop_rule": "Discretisatiefouten worden geen FTL-signalen.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E010",
+        "E015"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1103/PhysRevLett.59.521"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E043",
+      "track": 5,
+      "title_nl": "Emergente geometrie en dispersie",
+      "question": "Voorspelt een gekozen discrete dynamica waarneembare energieafhankelijke snelheid?",
+      "method": "Leg één dynamisch model vast; bereken dispersierelatie en vergelijk continuümlimiet.",
+      "control": "Roosterartefacten op drie resoluties.",
+      "acceptance": "Afwijking heeft eenheden, limiet en vergelijking met bestaande observatiegrenzen.",
+      "stop_rule": "Geen universele conclusie uit één discretisatie.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E015",
+        "E042"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/hep-th/0105267"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E044",
+      "track": 5,
+      "title_nl": "Analoge horizon versus lichtfront",
+      "question": "Is een analoge superluminale groepssnelheid echte informatieoverdracht?",
+      "method": "Simuleer een causaal gefilterde puls met eindige stijgtijd en vooraf gerandomiseerde nieuwe informatie; geen gelijktijdige aanname van strikte bandbegrenzing en een scherpe nieuwe front.",
+      "control": "Piekverschuiving zonder nieuwe informatie; causale responskernel.",
+      "acceptance": "Frontaankomst, piek en detectorlatentie apart geregistreerd.",
+      "stop_rule": "Een vervroegde pulsmaximumpositie telt niet als FTL.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E017",
+        "E024"
+      ],
+      "source_urls": [
+        "https://www.nature.com/articles/nature02016"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E045",
+      "track": 5,
+      "title_nl": "GJW-kanaal inclusief grensinteractie",
+      "question": "Komt traversabiliteit uit een expliciete koppeling die zelf een resource is?",
+      "method": "Reproduceer een minimaal double-trace-model met aan/uitvergelijking en complete communicatieboekhouding.",
+      "control": "Ontkoppelde grenzen en expliciete tijdslatentie van de koppeling.",
+      "acceptance": "Rapporteer overdracht en totale benodigde causale infrastructuur.",
+      "stop_rule": "Geen claim dat verstrengeling alleen een FTL-poort opent.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E024",
+        "E029"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/1608.05687"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E046",
+      "track": 5,
+      "title_nl": "Wormgat en terugwerking van het signaal",
+      "question": "Hoeveel informatie kan een ideaal traversabel model dragen voor de eigen bron het sluit?",
+      "method": "Varieer signaalenergie in een gespecificeerd semiklassiek model en bereken backreaction.",
+      "control": "Testdeeltjeslimiet.",
+      "acceptance": "Capaciteit en stabiliteitsgrens met onzekerheid en geldigheidsdomein.",
+      "stop_rule": "Stop buiten semiklassieke geldigheid; geen macroscopische extrapolatie.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E045"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/1608.05687"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E047",
+      "track": 5,
+      "title_nl": "Tijdsverschil tussen wormgatmonden",
+      "question": "Kan een route klokgelijkheid behouden zonder gesloten causale lus?",
+      "method": "Integreer de eigentijden van twee mondtrajecten en zoek retourlussen.",
+      "control": "Gesynchroniseerde statische monden.",
+      "acceptance": "Kleine klokafwijking en afwezigheid van de vooraf gedefinieerde causale lus in het model.",
+      "stop_rule": "Een vereiste vooraf geplaatste mond blijft een missiebeperking.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E045"
+      ],
+      "source_urls": [
+        "https://doi.org/10.1103/PhysRevLett.61.1446"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E048",
+      "track": 5,
+      "title_nl": "Van AdS-model naar ons heelal",
+      "question": "Welke aannames breken wanneer de bekende grensconstructie wordt veranderd?",
+      "method": "Inventariseer randvoorwaarden, externe koppeling en materie; probeer één concrete asymptotisch vlakke variant.",
+      "control": "Gereproduceerd oorspronkelijke AdS-geval.",
+      "acceptance": "Expliciete nieuwe oplossing of een gedocumenteerde blokkade.",
+      "stop_rule": "Geen extrapolatie van een AdS-dualiteit naar een bouwbaar schip.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E045",
+        "E046"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/1608.05687"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E049",
+      "track": 5,
+      "title_nl": "Extra dimensie als kortere route",
+      "question": "Levert een exact gedefinieerde bulkgeometrie een waarneembare causale shortcut?",
+      "method": "Bereken bulk- en branegeodeten, bronvoorwaarden en klokvergelijking voor één model.",
+      "control": "Dezelfde geometrie zonder extra-dimensionale vervorming.",
+      "acceptance": "Aankomsttijd inclusief instap/uitstap en materiaaleisen; bestaande grenzen verwerkt.",
+      "stop_rule": "Niet-detecteerbare of onbestuurbare bulk blijft een theoretisch scenario.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E015",
+        "E036"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/hep-ph/9910235"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E050",
+      "track": 5,
+      "title_nl": "Gewijzigde zwaartekracht zonder verborgen instabiliteit",
+      "question": "Verschuift negatieve energie alleen naar een ongezond extra veld?",
+      "method": "Kies één expliciete actie; bereken kinetische tekens, karakteristieken en lineaire perturbaties.",
+      "control": "Gezonde GR-limiet en bekende ghost-variant.",
+      "acceptance": "Geen ghost/gradient-instabiliteit binnen cutoff; constraints en waarnemingen respecteren.",
+      "stop_rule": "Een effectieve negatieve bron zonder gezonde dynamica wordt afgewezen.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E036"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2105.03079"
+      ],
+      "status": "proposed",
+      "result_ref": null,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E051",
+      "title_nl": "Alcubierre-metriek tegenover vlakke ruimte",
+      "question": "Reproduceert een onafhankelijke berekening de kromming en stress van de gekozen bubbel?",
+      "method": "Bereken Einstein-tensor en vlakke limiet voor dezelfde genormaliseerde vormfunctie.",
+      "control": "Nulsnelheid en ruimtelijk constante shift moeten vlakke ruimte opleveren.",
+      "acceptance": "Analytische componenten, dimensies en numerieke limieten stemmen binnen vooraf vastgelegde fout overeen.",
+      "stop_rule": "Stop bij teken-, eenheden- of vlakke-limietfout; geen energiescan tot herstel.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/0009013",
+        "https://arxiv.org/html/2105.03079v2"
+      ],
+      "status": "proposed",
+      "track": 6,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E052",
+      "title_nl": "Natário zonder volume-expansie",
+      "question": "Blijft het voorgestelde transport bestaan als de expansiescalar nul is?",
+      "method": "Reproduceer een divergentievrije shift en vergelijk kromming, nullijnen en stress met Alcubierre.",
+      "control": "Vlakke shift en identieke buitengrens; vergelijk dezelfde fysieke trajectcondities.",
+      "acceptance": "Expansie nul en overige geometrische diagnostiek afzonderlijk bevestigd; energietekort expliciet gerapporteerd.",
+      "stop_rule": "Stop als alleen coördinatensnelheid of een onjuiste expansieformule het verschil verklaart.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E051"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/0110086",
+        "https://arxiv.org/html/2105.03079v2"
+      ],
+      "status": "proposed",
+      "track": 6,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E053",
+      "title_nl": "W1-integratie onafhankelijk narekenen",
+      "question": "Kan de bestaande W1-uitkomst worden gereproduceerd met onafhankelijk opgebouwde quadratuur?",
+      "method": "Bevries eerst bronparameters, integrand en eenheden; vergelijk adaptieve quadratuur met een tweede methode.",
+      "control": "Analytische eenvoudige limiet en toenemend integratiedomein.",
+      "acceptance": "Zelfde integraal met convergentiegrens en controleerbare herkomst van alle parameters.",
+      "stop_rule": "HOLD zolang bronparameters, protocol of eerder W1-resultaat niet exact zijn vastgesteld.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E051"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/0009013",
+        "https://arxiv.org/html/2602.18023v6"
+      ],
+      "status": "proposed",
+      "track": 6,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E054",
+      "title_nl": "Positieve energie voor één waarnemer toetsen",
+      "question": "Is positieve T00 voldoende om de zwakke energievoorwaarde te bewijzen?",
+      "method": "Bereken T(u,u) voor diag(1,-2,0,0), een boost van 0,8c en een nullvector.",
+      "control": "De rustwaarnemer meet positieve energie; dezelfde tensor wordt voor alle vergelijkingen gebruikt.",
+      "acceptance": "Model toont rustenergie 1, boostenergie -0,7777778 en nullcontractie -1; geen claim over een gebouwd materiaal.",
+      "stop_rule": "Stop iedere fysieke energieclaim die alleen op één gunstige waarnemer berust.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://arxiv.org/html/2105.03079v2",
+        "https://arxiv.org/html/2602.18023v6"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/physics_baseline_results.json",
+        "json_pointer": "/energy_condition_counterexample"
+      },
+      "track": 6,
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E055",
+      "title_nl": "Snelheidsschaal van de energiebehoefte",
+      "question": "Hoe verandert negatieve energie wanneer alleen de snelheid van een vast profiel wijzigt?",
+      "method": "Scan snelheid bij vaste vorm, wanddikte, eenheden en integratiegrens.",
+      "control": "Nulsnelheid en twee onafhankelijk berekende snelheidsparen.",
+      "acceptance": "Verwachte schaalwet wordt bevestigd of een reproduceerbare afwijking met oorzaak gerapporteerd.",
+      "stop_rule": "Stop vergelijking bij ongemerkte profiel-, volume- of klokwijziging.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E051",
+        "E053"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.18023v6"
+      ],
+      "status": "proposed",
+      "track": 6,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E056",
+      "title_nl": "Betwiste Fuchs-schil en TOV-vergelijking",
+      "question": "Voldoet de gepubliceerde schilconstructie aan alle opgegeven Einstein- en materievergelijkingen?",
+      "method": "Implementeer Fuchs en de kritiek van Barzegar/Buchert/Vigneron onafhankelijk; vergelijk tensorresiduen.",
+      "control": "Bekende sferische oplossing met dezelfde conventies en randvoorwaarden.",
+      "acceptance": "Residualen en verfijning beslissen welk deel reproduceert; een preprintkritiek telt niet vooraf als weerlegging.",
+      "stop_rule": "Stop positief-energie- of bouwbaarheidsclaim bij onverklaarde residualen of verschillende aannames.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E051",
+        "E054"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2405.02709v1",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 6,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E057",
+      "title_nl": "Coördinatenwissel zonder schijnversnelling",
+      "question": "Verdwijnt een vermeende ruimtetijdshortcut na een coördinatenonafhankelijke vergelijking?",
+      "method": "Transformeer dezelfde geometrie en bereken krommingsinvarianten plus eigentijd van dezelfde eindpuntgebeurtenissen.",
+      "control": "Vlakke ruimte in afwijkende coördinaten.",
+      "acceptance": "Alle invarianten blijven gelijk; alleen een echte meetbare aankomstverbetering kan de shortcutclaim dragen.",
+      "stop_rule": "Stop als de claim alleen uit een coördinatensnelheid volgt.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E051"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9805003",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 6,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E058",
+      "title_nl": "Causale mogelijkheid van bubbelvorming",
+      "question": "Kunnen de vereiste begin- en randgegevens zonder toekomstige beïnvloeding worden vastgelegd?",
+      "method": "Construeer het causale diagram en toets of de voorbereidingsregio het hele benodigde brongebied kan bereiken.",
+      "control": "Vooraf aanwezige bubbel onderscheiden van een vanuit vlakke ruimte opgebouwde bubbel.",
+      "acceptance": "Iedere noodzakelijke ingreep heeft een toegestane causale voorgeschiedenis.",
+      "stop_rule": "Stop onboard-vormingsclaim als de oplossing reeds buiten bereik vooraf geplaatst moet zijn.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E057"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9702049",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 6,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E059",
+      "title_nl": "Bereikbaarheid van de voorste wand",
+      "question": "Blijft de bubbelwand bestuurbaar vanuit het passagiersgebied?",
+      "method": "Integreer lichtsignalen vanuit het centrum bij overgang van subluminale naar superluminale beweging.",
+      "control": "Subluminaal profiel met dezelfde wandvorm.",
+      "acceptance": "Bereikbaarheidskaart met horizonlocatie en volledige definitie van externe infrastructuur.",
+      "stop_rule": "Stop volledig autonome besturingsclaim bij een onbereikbare actuatorregio.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E051",
+        "E058"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9702049",
+        "https://arxiv.org/abs/0904.0141"
+      ],
+      "status": "proposed",
+      "track": 6,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E060",
+      "title_nl": "Extra stress bij versnellen",
+      "question": "Welke extra stress ontstaat wanneer een constante-snelheidsoplossing versnelt?",
+      "method": "Bereken alle tijdafgeleiden voor een glad versnellingstraject en vergelijk met de constante-snelheidsbron.",
+      "control": "Identieke oplossing bij nulversnelling.",
+      "acceptance": "Volledige tensor en energiestroom blijven expliciet; extra termen worden niet weggecoördineerd.",
+      "stop_rule": "Stop als constante-snelheidsresultaten zonder nieuwe bronanalyse worden hergebruikt.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E051",
+        "E056"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2405.02709v1",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 6,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E061",
+      "title_nl": "Casimir-opstelling inclusief draagconstructie",
+      "question": "Wat is de volledige gravitatiebron van een Casimir-opstelling?",
+      "method": "Modelleer platen, steunspanningen, elektromagnetisch veld en voorbereidingswerk samen.",
+      "control": "Dezelfde lege mechanische opstelling en gewijzigde plaatafstand.",
+      "acceptance": "Volledige stress-energiebalans en voorspelde meetgrootheid met onzekerheid; lokale negatieve bijdrage apart zichtbaar.",
+      "stop_rule": "Stop extrapolatie naar warp als platen, steun of benodigde arbeid ontbreken.",
+      "kind": "lab_design",
+      "resource_class": "expert_lab",
+      "priority": "P1",
+      "dependencies": [
+        "E054",
+        "E065"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9702026",
+        "https://arxiv.org/abs/1807.04726"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E062",
+      "title_nl": "Geknepen kwantumtoestand met pompcontrole",
+      "question": "Kan een voorbereide toestand de voorspelde negatieve lokale energiebijdrage reproduceerbaar geven?",
+      "method": "Ontwerp fasegevoelige meting met identieke pomp-uit- en klassieke-veldcontrole.",
+      "control": "Pomp uit, willekeurige fase en hetzelfde gemiddeld klassieke vermogen.",
+      "acceptance": "Veldstatistiek en totale pomparbeid reproduceerbaar; geen gravitatie- of FTL-claim uit alleen optische squeezing.",
+      "stop_rule": "Stop bij postselectie of detectorartefact dat het effect verklaart.",
+      "kind": "lab_design",
+      "resource_class": "expert_lab",
+      "priority": "P2",
+      "dependencies": [
+        "E065"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9702026",
+        "https://arxiv.org/abs/gr-qc/0209036"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E063",
+      "title_nl": "Maxwell-bron versus Natário-tensor",
+      "question": "Kan het vereiste tensorpatroon uit uitsluitend klassieke elektromagnetische velden ontstaan?",
+      "method": "Vergelijk trace, eigenwaarden en Maxwell-voorwaarden met de doelgeometrie; voeg plasma alleen expliciet toe.",
+      "control": "Bekende elektromagnetische stress-tensor in vlakke ruimte.",
+      "acceptance": "Alle componenten en materievergelijkingen kloppen; tracevrije Maxwell-eigenschap wordt correct toegepast.",
+      "stop_rule": "Stop puur-elektromagnetische claim bij onverenigbare trace of ontbrekende materiedynamica.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E051",
+        "E054"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2006.07125",
+        "https://arxiv.org/html/2105.03079v2"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E064",
+      "title_nl": "Kwantumstressfluctuaties tegenover gemiddelde",
+      "question": "Is een metriek gebaseerd op alleen gemiddelde stress een geldige benadering?",
+      "method": "Bereken variantie en correlatiefuncties in de kandidaatveldtoestand over de gebruikte bemonstering.",
+      "control": "Vacuumreferentie en gelijke smeerfunctie.",
+      "acceptance": "Bereik waarin fluctuaties beheersbaar zijn wordt gekwantificeerd; erbuiten status onbeslist.",
+      "stop_rule": "Stop semiclassische zekerheid als fluctuatietermen van dezelfde orde zijn en onbehandeld blijven.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E065"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/0904.0141",
+        "https://arxiv.org/abs/gr-qc/0209036"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E065",
+      "title_nl": "Toepassingsgebied van kwantumenergielimieten",
+      "question": "Past de gebruikte kwantumongelijkheid werkelijk op veld, baan en bemonstering?",
+      "method": "Leg dimensie, massa, koppeling, toestand, randvoorwaarden en lokale krommingsschaal vast per kandidaat.",
+      "control": "Gepubliceerde vlakke-ruimtevoorbeelden waarvoor de grens bekend is.",
+      "acceptance": "Elke gebruikte grens heeft passende aannames; afwijkend geval blijft expliciet onbewezen.",
+      "stop_rule": "Stop afwijzing of vrijstelling op grond van een ongelijkheid buiten haar domein.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9702026",
+        "https://arxiv.org/abs/gr-qc/0209036"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E066",
+      "title_nl": "Compensatie van negatieve energiepulsen",
+      "question": "Welke positieve energiecompensatie vraagt de gekozen negatieve puls?",
+      "method": "Reproduceer quantum-interest-model met variërende pulsafstand en amplitude.",
+      "control": "Positieve puls en energie-neutrale referentie met dezelfde sampling.",
+      "acceptance": "Compensatie en voorbereidingskosten blijven in volledige pulsreeks opgenomen.",
+      "stop_rule": "Stop vrije-energie- of geïsoleerde-pulsclaim als compensatie wordt weggelaten.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E065"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9901074"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E067",
+      "title_nl": "Materiebron onder Lorentztransformatie",
+      "question": "Beschrijft de kandidaatbron in andere lokale ruststelsels dezelfde fysieke materie?",
+      "method": "Transformeer volledige veld- en materietensor, stroom en toestandsvergelijking gezamenlijk.",
+      "control": "Bekende perfecte vloeistof en elektromagnetisch veld.",
+      "acceptance": "Conservering en waarnemersuitspraken blijven onder consistente transformatie geldig.",
+      "stop_rule": "Stop bij mix van covariante, contravariante of orthonormale componenten.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E054",
+        "E063"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2105.03079v2",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E068",
+      "title_nl": "Nullbemonstering versus tijdachtige bemonstering",
+      "question": "Wordt een grens op de verkeerde waarnemersbaan toegepast?",
+      "method": "Bereken dezelfde stress met lichtachtige en tijdachtige smeerprocedures in het gespecificeerde scalarveld.",
+      "control": "De expliciete gepubliceerde contrasterende voorbeelden.",
+      "acceptance": "Verschil volgt uit de correcte baan en sampling; conclusie beperkt tot dat veldmodel.",
+      "stop_rule": "Stop universele negativiteitsgrens als alleen één specifiek samplinggeval is bewezen.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E065"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/0209036"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E069",
+      "title_nl": "Retardeerde bronrespons",
+      "question": "Reageert de voorspelde geometrie pas nadat de echte bron fysiek kan veranderen?",
+      "method": "Modelleer bron, veld en detector met causale retardeerde randvoorwaarden.",
+      "control": "Bron-uit en vertraagde bronmodulatie.",
+      "acceptance": "Geen voorspelde meetbare reactie vóór het causale bronfront zonder expliciete nieuwe theorie.",
+      "stop_rule": "Stop als geavanceerde randvoorwaarden of toekomstige brongegevens verborgen zijn.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E063",
+        "E067"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.16495v1",
+        "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E070",
+      "title_nl": "Inverse zoektocht naar maakbare materie",
+      "question": "Bestaat een expliciete materietoestand die alle vereiste stresscomponenten tegelijk levert?",
+      "method": "Los bronvergelijkingen op met fysieke constitutieve beperkingen en gezamenlijke Einstein-residuen.",
+      "control": "Bekende haalbare materieoplossing plus willekeurig onhaalbaar doeltensorpatroon.",
+      "acceptance": "Een complete bronoplossing of reproduceerbaar onhaalbaarheidscertificaat; een vrij ingevulde tensor telt niet.",
+      "stop_rule": "Stop optimalisatie zonder materiaalequaties of met onbegrensde bronparameters.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E063",
+        "E065",
+        "E067"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2006.07125",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 7,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E071",
+      "title_nl": "Constraintbehoud tijdens dynamica",
+      "question": "Blijven de Einstein-constraints behouden wanneer de kandidaat beweegt?",
+      "method": "Evolueer constraint-consistente data en volg Hamilton- en momentumresiduen over roosterverfijning.",
+      "control": "Bekende stabiele GR-testoplossing op dezelfde solver.",
+      "acceptance": "Residualen vertonen verwacht convergentiegedrag en blijven binnen vooraf bepaalde fout.",
+      "stop_rule": "Stop interpretatie van fysieke effecten zodra constraintfouten de signaalgrootte benaderen.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E051",
+        "E070"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.16495v1",
+        "https://arxiv.org/abs/2406.02466"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E072",
+      "title_nl": "Vorming uit concrete beginvelden",
+      "question": "Vormt een kandidaat daadwerkelijk uit opgegeven beginvelden en eindige bediening?",
+      "method": "Los het gezamenlijke materiaalkrommingsprobleem voorwaarts op vanuit geregistreerde begintoestand.",
+      "control": "Identieke begintoestand zonder bediening en met omgekeerde bediening.",
+      "acceptance": "Doelgeometrie ontstaat als uitkomst, met convergente bron- en veldbalans.",
+      "stop_rule": "Stop als de doelmetriek op elk toekomstig tijdstip wordt voorgeschreven in plaats van voorspeld.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E058",
+        "E069",
+        "E070",
+        "E071"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.16495v1",
+        "https://arxiv.org/abs/2406.02466"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E073",
+      "title_nl": "Respons van een fysieke actuator",
+      "question": "Verandert een uitvoerbare ingreep de beoogde meetbare geometrische grootheid?",
+      "method": "Bereken responsfunctie van broninstelling naar lokale klok, lensing of geodesische afwijking.",
+      "control": "Schijningreep met dezelfde dissipatie en willekeurige ingreeptijden.",
+      "acceptance": "Vooraf gespecificeerde respons is onderscheidbaar van elektromagnetische en thermische verstoring.",
+      "stop_rule": "Stop indien alleen een abstracte parameter zonder uitvoerbare bediening verandert.",
+      "kind": "lab_design",
+      "resource_class": "expert_lab",
+      "priority": "P0",
+      "dependencies": [
+        "E069",
+        "E070",
+        "E072"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E074",
+      "title_nl": "Sturen met impulsbalans",
+      "question": "Kan een complete kandidaat van richting veranderen zonder verborgen impulsbron?",
+      "method": "Bereken banen, stress en uitgaande flux bij een eindige stuurbeweging.",
+      "control": "Rechte baan met dezelfde energie en symmetrische emissie.",
+      "acceptance": "Alle impulsverandering sluit met materie- en stralingsflux of expliciet aangetoond nieuw mechanisme.",
+      "stop_rule": "Stop reactieloze-stuurclaim bij ontbrekende impulsboekhouding.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E060",
+        "E071"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2606.22531v4",
+        "https://arxiv.org/abs/2102.06824"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E075",
+      "title_nl": "Klassieke stabiliteit van bron en wand",
+      "question": "Groeit een kleine toegestane verstoring gedurende het hele traject?",
+      "method": "Bereken modes en daarna niet-lineaire evolutie voor meerdere perturbaties en wandmodellen.",
+      "control": "Onverstoorde referentie en bekende stabiele/instabiele testgevallen.",
+      "acceptance": "Stabiliteitsgebied inclusief tijdschaal, norm en materiaalmodel is expliciet begrensd.",
+      "stop_rule": "Stop claim van stabiliteit gebaseerd op slechts een onveranderende grafiek of één radiale mode.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E070",
+        "E071"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2606.22531v4",
+        "https://arxiv.org/abs/2406.02466"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E076",
+      "title_nl": "Terugwerking van de bemanning en bron",
+      "question": "Blijft de gevonden geometrie bestaan wanneer payload en eindige bronrespons meetellen?",
+      "method": "Voeg payload-stress en materiaalreactie zelfconsistent toe en vergelijk met testdeeltjesbenadering.",
+      "control": "Nulmassa-payload en gecontroleerde kleine-payloadlimiet.",
+      "acceptance": "Bereik van geldige benadering en afwijkingen van ideale passagiersholte gerapporteerd.",
+      "stop_rule": "Stop schaalvergroting als terugwerking niet kleiner is dan de toegestane ontwerpfout.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E070",
+        "E071",
+        "E075"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2405.02709v1",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E077",
+      "title_nl": "Kwantuminstabiliteit bij de horizon",
+      "question": "Reproduceert de dynamische bubbel de voorspelde groei van kwantumstress?",
+      "method": "Herhaal de gepubliceerde vereenvoudigde RSET-berekening met dezelfde toestand en vormingsgeschiedenis.",
+      "control": "Subluminale geometrie en statische/geen-horizonreferentie.",
+      "acceptance": "Bekende groei gereproduceerd; elke vermeende ontwijking benoemt gewijzigde aannames en nieuwe berekening.",
+      "stop_rule": "Stop extrapolatie buiten semiclassisch geldig bereik.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E059",
+        "E064",
+        "E071"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/0904.0141"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E078",
+      "title_nl": "Gecontroleerd uitschakelen van de geometrie",
+      "question": "Kan de kandidaat eindigen zonder singuliere bron- of stralingspiek?",
+      "method": "Evolueer meerdere gladde eindprofielen met dezelfde begin- en eindtoestanden.",
+      "control": "Plots uitschakelen als ongewenste referentie en niet-ingrijpen.",
+      "acceptance": "Kromming, stress en energieflux blijven begrensd binnen vooraf vastgestelde voorwaarden.",
+      "stop_rule": "Stop indien de berekening eindigt vóór energie of geaccumuleerde straling is afgevoerd.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E071",
+        "E075",
+        "E077"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2406.02466",
+        "https://arxiv.org/abs/0904.0141"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E079",
+      "title_nl": "Volledige stralingsenergiebegroting",
+      "question": "Klopt het energiebudget inclusief alle in- en uitgaande straling?",
+      "method": "Integreer materie-, veld- en stralingsflux door de volledige rand gedurende één cyclus.",
+      "control": "Bekende conservatieve referentie en twee onafhankelijk gekozen omhullende grenzen.",
+      "acceptance": "Balans sluit binnen numerieke onzekerheid; slicingintegraal en ADM/Bondi-energie apart behandeld.",
+      "stop_rule": "Stop rendementscijfers met ontbrekende randtermen of dubbel getelde energie.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E071",
+        "E074",
+        "E078"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.16495v1",
+        "https://arxiv.org/abs/2606.22531v4"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E080",
+      "title_nl": "Fotonaandrijving als causale vergelijkingsbasis",
+      "question": "Welk brandstof- en klokresultaat geeft de expliciete subluminale recoil-schil?",
+      "method": "Reproduceer huidige v4-massaverhouding en een begrensde stuurmanoeuvre.",
+      "control": "Nulversnelling en gelijke begin-/eindsnelheid.",
+      "acceptance": "Brandstofwet en open stabiliteitsbeperking correct gerapporteerd; geen FTL-etiket.",
+      "stop_rule": "Stop als oudere manuscriptclaims worden gemengd met de herziene v4.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E074",
+        "E079"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2606.22531v4"
+      ],
+      "status": "proposed",
+      "track": 8,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E081",
+      "title_nl": "Kalibratie van onafhankelijke klokken",
+      "question": "Kan het meetprotocol echte looptijd onderscheiden van synchronisatie- en driftfouten?",
+      "method": "Ontwerp gesloten heen-terugmeting met onafhankelijke klokken en ingespoten timingfouten.",
+      "control": "Bekende vertragingen, kanaalomkering en blind aangebrachte klokdrift.",
+      "acceptance": "Vooraf bepaalde foutgrens omvat alle herleidbare timing- en vertragingsbijdragen.",
+      "stop_rule": "Stop FTL-interpretatie bij ontbrekende tijdreferentie of ongeschatte apparaatvertraging.",
+      "kind": "lab_design",
+      "resource_class": "expert_lab",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9805003",
+        "https://arxiv.org/abs/gr-qc/0009013"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E082",
+      "title_nl": "Onvoorspelbare bits en niet-signaleren",
+      "question": "Kan de ontvanger een pas gekozen afstandsbit reconstrueren vóór een klassiek signaal?",
+      "method": "Ontwerp geblindeerde bitproef zonder postselectie met vooraf vastgelegd decoder- en analyseprotocol.",
+      "control": "Losgekoppelde bron, uitgestelde klassieke boodschap en gewisselde instellingen.",
+      "acceptance": "Nullresultaat of onafhankelijk gerepliceerde anomalie met gesloten lekkanalen; anomalie is nog geen voertuigbewijs.",
+      "stop_rule": "Stop bij selectie op achteraf ontvangen uitkomsten, gedeelde random seed of verborgen communicatie.",
+      "kind": "lab_design",
+      "resource_class": "expert_lab",
+      "priority": "P0",
+      "dependencies": [
+        "E069",
+        "E081"
+      ],
+      "source_urls": [
+        "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E083",
+      "title_nl": "Interferometer met thermische schijnbron",
+      "question": "Is een faseverschuiving te onderscheiden van warmte, trilling en elektromagnetische koppeling?",
+      "method": "Ontwerp bronmodulatie en thermisch/elektrisch gelijke schijnbron met blinde volgorde.",
+      "control": "Bronrotatie, vermogensmatching, vacuüm-/drukvariatie en armwisseling.",
+      "acceptance": "Voorspelde gravitatie-signatuur overleeft vooraf gekozen nuisance-modellen en onafhankelijke meting.",
+      "stop_rule": "Stop geometrische interpretatie als klassieke verstoringen de volledige respons verklaren.",
+      "kind": "lab_design",
+      "resource_class": "expert_lab",
+      "priority": "P1",
+      "dependencies": [
+        "E073",
+        "E081"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E084",
+      "title_nl": "Meetbaarheid van de voorspelde zwaartekrachtsignatuur",
+      "question": "Ligt het kandidaat-effect boven een realistische complete meetonzekerheid?",
+      "method": "Vertaal de bronoplossing naar meetbare klok-, kracht- of faseverandering en stel foutbegroting op.",
+      "control": "Bekende gravitationele kalibratiebron en nulbron.",
+      "acceptance": "Vereiste sensitiviteit en onderscheid van alternatieven staan vast vóór hardwarekeuze.",
+      "stop_rule": "Stop apparaatbouw als het verwachte effect ongespecificeerd of onder de volledige foutbegroting ligt.",
+      "kind": "lab_design",
+      "resource_class": "expert_lab",
+      "priority": "P0",
+      "dependencies": [
+        "E070",
+        "E073",
+        "E081"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.16495v1",
+        "https://arxiv.org/abs/gr-qc/0009013"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E085",
+      "title_nl": "Omgevingsinvloeden als blinde veto-test",
+      "question": "Kunnen omgeving en meetketen een vermeend effect produceren?",
+      "method": "Injecteer gecontroleerd temperatuur-, trilling-, druk- en timingvariatie in een gesimuleerde meetketen.",
+      "control": "Geheime injectielabels en onafhankelijke analysegroep.",
+      "acceptance": "Vooraf opgegeven artefacten worden gedetecteerd zonder echte kalibratiesignalen systematisch te verwijderen.",
+      "stop_rule": "Stop interpretatie van data zonder geregistreerde omgevingskanalen.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E081",
+        "E084"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E086",
+      "title_nl": "Correlatie tegenover bestuurbare overdracht",
+      "question": "Is een statistische correlatie werkelijk een kanaal voor een vrij gekozen bericht?",
+      "method": "Vergelijk gezamenlijke correlaties met ontvangersmarges en geblindeerde berichtdecodering.",
+      "control": "Gemeenschappelijke oorzaak zonder directe koppeling en echte klassieke koppeling.",
+      "acceptance": "Rapporteer kanaalcapaciteit afzonderlijk van correlatiesterkte; entanglement alleen geeft geen berichtclaim.",
+      "stop_rule": "Stop FTL-claim die afhankelijk is van achteraf samengevoegde datasets.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E082"
+      ],
+      "source_urls": [
+        "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E087",
+      "title_nl": "Pulsfront tegenover verschoven piek",
+      "question": "Verschuift alleen de pulsmaximumpositie of arriveert ook nieuwe informatie eerder?",
+      "method": "Simuleer een causaal dispersief kanaal met onverwachte frontmodulatie en piekdetectie.",
+      "control": "Vacuumreferentie, bandbreedte-matching en identieke drempelregels.",
+      "acceptance": "Front, piek en decoderprestatie afzonderlijk gerapporteerd; causaliteit van de responskern expliciet.",
+      "stop_rule": "Stop FTL-interpretatie op grond van uitsluitend groeps- of pieksnelheid.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E081",
+        "E086"
+      ],
+      "source_urls": [
+        "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895",
+        "https://arxiv.org/abs/gr-qc/9805003"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E088",
+      "title_nl": "Tensoren onafhankelijk uit twee rekenroutes",
+      "question": "Zijn gevonden effecten onafhankelijk van implementatie en conventiefouten?",
+      "method": "Vergelijk analytische/cartesiaanse en onafhankelijke automatische-afgeleidenberekening op vaste testpunten.",
+      "control": "Minkowski, Schwarzschild en een bekende niet-nulstressoplossing.",
+      "acceptance": "Tensortransformaties en residualen stemmen overeen met expliciete numerieke foutmarges.",
+      "stop_rule": "Stop fysieke conclusie wanneer beide routes dezelfde ongetoetste helper of bronbug delen.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E051",
+        "E054"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.18023v6",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E089",
+      "title_nl": "Gecertificeerde grenzen in plaats van roosterindruk",
+      "question": "Blijft de conclusie geldig tussen de gekozen roosterpunten en nabij nul?",
+      "method": "Pas intervalrekenen en gedocumenteerde convergentieanalyse toe op een begrensd kandidaatdomein.",
+      "control": "Analytisch bekende tekenwissel en bijna-nulvoorbeeld.",
+      "acceptance": "Bewijsgrens of status onbeslist; een positief steekproefminimum geldt niet als universeel bewijs.",
+      "stop_rule": "Stop als tolerantie of truncatie groter is dan de geclaimde veiligheidsmarge.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E088"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.18023v6"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E090",
+      "title_nl": "Heranalyse na gewijzigde paper-versie",
+      "question": "Welke wetenschappelijke conclusies veranderen door een nieuwe manuscriptversie?",
+      "method": "Bevries actuele en oudere formules/parameters; herbereken uitsluitend de gewijzigde claims.",
+      "control": "Ongewijzigde referentieclaims en versievaste data.",
+      "acceptance": "Claimniveau, cijfers en beperkingen worden gekoppeld aan exacte versie; verschil is reproduceerbaar.",
+      "stop_rule": "Stop publicatie met verouderde abstractclaims zonder controle van de actuele versie.",
+      "kind": "numerical",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E088"
+      ],
+      "source_urls": [
+        "https://arxiv.org/html/2602.18023v6",
+        "https://arxiv.org/abs/2606.22531v4",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 9,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E091",
+      "title_nl": "Gewone relativistische reis met twee klokken",
+      "question": "Hoe groot is het leeftijdsverschil voor een gewone snelle retourreis?",
+      "method": "Bereken 4 lichtjaar enkele reis bij 0,1c, 0,5c en 0,99c; instantane omkeer expliciet geïdealiseerd.",
+      "control": "Lage-snelheidslimiet en gammaformule.",
+      "acceptance": "Bij 0,99c: aarde 8,080808 jaar, bemanning 1,139938 jaar; geen warpmodel of versnellingsfase inbegrepen.",
+      "stop_rule": "Stop vergelijking met een warpmodel wanneer de SR-formule op een andere metriek wordt toegepast.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/0009013"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/physics_baseline_results.json",
+        "json_pointer": "/special_relativity_baselines"
+      },
+      "track": 10,
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E092",
+      "title_nl": "Klokken in een voorgeschreven warpbubbel",
+      "question": "Kan het ideale metriekmodel gelijke passagiers- en verre kloktijd hebben?",
+      "method": "Substitueer f=1 en dx=v_s dt in Alcubierres lijnselement voor 0,5c, c, 2c en 10c.",
+      "control": "Vlakke buitenklok en f-afhankelijke algemene formule.",
+      "acceptance": "dτ/dt=1 aan het ideale centrum voor alle testwaarden; bron, vorming en eindtransit blijven open.",
+      "stop_rule": "Stop claim van een werkende motor op grond van deze metriekidentiteit.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [
+        "E091"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/0009013"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/physics_baseline_results.json",
+        "json_pointer": "/prescribed_warp_clock_identity"
+      },
+      "track": 10,
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E093",
+      "title_nl": "Conditionele FTL-terugkoppellus",
+      "question": "Leidt tweerichtings-FTL onder Lorentzsymmetrische kanaalaannames tot antwoord vóór verzending?",
+      "method": "Bereken twee zenderstelsels met u=2c, relatieve snelheid 0,9c en initiële afstand 1 lichtjaar.",
+      "control": "Grenssnelheid beta=0,8 en toekomstgerichte retourleg in het eigen zenderstelsel.",
+      "acceptance": "Retour op t=-0,413223 jaar; de expliciete kanaalaannames staan bij de conclusie.",
+      "stop_rule": "Stop als dit wordt gepresenteerd als bewijs tegen iedere denkbare theorie met andere causale beperkingen.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P0",
+      "dependencies": [],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9702049"
+      ],
+      "status": "executed_model",
+      "result_ref": {
+        "path": "results/physics_baseline_results.json",
+        "json_pointer": "/conditional_anti_telephone"
+      },
+      "track": 10,
+      "stage": "model_only",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      }
+    },
+    {
+      "id": "E094",
+      "title_nl": "Getijdenbelasting van een eindig voertuig",
+      "question": "Welke verschilkrachten ondervinden verschillende delen van het voertuig?",
+      "method": "Bereken geodesische afwijking in een meebewegend orthonormaal frame over de volledige voertuiglengte.",
+      "control": "Puntdeeltjeslimiet en uniforme zwakke-krommingsreferentie.",
+      "acceptance": "Piek, duur en richtingen van belasting vergeleken met expliciete materiaal- en passagiersgrenzen.",
+      "stop_rule": "Stop schaalclaim die alleen de exacte centrale wereldlijn test.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E076",
+        "E092"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/0009013"
+      ],
+      "status": "proposed",
+      "track": 10,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E095",
+      "title_nl": "Stralingsblootstelling van schip en bestemming",
+      "question": "Welke straling bereikt bemanning, wand en bestemming tijdens de hele missie?",
+      "method": "Voer transportberekening uit voor achtergrondstraling en bronemissie inclusief start en stop.",
+      "control": "Zelfde missie zonder geometrische ingreep en met afgeschermde bron.",
+      "acceptance": "Volledige blootstellingsbegroting met onzekerheden en geen weggelaten eindpuls.",
+      "stop_rule": "Stop missieclaim bij onbegrensde blueshift of onvolledig afvoerpad.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E077",
+        "E078",
+        "E079"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/0904.0141",
+        "https://arxiv.org/abs/2406.02466"
+      ],
+      "status": "proposed",
+      "track": 10,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E096",
+      "title_nl": "Massa en energie van het complete voertuig",
+      "question": "Past het complete systeem binnen een expliciet massabudget en energiebudget?",
+      "method": "Tel bron, wand, voeding, warmteafvoer, ondersteuning, payload en missiebrandstof op met consistente eenheden.",
+      "control": "Causale fotonaandrijving als vergelijking en nul-payloadlimiet.",
+      "acceptance": "Herleidbare begroting zonder positieve/negatieve canceling die bouwkosten verbergt.",
+      "stop_rule": "Stop rendement- of schaalclaim wanneer een benodigd subsysteem ontbreekt.",
+      "kind": "analytic",
+      "resource_class": "laptop",
+      "priority": "P1",
+      "dependencies": [
+        "E061",
+        "E079",
+        "E080",
+        "E094"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2102.06824",
+        "https://arxiv.org/html/2602.16495v1",
+        "https://arxiv.org/abs/2606.22531v4"
+      ],
+      "status": "proposed",
+      "track": 10,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E097",
+      "title_nl": "Navigatie en communicatie in de gekozen geometrie",
+      "question": "Kan het voertuig zijn positie bepalen en noodzakelijke berichten tijdig ontvangen?",
+      "method": "Traceer navigatie- en commsignalen langs de volledige missie met eindige sensoren en verwerkingsvertraging.",
+      "control": "Identieke externe bakens in de ongewijzigde achtergrond.",
+      "acceptance": "Observability en latency voldoen aan expliciete besturingsbehoefte of externe infrastructuur is benoemd.",
+      "stop_rule": "Stop autonome-missieclaim wanneer de noodzakelijke informatie buiten het causale bereik valt.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E059",
+        "E081",
+        "E093"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9702049"
+      ],
+      "status": "proposed",
+      "track": 10,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E098",
+      "title_nl": "Afbreken bij foutieve bron of besturing",
+      "question": "Bestaat een fysiek bereikbare uitweg bij de belangrijkste storingen?",
+      "method": "Voer gesimuleerde sensor-, bron- en voedingsfouten in op ieder missieonderdeel.",
+      "control": "Nominale missie en veilige subluminale referentie.",
+      "acceptance": "Voor elke fout een begrensd eindtoestandstraject of expliciet onopgeloste blokkade.",
+      "stop_rule": "Stop voertuigontwikkeling als de abort uitsluitend uit een onbereikbare wandingreep bestaat.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E073",
+        "E078",
+        "E095",
+        "E097"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9702049",
+        "https://arxiv.org/abs/2406.02466"
+      ],
+      "status": "proposed",
+      "track": 10,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E099",
+      "title_nl": "Van bronmonster naar voertuigformaat",
+      "question": "Welke schaalwetten veranderen wanneer een kandidaatbron wordt vergroot?",
+      "method": "Schaal geometrie, materiaaleigenschappen, correlatielengte, wanddikte en energie onafhankelijk en gezamenlijk.",
+      "control": "Bekende kleine-bronlimiet en vaste dimensieloze geometrie.",
+      "acceptance": "Volledige schaalwet en geldigheidsgrens; een klein analogie-experiment wordt niet rechtstreeks een voertuig.",
+      "stop_rule": "Stop opschaling buiten materiaallimiet, QEI-domein of geteste stabiliteitsregime.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P1",
+      "dependencies": [
+        "E055",
+        "E064",
+        "E065",
+        "E075",
+        "E096"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/9702026",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 10,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    },
+    {
+      "id": "E100",
+      "title_nl": "Volledig transportprotocol met besliscriteria",
+      "question": "Voldoet één kandidaat tegelijk aan echte aankomstwinst, beperkte klokafwijking en fysische uitvoerbaarheid?",
+      "method": "Integreer beste bron-, dynamica- en voertuigmodel voor één gedeeld vertrek- en terugkeerevent.",
+      "control": "Referentielichtpad en gewone subluminale missie met dezelfde eindpunten.",
+      "acceptance": "Alle vooraf geregistreerde gates slagen: bron, causale vorming, onafhankelijke reproductie, stabiliteit, clocks, budget en einde missie.",
+      "stop_rule": "Geen doorbraak- of werkende-warpclaim zolang één gate onbekend, mislukt of alleen aangenomen is.",
+      "kind": "numerical",
+      "resource_class": "workstation",
+      "priority": "P0",
+      "dependencies": [
+        "E056",
+        "E070",
+        "E072",
+        "E077",
+        "E089",
+        "E092",
+        "E093",
+        "E094",
+        "E095",
+        "E096",
+        "E097",
+        "E098",
+        "E099"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/gr-qc/0009013",
+        "https://arxiv.org/abs/gr-qc/9805003",
+        "https://arxiv.org/html/2602.16495v1"
+      ],
+      "status": "proposed",
+      "track": 10,
+      "stage": "proposal",
+      "budget": {
+        "paid_services_eur": 0,
+        "max_initial_runs": 1,
+        "max_same_cause_repair_runs": 1,
+        "execution_admission": "offline finite model only; lab/hardware require a separate concrete protocol"
+      },
+      "result_ref": null
+    }
+  ],
+  "summary": {
+    "total": 100,
+    "executed_model": 21,
+    "proposed": 79,
+    "laboratory_experiments": 0,
+    "physical_ftl_demonstrated": false
+  }
+}

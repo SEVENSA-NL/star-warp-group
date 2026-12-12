@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0002",
+  "title": "Clock and observer-energy baselines for evaluating transport proposals",
+  "created_at": "2026-12-12T09:10:37Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer; no claim of personal scientific endorsement"
+  },
+  "claim_level": "toy_model",
+  "result_status": "replication",
+  "method": {
+    "summary": "Four analytic/model investigations with eight assertions reproduce: standard relativistic roundtrip clock differences; equal proper/coordinate clock rate at an ideal prescribed Alcubierre centre; a tensor with positive rest energy but negative boosted/null contractions; and a conditional antitelephone with 2c signals and 0.9c frame separation. The last has a return event at approximately -0.413223 Earth years under its stated assumptions. These are comparison baselines, not an engine or a universal no-go theorem.",
+    "command": "python3 scripts/reproduce.py --output-dir run-output/integration-20261212",
+    "environment": "CPython3.12.16; NumPy2.3.5 for quantum; standard library for trace and physics; offline Linux",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0009013",
+      "title": "The warp drive: hyper-fast travel within general relativity",
+      "version": "arXiv gr-qc/0009013 v1 author copy of 1994 paper",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/html/2105.03079v2",
+      "title": "Generic warp drives violate the null energy condition",
+      "version": "arXiv2105.03079v2",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/physics_baseline_results.json",
+      "sha256": "dedba914c4471324c71f49edf6508938006d5ad86a1df3e0880a1cf7d2c78081",
+      "description": "Four analytic transport/energy baseline groups and eight assertions"
+    },
+    {
+      "path": "results/integration_run_receipt.json",
+      "sha256": "d644720e2989322c8697c0570341667877cd90bccf529d0c8905271efeb3325c",
+      "description": "Exact supported-wrapper execution and implementation/output hashes"
+    }
+  ],
+  "limitations": [
+    "All outputs are mathematical or numerical models. No laboratory signal, transported payload, physical FTL or working engine was demonstrated.",
+    "Separate AI agents reviewed this work in the same session. This is not external scientific review or independent laboratory replication.",
+    "Run counts refer to distinct catalogue experiments, not to assertions, reruns, guards or all consequences of a theory.",
+    "The ideal warp metric is prescribed; no source, formation process, stability, controller or energy supply is constructed.",
+    "The standard roundtrip calculation omits acceleration and uses instantaneous turnaround.",
+    "The antitelephone conclusion requires controllable FTL in the selected Lorentz-related sender frames; alternative theories must state which assumption changes."
+  ],
+  "independent_review": {
+    "state": "reviewed_same_session",
+    "reviewers": [
+      "experiment_redteam: trace and exchange-contract review",
+      "warp_physics: physics, trace and quantum cross-check"
+    ],
+    "evidence_urls": [
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/main/docs/REVIEW_RECEIPT.md"
+    ]
+  },
+  "publication": {
+    "status": "reviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

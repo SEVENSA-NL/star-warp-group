@@ -1,0 +1,101 @@
+{
+  "review_id": "SWG-INTERNAL-AI-REVIEW-20261212-PHYSICS",
+  "review_class": "same_session_ai_review",
+  "journal_peer_review": false,
+  "independent_laboratory_replication": false,
+  "reviewer": "warp_physics subagent, same session and filesystem",
+  "scope": "Read-only review of trace mathematics, frozen examples, finding validator/schema/tests, catalog1-50 and quantum baselines. No source modifications; temporary adversarial checks only.",
+  "hashes_at_final_read": {
+    "hoffman/trace_core.py": "68640659e94715702fae5e0e4441a1b2f3429e65a1e0d53374a0d4e149d29934",
+    "hoffman/run_trace_suite.py": "336fb2d71a9ed027eececd246024713a6dd324196462f0c0bc78cd7c6ac4f5f4",
+    "hoffman/frozen_inputs.json": "8187571ded363f5a610384d7c8968bc7a9db1d1981e7172fcd5cdc2258e8382b",
+    "platform/tools/validate_finding.py": "e7cd3e9337ec0baf7dca62960ae21c875f9ed33efc5d641985161760bbcc53cc",
+    "platform/schemas/finding.schema.json": "6d0cf32b44de26781b28818541c169cd7f05d24a915ecdea7345b6a367cf7c1d",
+    "platform/tests/test_finding_validator.py": "fbfc0d858e7cd76cbf9d6435f725f47be83395e441cbbd079cb806ca9830d21c",
+    "catalog_1_50.json": "2c3af1332053a932d70698e1cfbe3b2baaf5cee72c46961117c5aad7758bbe05",
+    "quantum/quantum_core.py": "791dc42290acecffb0ed25ec12b5eda6f6f21c25b790230a42c4b5538e9a1d3f",
+    "quantum/run_quantum_baselines.py": "0c479f18a7a702493256172e58d0d80efcbaa34153c5f54bafec01eb89841dfb",
+    "quantum/frozen_parameters.json": "36f39fb91735cff8c4b3a5a89dcc4e2ef7ab8175739369dd2b4a9ae726045c9d",
+    "quantum/results/quantum_baselines.json": "cd97986e454ad43845f273f408ed5892cf3af83caef38341b2f2fc580f621d87"
+  },
+  "tests_performed": [
+    {
+      "test": "Original finding validator unit suite",
+      "result": "12/12 PASS"
+    },
+    {
+      "test": "Trace suite in independent temporary output directory",
+      "result": "12/12 PASS; original output untouched"
+    },
+    {
+      "test": "Primary PDF displayed equations8,9,54 inspected",
+      "result": "Frozen inputs match inspected source and local arithmetic discrepancy is supported; no full theorem audit"
+    },
+    {
+      "test": "Quantum code, frozen parameters and existing outputs",
+      "result": "GO; no additional execution required. Existing output reports5/5 model baselines plus3/3 guard checks, hashes match code and input."
+    }
+  ],
+  "verdicts": {
+    "trace_mathematical_results": "GO for stated finite mathematical examples, conditional on correct publication scope",
+    "trace_autonomous_runner": "CHANGES_NEEDED in raw runner; root plans trusted-primitive scope plus independently reviewed bounded wrapper",
+    "quantum_mathematics_and_claim_scope": "GO for standard quantum finite-matrix baselines, not Hoffman derivation or hardware evidence",
+    "finding_intake": "CHANGES_NEEDED: nonexecuted replication-status inconsistency; otherwise GO for documented offline structural intake",
+    "catalog": "GO after two narrow method clarifications E018 and E044; proposals remain proposals"
+  },
+  "required_or_material_findings": [
+    {
+      "id": "R01",
+      "scope": "run_trace_suite.py",
+      "issue": "Raw runner checks STOP only before work; lacks persistent rerun bounds and input-size/model-size limits; directly overwrites requested output including a source path; execution date is hardcoded.",
+      "resolution": "Use one guarded public runner with output isolation, fixed child allowlist, timeouts, shared STOP checks, input bounds and persistent attempt policy. Document raw scripts as trusted primitives. Do not claim raw script itself provides these controls."
+    },
+    {
+      "id": "R02",
+      "scope": "validate_finding.py and finding.schema.json",
+      "issue": "toy_model + result_status replication + method.execution_status not_executed is currently accepted.",
+      "resolution": "Require executed method when result_status is replication, mirror in schema and add negative contract case."
+    },
+    {
+      "id": "R03",
+      "scope": "catalog E018",
+      "issue": "An arbitrary non-Markov observed process is not necessarily captured by a semi-Markov model.",
+      "resolution": "Say use an evidenced higher-order, hidden-state or explicit-memory model; semi-Markov only when its assumptions are verified."
+    },
+    {
+      "id": "R04",
+      "scope": "catalog E044",
+      "issue": "Strict band limitation and a genuinely new sharply localized front cannot both be assumed; noncausal filtering can create apparent advance.",
+      "resolution": "Use causal filtering and finite rise time, with declared filter latency and separate peak/front/information tests."
+    }
+  ],
+  "advisory_findings": [
+    {
+      "id": "A01",
+      "issue": "A contradictory physical-FTL assertion in free text still passes if physical_ftl_demonstrated is false.",
+      "meaning": "Expected limitation of a structural validator, not a blocker when docs retain explicit human scientific review and no automatic certification."
+    },
+    {
+      "id": "A02",
+      "issue": "Raw UTF-8 sensitive-text heuristics can miss JSON-escaped credential field names and can reject realistic synthetic credential strings.",
+      "meaning": "Documented limited heuristic. Manual local redaction remains necessary; no secrets were read or exposed in review tests."
+    },
+    {
+      "id": "A03",
+      "issue": "clock_kernel allows a nonreturning hidden trap when z<1, returning a defective generating function, whereas trace and clock_kernel at1 reject it.",
+      "meaning": "Mathematics is meaningful but the module-wide domain wording is broader than implementation; clarify or consistently enforce return-only domain before reusing as general library. Frozen H01–H12 results unaffected."
+    },
+    {
+      "id": "A04",
+      "issue": "File containment checks are not a hostile concurrently-mutating-filesystem sandbox.",
+      "meaning": "Run intake against a static reviewed checkout. Do not deploy as an unattended public file-reading service without stronger descriptor-based isolation."
+    }
+  ],
+  "quantum_review": {
+    "partial_trace": "Correct A tensor B ordering; Choi output trace correctly keeps factor0.",
+    "choi": "Unnormalized trace2 convention; depolarization eigenvalues0.15,0.15,0.15,1.55 and transpose -1,1,1,1 consistent.",
+    "stinespring": "Rotation on01/10 gives amplitude damping for environment initially0, including coherent off-diagonals.",
+    "energy": "Explicitly reduced-system H only; no total-energy violation inferred.",
+    "claims": "E023–E027 are standard-quantum baselines and three guards are not counted as experiments."
+  }
+}

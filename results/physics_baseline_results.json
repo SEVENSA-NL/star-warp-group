@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "claim_level": "analytic_sanity_checks_only",
+  "new_physical_discovery": false,
+  "physical_FTL_demonstrated": false,
+  "special_relativity_baselines": [
+    {
+      "distance_one_way_ly": 4.0,
+      "speed_c": 0.1,
+      "earth_years": 80.0,
+      "crew_years": 79.5989949685296,
+      "earth_over_crew": 1.005037815259212,
+      "assumption": "Flat spacetime; instantaneous turnaround; acceleration legs omitted"
+    },
+    {
+      "distance_one_way_ly": 4.0,
+      "speed_c": 0.5,
+      "earth_years": 16.0,
+      "crew_years": 13.856406460551016,
+      "earth_over_crew": 1.1547005383792517,
+      "assumption": "Flat spacetime; instantaneous turnaround; acceleration legs omitted"
+    },
+    {
+      "distance_one_way_ly": 4.0,
+      "speed_c": 0.99,
+      "earth_years": 8.080808080808081,
+      "crew_years": 1.1399382609831026,
+      "earth_over_crew": 7.088812050083354,
+      "assumption": "Flat spacetime; instantaneous turnaround; acceleration legs omitted"
+    }
+  ],
+  "conditional_anti_telephone": {
+    "signal_speed_c": 2.0,
+    "relative_speed_c": 0.9,
+    "initial_separation_ly": 1.0,
+    "receive_at_B_earth_years": 0.9090909090909091,
+    "return_at_A_earth_years": -0.4132231404958677,
+    "return_leg_duration_in_B_frame_years": 0.7204791642215986,
+    "closed_loop_condition_beta_above": 0.8,
+    "return_before_emission": true,
+    "interpretation": "Conditional causal inconsistency; not a universal proof against every proposed FTL theory"
+  },
+  "energy_condition_counterexample": {
+    "stress_energy_covariant_diag": [
+      1,
+      -2,
+      0,
+      0
+    ],
+    "metric_diag": [
+      -1,
+      1,
+      1,
+      1
+    ],
+    "eulerian_energy": 1,
+    "boost_beta": 0.8,
+    "boosted_energy": -0.7777777777777787,
+    "null_contraction_k_1_1_0_0": -1,
+    "interpretation": "Positive T00 in one tetrad does not establish WEC or NEC"
+  },
+  "prescribed_warp_clock_identity": [
+    {
+      "prescribed_speed_c": 0.5,
+      "profile_at_center": 1,
+      "proper_time_squared_over_coordinate_time_squared": 1.0,
+      "proper_time_rate": 1.0,
+      "interpretation": "Metric identity for prescribed Alcubierre center; no source, actuator, or physical realization established"
+    },
+    {
+      "prescribed_speed_c": 1.0,
+      "profile_at_center": 1,
+      "proper_time_squared_over_coordinate_time_squared": 1.0,
+      "proper_time_rate": 1.0,
+      "interpretation": "Metric identity for prescribed Alcubierre center; no source, actuator, or physical realization established"
+    },
+    {
+      "prescribed_speed_c": 2.0,
+      "profile_at_center": 1,
+      "proper_time_squared_over_coordinate_time_squared": 1.0,
+      "proper_time_rate": 1.0,
+      "interpretation": "Metric identity for prescribed Alcubierre center; no source, actuator, or physical realization established"
+    },
+    {
+      "prescribed_speed_c": 10.0,
+      "profile_at_center": 1,
+      "proper_time_squared_over_coordinate_time_squared": 1.0,
+      "proper_time_rate": 1.0,
+      "interpretation": "Metric identity for prescribed Alcubierre center; no source, actuator, or physical realization established"
+    }
+  ],
+  "checks": {
+    "SR_earth_over_crew_at_least_one": true,
+    "SR_earth_trip_exceeds_light_roundtrip": true,
+    "anti_telephone_return_before_emission": true,
+    "return_future_directed_in_sender_frame": true,
+    "one_frame_positive_not_WEC": true,
+    "null_direction_violates_NEC": true,
+    "ideal_center_equal_clock_rate": true,
+    "anti_telephone_threshold_boundary": true
+  },
+  "checks_passed": 8
+}

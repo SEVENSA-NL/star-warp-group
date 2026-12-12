@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0.0",
+  "review_date": "2026-12-12",
+  "reviewer": "warp_physics subagent, same-session internal AI review",
+  "review_type": "internal_code_science_and_publication_delta_review",
+  "independent_external_peer_review": false,
+  "laboratory_replication": false,
+  "physical_ftl_demonstrated": false,
+  "package_root": "star-warp-group",
+  "decision": "GO_WITH_STATED_SCOPE",
+  "decision_nl": "GO voor broncode, eerlijke catalogus en begrensde lokale reproductie met vertrouwde scripts. De laatste geïntegreerde wetenschappelijke run en de controle van definitieve resultaatverwijzingen vallen onder de publicatiepoort van de hoofdonderzoeker.",
+  "blockers": [],
+  "scope": [
+    "Definitieve code- en catalogusdelta ten opzichte van eerdere interne review.",
+    "Ondersteunde wrapper voor drie vaste vertrouwde offline Python-runners; geen sandbox voor vijandige code of een publieke ingest-service.",
+    "Wetenschappelijke juistheid van bestaande modelberekeningen en hun expliciete beperkingen; geen bewijs van een motor, nieuwe fysica of fysieke FTL.",
+    "Definitieve projectteksten en nog te schrijven bevindingbestanden niet beoordeeld."
+  ],
+  "reviewed_sha256": {
+    "scripts/reproduce.py": "23c6ff7ed7093d96da31651561a9471f7c3ea6bb3899e5806fc333ac877e17a8",
+    "tests/test_reproduce.py": "960197f0cadf3e2d7aa9fc1baf5ad1ab905bbcdd6498201e4dfc7bb94e2de6d1",
+    "tools/validate_finding.py": "005c8eb1c7fe3f5c0a9f4f9645f4f73b5b670e45b6f71cb0c8e03508901e943d",
+    "schemas/finding.schema.json": "0627b63b52e0429f67c2c45cc644def2829125f63432cf4bcc27dccfd8d311c4",
+    "tests/test_finding_validator.py": "fb49db0488f99894d83ff61904cb250ae6723fc90f4a8a017779eea3bd777d51",
+    "experiments/trace/trace_core.py": "096a3bb9e5f4abcf5bb995fed4688c63acd89d12274a9ec7dc40a61210dd13bf",
+    "experiments/trace/run_trace_suite.py": "571dc86310877d715abfb1405a1a11e9760ba6318d4ba7f2ad0653e6810011ed",
+    "experiments/trace/frozen_inputs.json": "8187571ded363f5a610384d7c8968bc7a9db1d1981e7172fcd5cdc2258e8382b",
+    "experiments/quantum/quantum_core.py": "791dc42290acecffb0ed25ec12b5eda6f6f21c25b790230a42c4b5538e9a1d3f",
+    "experiments/quantum/run_quantum_baselines.py": "c297ee4182aaebd6f942eb0b03eca891fc3e9ecde34f8db9106dcfe5dd46dc2b",
+    "experiments/quantum/frozen_parameters.json": "36f39fb91735cff8c4b3a5a89dcc4e2ef7ab8175739369dd2b4a9ae726045c9d",
+    "experiments/physics_baselines.py": "198e3897f9a9b067adc9df7c6eb4ea76c703941f2bee601b666dc9248ad01051",
+    "data/experiments.json": "b3d054d558897c2b22f53b828595905971a054774544e54bc86bd6c7f6f69108"
+  },
+  "reviewed_deltas": [
+    {
+      "area": "trace_core",
+      "decision": "GO",
+      "finding": "Alleen moduledocumentatie gewijzigd. Gewone eerste-terugkeertrace bij z=1 vereist terugkeer; een gedisconteerde clock_kernel bij z<1 mag een defectieve terugkeerwet met ontbrekende kansmassa behouden. Geen algoritmewijziging."
+    },
+    {
+      "area": "trace_runner",
+      "decision": "GO",
+      "finding": "Nieuwe weigering bij bestaand uitvoerpad, invoercap van 512 KiB en dynamische UTC-uitvoerdatum. Wiskundige berekeningen onveranderd."
+    },
+    {
+      "area": "quantum",
+      "decision": "GO",
+      "finding": "quantum_core.py en bevroren parameters byte-identiek aan eerder beoordeelde versie. Runner voegt no-overwrite en 512 KiB invoercap toe. Correcte partiële-traceconventie, ongenormaliseerde Choi-matrix, amplitude-damping-dilatatie en beperkte systeemenergieclaim behouden."
+    },
+    {
+      "area": "physics",
+      "decision": "GO",
+      "finding": "Runner voegt no-overwrite toe. De vier onderzoeksmodellen met acht controles zijn onveranderd; SR-klokken, voorgeschreven warpcentrumklok, conditionele anti-telephone en energievoorwaarde-tegenvoorbeeld blijven modellen."
+    },
+    {
+      "area": "finding_validator_and_schema",
+      "decision": "GO",
+      "finding": "result_status=replication vereist method.execution_status=executed, ook bij claim_level=toy_model. Structurele validatie is geen wetenschappelijke waarheidscontrole."
+    },
+    {
+      "area": "catalog",
+      "decision": "GO",
+      "finding": "Exact E001-E100; 21 executed_model en 79 proposed. Alle afhankelijkheden bestaan en vormen een acyclische graaf. physical_ftl_demonstrated=false. E018 maakt geen algemene semi-Markovclaim meer; E044 veronderstelt niet tegelijk strikte bandbegrenzing en een scherpe nieuwe informatiefront."
+    },
+    {
+      "area": "reproduce_wrapper",
+      "decision": "GO",
+      "finding": "Vaste child-allowlist, nieuwe geïsoleerde uitvoerdirectory, exclusieve logs/receipt, checkout-lock met inode-eigendom, duurzaam pogingregister, maximaal één initiële plus één gewijzigde-codecorrectie na falen, geen automatische retry, codehashcontrole tussen suites, STOP-controle en timeout tot 30 s per child."
+    }
+  ],
+  "validation": {
+    "command": "python3 -B -m unittest discover -s tests",
+    "working_directory": "star-warp-group",
+    "guard_test_count": 25,
+    "guard_test_exit_code": 0,
+    "guard_test_result": "PASS",
+    "tests_use_temporary_fake_children": true,
+    "scientific_baselines_rerun_in_this_delta_review": false,
+    "catalog_count": 100,
+    "catalog_executed_model": 21,
+    "catalog_proposed": 79,
+    "catalog_missing_dependencies": [],
+    "catalog_dependency_dag": "PASS",
+    "source_diffs_inspected": true,
+    "integrated_files_modified_by_reviewer": false
+  },
+  "closed_previous_findings": [
+    "R01: ondersteunde begrensde reproductiewrapper toegevoegd; raw runners zijn vertrouwde primitieve bouwstenen.",
+    "R02: niet-uitgevoerde replication wordt nu door validator en schema afgewezen.",
+    "R03: E018 behandelt geheugen niet meer automatisch als semi-Markov.",
+    "R04: E044 vermijdt onverenigbare aannamen over bandbegrenzing en scherp nieuwe front.",
+    "A03: domein van gedisconteerde clock_kernel correct gedocumenteerd."
+  ],
+  "advisories": [
+    {
+      "id": "FD-A01",
+      "severity": "low",
+      "blocking": false,
+      "topic": "input_manifest",
+      "finding": "De wrapperdigest dekt Python-bronnen maar geen frozen_inputs.json/frozen_parameters.json. De childresultaten leggen hun invoerhash afzonderlijk vast. De huidige wrapper belooft daarom geen detectie van invoerwijzigingen tijdens een gehele run.",
+      "disposition": "Voor deze vaste vertrouwde checkout aanvaardbaar; voeg bevroren invoerbestanden toe aan de manifestcontrole bij een volgende guardwijziging. Vergelijk bij huidige publicatie de child-inputhashes met de gepubliceerde fixtures."
+    },
+    {
+      "id": "FD-A02",
+      "severity": "informational",
+      "blocking": false,
+      "topic": "stop_latency",
+      "finding": "STOP-bestanden worden bij start en tussen suites gecontroleerd, niet tijdens process.wait(). Een reeds actieve child eindigt of wordt op de timeout van maximaal 30 seconden afgebroken. KeyboardInterrupt beëindigt de actieve procesgroep.",
+      "disposition": "Communiceer deze begrensde latentie; claim geen onmiddellijke mid-suite STOP-polling."
+    },
+    {
+      "id": "FD-A03",
+      "severity": "informational",
+      "blocking": false,
+      "topic": "trust_boundary",
+      "finding": "De wrapper is geen beveiligingssandbox voor onbetrouwbare scripts, kwaadwillige gelijktijdige bestandwijzigingen of onbeperkte stdout-productie. Het resultaat wordt na uitvoering op 16 MiB begrensd; dit is geen schijf- of geheugenquota.",
+      "disposition": "Alleen gebruiken met de vaste beoordeelde lokale runners. De code documenteert de checkoutgebonden en niet fraudebestendige poginglimiet correct."
+    },
+    {
+      "id": "FD-A04",
+      "severity": "informational",
+      "blocking": false,
+      "topic": "claim_and_secret_validation",
+      "finding": "Een geldig bevindingrecord kan nog onware vrije tekst bevatten. De heuristische secretfilter kan synthetische tokens afwijzen en is geen volledige detectie van alle coderingsvarianten.",
+      "disposition": "Behoud menselijke/inhoudelijke beoordeling voor publicatie en benoem schema-PASS niet als natuurkundig bewijs."
+    }
+  ],
+  "remaining_release_gates": [
+    "Eén ondersteunde geïntegreerde run door de hoofdonderzoeker op de definitieve bronnen, zonder overschrijving van bestaande resultaten.",
+    "Controleer de bron- en invoerhashes in die resultaten en werk de publieke resultaatverwijzingen overeenkomstig bij.",
+    "Houd publicatieteksten expliciet op rekenmodellen, literatuuranalyse en onderzoeksvoorstellen; geen fysieke FTL-claim."
+  ]
+}

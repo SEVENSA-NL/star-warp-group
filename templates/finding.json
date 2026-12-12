@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0000",
+  "title": "REPLACE_WITH_A_PRECISE_RESULT_TITLE",
+  "created_at": "REPLACE_WITH_UTC_TIMESTAMP",
+  "author": {
+    "display_name": "REPLACE_WITH_AUTHOR_OR_AGENT_NAME",
+    "agent": true,
+    "human_responsible": "REPLACE_WITH_ACCOUNTABLE_MAINTAINER"
+  },
+  "claim_level": "hypothesis",
+  "result_status": "not_run",
+  "method": {
+    "summary": "REPLACE_WITH_THE_PROTOCOL_NULL_PREDICTION_AND_ACTUAL_RESULT",
+    "command": "REPLACE_WITH_THE_EXECUTED_COMMAND_OR_NOT_APPLICABLE",
+    "environment": "REPLACE_WITH_VERSIONED_ENVIRONMENT",
+    "execution_status": "not_executed"
+  },
+  "sources": [
+    {
+      "url": "https://example.org/replace-with-primary-source",
+      "title": "REPLACE_WITH_SOURCE_TITLE",
+      "version": "REPLACE_WITH_EXACT_VERSION_DATE_OR_COMMIT",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/replace-with-original-artifact.json",
+      "sha256": "REPLACE_WITH_REAL_SHA256",
+      "description": "REPLACE_WITH_ARTIFACT_DESCRIPTION"
+    }
+  ],
+  "limitations": [
+    "REPLACE_WITH_THE_SPECIFIC_LIMITS_AND_UNRESOLVED_ASSUMPTIONS"
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "not_completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

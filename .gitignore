@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+run-output/
+STOP
+STOP_RESEARCH
+STOP_SWG
+.env
+.env.*

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0003",
+  "title": "Five standard quantum controls for evaluating a claimed trace-to-physics bridge",
+  "created_at": "2026-12-12T09:10:37Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer; no claim of personal scientific endorsement"
+  },
+  "claim_level": "toy_model",
+  "result_status": "replication",
+  "method": {
+    "summary": "Five fixed-input standard quantum investigations passed: CHSH local bound2 and singlet magnitude2sqrt2; remote marginal invariance under local trace-preserving operations with postselection bookkeeping; Choi positivity and trace-preservation checks including transpose rejection; subsystem energy under dephasing/amplitude damping; and unitary dilation agreement with Kraus evolution. Three invalid-input guards also passed and are not counted as experiments. These checks assume standard quantum rules and do not derive them from Hoffman trace theory.",
+    "command": "python3 scripts/reproduce.py --output-dir run-output/integration-20261212",
+    "environment": "CPython3.12.16; NumPy2.3.5 for quantum; standard library for trace and physics; offline Linux",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf",
+      "title": "Quantum Interface Theory: From Conscious Agents to Quantum Dynamics",
+      "version": "Journal of Consciousness Studies33(1-2),194-210,2026; author-hosted copy",
+      "publication_status": "peer_reviewed"
+    },
+    {
+      "url": "https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game",
+      "title": "CHSH game",
+      "version": "Official technical education retrieved12December2026",
+      "publication_status": "documentation"
+    },
+    {
+      "url": "https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/representations-of-channels",
+      "title": "Channel representations",
+      "version": "Official technical education retrieved12December2026",
+      "publication_status": "documentation"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/quantum_baselines.json",
+      "sha256": "0b3030cb7473a58cd482c92929c6240b29fb4df702da633bd53ab78331a498fd",
+      "description": "Five quantum records, three guards, numerical residuals and provenance"
+    },
+    {
+      "path": "experiments/quantum/frozen_parameters.json",
+      "sha256": "36f39fb91735cff8c4b3a5a89dcc4e2ef7ab8175739369dd2b4a9ae726045c9d",
+      "description": "Fixed states, channels and tolerance"
+    },
+    {
+      "path": "results/integration_run_receipt.json",
+      "sha256": "d644720e2989322c8697c0570341667877cd90bccf529d0c8905271efeb3325c",
+      "description": "Exact supported-wrapper execution and implementation/output hashes"
+    }
+  ],
+  "limitations": [
+    "All outputs are mathematical or numerical models. No laboratory signal, transported payload, physical FTL or working engine was demonstrated.",
+    "Separate AI agents reviewed this work in the same session. This is not external scientific review or independent laboratory replication.",
+    "Run counts refer to distinct catalogue experiments, not to assertions, reruns, guards or all consequences of a theory.",
+    "The Born rule, Hilbert space, density matrices and quantum channels are inputs to these controls. E021 and the physical bridge remain open.",
+    "A system energy change under damping is not a violation of total energy conservation; the environment energy budget is not modelled.",
+    "A changed conditional remote state requires outcome labels; the unlabelled remote marginal is unchanged."
+  ],
+  "independent_review": {
+    "state": "reviewed_same_session",
+    "reviewers": [
+      "experiment_redteam: trace and exchange-contract review",
+      "warp_physics: physics, trace and quantum cross-check"
+    ],
+    "evidence_urls": [
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/main/docs/REVIEW_RECEIPT.md"
+    ]
+  },
+  "publication": {
+    "status": "reviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

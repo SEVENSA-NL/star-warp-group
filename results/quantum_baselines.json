@@ -1,0 +1,989 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "standard-quantum-baselines",
+  "executed_at_utc": "2026-12-12T09:09:10.627398+00:00",
+  "classification": "standard_quantum_model_baselines_not_hoffman_derivation",
+  "environment": {
+    "python_version": "3.12.16",
+    "python_implementation": "CPython",
+    "numpy_version": "2.3.5",
+    "platform": "linux"
+  },
+  "tolerance": 1e-12,
+  "deterministic": true,
+  "random_seed": null,
+  "execution_attempt": 1,
+  "automatic_retries": 0,
+  "physical_FTL_demonstrated": false,
+  "input_sha256": "36f39fb91735cff8c4b3a5a89dcc4e2ef7ab8175739369dd2b4a9ae726045c9d",
+  "code_sha256": {
+    "quantum_core.py": "791dc42290acecffb0ed25ec12b5eda6f6f21c25b790230a42c4b5538e9a1d3f",
+    "run_quantum_baselines.py": "c297ee4182aaebd6f942eb0b03eca891fc3e9ecde34f8db9106dcfe5dd46dc2b"
+  },
+  "experiment_count": 5,
+  "experiment_pass_count": 5,
+  "guard_count": 3,
+  "guard_pass_count": 3,
+  "records": [
+    {
+      "id": "E023",
+      "status": "PASS",
+      "title": "CHSH local strategies and singlet baseline",
+      "classification": "standard_quantum_model_baseline",
+      "protocol": "Enumerate all16 deterministic choices(A0,A1,B0,B1) in {-1,+1}^4. Compute S=A0B0+A0B1+A1B0-A1B1. Then compute the same correlator for the singlet, A0=Z,A1=X,B0=(Z+X)/sqrt2,B1=(Z-X)/sqrt2.",
+      "expected": "Local maximum absolute S=2; singlet S=-2sqrt2, absolute value2sqrt2. No signalling claim.",
+      "actual": {
+        "all_local_deterministic_strategies": [
+          {
+            "A0": -1,
+            "A1": -1,
+            "B0": -1,
+            "B1": -1,
+            "S": 2
+          },
+          {
+            "A0": -1,
+            "A1": -1,
+            "B0": -1,
+            "B1": 1,
+            "S": 2
+          },
+          {
+            "A0": -1,
+            "A1": -1,
+            "B0": 1,
+            "B1": -1,
+            "S": -2
+          },
+          {
+            "A0": -1,
+            "A1": -1,
+            "B0": 1,
+            "B1": 1,
+            "S": -2
+          },
+          {
+            "A0": -1,
+            "A1": 1,
+            "B0": -1,
+            "B1": -1,
+            "S": 2
+          },
+          {
+            "A0": -1,
+            "A1": 1,
+            "B0": -1,
+            "B1": 1,
+            "S": -2
+          },
+          {
+            "A0": -1,
+            "A1": 1,
+            "B0": 1,
+            "B1": -1,
+            "S": 2
+          },
+          {
+            "A0": -1,
+            "A1": 1,
+            "B0": 1,
+            "B1": 1,
+            "S": -2
+          },
+          {
+            "A0": 1,
+            "A1": -1,
+            "B0": -1,
+            "B1": -1,
+            "S": -2
+          },
+          {
+            "A0": 1,
+            "A1": -1,
+            "B0": -1,
+            "B1": 1,
+            "S": 2
+          },
+          {
+            "A0": 1,
+            "A1": -1,
+            "B0": 1,
+            "B1": -1,
+            "S": -2
+          },
+          {
+            "A0": 1,
+            "A1": -1,
+            "B0": 1,
+            "B1": 1,
+            "S": 2
+          },
+          {
+            "A0": 1,
+            "A1": 1,
+            "B0": -1,
+            "B1": -1,
+            "S": -2
+          },
+          {
+            "A0": 1,
+            "A1": 1,
+            "B0": -1,
+            "B1": 1,
+            "S": -2
+          },
+          {
+            "A0": 1,
+            "A1": 1,
+            "B0": 1,
+            "B1": -1,
+            "S": 2
+          },
+          {
+            "A0": 1,
+            "A1": 1,
+            "B0": 1,
+            "B1": 1,
+            "S": 2
+          }
+        ],
+        "local_max_abs_S": 2,
+        "singlet_correlators": [
+          [
+            -0.7071067811865474,
+            -0.7071067811865474
+          ],
+          [
+            -0.7071067811865474,
+            0.7071067811865474
+          ]
+        ],
+        "singlet_S": -2.8284271247461894,
+        "singlet_abs_S": 2.8284271247461894,
+        "analytic_quantum_abs_S": 2.8284271247461903,
+        "residual": 8.881784197001252e-16
+      },
+      "tolerance": 1e-12,
+      "deterministic": true,
+      "seed": null,
+      "limitations": [
+        "State and measurement operators are assumed by standard quantum theory.",
+        "No samples or quantum hardware were used; this does not derive quantum theory from trace logic."
+      ],
+      "physical_FTL_demonstrated": false,
+      "provenance": {
+        "source_ids": [
+          "IBM_CHSH"
+        ],
+        "parameters": "frozen_parameters.json",
+        "implementation": "quantum_core.py"
+      }
+    },
+    {
+      "id": "E024",
+      "status": "PASS",
+      "title": "Remote marginal and postselection baseline",
+      "classification": "standard_quantum_model_baseline",
+      "protocol": "For Bell Phi+, act on Alice alone with Hadamard, nonselective Z measurement and amplitude damping(gamma37/100). Trace out Alice. Separately compute Alice-Z outcome-conditioned Bob states and their probability-weighted mixture.",
+      "expected": "Every trace-preserving local operation leaves Bob at I/2. Conditional branches differ but their unlabelled mixture isI/2; exploiting the labels requires an extra communication channel.",
+      "actual": {
+        "original_bob_state": {
+          "real": [
+            [
+              0.4999999999999999,
+              0.0
+            ],
+            [
+              0.0,
+              0.4999999999999999
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "nonselective_local_channels": [
+          {
+            "alice_operation": "hadamard",
+            "bob_state": {
+              "real": [
+                [
+                  0.49999999999999983,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.49999999999999983
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "max_abs_change": 5.551115123125783e-17
+          },
+          {
+            "alice_operation": "nonselective_Z_measurement",
+            "bob_state": {
+              "real": [
+                [
+                  0.4999999999999999,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.4999999999999999
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "max_abs_change": 0.0
+          },
+          {
+            "alice_operation": "amplitude_damping",
+            "bob_state": {
+              "real": [
+                [
+                  0.4999999999999999,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.4999999999999999
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "max_abs_change": 0.0
+          }
+        ],
+        "postselected_branches": [
+          {
+            "alice_outcome": 0,
+            "probability": 0.4999999999999999,
+            "conditional_bob_state": {
+              "real": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "conditional_change_from_unlabelled_state": 0.5000000000000001
+          },
+          {
+            "alice_outcome": 1,
+            "probability": 0.4999999999999999,
+            "conditional_bob_state": {
+              "real": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "conditional_change_from_unlabelled_state": 0.5000000000000001
+          }
+        ],
+        "unlabelled_mixture": {
+          "real": [
+            [
+              0.4999999999999999,
+              0.0
+            ],
+            [
+              0.0,
+              0.4999999999999999
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "mixture_residual": 0.0,
+        "outcome_label_required_to_select_remote_subensemble": true
+      },
+      "tolerance": 1e-12,
+      "deterministic": true,
+      "seed": null,
+      "limitations": [
+        "The conditional subensemble is unavailable remotely without the outcome labels.",
+        "Tests these explicit channels; general no-signalling follows from trace preservation, not this finite list alone."
+      ],
+      "physical_FTL_demonstrated": false,
+      "provenance": {
+        "source_ids": [
+          "IBM_CHANNEL_REPRESENTATIONS",
+          "IBM_MEASUREMENTS"
+        ],
+        "parameters": "frozen_parameters.json",
+        "implementation": "quantum_core.py"
+      }
+    },
+    {
+      "id": "E025",
+      "status": "PASS",
+      "title": "Choi complete-positivity and trace-preservation baseline",
+      "classification": "standard_quantum_model_baseline",
+      "protocol": "Build the Choi matrix of depolarization(Phi(X)=(1-p)X+pTr(X)I/2,p3/10) and matrix transposition. Compute Hermitian eigenvalues and trace over the output subsystem.",
+      "expected": "Depolarization eigenvalues[0.15,0.15,0.15,1.55],TP true. Transpose eigenvalues[-1,1,1,1],TP true but CP false.",
+      "actual": {
+        "choi_normalization": "unnormalized; trace2 for qubit TP maps",
+        "depolarization_choi": {
+          "real": [
+            [
+              0.85,
+              0.0,
+              0.0,
+              0.7
+            ],
+            [
+              0.0,
+              0.15,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.15,
+              0.0
+            ],
+            [
+              0.7,
+              0.0,
+              0.0,
+              0.85
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "depolarization_choi_eigenvalues": [
+          0.15,
+          0.15000000000000002,
+          0.15000000000000002,
+          1.5499999999999998
+        ],
+        "depolarization_TP_residual": 0.0,
+        "depolarization_CP": true,
+        "transpose_choi": {
+          "real": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "transpose_choi_eigenvalues": [
+          -1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "transpose_TP_residual": 0.0,
+        "transpose_CP": false,
+        "transpose_is_not_a_valid_local_quantum_channel": true
+      },
+      "tolerance": 1e-12,
+      "deterministic": true,
+      "seed": null,
+      "limitations": [
+        "The transpose is a mathematical negative control, not an implemented physical operation.",
+        "A trace-preserving map alone is insufficient; complete positivity matters for entangled inputs."
+      ],
+      "physical_FTL_demonstrated": false,
+      "provenance": {
+        "source_ids": [
+          "IBM_CHANNEL_EQUIVALENCE"
+        ],
+        "parameters": "frozen_parameters.json",
+        "implementation": "quantum_core.py"
+      }
+    },
+    {
+      "id": "E026",
+      "status": "PASS",
+      "title": "System-energy conservation under two channels",
+      "classification": "standard_quantum_model_baseline",
+      "protocol": "Use H=diag(0,1)E0. Compare Phi*(H)=sum Kdagger H K with H for energy-basis dephasing and amplitude damping. Evaluate system energy for an initially excited state.",
+      "expected": "Dephasing preservesH and system energy. Amplitude damping gives(1-gamma)H and system energy0.63E0. Environment energy is absent from this reduced model; no total-energy violation conclusion.",
+      "actual": {
+        "H": {
+          "real": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "energy_unit": "arbitrary fixed E0; no conversion to joules claimed",
+        "dephasing_dual_H": {
+          "real": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "dephasing_conservation_residual": 0.0,
+        "damping_dual_H": {
+          "real": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.63
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "damping_conservation_residual": 0.37,
+        "initial_system_energy": 1.0,
+        "dephased_system_energy": 1.0,
+        "damped_system_energy": 0.63,
+        "damping_system_energy_change": -0.37,
+        "total_energy_balance_evaluated": false,
+        "environment_energy_in_this_record": null
+      },
+      "tolerance": 1e-12,
+      "deterministic": true,
+      "seed": null,
+      "limitations": [
+        "Only the reduced system Hamiltonian is modeled in this record.",
+        "Its lost energy does not establish a violation of energy conservation for system plus environment.",
+        "Complete positivity and trace preservation alone do not ensure system-energy conservation."
+      ],
+      "physical_FTL_demonstrated": false,
+      "provenance": {
+        "source_ids": [
+          "IBM_NOISE_CHANNELS",
+          "PRENTNER_QIT_2026"
+        ],
+        "parameters": "frozen_parameters.json",
+        "implementation": "quantum_core.py"
+      }
+    },
+    {
+      "id": "E027",
+      "status": "PASS",
+      "title": "Stinespring dilation and Kraus equivalence",
+      "classification": "standard_quantum_model_baseline",
+      "protocol": "Construct a4x4 unitary rotation on the|01>,|10>subspace with environment initially|0>. Compare reduced system outputs with amplitude-damping Kraus outputs for ground,excited,and fixed coherent mixed states.",
+      "expected": "Unitary residual and each reduced-output mismatch below1e-12; valid density matrices throughout. This is a finite model calculation,not hardware or a new theory.",
+      "actual": {
+        "unitary": {
+          "real": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.7937253933193772,
+              0.6082762530298219,
+              0.0
+            ],
+            [
+              0.0,
+              -0.6082762530298219,
+              0.7937253933193772,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "unitary_residual": 1.1102230246251565e-16,
+        "environment_initial_state": {
+          "real": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "imag": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "tensor_order": "system tensor environment",
+        "outputs": [
+          {
+            "input_name": "ground",
+            "input_state": {
+              "real": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "dilation_output": {
+              "real": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "kraus_output": {
+              "real": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "max_abs_difference": 0.0
+          },
+          {
+            "input_name": "excited",
+            "input_state": {
+              "real": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "dilation_output": {
+              "real": [
+                [
+                  0.36999999999999994,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.63
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "kraus_output": {
+              "real": [
+                [
+                  0.36999999999999994,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.63
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            "max_abs_difference": 0.0
+          },
+          {
+            "input_name": "coherent_mixed",
+            "input_state": {
+              "real": [
+                [
+                  0.6,
+                  0.2
+                ],
+                [
+                  0.2,
+                  0.4
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.1
+                ],
+                [
+                  -0.1,
+                  0.0
+                ]
+              ]
+            },
+            "dilation_output": {
+              "real": [
+                [
+                  0.748,
+                  0.15874507866387544
+                ],
+                [
+                  0.15874507866387544,
+                  0.252
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.07937253933193772
+                ],
+                [
+                  -0.07937253933193772,
+                  0.0
+                ]
+              ]
+            },
+            "kraus_output": {
+              "real": [
+                [
+                  0.748,
+                  0.15874507866387544
+                ],
+                [
+                  0.15874507866387544,
+                  0.252
+                ]
+              ],
+              "imag": [
+                [
+                  0.0,
+                  0.07937253933193772
+                ],
+                [
+                  -0.07937253933193772,
+                  0.0
+                ]
+              ]
+            },
+            "max_abs_difference": 0.0
+          }
+        ]
+      },
+      "tolerance": 1e-12,
+      "deterministic": true,
+      "seed": null,
+      "limitations": [
+        "This supplies a standard mathematical dilation of amplitude damping.",
+        "No claim that this unitary has been engineered in a laboratory; no FTL or Hoffman-theory derivation."
+      ],
+      "physical_FTL_demonstrated": false,
+      "provenance": {
+        "source_ids": [
+          "IBM_CHANNEL_REPRESENTATIONS",
+          "IBM_CHANNEL_EQUIVALENCE",
+          "IBM_NOISE_CHANNELS"
+        ],
+        "parameters": "frozen_parameters.json",
+        "implementation": "quantum_core.py"
+      }
+    }
+  ],
+  "guards": [
+    {
+      "id": "G001",
+      "status": "PASS",
+      "purpose": "Reject a trace-one matrix with a negative eigenvalue",
+      "invalid_input_rejected": true,
+      "message": "Density matrix is not positive semidefinite"
+    },
+    {
+      "id": "G002",
+      "status": "PASS",
+      "purpose": "Reject an incomplete Kraus family that loses probability",
+      "invalid_input_rejected": true,
+      "message": "Kraus operators are not trace preserving"
+    },
+    {
+      "id": "G003",
+      "status": "PASS",
+      "purpose": "Reject an amplitude-damping probability greater than one",
+      "invalid_input_rejected": true,
+      "message": "Amplitude-damping probability must lie in[0,1]"
+    }
+  ],
+  "limitations": [
+    "Five deterministic finite-matrix model baselines, not laboratory experiments.",
+    "No derivation of quantum physics from Hoffman's trace theory is attempted or claimed.",
+    "Passing validates these concrete numerical expectations, not new propulsion physics."
+  ]
+}
