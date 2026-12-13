@@ -1,0 +1,1030 @@
+{
+  "schema_version": "star-warp-quantum-result-v1",
+  "protocol_id": "VP01-Q1-2026-12-13",
+  "candidate_id": "Q1-SQUEEZED-EM-CONTROL",
+  "evidence_type": "analytic_model_screen_with_numerical_consistency_controls",
+  "status": "PASS_MODEL_CONTROLS",
+  "protocol_sha256": "c901e5c5706ee534b27a96b6e434ab3800a36f3815ef45f2fba43abe524ebaac",
+  "runner_sha256": "fd4c19ccf54ff8c6975c91f69a2c4cdafe7530aab5c53540aff27168ee8fea89",
+  "units": "SI, except dimensionless explicitly marked quantities",
+  "constants_and_geometry": {
+    "h_J_s": 6.62607015e-34,
+    "c_m_s": 299792458.0,
+    "wavelength_m": 1.55e-06,
+    "normalization_volume_m3": 1e-09,
+    "photon_energy_J": 1.2815779723541474e-19,
+    "single_photon_density_J_m3": 1.2815779723541474e-10,
+    "fixed_mode_local_lower_bound_J_m3": -6.407889861770737e-11,
+    "optical_period_s": 5.1702434755713565e-15,
+    "omega_rad_s": 1215259075683131.2,
+    "periodic_box_length_m": 0.00155,
+    "periodic_box_transverse_area_m2": 6.451612903225807e-07,
+    "geometry_is_material_cavity": false
+  },
+  "cases": [
+    {
+      "r": 0.0,
+      "occupation_number": 0.0,
+      "squeezed_variance_ratio": 1.0,
+      "antisqueezed_variance_ratio": 1.0,
+      "minimum_energy_density_J_m3": 0.0,
+      "maximum_energy_density_J_m3": 0.0,
+      "phase_mean_energy_density_J_m3": 0.0,
+      "spatial_mean_energy_density_J_m3": 0.0,
+      "analytic_full_mode_energy_J": 0.0,
+      "numeric_spatial_integral_energy_J": 0.0,
+      "invalid_local_minimum_times_full_volume_J": 0.0,
+      "strictly_negative_phase_fraction": 0.0,
+      "duration_of_each_negative_interval_s": 0.0,
+      "negative_intervals_per_optical_period": 0,
+      "time_windows": [
+        {
+          "window_id": "instant",
+          "full_width_s": 0.0,
+          "sinc_used": 1.0,
+          "direct_float_sinc_diagnostic": 1.0,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": 0.0,
+          "phase_optimized_minimum_J_m3": 0.0,
+          "independent_simpson_mean_in_photon_density_units": null
+        },
+        {
+          "window_id": "tenth_optical_period",
+          "full_width_s": 5.170243475571357e-16,
+          "sinc_used": 0.935489283788639,
+          "direct_float_sinc_diagnostic": 0.935489283788639,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": 0.0,
+          "phase_optimized_minimum_J_m3": 0.0,
+          "independent_simpson_mean_in_photon_density_units": 0.0
+        },
+        {
+          "window_id": "half_optical_period",
+          "full_width_s": 2.5851217377856783e-15,
+          "sinc_used": 0.0,
+          "direct_float_sinc_diagnostic": -1.0237626751762921e-16,
+          "sinc_zero_is_analytic": true,
+          "phase_zero_average_J_m3": 0.0,
+          "phase_optimized_minimum_J_m3": 0.0,
+          "independent_simpson_mean_in_photon_density_units": 0.0
+        },
+        {
+          "window_id": "full_optical_period",
+          "full_width_s": 5.1702434755713565e-15,
+          "sinc_used": 0.0,
+          "direct_float_sinc_diagnostic": 1.0237626751762921e-16,
+          "sinc_zero_is_analytic": true,
+          "phase_zero_average_J_m3": 0.0,
+          "phase_optimized_minimum_J_m3": 0.0,
+          "independent_simpson_mean_in_photon_density_units": 0.0
+        },
+        {
+          "window_id": "one_nanosecond",
+          "full_width_s": 1e-09,
+          "sinc_used": 5.6661024782468603e-08,
+          "direct_float_sinc_diagnostic": 5.6661024782468603e-08,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": 0.0,
+          "phase_optimized_minimum_J_m3": 0.0,
+          "independent_simpson_mean_in_photon_density_units": null
+        }
+      ]
+    },
+    {
+      "r": 0.5,
+      "occupation_number": 0.2715403174076219,
+      "squeezed_variance_ratio": 0.36787944117144233,
+      "antisqueezed_variance_ratio": 2.718281828459045,
+      "minimum_energy_density_J_m3": -4.050558920334367e-11,
+      "maximum_energy_density_J_m3": 1.1010560708247599e-10,
+      "phase_mean_energy_density_J_m3": 3.480000893956617e-11,
+      "spatial_mean_energy_density_J_m3": 3.480000893956617e-11,
+      "analytic_full_mode_energy_J": 3.480000893956617e-20,
+      "numeric_spatial_integral_energy_J": 3.480000893956617e-20,
+      "invalid_local_minimum_times_full_volume_J": -4.050558920334367e-20,
+      "strictly_negative_phase_fraction": 0.3470899533760961,
+      "duration_of_each_negative_interval_s": 8.972697834395634e-16,
+      "negative_intervals_per_optical_period": 2,
+      "time_windows": [
+        {
+          "window_id": "instant",
+          "full_width_s": 0.0,
+          "sinc_used": 1.0,
+          "direct_float_sinc_diagnostic": 1.0,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": -4.050558920334367e-11,
+          "phase_optimized_minimum_J_m3": -4.050558920334367e-11,
+          "independent_simpson_mean_in_photon_density_units": null
+        },
+        {
+          "window_id": "tenth_optical_period",
+          "full_width_s": 5.170243475571357e-16,
+          "sinc_used": 0.935489283788639,
+          "direct_float_sinc_diagnostic": 0.935489283788639,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": -3.5647571132419617e-11,
+          "phase_optimized_minimum_J_m3": -3.5647571132419617e-11,
+          "independent_simpson_mean_in_photon_density_units": -0.27815374406708177
+        },
+        {
+          "window_id": "half_optical_period",
+          "full_width_s": 2.5851217377856783e-15,
+          "sinc_used": 0.0,
+          "direct_float_sinc_diagnostic": -1.0237626751762921e-16,
+          "sinc_zero_is_analytic": true,
+          "phase_zero_average_J_m3": 3.480000893956617e-11,
+          "phase_optimized_minimum_J_m3": 3.480000893956617e-11,
+          "independent_simpson_mean_in_photon_density_units": 0.2715403174076219
+        },
+        {
+          "window_id": "full_optical_period",
+          "full_width_s": 5.1702434755713565e-15,
+          "sinc_used": 0.0,
+          "direct_float_sinc_diagnostic": 1.0237626751762921e-16,
+          "sinc_zero_is_analytic": true,
+          "phase_zero_average_J_m3": 3.480000893956617e-11,
+          "phase_optimized_minimum_J_m3": 3.480000893956617e-11,
+          "independent_simpson_mean_in_photon_density_units": 0.2715403174076219
+        },
+        {
+          "window_id": "one_nanosecond",
+          "full_width_s": 1e-09,
+          "sinc_used": 5.6661024782468603e-08,
+          "direct_float_sinc_diagnostic": 5.6661024782468603e-08,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": 3.480000467267381e-11,
+          "phase_optimized_minimum_J_m3": 3.480000467267381e-11,
+          "independent_simpson_mean_in_photon_density_units": null
+        }
+      ]
+    },
+    {
+      "r": 1.0,
+      "occupation_number": 1.3810978455418155,
+      "squeezed_variance_ratio": 0.1353352832366127,
+      "antisqueezed_variance_ratio": 7.38905609893065,
+      "minimum_energy_density_J_m3": -5.5406762723789774e-11,
+      "maximum_energy_density_J_m3": 4.09403678026222e-10,
+      "phase_mean_energy_density_J_m3": 1.7699845765121613e-10,
+      "spatial_mean_energy_density_J_m3": 1.7699845765121615e-10,
+      "analytic_full_mode_energy_J": 1.7699845765121613e-19,
+      "numeric_spatial_integral_energy_J": 1.7699845765121616e-19,
+      "invalid_local_minimum_times_full_volume_J": -5.540676272378978e-20,
+      "strictly_negative_phase_fraction": 0.22441701432858502,
+      "duration_of_each_negative_interval_s": 5.801453020697852e-16,
+      "negative_intervals_per_optical_period": 2,
+      "time_windows": [
+        {
+          "window_id": "instant",
+          "full_width_s": 0.0,
+          "sinc_used": 1.0,
+          "direct_float_sinc_diagnostic": 1.0,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": -5.5406762723789774e-11,
+          "phase_optimized_minimum_J_m3": -5.5406762723789774e-11,
+          "independent_simpson_mean_in_photon_density_units": null
+        },
+        {
+          "window_id": "tenth_optical_period",
+          "full_width_s": 5.170243475571357e-16,
+          "sinc_used": 0.935489283788639,
+          "direct_float_sinc_diagnostic": 0.935489283788639,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": -4.041413550613897e-11,
+          "phase_optimized_minimum_J_m3": -4.041413550613897e-11,
+          "independent_simpson_mean_in_photon_density_units": -0.3153466771272952
+        },
+        {
+          "window_id": "half_optical_period",
+          "full_width_s": 2.5851217377856783e-15,
+          "sinc_used": 0.0,
+          "direct_float_sinc_diagnostic": -1.0237626751762921e-16,
+          "sinc_zero_is_analytic": true,
+          "phase_zero_average_J_m3": 1.7699845765121613e-10,
+          "phase_optimized_minimum_J_m3": 1.7699845765121613e-10,
+          "independent_simpson_mean_in_photon_density_units": 1.3810978455418155
+        },
+        {
+          "window_id": "full_optical_period",
+          "full_width_s": 5.1702434755713565e-15,
+          "sinc_used": 0.0,
+          "direct_float_sinc_diagnostic": 1.0237626751762921e-16,
+          "sinc_zero_is_analytic": true,
+          "phase_zero_average_J_m3": 1.7699845765121613e-10,
+          "phase_optimized_minimum_J_m3": 1.7699845765121613e-10,
+          "independent_simpson_mean_in_photon_density_units": 1.3810978455418157
+        },
+        {
+          "window_id": "one_nanosecond",
+          "full_width_s": 1e-09,
+          "sinc_used": 5.6661024782468603e-08,
+          "direct_float_sinc_diagnostic": 5.6661024782468603e-08,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": 1.7699844448289818e-10,
+          "phase_optimized_minimum_J_m3": 1.7699844448289818e-10,
+          "independent_simpson_mean_in_photon_density_units": null
+        }
+      ]
+    },
+    {
+      "r": 2.0,
+      "occupation_number": 13.154116418008245,
+      "squeezed_variance_ratio": 0.01831563888873418,
+      "antisqueezed_variance_ratio": 54.598150033144236,
+      "minimum_energy_density_J_m3": -6.290525265023746e-11,
+      "maximum_energy_density_J_m3": 3.434510422070519e-09,
+      "phase_mean_energy_density_J_m3": 1.6858025847101408e-09,
+      "spatial_mean_energy_density_J_m3": 1.6858025847101408e-09,
+      "analytic_full_mode_energy_J": 1.6858025847101407e-18,
+      "numeric_spatial_integral_energy_J": 1.6858025847101409e-18,
+      "invalid_local_minimum_times_full_volume_J": -6.290525265023746e-20,
+      "strictly_negative_phase_fraction": 0.08563681559461982,
+      "duration_of_each_negative_interval_s": 2.2138159354839525e-16,
+      "negative_intervals_per_optical_period": 2,
+      "time_windows": [
+        {
+          "window_id": "instant",
+          "full_width_s": 0.0,
+          "sinc_used": 1.0,
+          "direct_float_sinc_diagnostic": 1.0,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": -6.290525265023746e-11,
+          "phase_optimized_minimum_J_m3": -6.290525265023746e-11,
+          "independent_simpson_mean_in_photon_density_units": null
+        },
+        {
+          "window_id": "tenth_optical_period",
+          "full_width_s": 5.170243475571357e-16,
+          "sinc_used": 0.935489283788639,
+          "direct_float_sinc_diagnostic": 0.935489283788639,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": 4.9905142382300674e-11,
+          "phase_optimized_minimum_J_m3": 4.9905142382300674e-11,
+          "independent_simpson_mean_in_photon_density_units": 0.3894038713119315
+        },
+        {
+          "window_id": "half_optical_period",
+          "full_width_s": 2.5851217377856783e-15,
+          "sinc_used": 0.0,
+          "direct_float_sinc_diagnostic": -1.0237626751762921e-16,
+          "sinc_zero_is_analytic": true,
+          "phase_zero_average_J_m3": 1.6858025847101408e-09,
+          "phase_optimized_minimum_J_m3": 1.6858025847101408e-09,
+          "independent_simpson_mean_in_photon_density_units": 13.154116418008245
+        },
+        {
+          "window_id": "full_optical_period",
+          "full_width_s": 5.1702434755713565e-15,
+          "sinc_used": 0.0,
+          "direct_float_sinc_diagnostic": 1.0237626751762921e-16,
+          "sinc_zero_is_analytic": true,
+          "phase_zero_average_J_m3": 1.6858025847101408e-09,
+          "phase_optimized_minimum_J_m3": 1.6858025847101408e-09,
+          "independent_simpson_mean_in_photon_density_units": 13.154116418008245
+        },
+        {
+          "window_id": "one_nanosecond",
+          "full_width_s": 1e-09,
+          "sinc_used": 5.6661024782468603e-08,
+          "direct_float_sinc_diagnostic": 5.6661024782468603e-08,
+          "sinc_zero_is_analytic": false,
+          "phase_zero_average_J_m3": 1.6858024856265626e-09,
+          "phase_optimized_minimum_J_m3": 1.6858024856265626e-09,
+          "independent_simpson_mean_in_photon_density_units": null
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "r=0.0: occupation double-angle identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: minimum exponential identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": -0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: maximum exponential identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: phase mean",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: phase-grid minimum",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: phase-grid maximum",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: ideal quadrature product",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.0,
+        "expected_dimensionless": 1.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: nonnegative full-mode energy",
+      "passed": true,
+      "diagnostic": {
+        "joules": 0.0
+      }
+    },
+    {
+      "name": "r=0.0: fixed-mode negative lower bound",
+      "passed": true,
+      "diagnostic": {
+        "minimum_in_photon_density_units": 0.0,
+        "bound": -0.5
+      }
+    },
+    {
+      "name": "r=0.0: exact vacuum null",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "r=0.0: phase flip swaps extrema",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: direct spatial integral per wavelength",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: window integral tenth_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: window integral half_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: exact averaged interference removal half_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: window integral full_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: exact averaged interference removal full_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.0,
+        "expected_dimensionless": 0.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.0: nanosecond averaged minimum nonnegative",
+      "passed": true,
+      "diagnostic": {
+        "minimum_in_photon_density_units": 0.0
+      }
+    },
+    {
+      "name": "r=0.5: occupation double-angle identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.2715403174076219,
+        "expected_dimensionless": 0.27154031740762186,
+        "residual_dimensionless": 5.551115123125783e-17,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: minimum exponential identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": -0.3160602794142788,
+        "expected_dimensionless": -0.31606027941427883,
+        "residual_dimensionless": 5.551115123125783e-17,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: maximum exponential identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.8591409142295225,
+        "expected_dimensionless": 0.8591409142295225,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: phase mean",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.2715403174076219,
+        "expected_dimensionless": 0.2715403174076219,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: phase-grid minimum",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": -0.3160602794142788,
+        "expected_dimensionless": -0.3160602794142788,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: phase-grid maximum",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.8591409142295225,
+        "expected_dimensionless": 0.8591409142295225,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: ideal quadrature product",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.0,
+        "expected_dimensionless": 1.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: nonnegative full-mode energy",
+      "passed": true,
+      "diagnostic": {
+        "joules": 3.480000893956617e-20
+      }
+    },
+    {
+      "name": "r=0.5: fixed-mode negative lower bound",
+      "passed": true,
+      "diagnostic": {
+        "minimum_in_photon_density_units": -0.3160602794142788,
+        "bound": -0.5
+      }
+    },
+    {
+      "name": "r=0.5: negative patch and positive global energy",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "r=0.5: local minimum is not full-box energy",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "r=0.5: phase flip swaps extrema",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.8591409142295225,
+        "expected_dimensionless": 0.8591409142295225,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: direct spatial integral per wavelength",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.2715403174076219,
+        "expected_dimensionless": 0.2715403174076219,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: window integral tenth_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": -0.27815374406708177,
+        "expected_dimensionless": -0.27815374406707477,
+        "residual_dimensionless": -6.994405055138486e-15,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: window integral half_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.2715403174076219,
+        "expected_dimensionless": 0.2715403174076219,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: exact averaged interference removal half_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.2715403174076219,
+        "expected_dimensionless": 0.2715403174076219,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: window integral full_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.2715403174076219,
+        "expected_dimensionless": 0.2715403174076219,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: exact averaged interference removal full_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.2715403174076219,
+        "expected_dimensionless": 0.2715403174076219,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=0.5: nanosecond averaged minimum nonnegative",
+      "passed": true,
+      "diagnostic": {
+        "minimum_in_photon_density_units": 0.27154028411356995
+      }
+    },
+    {
+      "name": "r=1.0: occupation double-angle identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.3810978455418155,
+        "expected_dimensionless": 1.3810978455418157,
+        "residual_dimensionless": -2.220446049250313e-16,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: minimum exponential identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": -0.4323323583816938,
+        "expected_dimensionless": -0.43233235838169365,
+        "residual_dimensionless": -1.6653345369377348e-16,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: maximum exponential identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 3.1945280494653248,
+        "expected_dimensionless": 3.194528049465325,
+        "residual_dimensionless": -4.440892098500626e-16,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: phase mean",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.3810978455418155,
+        "expected_dimensionless": 1.3810978455418155,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: phase-grid minimum",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": -0.4323323583816938,
+        "expected_dimensionless": -0.4323323583816938,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: phase-grid maximum",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 3.1945280494653248,
+        "expected_dimensionless": 3.1945280494653248,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: ideal quadrature product",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.0,
+        "expected_dimensionless": 1.0,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: nonnegative full-mode energy",
+      "passed": true,
+      "diagnostic": {
+        "joules": 1.7699845765121613e-19
+      }
+    },
+    {
+      "name": "r=1.0: fixed-mode negative lower bound",
+      "passed": true,
+      "diagnostic": {
+        "minimum_in_photon_density_units": -0.4323323583816938,
+        "bound": -0.5
+      }
+    },
+    {
+      "name": "r=1.0: negative patch and positive global energy",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "r=1.0: local minimum is not full-box energy",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "r=1.0: phase flip swaps extrema",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 3.1945280494653248,
+        "expected_dimensionless": 3.1945280494653248,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: direct spatial integral per wavelength",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.3810978455418157,
+        "expected_dimensionless": 1.3810978455418155,
+        "residual_dimensionless": 2.220446049250313e-16,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: window integral tenth_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": -0.3153466771272952,
+        "expected_dimensionless": -0.31534667712727393,
+        "residual_dimensionless": -2.1260770921571748e-14,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: window integral half_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.3810978455418155,
+        "expected_dimensionless": 1.3810978455418155,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: exact averaged interference removal half_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.3810978455418155,
+        "expected_dimensionless": 1.3810978455418155,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: window integral full_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.3810978455418157,
+        "expected_dimensionless": 1.3810978455418155,
+        "residual_dimensionless": 2.220446049250313e-16,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: exact averaged interference removal full_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 1.3810978455418155,
+        "expected_dimensionless": 1.3810978455418155,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=1.0: nanosecond averaged minimum nonnegative",
+      "passed": true,
+      "diagnostic": {
+        "minimum_in_photon_density_units": 1.3810977427910018
+      }
+    },
+    {
+      "name": "r=2.0: occupation double-angle identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 13.154116418008245,
+        "expected_dimensionless": 13.154116418008243,
+        "residual_dimensionless": 1.7763568394002505e-15,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: minimum exponential identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": -0.49084218055563156,
+        "expected_dimensionless": -0.4908421805556329,
+        "residual_dimensionless": 1.3322676295501878e-15,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: maximum exponential identity",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 26.79907501657212,
+        "expected_dimensionless": 26.799075016572118,
+        "residual_dimensionless": 3.552713678800501e-15,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: phase mean",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 13.154116418008245,
+        "expected_dimensionless": 13.154116418008245,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: phase-grid minimum",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": -0.49084218055563156,
+        "expected_dimensionless": -0.49084218055563156,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: phase-grid maximum",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 26.79907501657212,
+        "expected_dimensionless": 26.79907501657212,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: ideal quadrature product",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.9999999999999999,
+        "expected_dimensionless": 1.0,
+        "residual_dimensionless": -1.1102230246251565e-16,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: nonnegative full-mode energy",
+      "passed": true,
+      "diagnostic": {
+        "joules": 1.6858025847101407e-18
+      }
+    },
+    {
+      "name": "r=2.0: fixed-mode negative lower bound",
+      "passed": true,
+      "diagnostic": {
+        "minimum_in_photon_density_units": -0.49084218055563156,
+        "bound": -0.5
+      }
+    },
+    {
+      "name": "r=2.0: negative patch and positive global energy",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "r=2.0: local minimum is not full-box energy",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "r=2.0: phase flip swaps extrema",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 26.79907501657212,
+        "expected_dimensionless": 26.79907501657212,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: direct spatial integral per wavelength",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 13.154116418008245,
+        "expected_dimensionless": 13.154116418008245,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: window integral tenth_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 0.3894038713119315,
+        "expected_dimensionless": 0.3894038713120924,
+        "residual_dimensionless": -1.6092682741941644e-13,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: window integral half_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 13.154116418008245,
+        "expected_dimensionless": 13.154116418008245,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: exact averaged interference removal half_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 13.154116418008245,
+        "expected_dimensionless": 13.154116418008245,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: window integral full_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 13.154116418008245,
+        "expected_dimensionless": 13.154116418008245,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: exact averaged interference removal full_optical_period",
+      "passed": true,
+      "diagnostic": {
+        "actual_dimensionless": 13.154116418008245,
+        "expected_dimensionless": 13.154116418008245,
+        "residual_dimensionless": 0.0,
+        "absolute_tolerance": 1e-10
+      }
+    },
+    {
+      "name": "r=2.0: nanosecond averaged minimum nonnegative",
+      "passed": true,
+      "diagnostic": {
+        "minimum_in_photon_density_units": 13.154115644870908
+      }
+    },
+    {
+      "name": "truncated one-mode equal-time commutator is nonzero",
+      "passed": true,
+      "diagnostic": {
+        "separation_m": 3.875e-07,
+        "coefficient_of_2iC_squared": 1.0,
+        "meaning": "Incomplete local-field algebra, not physical faster-than-light signalling"
+      }
+    },
+    {
+      "name": "complete apparatus and FTL are explicitly not inferred",
+      "passed": true,
+      "diagnostic": null
+    }
+  ],
+  "checks_passed": 77,
+  "checks_total": 77,
+  "resource_ledger": {
+    "mode_energy": "computed for the ideal prepared mode only",
+    "pump_preparation_energy_J": null,
+    "walls_crystal_support_energy_J": null,
+    "local_oscillator_detector_energy_J": null,
+    "lost_energy_and_heat_J": null,
+    "complete_apparatus_energy_J": null,
+    "finite_causal_preparation_dynamics": null,
+    "payload_coupling": null,
+    "null_means": "unknown; never zero or passed"
+  },
+  "admission_decision": {
+    "A": "KNOWN_PHYSICS_CONTROL_ONLY; no admission as a novel anomaly or FTL effect",
+    "B": "NOT_ADMITTED; apparatus source, causal actuation and transport prediction remain absent even if every algebraic control passes",
+    "no_go_scope": "No universal impossibility claim is inferred from this finite single-mode example. Quantum inequalities require their actual state, geometry, observer and smooth sampling assumptions."
+  },
+  "physical_measurements_performed": false,
+  "independent_external_replication_performed": false,
+  "physical_FTL_demonstrated": false,
+  "new_anomaly_demonstrated": false,
+  "complete_apparatus_source": false,
+  "known_physics_control_only": true,
+  "scope_limitations": [
+    "Finite periodic normalization box is not a closed cavity, pump, walls and detector apparatus.",
+    "The minimum belongs to one fixed mode and inertial phase sampling, not every quantum state or observer.",
+    "The rectangular-window diagnostic is not a general quantum-energy-inequality proof.",
+    "A single-mode field truncation does not establish microcausality or local controllability.",
+    "A homodyne variance result alone is not a direct measurement of instantaneous local stress-energy.",
+    "No metric, curvature, gravitational upper bound, vehicle clock ratio or payload transport is inferred.",
+    "Passing controls certifies the implemented calculation only, not a novel effect or physical device."
+  ]
+}

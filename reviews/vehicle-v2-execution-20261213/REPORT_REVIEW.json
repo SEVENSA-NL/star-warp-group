@@ -1,0 +1,32 @@
+{
+  "schema_version": "publication-consistency-review-v1",
+  "review_id": "TRACE-LANE-REPORT-REVIEW-20261213",
+  "reviewer": "Trace-lane agent",
+  "scope": "Read-only comparison of report and workpackage register against existing campaign outputs, acceptance matrix and recorded software/provenance evidence. No new proof, test, scientific run or protocol change.",
+  "reviewed_sha256": {
+    "docs/VEHICLE_EXECUTION_REPORT_NL.md": "c2a4b9f7ba5eed202e8e45c6919cd6c74317bb9693b95ca6212144530403ef0c",
+    "data/workpackages/vehicle-v2-execution-20261213.json": "0592652d8b7e4c4f9c83dc17f18fd9930f6c7a9e3bf45e37b3c8c6b6e61ee083"
+  },
+  "verdict": "PASS_NO_CONCRETE_NUMBER_ERROR_OVERCLAIM_OR_HIDDEN_PHYSICAL_COMPLETION_FOUND",
+  "findings": [],
+  "changes_requested": false,
+  "checked_consistency": [
+    "Mission 15 decisions, two specification passes and thirteen rejections remain explicitly synthetic.",
+    "Q1 77 controls includes one scope statement; local density, positive full-mode energy and femtosecond durations match the output at reported precision.",
+    "T1 14 controls and 30 records, front 13.3425638 ns, baseline mean 17.3425638 ns, 5 ns naive probability 73.4974 percent and maximum CDF discrepancy agree with stored output.",
+    "Tail 12 controls and 432 witnesses remain separate from full certification; present budgets fail and doubled-cutoff budget passes remain forecasts with missing intervening bands.",
+    "The recorded 47 software tests, 44 provenance checks and 32 rejected mutations support the register counts; these are not presented as physical experiments.",
+    "The receipt digest and execution times agree with the report; recorded public-comment evidence states creation and update before the locally recorded run start.",
+    "All thirteen physical_goal_complete fields remain false, and all eleven physical interfaces remain OPEN with unknown measured values and limits.",
+    "No complete source, physical trace bridge, payload transport, independent physical replication, vehicle acceptance or full integral certificate is claimed."
+  ],
+  "limitations": [
+    "This review does not independently rederive every integral bound or replace the separate mathematical review.",
+    "External chronology is compared with the archived connector evidence; no new network retrieval was performed.",
+    "The verdict applies to the two exact file hashes above."
+  ],
+  "scientific_runs": 0,
+  "software_tests_executed": 0,
+  "research_imports_or_replays": 0,
+  "source_or_protocol_changes": 0
+}

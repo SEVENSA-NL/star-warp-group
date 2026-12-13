@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-13T17:37:47Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa project maintainer; no claim of personal scientific endorsement"
+  },
+  "independent_review": {
+    "state": "reviewed_same_session",
+    "reviewers": [
+      "Separate AI source/algebra reviewers and read-only output reviewer; not external physical replication"
+    ],
+    "evidence_urls": [
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/QUANTUM_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/TRACE_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/TAIL_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/INTEGRATION_REVIEW.json"
+    ]
+  },
+  "publication": {
+    "status": "reviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false,
+  "finding_id": "SWG-F-0008",
+  "title": "Continuous trace latency: identical visible destination does not fix a physical arrival time",
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "Four directed one-metre links with three preset exponential rates and local hold/release. 14 controls on 30 fixed rate/time records pass. At rate1e9/s naive mean is4ns, whereas finite per-link d/c yields front13.342563807926ns and mean17.342563807926ns. The naive 5ns arrival CDF is0.7349740847 while the causal model is zero there. This is a comparator artifact check, not measured FTL.",
+    "command": "python -B scripts/reproduce.py --campaign vehicle-v2-execution-20261213 --output-dir run-output/vehicle-v2-first",
+    "environment": "Python 3.12.16, standard library only; one initial successful central attempt, no rerun, no physical experiment.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf",
+      "title": "Trace Logic and Theory of Computation",
+      "version": "Working PDF inspected 2026-12-13; sections1.2 and6.5; URL not immutable",
+      "publication_status": "working_paper"
+    }
+  ],
+  "limitations": [
+    "The finite front is conditional on the declared local minimum-time law, not derived from Hoffman theory.",
+    "No physical clock/actuator map, measured detector or payload source exists.",
+    "Known-theory benchmark; no universal exclusion of unspecified new physics.",
+    "A mean transit ratio is not an information-front measurement."
+  ],
+  "outputs": [
+    {
+      "path": "results/vehicle-v2-execution-20261213/trace_candidate.json",
+      "sha256": "76761ed1360739c859ec4e7d49d5742fc4950d0b45d8c4c9827c4db43dbf85fc",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "experiments/vehicle_v2/TRACE_PROTOCOL.json",
+      "sha256": "3c352ef562df86ef88ea430deefb1de530585a63a1913dabb8fcff4a4226db05",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "docs/TRACE_LATENCY_MODEL.md",
+      "sha256": "fc7fbe9d454aa052a5ba14a9b96813c7f6e2545c325c1d757742471d65bec46b",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "results/vehicle-v2-execution-20261213/run_receipt.json",
+      "sha256": "8da8a0b1820bbcfe40d0a81dfb4fb14071053cfdbeea19a53abfd83c55358328",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "results/vehicle-v2-execution-20261213/PREREGISTRATION.json",
+      "sha256": "00a3368282869810afb8c691bfd784db6b5f20d44705b68c92ca0b4fd00236f3",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "reviews/vehicle-v2-execution-20261213/OUTPUT_REVIEW.json",
+      "sha256": "6ccd5e970f8dba28c8b9bb0e715aaad34ef5093e015ccada3f5d929fd0f98844",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    }
+  ]
+}

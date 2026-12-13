@@ -4,8 +4,16 @@
   "candidate_id": "T1",
   "title": "Clock-aware controlled trace: local release and finite link flight time",
   "source_versions": [
-    {"id": "TRACE", "url": "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf", "scope": "Working paper, sections 1.2 and 6.5; inspected 2026-12-13; no immutable publisher version identified"},
-    {"id": "CTMC", "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/087af3cedbc9def5b156c5e1665ac79c_MIT6_436JF18_lec24.pdf", "scope": "MIT 6.436J Fall 2018 Lecture 24, pp. 5-7; inspected 2026-12-13"}
+    {
+      "id": "TRACE",
+      "url": "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf",
+      "scope": "Working paper, sections 1.2 and 6.5; inspected 2026-12-13; no immutable publisher version identified"
+    },
+    {
+      "id": "CTMC",
+      "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/087af3cedbc9def5b156c5e1665ac79c_MIT6_436JF18_lec24.pdf",
+      "scope": "MIT 6.436J Fall 2018 Lecture 24, pp. 5-7; inspected 2026-12-13"
+    }
   ],
   "architecture": "Known-physics comparison between a pure jump chain and a semi-Markov chain with physical link latency. Four collinear directed 1 m links; fixed visible endpoints 0 and 4.",
   "requested_claim": "A visible endpoint trace alone does not determine physical arrival time. Artificial early mass from instantaneous jumps must not be interpreted as physical FTL.",
@@ -55,17 +63,22 @@
     "global_causality_operating_rules": null
   },
   "evidence": {
-    "calculation": ["Analytic support and mean derivations in TRACE_LATENCY_MODEL.md; numeric verification remains with the registered central run."],
+    "calculation": [
+      "Analytic support and mean derivations in TRACE_LATENCY_MODEL.md; numeric verification remains with the registered central run.",
+      "Registered campaign attempt1 succeeded; 14 controls on 30 fixed rate/time records. Output results/vehicle-v2-execution-20261213/trace_candidate.json. No physical clock calibration or FTL evidence."
+    ],
     "simulation": [],
     "physical_measurement": [],
     "external_replication": [],
-    "negative_results": ["Analytically, the declared causal local-latency model has no pre-front message-dependent signal."]
+    "negative_results": [
+      "Analytically, the declared causal local-latency model has no pre-front message-dependent signal."
+    ]
   },
   "decision": {
     "A": "KNOWN_CAUSAL_BENCHMARK_ONLY",
     "B": "PRELIMINARY_MATHEMATICAL_SCREEN_ONLY; NO_FTL_OR_VEHICLE_PROMOTION",
     "reason": "An uncalibrated abstract trace does not supply physical time, transport, actuation or material sources. The declared finite-latency model has no FTL front.",
-    "next_discriminating_action": "Complete the registered fixed comparison. A new physical intake requires a specified local actuator and an independently calibrated clock/input/output experiment with a falsifiable discrepancy from this conventional null.",
+    "next_discriminating_action": "A materially new physical intake must specify a real local actuator, fixed clock/detector mapping and a predicted discrepancy from the conventional causal benchmark; no repetition of the closed comparator run.",
     "missing_information": [
       "Physical trace state and local actuator correspondence",
       "Clock calibration and total physical timing uncertainty",
@@ -85,5 +98,13 @@
     "Mean arrival time is not the earliest information front",
     "The conditional locality proof does not rule out unspecified new physics",
     "This data record contains no executable command"
-  ]
+  ],
+  "execution": {
+    "campaign": "vehicle-v2-execution-20261213",
+    "attempt": 1,
+    "status": "succeeded",
+    "source_digest": "9ba6c3eba437eee8996cae7ddd1837375c835c9219307839c1904ea15f522f55",
+    "physical_ftl_demonstrated": false,
+    "original_preregistration_commit": "3095dd5a254dfd4053855a18a63a243d767e1211"
+  }
 }

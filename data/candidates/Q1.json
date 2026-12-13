@@ -4,11 +4,36 @@
   "candidate_id": "Q1-SQUEEZED-EM-CONTROL",
   "title": "Prepared squeezed electromagnetic mode: local negative expectation, positive total field energy",
   "source_versions": [
-    {"id": "HF2008", "version": "0806.1512v1", "url": "https://arxiv.org/abs/0806.1512", "location": "Appendix A20-A22"},
-    {"id": "M2009", "version": "0902.0670v1", "url": "https://arxiv.org/abs/0902.0670", "location": "abstract and experimental setup"},
-    {"id": "P2001", "version": "gr-qc/0107075v1", "url": "https://arxiv.org/abs/gr-qc/0107075", "location": "abstract and introduction"},
-    {"id": "FP2003", "version": "gr-qc/0303106v1", "url": "https://arxiv.org/abs/gr-qc/0303106", "location": "abstract"},
-    {"id": "FR2013", "version": "1302.2859v1", "url": "https://arxiv.org/abs/1302.2859", "location": "abstract"}
+    {
+      "id": "HF2008",
+      "version": "0806.1512v1",
+      "url": "https://arxiv.org/abs/0806.1512",
+      "location": "Appendix A20-A22"
+    },
+    {
+      "id": "M2009",
+      "version": "0902.0670v1",
+      "url": "https://arxiv.org/abs/0902.0670",
+      "location": "abstract and experimental setup"
+    },
+    {
+      "id": "P2001",
+      "version": "gr-qc/0107075v1",
+      "url": "https://arxiv.org/abs/gr-qc/0107075",
+      "location": "abstract and introduction"
+    },
+    {
+      "id": "FP2003",
+      "version": "gr-qc/0303106v1",
+      "url": "https://arxiv.org/abs/gr-qc/0303106",
+      "location": "abstract"
+    },
+    {
+      "id": "FR2013",
+      "version": "1302.2859v1",
+      "url": "https://arxiv.org/abs/1302.2859",
+      "location": "abstract"
+    }
   ],
   "architecture": "Known electromagnetic source/metrology reference. One traveling field mode in a finite periodic normalization box, not a closed material apparatus or propulsion architecture.",
   "requested_claim": "Check the published single-mode energy formula and explicit averaging/resource/locality limitations at fixed parameters. No new anomaly, gravitational effect or faster-than-light claim.",
@@ -66,17 +91,22 @@
     "global_causality_operating_rules": "No route to global spacetime geometry or causality rules is supplied by this source reference."
   },
   "evidence": {
-    "calculation": ["Published source formula and exact model algebra; registered numerical run pending at handoff."],
+    "calculation": [
+      "Published source formula and exact model algebra; registered numerical run pending at handoff.",
+      "Registered campaign attempt1 succeeded; 77 model/scope controls passed, including one explicit scope statement. Output results/vehicle-v2-execution-20261213/quantum_candidate.json. No physical apparatus or anomaly."
+    ],
     "simulation": [],
     "physical_measurement": [],
     "external_replication": [],
-    "negative_results": ["Literature/analytic scope assessment: no complete apparatus stress-energy, local actuator model, novel anomaly prediction or payload mechanism is supplied."]
+    "negative_results": [
+      "Literature/analytic scope assessment: no complete apparatus stress-energy, local actuator model, novel anomaly prediction or payload mechanism is supplied."
+    ]
   },
   "decision": {
     "A": "KNOWN_PHYSICS_CONTROL_ONLY",
     "B": "NOT_ADMITTED",
     "reason": "A known optical subvacuum control is scientifically meaningful but offers no distinguishing new-physics prediction. Local negative energy is not a negative total source and does not provide vehicle propulsion or FTL.",
-    "next_discriminating_action": "Complete the registered fixed-input model screen. Pursue a finite wave-packet, locally prepared multi-mode apparatus model only if a concrete new operational observable is stated; do not scale up a single local minimum as vehicle fuel.",
+    "next_discriminating_action": "Require a concrete operational prediction beyond the stated known-physics control before a finite locally prepared multi-mode apparatus/source study; do not scale a local minimum into vehicle fuel.",
     "missing_information": [
       "actual optical mode and loss calibration",
       "physical detector transfer function and uncertainty budget",
@@ -95,5 +125,13 @@
     "A one-mode truncation is not a complete causal field or actuator model",
     "Literature experiments are not new physical measurements performed by this project",
     "No physical or numerical result is declared executed before the central registered run"
-  ]
+  ],
+  "execution": {
+    "campaign": "vehicle-v2-execution-20261213",
+    "attempt": 1,
+    "status": "succeeded",
+    "source_digest": "9ba6c3eba437eee8996cae7ddd1837375c835c9219307839c1904ea15f522f55",
+    "physical_ftl_demonstrated": false,
+    "original_preregistration_commit": "3095dd5a254dfd4053855a18a63a243d767e1211"
+  }
 }

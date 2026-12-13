@@ -1,0 +1,329 @@
+{
+  "schema_version": "vehicle-v2-execution-1.0",
+  "date": "2026-12-13",
+  "campaign": "vehicle-v2-execution-20261213",
+  "source_preregistration_commit": "3095dd5a254dfd4053855a18a63a243d767e1211",
+  "preregistration_comment": "https://github.com/SEVENSA-NL/star-warp-group/issues/1#issuecomment-7676968058",
+  "first_outcome_comment": "https://github.com/SEVENSA-NL/star-warp-group/issues/1#issuecomment-7676980835",
+  "campaign_status": "one_successful_attempt_closed",
+  "scientific_code_digest": "9ba6c3eba437eee8996cae7ddd1837375c835c9219307839c1904ea15f522f55",
+  "scientific_runs": {
+    "new_central_attempts": 1,
+    "new_suites": 4,
+    "corrective_attempts": 0,
+    "old_campaign_replays": 0,
+    "new_scattering_ode_runs": 0,
+    "physical_experiments": 0
+  },
+  "evidence_summary": {
+    "mission_model_controls": 15,
+    "quantum_model_and_scope_controls": 77,
+    "quantum_controls_include_one_scope_statement": true,
+    "trace_controls": 14,
+    "trace_rate_time_records": 30,
+    "tail_controls": 12,
+    "tail_channel_cutoff_witnesses": 432,
+    "software_tests_passed": 47,
+    "postrun_provenance_checks_passed": 44,
+    "tamper_cases_rejected": 32,
+    "externally_replicated_physical_effects": 0
+  },
+  "physical_ftl_demonstrated": false,
+  "complete_integral_certificate": false,
+  "vehicle_capable_source_identified": false,
+  "workpackages": [
+    {
+      "id": "VP00",
+      "title": "Missiecontract",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/1",
+      "status": "model_contract_verified_physical_parameters_open",
+      "completed_this_round": "15/15 synthetic decisions; exact rational timing and architecture discrimination.",
+      "remaining_obligation": "Candidate-specific actual mission values, physical clock bounds and selected final requirements.",
+      "evidence": [
+        "results/vehicle-v2-execution-20261213/mission_contract.json"
+      ],
+      "next_task_ids": [
+        "R1",
+        "R5"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP01",
+      "title": "Kandidaatselectie A/B",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "status": "selection_round_complete_no_transport_candidate",
+      "completed_this_round": "Two candidate cards completed and executed: Q1 known quantum control; T1 known causal comparator. Neither is promoted to a new anomaly or vehicle.",
+      "remaining_obligation": "A materially new local physical intervention and falsifiable transport-relevant prediction.",
+      "evidence": [
+        "data/candidates/Q1.json",
+        "data/candidates/T1.json"
+      ],
+      "next_task_ids": [
+        "R1"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP02",
+      "title": "Metrologie en discriminatie",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "model_discrimination_complete_physical_metrology_open",
+      "completed_this_round": "Timing/reference/resource/pulse/postselection controls and two candidate measurement obligations specified.",
+      "remaining_obligation": "Real instrument transfer functions, calibration uncertainties, blind data and a new-effect threshold.",
+      "evidence": [
+        "experiments/vehicle_v2/MISSION_PROTOCOL.json",
+        "docs/Q1_SOURCE_SCREEN_NL.md",
+        "docs/TRACE_LATENCY_MODEL.md"
+      ],
+      "next_task_ids": [
+        "R5"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP03",
+      "title": "Volledig integraalbewijs",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "status": "partial_analytic_certificate_improved_full_certificate_open",
+      "completed_this_round": "32-term rational majorant integral with two remainders;12 controls and432 channel/cutoff witnesses. Current tail widths narrower but all exceed allocation.",
+      "remaining_obligation": "Validated finite bands, ODE/boundary/interpolation/low-frequency/infinite-channel remainder and complete moment intervals.",
+      "evidence": [
+        "docs/TAIL_SERIES_PROOF.md",
+        "results/vehicle-v2-execution-20261213/tail_refinement.json"
+      ],
+      "next_task_ids": [
+        "R3",
+        "R4"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP04",
+      "title": "Trace-meetbrug",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/2",
+      "status": "latency_benchmark_complete_physical_bridge_open",
+      "completed_this_round": "Explicit local release/hold and continuous waiting-time law;14 controls and30 fixed records.",
+      "remaining_obligation": "A physical trace-to-actuator/clock/detector mapping with a different measurable prediction.",
+      "evidence": [
+        "docs/TRACE_LATENCY_MODEL.md",
+        "results/vehicle-v2-execution-20261213/trace_candidate.json"
+      ],
+      "next_task_ids": [
+        "R1",
+        "R5"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP05",
+      "title": "Alternatief en infrastructuur",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/5",
+      "status": "bounded_alternative_audit_complete_implementation_open",
+      "completed_this_round": "GJW source scope, two-endpoint preparation, coupling and independent vehicle distinction audited.",
+      "remaining_obligation": "Physical endpoints and implementable finite-latency coupling with full preparation/resource budget.",
+      "evidence": [
+        "docs/GJW_RESOURCE_AUDIT.md"
+      ],
+      "next_task_ids": [
+        "R1",
+        "R2"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP06",
+      "title": "Begrensde besturingsreferentie",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "status": "conditional_deferred_no_admitted_candidate_need",
+      "completed_this_round": "Need assessed against Q1/T1. No new actuator-reference calculation triggered; old source suite not replayed.",
+      "remaining_obligation": "A concrete admitted candidate requiring one new finite-force/delay/saturation/shutdown obligation.",
+      "evidence": [
+        "data/candidates/Q1.json",
+        "data/candidates/T1.json"
+      ],
+      "next_task_ids": [
+        "R2"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP07",
+      "title": "Gesloten transportmodel",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "status": "blocked_no_predictive_transport_source",
+      "completed_this_round": "Complete missing-source register and B-admission decisions recorded.",
+      "remaining_obligation": "Total local predictive source, real finite actuator, stability domain and payload coupling.",
+      "evidence": [
+        "data/candidates/Q1.json",
+        "data/candidates/T1.json"
+      ],
+      "next_task_ids": [
+        "R2"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP08",
+      "title": "Fysiek effect en onafhankelijke replicatie",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "blocked_no_distinguishing_physical_protocol_or_apparatus",
+      "completed_this_round": "Physical admission and independent replication obligations retained; no measurement claimed.",
+      "remaining_obligation": "Admitted new-effect protocol, actual apparatus, calibrated data and external physical replication.",
+      "evidence": [
+        "data/workpackages/vehicle-acceptance-matrix.json"
+      ],
+      "next_task_ids": [
+        "R5"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP09",
+      "title": "Niet-levende payload",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "blocked_no_physical_payload_coupling",
+      "completed_this_round": "Payload acceptance depends on source model and relevant physical effect.",
+      "remaining_obligation": "An independently evidenced interaction and scale law for intact finite nonliving mass transport.",
+      "evidence": [
+        "data/workpackages/vehicle-acceptance-matrix.json"
+      ],
+      "next_task_ids": [
+        "R6"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP10",
+      "title": "Voertuigintegratie",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "eleven_interface_test_bindings_complete_dimensioning_open",
+      "completed_this_round": "Eleven interfaces mapped to tests, evidence, workpackages and issue6; all unknown physical values remain null.",
+      "remaining_obligation": "All eleven physical acceptance states are OPEN; no source-supported vehicle dimensions.",
+      "evidence": [
+        "data/workpackages/vehicle-acceptance-matrix.json"
+      ],
+      "next_task_ids": [
+        "R6"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP11",
+      "title": "Herhaalbare missie en hereniging",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "blocked_by_vehicle_and_reunion_evidence",
+      "completed_this_round": "Clock-mismatch, absolute-duration and mission/reset criteria are available.",
+      "remaining_obligation": "Validated uncrewed departure/steering/arrival/stop/return/reset with both elapsed times.",
+      "evidence": [
+        "docs/VEHICLE_REQUIREMENTS.md",
+        "results/vehicle-v2-execution-20261213/mission_contract.json"
+      ],
+      "next_task_ids": [
+        "R6"
+      ],
+      "physical_goal_complete": false
+    },
+    {
+      "id": "VP12",
+      "title": "Open uitwisseling en review",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/7",
+      "status": "results_publication_complete_normal_source_acceptance_separate",
+      "completed_this_round": "Public preregistration before run, immediate outcomes and four new findings with hashes and reviews.",
+      "remaining_obligation": "Normal exact-commit source CI/merge and external scientific/physical review are separate open obligations.",
+      "evidence": [
+        "findings/SWG-F-0007.json",
+        "findings/SWG-F-0008.json",
+        "findings/SWG-F-0009.json",
+        "findings/SWG-F-0010.json"
+      ],
+      "next_task_ids": [
+        "R7"
+      ],
+      "physical_goal_complete": false
+    }
+  ],
+  "remaining_tasks": [
+    {
+      "id": "R1",
+      "priority": "P0",
+      "title": "Distinct physical candidate",
+      "dependencies": [],
+      "owner_issue": 4,
+      "required_output": "A fixed local intervention, detector/clock mapping, conventional null and one distinguishing prediction or predeclared anomaly threshold.",
+      "done": "A falsifiable bounded discriminator is admitted; Q1/T1 are not recycled with renamed parameters.",
+      "stop": "No physical mapping or distinguishing prediction: retain foundations/control status."
+    },
+    {
+      "id": "R2",
+      "priority": "P0_after_R1",
+      "title": "Closed causal total source and actuation",
+      "dependencies": [
+        "R1"
+      ],
+      "owner_issue": 4,
+      "required_output": "Full energy/momentum/material/field/heat balance, finite local controls, source formation/change/shutdown and payload coupling.",
+      "done": "Predictive source dynamics and uncertainty bounds close the named candidate obligation in its valid domain.",
+      "stop": "Unknown pumps/support/reservoirs never treated as zero; instant global operations never treated as local actuators."
+    },
+    {
+      "id": "R3",
+      "priority": "P2_bounded_integral_track",
+      "title": "Validated ODE and added finite band to doubled cutoff",
+      "dependencies": [],
+      "owner_issue": 4,
+      "required_output": "Boundary and ODE enclosures before a new fixed-protocol integration of the missing finite bands.",
+      "done": "Band and retained-channel tail join under the original error allocation; no unbounded sample curve substituted.",
+      "stop": "Existing campaign remains closed; no tuning of K/parameters to reopen its negative budget outcome."
+    },
+    {
+      "id": "R4",
+      "priority": "P2_bounded_integral_track",
+      "title": "Other remainders and full moment decision",
+      "dependencies": [
+        "R3"
+      ],
+      "owner_issue": 4,
+      "required_output": "Low-frequency, infinite partial-wave and interpolation bounds combined with all other certified errors.",
+      "done": "Positive complete moment intervals support a justified R2 interval or an explicit inconclusive interval.",
+      "stop": "A response inequality alone cannot establish propulsion or a complete material source."
+    },
+    {
+      "id": "R5",
+      "priority": "P0_after_candidate_intake",
+      "title": "Physical calibration, discriminator and external replication",
+      "dependencies": [
+        "R1"
+      ],
+      "owner_issue": 6,
+      "required_output": "Real apparatus, measured calibration/error budget, randomized local input, blind fixed analysis and all outcomes.",
+      "done": "Distinguishing physical result plus relevant independent external replication; conventional alternatives controlled.",
+      "stop": "Known quantum effect, waveform peak, shared noise, postselection or simulation alone does not promote an anomaly."
+    },
+    {
+      "id": "R6",
+      "priority": "blocked_by_physics",
+      "title": "Payload, eleven vehicle interfaces and repeatable mission",
+      "dependencies": [
+        "R2",
+        "R5"
+      ],
+      "owner_issue": 6,
+      "required_output": "Nonliving payload evidence, validated scale and numeric closure of all eleven interfaces including stop/reset and clock comparison.",
+      "done": "Intact mass transport and independently reviewed uncrewed departure/arrival/return/reset within stated limits.",
+      "stop": "No arbitrary vehicle mass, power, materials or crew claim from unknown parameters."
+    },
+    {
+      "id": "R7",
+      "priority": "source_acceptance",
+      "title": "Exact-commit normal CI/merge and external evidence review",
+      "dependencies": [],
+      "owner_issue": 7,
+      "required_output": "Normal source-review and applicable internal CI receipt bound to the proposed final head, with retained public evidence.",
+      "done": "Ordinary protected merge and separately recorded independent scientific review where obtained.",
+      "stop": "Local tests or internal AI review cannot impersonate CI or external physical certification."
+    }
+  ],
+  "unchanged": "Initial100-experiment catalogue and both historical successful attempt ledgers remain unchanged.",
+  "report": "docs/VEHICLE_EXECUTION_REPORT_NL.md"
+}
