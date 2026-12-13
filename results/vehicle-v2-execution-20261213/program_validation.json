@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "experiments": 100,
+  "executed_model": 21,
+  "proposed": 79,
+  "laboratory_experiments": 0,
+  "sources": 52,
+  "finding_ids": [
+    "SWG-F-0001",
+    "SWG-F-0002",
+    "SWG-F-0003",
+    "SWG-F-0004",
+    "SWG-F-0005",
+    "SWG-F-0006",
+    "SWG-F-0007",
+    "SWG-F-0008",
+    "SWG-F-0009",
+    "SWG-F-0010"
+  ],
+  "dependency_graph": "acyclic",
+  "result_and_source_hashes": "verified",
+  "physical_ftl_demonstrated": false,
+  "scientific_truth_certified": false,
+  "vehicle_campaign": "validated_against_current_source_and_published_outputs",
+  "mission_controls": 15,
+  "quantum_controls": 77,
+  "trace_controls": 14,
+  "tail_controls": 12
+}

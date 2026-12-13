@@ -1,0 +1,47 @@
+{
+  "valid": true,
+  "finding_id": "SWG-F-0005",
+  "claim_level": "numerical_replication",
+  "result_status": "inconclusive",
+  "review_state": "reviewed_same_session",
+  "physical_ftl_demonstrated": false,
+  "artifacts": [
+    {
+      "path": "results/response-source-20261213/response_audit.json",
+      "sha256": "a30a9a481f46b9f7bd8d860c9aab8854c2d9b221a68d7d13e0160f4895630746",
+      "bytes": 98748
+    },
+    {
+      "path": "results/response-source-20261213/independent_controls.json",
+      "sha256": "0fd4ae5bba484938cf40df8ec0b6424e3d446de8430bbff754ee2036e3bb430e",
+      "bytes": 1370
+    },
+    {
+      "path": "experiments/response/run_response_audit.py",
+      "sha256": "08bd967b4c210c6903228f8add7a4efb16139d11a18590bae5b12b2ad6da9090",
+      "bytes": 12526
+    },
+    {
+      "path": "experiments/response/R2_PROTOCOL.json",
+      "sha256": "e55822f3f36ae05cb20f822da9e687ea2ad5344ffbf249e7441912b3ac903790",
+      "bytes": 4045
+    },
+    {
+      "path": "results/response-source-20261213/PREREGISTRATION.json",
+      "sha256": "fa3c62718ee8bc466d3f75df2d25b06ad46e49147534e99a8d6cf0a9cc4d9a2a",
+      "bytes": 2748
+    },
+    {
+      "path": "results/response-source-20261213/run_receipt.json",
+      "sha256": "1b872287ae7e614423ae704395db0e6d6218487d785a11779428e00a14de9967",
+      "bytes": 3122
+    },
+    {
+      "path": "reviews/response-source-20261213/FINAL_REVIEW.json",
+      "sha256": "887dbf8b5674113b0609ce6cdef7807ee0df7fbd5b0f47dbe188d2726621b145",
+      "bytes": 14785
+    }
+  ],
+  "checks": "format, local checksums, bounded reads, limited sensitive-text heuristics",
+  "scientific_validity_certified": false
+}

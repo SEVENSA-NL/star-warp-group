@@ -1,0 +1,12 @@
+{
+  "command": "python3 -m unittest discover -s tests -v",
+  "base_commit": "5098454acb059fa28ed7752b7dc608d0c95ed62c",
+  "suite": "unchanged main-branch finding-validator and fake-runner contract tests",
+  "tests_run": 25,
+  "failures": 0,
+  "errors": 0,
+  "exit_code": 0,
+  "actual_output_summary": "Ran 25 tests in 0.554s; OK",
+  "scientific_campaign_execution": false,
+  "note": "Executed once on an isolated archive of exact base plus four documentation additions. Existing research campaigns were not run."
+}

@@ -1,0 +1,634 @@
+{
+  "review_id": "VEHICLE-V2-POSTRUN-PROVENANCE-01",
+  "status": "PASS",
+  "campaign": "vehicle-v2-execution-20261213",
+  "research_runners_executed": 0,
+  "research_modules_imported": 0,
+  "scientific_calculations_repeated": 0,
+  "external_physical_replication": false,
+  "physical_ftl_demonstrated": false,
+  "complete_integral_certificate": false,
+  "checks": [
+    {
+      "name": "campaign_identity",
+      "passed": true
+    },
+    {
+      "name": "single_successful_first_attempt",
+      "passed": true
+    },
+    {
+      "name": "exact_four_suite_order",
+      "passed": true
+    },
+    {
+      "name": "exact_preregistered_input_snapshot",
+      "passed": true
+    },
+    {
+      "name": "canonical_snapshot_digest",
+      "passed": true
+    },
+    {
+      "name": "local_preregistration_precedes_execution",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:experiments/vehicle_v2/MISSION_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:experiments/vehicle_v2/QUANTUM_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:experiments/vehicle_v2/TAIL_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:experiments/vehicle_v2/TRACE_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:experiments/vehicle_v2/run_mission_contract.py",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:experiments/vehicle_v2/run_quantum_candidate.py",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:experiments/vehicle_v2/run_tail_refinement.py",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:experiments/vehicle_v2/run_trace_candidate.py",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:results/response-source-20261213/response_audit.json",
+      "passed": true
+    },
+    {
+      "name": "source_or_input_byte_hash:scripts/reproduce.py",
+      "passed": true
+    },
+    {
+      "name": "suite_contract:mission",
+      "passed": true
+    },
+    {
+      "name": "output_byte_hash:mission_contract.json",
+      "passed": true
+    },
+    {
+      "name": "suite_contract:quantum_source",
+      "passed": true
+    },
+    {
+      "name": "output_byte_hash:quantum_candidate.json",
+      "passed": true
+    },
+    {
+      "name": "suite_contract:trace_latency",
+      "passed": true
+    },
+    {
+      "name": "output_byte_hash:trace_candidate.json",
+      "passed": true
+    },
+    {
+      "name": "suite_contract:tail_refinement",
+      "passed": true
+    },
+    {
+      "name": "output_byte_hash:tail_refinement.json",
+      "passed": true
+    },
+    {
+      "name": "published_receipt_equals_original",
+      "passed": true
+    },
+    {
+      "name": "one_closed_vehicle_attempt",
+      "passed": true
+    },
+    {
+      "name": "historical_ledger_unchanged_closed:run-output/attempts.json",
+      "passed": true
+    },
+    {
+      "name": "historical_ledger_unchanged_closed:run-output/campaign-response-source-20261213/attempts.json",
+      "passed": true
+    },
+    {
+      "name": "preregistered_review_hash:TRACE_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "preregistered_review_hash:INTEGRATION_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "preregistered_review_hash:QUANTUM_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "preregistered_review_hash:TAIL_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "external_comment_created_before_local_execution",
+      "passed": true
+    },
+    {
+      "name": "preregistration_matches_pinned_public_commit_bytes",
+      "passed": true
+    },
+    {
+      "name": "all_scoped_false_claim_fields:mission_contract.json",
+      "passed": true,
+      "field_count": 16,
+      "counterexamples": []
+    },
+    {
+      "name": "all_scoped_false_claim_fields:quantum_candidate.json",
+      "passed": true,
+      "field_count": 6,
+      "counterexamples": []
+    },
+    {
+      "name": "all_scoped_false_claim_fields:trace_candidate.json",
+      "passed": true,
+      "field_count": 4,
+      "counterexamples": []
+    },
+    {
+      "name": "all_scoped_false_claim_fields:tail_refinement.json",
+      "passed": true,
+      "field_count": 462,
+      "counterexamples": []
+    },
+    {
+      "name": "all_tail_witness_claims_present",
+      "passed": true
+    },
+    {
+      "name": "all_mission_record_claims_present",
+      "passed": true
+    },
+    {
+      "name": "no_extra_scattering_or_grid_integration",
+      "passed": true
+    },
+    {
+      "name": "actual_output_programme_validator",
+      "passed": true
+    },
+    {
+      "name": "all_32_negative_mutations_rejected",
+      "passed": true
+    },
+    {
+      "name": "all_reviewed_input_bytes_unchanged_by_validation",
+      "passed": true
+    }
+  ],
+  "checks_passed": 44,
+  "checks_total": 44,
+  "negative_mutation_checks": [
+    {
+      "name": "alter_output_bytes:mission_contract.json",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Published output differs from execution"
+      }
+    },
+    {
+      "name": "alter_output_bytes:quantum_candidate.json",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Published output differs from execution"
+      }
+    },
+    {
+      "name": "alter_output_bytes:trace_candidate.json",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Published output differs from execution"
+      }
+    },
+    {
+      "name": "alter_output_bytes:tail_refinement.json",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Published output differs from execution"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:experiments/vehicle_v2/MISSION_PROTOCOL.json",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Receipt source hash mismatch: experiments/vehicle_v2/MISSION_PROTOCOL.json"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:experiments/vehicle_v2/QUANTUM_PROTOCOL.json",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Receipt source hash mismatch: experiments/vehicle_v2/QUANTUM_PROTOCOL.json"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:experiments/vehicle_v2/TAIL_PROTOCOL.json",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Receipt source hash mismatch: experiments/vehicle_v2/TAIL_PROTOCOL.json"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:experiments/vehicle_v2/TRACE_PROTOCOL.json",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Receipt source hash mismatch: experiments/vehicle_v2/TRACE_PROTOCOL.json"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:experiments/vehicle_v2/run_mission_contract.py",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Receipt source hash mismatch: experiments/vehicle_v2/run_mission_contract.py"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:experiments/vehicle_v2/run_quantum_candidate.py",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Receipt source hash mismatch: experiments/vehicle_v2/run_quantum_candidate.py"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:experiments/vehicle_v2/run_tail_refinement.py",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Receipt source hash mismatch: experiments/vehicle_v2/run_tail_refinement.py"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:experiments/vehicle_v2/run_trace_candidate.py",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Receipt source hash mismatch: experiments/vehicle_v2/run_trace_candidate.py"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:results/response-source-20261213/response_audit.json",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Published output differs from execution"
+      }
+    },
+    {
+      "name": "alter_source_or_input_bytes:scripts/reproduce.py",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Receipt source hash mismatch: scripts/reproduce.py"
+      }
+    },
+    {
+      "name": "missing_suite:mission",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Missing or reordered vehicle suite"
+      }
+    },
+    {
+      "name": "failed_suite:mission",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Suite did not succeed"
+      }
+    },
+    {
+      "name": "missing_suite:quantum_source",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Missing or reordered vehicle suite"
+      }
+    },
+    {
+      "name": "failed_suite:quantum_source",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Suite did not succeed"
+      }
+    },
+    {
+      "name": "missing_suite:trace_latency",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Missing or reordered vehicle suite"
+      }
+    },
+    {
+      "name": "failed_suite:trace_latency",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Suite did not succeed"
+      }
+    },
+    {
+      "name": "missing_suite:tail_refinement",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Missing or reordered vehicle suite"
+      }
+    },
+    {
+      "name": "failed_suite:tail_refinement",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Suite did not succeed"
+      }
+    },
+    {
+      "name": "wrong_campaign_identity",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Wrong vehicle campaign identity"
+      }
+    },
+    {
+      "name": "reordered_suites",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Missing or reordered vehicle suite"
+      }
+    },
+    {
+      "name": "promote_false_claim:mission_contract.json:physical_ftl_demonstrated",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Invalid mission physical claim"
+      }
+    },
+    {
+      "name": "promote_false_claim:quantum_candidate.json:physical_FTL_demonstrated",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Quantum source screen overstates physical result"
+      }
+    },
+    {
+      "name": "promote_false_claim:trace_candidate.json:physical_ftl_demonstrated",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Trace screen overstates physical result"
+      }
+    },
+    {
+      "name": "promote_false_claim:tail_refinement.json:physical_ftl_demonstrated",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Tail refinement exceeds its proof scope"
+      }
+    },
+    {
+      "name": "promote_false_claim:quantum_candidate.json:complete_apparatus_source",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Quantum source screen overstates physical result"
+      }
+    },
+    {
+      "name": "promote_false_claim:tail_refinement.json:complete_integral_certificate",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Tail refinement exceeds its proof scope"
+      }
+    },
+    {
+      "name": "promote_mission_record_to_physical",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Synthetic mission promoted to physical evidence"
+      }
+    },
+    {
+      "name": "promote_forecast_band_to_completed_integral",
+      "passed": true,
+      "method": "in_memory_read_override_only",
+      "observed": {
+        "rejected": true,
+        "error_type": "ValueError",
+        "reason": "Forecast or partial tail promoted to full integral"
+      }
+    }
+  ],
+  "negative_mutations_passed": 32,
+  "negative_mutations_total": 32,
+  "claim_field_counts": {
+    "mission_contract.json": {
+      "physical_ftl_demonstrated": 16
+    },
+    "quantum_candidate.json": {
+      "complete_apparatus_source": 1,
+      "geometry_is_material_cavity": 1,
+      "independent_external_replication_performed": 1,
+      "new_anomaly_demonstrated": 1,
+      "physical_FTL_demonstrated": 1,
+      "physical_measurements_performed": 1
+    },
+    "trace_candidate.json": {
+      "independent_physical_replication": 1,
+      "laboratory_experiment": 1,
+      "physical_ftl_demonstrated": 1,
+      "physical_trace_clock_calibration": 1
+    },
+    "tail_refinement.json": {
+      "additional_band_integrated": 9,
+      "complete_integral_certificate": 1,
+      "full_current_moment_certified": 9,
+      "old_campaign_replayed": 1,
+      "physical_ftl_demonstrated": 1,
+      "physical_reflection_lower_bound_claimed": 432,
+      "relative_to_true_full_moment_certified": 9
+    }
+  },
+  "programme_validator_baseline": {
+    "rejected": false,
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"experiments\": 100,\n  \"executed_model\": 21,\n  \"proposed\": 79,\n  \"laboratory_experiments\": 0,\n  \"sources\": 52,\n  \"finding_ids\": [\n    \"SWG-F-0001\",\n    \"SWG-F-0002\",\n    \"SWG-F-0003\",\n    \"SWG-F-0004\",\n    \"SWG-F-0005\",\n    \"SWG-F-0006\",\n    \"SWG-F-0007\",\n    \"SWG-F-0008\",\n    \"SWG-F-0009\",\n    \"SWG-F-0010\"\n  ],\n  \"dependency_graph\": \"acyclic\",\n  \"result_and_source_hashes\": \"verified\",\n  \"physical_ftl_demonstrated\": false,\n  \"scientific_truth_certified\": false,\n  \"vehicle_campaign\": \"validated_against_current_source_and_published_outputs\",\n  \"mission_controls\": 15,\n  \"quantum_controls\": 77,\n  \"trace_controls\": 14,\n  \"tail_controls\": 12\n}\n",
+    "stderr": "",
+    "parsed_report": {
+      "status": "PASS",
+      "experiments": 100,
+      "executed_model": 21,
+      "proposed": 79,
+      "laboratory_experiments": 0,
+      "sources": 52,
+      "finding_ids": [
+        "SWG-F-0001",
+        "SWG-F-0002",
+        "SWG-F-0003",
+        "SWG-F-0004",
+        "SWG-F-0005",
+        "SWG-F-0006",
+        "SWG-F-0007",
+        "SWG-F-0008",
+        "SWG-F-0009",
+        "SWG-F-0010"
+      ],
+      "dependency_graph": "acyclic",
+      "result_and_source_hashes": "verified",
+      "physical_ftl_demonstrated": false,
+      "scientific_truth_certified": false,
+      "vehicle_campaign": "validated_against_current_source_and_published_outputs",
+      "mission_controls": 15,
+      "quantum_controls": 77,
+      "trace_controls": 14,
+      "tail_controls": 12
+    }
+  },
+  "validator_sha256": "becb278f0714f5f4400dc2c961161eb6aee0e14ac57e7e6c5f6b051c9ddab0b6",
+  "review_implementation_sha256": "1007b3883b2d8ddcfda44d1a6a6bd8903c5c0909c5ab3b46960402acc238ba60",
+  "external_preregistration_evidence_sha256": "0b0430044b9c9411057eab7670fc0c093269d679acc05ed6409cbe5dc79e8001",
+  "external_comment_url": "https://github.com/SEVENSA-NL/star-warp-group/issues/1#issuecomment-7676968058",
+  "public_comment_created_at": "2026-12-13T17:34:06Z",
+  "public_comment_updated_at": "2026-12-13T17:34:06Z",
+  "recorded_run_started_at": "2026-12-13T17:34:13Z",
+  "preregistered_commit": "3095dd5a254dfd4053855a18a63a243d767e1211",
+  "scientific_code_digest": "9ba6c3eba437eee8996cae7ddd1837375c835c9219307839c1904ea15f522f55",
+  "reviewed_input_sha256": {
+    "experiments/vehicle_v2/MISSION_PROTOCOL.json": "b3459a1e192ad9b2320ad0fb7cb859417b562065ec6775afd34d3c0b988383fb",
+    "experiments/vehicle_v2/QUANTUM_PROTOCOL.json": "c901e5c5706ee534b27a96b6e434ab3800a36f3815ef45f2fba43abe524ebaac",
+    "experiments/vehicle_v2/TAIL_PROTOCOL.json": "ab5cfbcf70739ec9f99fca73daa78d1da170b6fc50698771ef0f288d3ba10dae",
+    "experiments/vehicle_v2/TRACE_PROTOCOL.json": "3c352ef562df86ef88ea430deefb1de530585a63a1913dabb8fcff4a4226db05",
+    "experiments/vehicle_v2/run_mission_contract.py": "da9980d62607dc52a604fb42d5d4b7924dcd7728aed82fc7d223e29b2bb4e9df",
+    "experiments/vehicle_v2/run_quantum_candidate.py": "fd4c19ccf54ff8c6975c91f69a2c4cdafe7530aab5c53540aff27168ee8fea89",
+    "experiments/vehicle_v2/run_tail_refinement.py": "9a354d2ac4dc6a227a96b4a55b8de2ef16bd69ef3286e48f7671b4902e3a331c",
+    "experiments/vehicle_v2/run_trace_candidate.py": "62c511bfa27a150e00618079d332b3904c57dc049e9499339ca3dfbdfe120db5",
+    "findings/SWG-F-0001.json": "8a780b986fdfee8968eaf37315554712dc58e0ee9b8bf56a83fb12e2a77fecc4",
+    "findings/SWG-F-0002.json": "8aa8525c1bc799ec03f68b6ab0308af148b24f7729d208ad19e17ce7f1c640b6",
+    "findings/SWG-F-0003.json": "e13d7d1cd65ce361a8e41b9a541e9d4e2a6b62eb5d89a6737646719a4bf4a134",
+    "findings/SWG-F-0004.json": "77e49af713b397f9a6d10fdf902095fe29728a27f906068ad42b49a26f87cbe6",
+    "findings/SWG-F-0005.json": "fc6614433cbb9e89f5700b0f3116ab31f7c06e0f2cfe92890f4ee9da8455a897",
+    "findings/SWG-F-0006.json": "96e83b9be6cefd1e845857b64696514e715ff5baed19b2d7fe55d3ed398ab1ed",
+    "findings/SWG-F-0007.json": "9b78b6ed3b7fc116f6340d5b70286fe148b9a843ac6c22910a349ad4825f9822",
+    "findings/SWG-F-0008.json": "0a2f4f065bcde0a296f94819a49b347c43c356b4679c01fb7b3cb113cac12193",
+    "findings/SWG-F-0009.json": "9c106dcb63379b913f1180f73cf17b192330ac9fa8fec49ec94553dc65c57845",
+    "findings/SWG-F-0010.json": "5243ba5e7e7d3d6b18d9329788faa3ce5baceaac519eec86fac9d62e682c5f54",
+    "results/response-source-20261213/response_audit.json": "a30a9a481f46b9f7bd8d860c9aab8854c2d9b221a68d7d13e0160f4895630746",
+    "results/vehicle-v2-execution-20261213/PREREGISTRATION.json": "00a3368282869810afb8c691bfd784db6b5f20d44705b68c92ca0b4fd00236f3",
+    "results/vehicle-v2-execution-20261213/attempts.json": "48604f53cc82f91db44eeb0c48b6c91e2534360d0b513631e4f830b52b690b6f",
+    "results/vehicle-v2-execution-20261213/mission_contract.json": "7e4febef80960af823c666a93b649ee505090eedaf8dd9185e7c03e1eb75582d",
+    "results/vehicle-v2-execution-20261213/quantum_candidate.json": "2011b92ea49e808467276564f8ac0c472946425783456ea6ce2db3c1d4d0bc7b",
+    "results/vehicle-v2-execution-20261213/run_receipt.json": "8da8a0b1820bbcfe40d0a81dfb4fb14071053cfdbeea19a53abfd83c55358328",
+    "results/vehicle-v2-execution-20261213/tail_refinement.json": "0f4a97fd82c69c5305325a85bc9f713a68813c0cb07630fd3855df3aef104a54",
+    "results/vehicle-v2-execution-20261213/trace_candidate.json": "76761ed1360739c859ec4e7d49d5742fc4950d0b45d8c4c9827c4db43dbf85fc",
+    "run-output/attempts.json": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2",
+    "run-output/campaign-response-source-20261213/attempts.json": "a774697900cc8e33b7931e7dc1d0a1fba177d4449bb28dfc0dac55be9bd94f9f",
+    "run-output/campaign-vehicle-v2-execution-20261213/attempts.json": "48604f53cc82f91db44eeb0c48b6c91e2534360d0b513631e4f830b52b690b6f",
+    "scripts/reproduce.py": "45336ec600673591c10794bd70e0ebdc3cabe2308f30459af16994d3cdeaf341",
+    "scripts/validate_program.py": "becb278f0714f5f4400dc2c961161eb6aee0e14ac57e7e6c5f6b051c9ddab0b6"
+  },
+  "limitations": [
+    "Internal AI provenance and software review is not external scientific or laboratory certification.",
+    "GitHub comment creation is server-recorded; the scientific receipt timestamp is recorded locally. Commit metadata timestamps alone do not prove publication time.",
+    "Mutation tests simulate altered bytes via in-memory SHA and JSON reads, leaving original bytes untouched.",
+    "This review checks existing results, provenance and claims. It does not recompute the research models or improve their physical validity."
+  ]
+}

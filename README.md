@@ -2,7 +2,11 @@
 
 Open, reproducible research on trace models, emergent spacetime, warp-drive proposals and transport physics.
 
-**Current result: 100 specified research experiments; 21 executed mathematical/model investigations; zero laboratory transport experiments. No physical FTL or working warp engine has been demonstrated.**
+**Initial catalogue baseline: 100 specified research experiments; 21 executed mathematical/model investigations; zero laboratory transport experiments. No physical FTL or working warp engine has been demonstrated.**
+
+**13 December follow-up:** the archived Schwarzschild response data have now been independently reintegrated. Exact bounds certify a declared interpolant and the real retained-channel high-frequency tails; the complete response integral is still uncertified. A reduced causal source passed its 18 registered checks; four symbolic checks close a separate canonical scalar-field source class and exclude that class from matching a target requiring pointwise negative null energy. These results are additional bounded studies, not new physical experiments. See the [concrete work package and results](docs/WP3_INTEGRALS_SOURCE_PLAN_NL.md), [SWG-F-0005](findings/SWG-F-0005.json) and [SWG-F-0006](findings/SWG-F-0006.json).
+
+**Latest completed vehicle-directed round, 13 December:** four publicly preregistered studies succeeded in one bounded attempt. Exact series integration narrows the existing retained-channel high-frequency intervals by 14.6–18.2%, but the complete integral certificate remains open. A squeezed electromagnetic source and a continuous trace-latency model were screened; neither supplies a new physical transport mechanism. Fifteen synthetic mission controls and an eleven-interface vehicle acceptance matrix make the remaining obligations explicit. See the [execution report in Dutch](docs/VEHICLE_EXECUTION_REPORT_NL.md), [13-workpackage status and seven remaining tasks](data/workpackages/vehicle-v2-execution-20261213.json), [actual outputs](results/vehicle-v2-execution-20261213/), and findings [F0007](findings/SWG-F-0007.json), [F0008](findings/SWG-F-0008.json), [F0009](findings/SWG-F-0009.json), [F0010](findings/SWG-F-0010.json). The campaign is closed after success; this is not physical FTL, a full apparatus source, or a working vehicle.
 
 The intended long-term capability is controllable transport that beats an explicitly defined reference light-trip time while keeping traveller and Earth elapsed times close. The first release builds the evidence and replication infrastructure needed to test that ambition.
 
@@ -21,6 +25,8 @@ The intended long-term capability is controllable transport that beats an explic
 | [Review receipt](docs/REVIEW_RECEIPT.md) | Separate-agent review, fixes and its limits |
 | [Prior work](docs/PRIOR_RESEARCH.md) | Earlier negative/partial results, with explicit provenance limits |
 | [Conditional vehicle requirements](docs/VEHICLE_REQUIREMENTS.md) | Mission clocks, source, control, payload and abort criteria |
+| [Vehicle execution report](docs/VEHICLE_EXECUTION_REPORT_NL.md) | Completed calculations, actual negative/partial outcomes and remaining work |
+| [Vehicle acceptance matrix](data/workpackages/vehicle-acceptance-matrix.json) | Eleven interfaces, tests and missing physical values; all physically open |
 | [Roadmap](docs/ROADMAP.md) | The remaining closeable work packages |
 | [Programme issue](https://github.com/SEVENSA-NL/star-warp-group/issues/1) | Current coordination and delivery state |
 

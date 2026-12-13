@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-13T17:37:47Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa project maintainer; no claim of personal scientific endorsement"
+  },
+  "independent_review": {
+    "state": "reviewed_same_session",
+    "reviewers": [
+      "Separate AI source/algebra reviewers and read-only output reviewer; not external physical replication"
+    ],
+    "evidence_urls": [
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/QUANTUM_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/TRACE_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/TAIL_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/INTEGRATION_REVIEW.json"
+    ]
+  },
+  "publication": {
+    "status": "reviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false,
+  "finding_id": "SWG-F-0009",
+  "title": "Exact series integration tightens retained Schwarzschild tail bounds but does not close the integral certificate",
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "New exact-rational integration of the existing pointwise reflection majorant;32 positive terms plus the smaller of two proven remainders,16-term nesting,432 channel/cutoff witnesses and12 controls. At original cutoff widths are0.5483638862%,1.1221048631%,1.5008134482% of fixed diagnostic moment references, above the0.1%allocation. The mathematical-majorant lower bound itself exceeds that allocation, so more series precision alone cannot rescue this method at the same cutoff. Cutoff2 forecasts meet the tail-only allocation, with extra finite bands still unintegrated.",
+    "command": "python -B scripts/reproduce.py --campaign vehicle-v2-execution-20261213 --output-dir run-output/vehicle-v2-first",
+    "environment": "Python 3.12.16, standard library only; one initial successful central attempt, no rerun, no physical experiment.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/0806.2209v2",
+      "title": "Bounding the greybody factors for Schwarzschild black holes",
+      "version": "0806.2209v2; equations15,23,24",
+      "publication_status": "peer_reviewed"
+    }
+  ],
+  "limitations": [
+    "Conditional on real passive spin-two Schwarzschild scattering, above-barrier cutoff and specified retained channels.",
+    "A lower bound on the integral of a majorant is not a physical reflection lower bound.",
+    "Cutoff2/4 results are forecasts; intervening bands are absent from the current integral.",
+    "ODE, boundary, interpolation, low-frequency and infinite partial-wave errors remain open.",
+    "No complete moment/R2 certificate, material-source certificate or transport result."
+  ],
+  "outputs": [
+    {
+      "path": "results/vehicle-v2-execution-20261213/tail_refinement.json",
+      "sha256": "0f4a97fd82c69c5305325a85bc9f713a68813c0cb07630fd3855df3aef104a54",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "experiments/vehicle_v2/TAIL_PROTOCOL.json",
+      "sha256": "ab5cfbcf70739ec9f99fca73daa78d1da170b6fc50698771ef0f288d3ba10dae",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "docs/TAIL_SERIES_PROOF.md",
+      "sha256": "29444c8444eb442eb13bd5b0076884998382ee4754f2189abe95c865d5c25138",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "results/vehicle-v2-execution-20261213/run_receipt.json",
+      "sha256": "8da8a0b1820bbcfe40d0a81dfb4fb14071053cfdbeea19a53abfd83c55358328",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "results/vehicle-v2-execution-20261213/PREREGISTRATION.json",
+      "sha256": "00a3368282869810afb8c691bfd784db6b5f20d44705b68c92ca0b4fd00236f3",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "reviews/vehicle-v2-execution-20261213/OUTPUT_REVIEW.json",
+      "sha256": "6ccd5e970f8dba28c8b9bb0e715aaad34ef5093e015ccada3f5d929fd0f98844",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    }
+  ]
+}

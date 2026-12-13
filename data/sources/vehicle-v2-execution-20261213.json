@@ -1,0 +1,70 @@
+{
+  "scope": "Supplement to the unchanged historical52-source catalogue; sources used by the vehicle execution studies",
+  "sources": [
+    {
+      "id": "HF2008",
+      "url": "https://arxiv.org/abs/0806.1512",
+      "pin": "0806.1512v1",
+      "location": "Appendix A20-A22",
+      "use": "single-mode electromagnetic energy density and positive full-mode energy"
+    },
+    {
+      "id": "M2009",
+      "url": "https://arxiv.org/abs/0902.0670",
+      "pin": "0902.0670v1",
+      "location": "abstract and experimental setup",
+      "use": "1550 nm parametric preparation and balanced homodyne measurement are established methods"
+    },
+    {
+      "id": "P2001",
+      "url": "https://arxiv.org/abs/gr-qc/0107075",
+      "pin": "gr-qc/0107075v1",
+      "location": "abstract and introduction",
+      "use": "electromagnetic quantum-inequality assumptions and observer/sampling dependence"
+    },
+    {
+      "id": "FP2003",
+      "url": "https://arxiv.org/abs/gr-qc/0303106",
+      "pin": "gr-qc/0303106v1",
+      "location": "abstract",
+      "use": "curved-spacetime QWEIs need stated geometrical and state assumptions"
+    },
+    {
+      "id": "FR2013",
+      "url": "https://arxiv.org/abs/1302.2859",
+      "pin": "1302.2859v1",
+      "location": "abstract",
+      "use": "accelerated-observer effects do not invalidate inertial-observer constraints"
+    },
+    {
+      "id": "TRACE_WORKING",
+      "url": "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf",
+      "pin": "working PDF accessed2026-12-13; URL mutable",
+      "location": "sections1.2 and6.5",
+      "use": "Visible trace semantics and scope limit; physical clock not fixed by transition destinations"
+    },
+    {
+      "id": "BV2008",
+      "url": "https://arxiv.org/abs/0806.2209v2",
+      "pin": "0806.2209v2",
+      "location": "equations15,23,24",
+      "use": "Passive Schwarzschild above-barrier transmission bound; new integrated bound is our calculation"
+    },
+    {
+      "id": "GJW",
+      "url": "https://arxiv.org/html/1608.05687v3",
+      "pin": "1608.05687v3",
+      "location": "introduction, equation1.2, footnote3 and section5",
+      "use": "Two-boundary coupling and causality scope; physical engineering requirements are our audit"
+    },
+    {
+      "id": "MIT_CTMC",
+      "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/087af3cedbc9def5b156c5e1665ac79c_MIT6_436JF18_lec24.pdf",
+      "pin": "MIT6.436J Fall2018 Lecture24; accessed2026-12-13",
+      "location": "pages5-7",
+      "use": "Exponential holding time and embedded jump chain background; T1 derivation is original analysis"
+    }
+  ],
+  "third_party_fulltext_redistributed": false,
+  "reading_scope": "Per-source locations describe the reading used, not a claim that every cited paper was fully rederived."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "experiments": 100,
+  "executed_model": 21,
+  "proposed": 79,
+  "laboratory_experiments": 0,
+  "sources": 52,
+  "finding_ids": [
+    "SWG-F-0001",
+    "SWG-F-0002",
+    "SWG-F-0003",
+    "SWG-F-0004",
+    "SWG-F-0005",
+    "SWG-F-0006"
+  ],
+  "dependency_graph": "acyclic",
+  "result_and_source_hashes": "verified",
+  "physical_ftl_demonstrated": false,
+  "scientific_truth_certified": false
+}

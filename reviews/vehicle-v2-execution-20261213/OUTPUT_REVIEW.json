@@ -1,0 +1,105 @@
+{
+  "schema_version": "campaign-output-review-v1",
+  "review_id": "TRACE-LANE-OUTPUT-REVIEW-20261213",
+  "campaign_id": "vehicle-v2-execution-20261213",
+  "reviewer": "Trace-lane agent: Q1 cross-reviewer and T1 author",
+  "review_type": "READ_ONLY_OUTPUT_AND_HASH_REVIEW",
+  "scientific_runs_by_reviewer": 0,
+  "runner_imports_or_replays": 0,
+  "external_physical_replication": false,
+  "review_scope": "Existing central outputs, resource and inference flags, reported numerical consistency, and file hashes. This is not a second execution, independent laboratory replication, or a full independent proof of every tail integral.",
+  "decision": "NO_BLOCKING_OUTPUT_OR_INFERENCE_DEFECT_FOUND_WITHIN_DECLARED_SCOPE",
+  "receipt": {
+    "path": "results/vehicle-v2-execution-20261213/run_receipt.json",
+    "attempt": 1,
+    "status": "succeeded",
+    "exit_code": 0,
+    "repair_reason": null,
+    "code_digest": "9ba6c3eba437eee8996cae7ddd1837375c835c9219307839c1904ea15f522f55",
+    "all_four_output_hashes_match_receipt": true,
+    "public_preregistration_chronology_checked_in_this_review": false
+  },
+  "verified_output_sha256": {
+    "mission_contract.json": "7e4febef80960af823c666a93b649ee505090eedaf8dd9185e7c03e1eb75582d",
+    "quantum_candidate.json": "2011b92ea49e808467276564f8ac0c472946425783456ea6ce2db3c1d4d0bc7b",
+    "trace_candidate.json": "76761ed1360739c859ec4e7d49d5742fc4950d0b45d8c4c9827c4db43dbf85fc",
+    "tail_refinement.json": "0f4a97fd82c69c5305325a85bc9f713a68813c0cb07630fd3855df3aef104a54"
+  },
+  "suite_findings": [
+    {
+      "suite": "mission",
+      "reported_controls": "15/15",
+      "evidence_type": "synthetic_fixture_contract_checks",
+      "observed": "The synthetic decisions reject clock mismatch, long Earth duration, uncertainty overlap, pulse peaks, postselection, hidden resources, hidden endpoints, wrong reference and unknown causal/architecture information. Explicitly declared infrastructure is distinguishable from a self-contained vehicle.",
+      "claim_limit": "The two synthetic specification passes do not show a physical mission. Valid intervals, clocks and evidence labels are supplied assumptions; the validator does not calibrate instruments.",
+      "physical_measurements": 0,
+      "physical_ftl_demonstrated": false
+    },
+    {
+      "suite": "quantum_source",
+      "reported_controls": "77/77 including one stated scope-policy check",
+      "evidence_type": "known_physics_single_mode_calculation",
+      "observed_r2": {
+        "minimum_energy_density_J_m3": -6.290525265023746e-11,
+        "full_mode_energy_J": 1.6858025847101407e-18,
+        "tenth_period_optimized_mean_J_m3": 4.9905142382300674e-11,
+        "one_nanosecond_optimized_mean_J_m3": 1.6858024856265626e-9,
+        "negative_patch_duration_s": 2.2138159354839525e-16
+      },
+      "interpretation": "A phase-dependent local vacuum-subtracted energy expectation is negative while the full prepared mode has positive energy. Finite averaging can remove the local negative value. The local minimum cannot be multiplied by the entire normalization volume and treated as a negative-energy stock.",
+      "resource_status": "Pump, walls, support, detector, losses, heat and finite causal preparation remain unknown. The positive computed mode energy is not the energy cost of a complete apparatus.",
+      "claim_limit": "The box is a normalization device, the one-mode commutator is a truncation diagnostic, and quadrature variance is not direct local stress-energy measurement. No universal quantum bound, source closure, new anomaly or vehicle prediction follows.",
+      "physical_measurements": false,
+      "independent_physical_replication": false,
+      "physical_ftl_demonstrated": false
+    },
+    {
+      "suite": "trace_latency",
+      "reported_controls": "14/14",
+      "fixed_rate_time_records": 30,
+      "evidence_type": "known_causal_discrimination_benchmark",
+      "reference_front_s": 1.3342563807926082e-8,
+      "maximum_independent_cdf_error": 8.881784197001252e-16,
+      "baseline_examples": [
+        {"time_s": 1e-9, "naive_cdf": 0.01898815687615381, "causal_cdf": 0.0},
+        {"time_s": 1e-8, "naive_cdf": 0.9896639493240743, "causal_cdf": 0.0}
+      ],
+      "observed": "The finite per-link flight-time law has zero response before and on D/c and positive response afterward; preset rates and local release translation do not manufacture a faster front. The naive early mass is attributable to instantaneous spatial jumps in the declared model.",
+      "claim_limit": "Exact support is conditional on the specified link law. Numerical agreement is not a physical clock calibration, general interval certificate, or universal exclusion of unknown physics. Sender-off concerns the ideal message component, not absence of detector background.",
+      "physical_measurements": false,
+      "physical_clock_calibration": false,
+      "independent_physical_replication": false,
+      "physical_ftl_demonstrated": false
+    },
+    {
+      "suite": "tail_refinement",
+      "reported_controls": "12/12",
+      "reported_channel_cutoff_witnesses": 432,
+      "evidence_type": "bounded_refinement_of_existing_majorant",
+      "original_cutoff": "All three reported moment-tail width budgets remain unmet.",
+      "higher_cutoffs": "Factors 2 and 4 meet the allocated diagnostic tail budgets in all three moments only as forecasts; every required intervening band remains unintegrated.",
+      "claim_limit": "The tighter majorant does not complete the current physical moment or R2 certificate. A lower bound on the mathematical majorant is not a claimed lower bound on physical reflection. There is no transport inference.",
+      "open_terms": [
+        "Regge-Wheeler ODE error",
+        "horizon and far-boundary remainder",
+        "true response versus sample interpolant",
+        "low-frequency remainder",
+        "infinite partial-wave remainder"
+      ],
+      "complete_integral_certificate": false,
+      "cached_gamma_reintegrations": 0,
+      "scattering_runs": 0,
+      "old_campaign_replayed": false,
+      "physical_ftl_demonstrated": false
+    }
+  ],
+  "reporting_requirements": [
+    "Separate successful execution and passing mathematical controls from physical evidence and vehicle acceptance.",
+    "Do not sum the suite check counts into a count of physical experiments or independent replications.",
+    "Preserve the distinction between local energy density and complete apparatus or stored energy.",
+    "Preserve finite-window, physical clock and message-front qualifications.",
+    "Keep higher-cutoff tail cases labeled forecasts until their additional bands and other missing terms are certified.",
+    "All eleven vehicle interfaces remain physically open; VEHICLE_ACCEPTANCE_MATRIX.json completes administrative requirements binding only."
+  ],
+  "needed_correction_before_reporting": null
+}

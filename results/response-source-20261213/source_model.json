@@ -1,0 +1,483 @@
+{
+  "protocol_id": "SWG-SOURCE-CAUSAL-01",
+  "protocol_sha256": "7d2044ad6fff5634d43f73abdcba38526355ebc393de240372792580dcbea5bc",
+  "source_sha256": "344429cbc7a6d18d4a47adaed088690c33daf7962596a6c9ea91d2809f9c2c0b",
+  "evidence_level": "exact_algebra_plus_numerical_reduced_model",
+  "suite_checks": {
+    "exact_energy_identity": true,
+    "exact_momentum_identity": true,
+    "controllability_rank_6": true,
+    "observability_rank_6": true,
+    "dark_mode_negative_control": true,
+    "energy_ledger": true,
+    "momentum_ledger": true,
+    "independent_numerical_route": true,
+    "strict_prearrival_zero": true,
+    "nonzero_after_arrival": true,
+    "two_port_scattering_power": true,
+    "one_port_no_absorption": true,
+    "high_frequency_rolloff": true,
+    "passive_stability": true,
+    "negative_stiffness_rejected": true,
+    "zero_pump_exact": true,
+    "opposite_pump_sign": true,
+    "hidden_reservoir_not_free_energy": true
+  },
+  "passed": 18,
+  "total": 18,
+  "exact": {
+    "energy_identity_exact": true,
+    "transverse_momentum_identity_exact": true,
+    "energy_matrix_zero_entries": [
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "momentum_derivative_zero_entries": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "pump_force_controllability_rank": 6,
+    "q_observability_rank": 6,
+    "coincident_internal_frequency_q_observability_rank": 4,
+    "controllability_scope": "Unbounded ideal force on colocated pump mass; algebraic reachability only. Prepared +/- finite initial velocities tested separately. No finite-horizon, saturated-actuator or continuum-global controllability claim."
+  },
+  "parameters_si": {
+    "material_mass_kg": "1",
+    "support_mass_kg": "2",
+    "pump_mass_kg": "3",
+    "material_support_spring_N_per_m": "5",
+    "material_pump_spring_N_per_m": "7",
+    "measurement_port_impedance_kg_per_s": "1",
+    "reservoir_port_impedance_kg_per_s": "3/2",
+    "wave_speed_m_per_s": "3",
+    "pump_initial_velocity_m_per_s": "1/10",
+    "observation_distance_m": "6",
+    "each_port_length_m": "360"
+  },
+  "initial_energy_J": 0.015000000000000003,
+  "initial_transverse_momentum_kg_m_per_s": 0.30000000000000004,
+  "finite_ports": {
+    "each_length_m": 360.0,
+    "first_endpoint_interaction_s": 120.0,
+    "window_s": 60.0,
+    "measurement_lead_reference_mass_kg": 120.0,
+    "reservoir_lead_reference_mass_kg": 180.0,
+    "reference_mass_is_complete_apparatus_mass": false
+  },
+  "max_relative_energy_residual": 1.0177044392397266e-14,
+  "max_absolute_momentum_residual_kg_m_per_s": 5.051514762044462e-15,
+  "max_expm_ivp_component_difference_si": 1.620151061920705e-12,
+  "energy_records": [
+    {
+      "time_s": 0.0,
+      "local_energy_J": 0.015000000000000003,
+      "outgoing_measurement_energy_J": 0.0,
+      "reservoir_energy_J": 0.0,
+      "total_energy_J": 0.015000000000000003,
+      "energy_residual_J": 0.0,
+      "momentum_total_kg_m_per_s": 0.30000000000000004,
+      "momentum_residual_kg_m_per_s": 0.0,
+      "quadrature_error_estimate_J": 0.0,
+      "quadrature_error_is_certified": false,
+      "apparent_deficit_if_reservoir_omitted_J": 0.0
+    },
+    {
+      "time_s": 1.0,
+      "local_energy_J": 0.010296006332115278,
+      "outgoing_measurement_energy_J": 0.0018815974671538786,
+      "reservoir_energy_J": 0.002822396200730818,
+      "total_energy_J": 0.014999999999999975,
+      "energy_residual_J": -2.7755575615628914e-17,
+      "momentum_total_kg_m_per_s": 0.29999999999999993,
+      "momentum_residual_kg_m_per_s": -1.1102230246251565e-16,
+      "quadrature_error_estimate_J": 5.2224820777765314e-17,
+      "quadrature_error_is_certified": false,
+      "apparent_deficit_if_reservoir_omitted_J": 0.0028223962007308465
+    },
+    {
+      "time_s": 5.0,
+      "local_energy_J": 0.0062146933342203895,
+      "outgoing_measurement_energy_J": 0.0035141226663118422,
+      "reservoir_energy_J": 0.005271183999467763,
+      "total_energy_J": 0.014999999999999996,
+      "energy_residual_J": -6.938893903907228e-18,
+      "momentum_total_kg_m_per_s": 0.2999999999999988,
+      "momentum_residual_kg_m_per_s": -1.2212453270876722e-15,
+      "quadrature_error_estimate_J": 9.752484881835891e-17,
+      "quadrature_error_is_certified": false,
+      "apparent_deficit_if_reservoir_omitted_J": 0.005271183999467771
+    },
+    {
+      "time_s": 10.0,
+      "local_energy_J": 0.006069124821262511,
+      "outgoing_measurement_energy_J": 0.0035723500714949863,
+      "reservoir_energy_J": 0.00535852510724248,
+      "total_energy_J": 0.014999999999999977,
+      "energy_residual_J": -2.6020852139652106e-17,
+      "momentum_total_kg_m_per_s": 0.2999999999999969,
+      "momentum_residual_kg_m_per_s": -3.164135620181696e-15,
+      "quadrature_error_estimate_J": 1.0791068683654913e-15,
+      "quadrature_error_is_certified": false,
+      "apparent_deficit_if_reservoir_omitted_J": 0.005358525107242505
+    },
+    {
+      "time_s": 30.0,
+      "local_energy_J": 0.005996854919140967,
+      "outgoing_measurement_energy_J": 0.0036012580323435727,
+      "reservoir_energy_J": 0.0054018870485153594,
+      "total_energy_J": 0.014999999999999899,
+      "energy_residual_J": -1.0408340855860843e-16,
+      "momentum_total_kg_m_per_s": 0.2999999999999978,
+      "momentum_residual_kg_m_per_s": -2.220446049250313e-15,
+      "quadrature_error_estimate_J": 3.871768748023202e-14,
+      "quadrature_error_is_certified": false,
+      "apparent_deficit_if_reservoir_omitted_J": 0.005401887048515463
+    },
+    {
+      "time_s": 60.0,
+      "local_energy_J": 0.0058934886696191055,
+      "outgoing_measurement_energy_J": 0.0036426045321522977,
+      "reservoir_energy_J": 0.005463906798228446,
+      "total_energy_J": 0.01499999999999985,
+      "energy_residual_J": -1.5265566588595902e-16,
+      "momentum_total_kg_m_per_s": 0.299999999999995,
+      "momentum_residual_kg_m_per_s": -5.051514762044462e-15,
+      "quadrature_error_estimate_J": 4.3869314403036336e-14,
+      "quadrature_error_is_certified": false,
+      "apparent_deficit_if_reservoir_omitted_J": 0.0054639067982286
+    }
+  ],
+  "strict_causal_front_arrival_s": 2.0,
+  "causal_records": [
+    {
+      "time_s": 0.0,
+      "offset_from_front_s": -2.0,
+      "displacement_m": 0.0
+    },
+    {
+      "time_s": 1.0,
+      "offset_from_front_s": -1.0,
+      "displacement_m": 0.0
+    },
+    {
+      "time_s": 1.999,
+      "offset_from_front_s": -0.001,
+      "displacement_m": 0.0
+    },
+    {
+      "time_s": 1.999999,
+      "offset_from_front_s": -1e-06,
+      "displacement_m": 0.0
+    },
+    {
+      "time_s": 2.0,
+      "offset_from_front_s": 0.0,
+      "displacement_m": 0.0
+    },
+    {
+      "time_s": 2.5,
+      "offset_from_front_s": 0.5,
+      "displacement_m": 0.009280755817393413
+    },
+    {
+      "time_s": 3.0,
+      "offset_from_front_s": 1.0,
+      "displacement_m": 0.03755191914972327
+    }
+  ],
+  "scattering": [
+    {
+      "omega_rad_per_s": 0.1,
+      "reflected_power_fraction": 0.09263003353898179,
+      "reservoir_power_fraction": 0.9073699664610189,
+      "power_balance_error": 6.661338147750939e-16
+    },
+    {
+      "omega_rad_per_s": 0.5,
+      "reflected_power_fraction": 0.6487409894113474,
+      "reservoir_power_fraction": 0.3512590105886527,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 1.0,
+      "reflected_power_fraction": 0.9388318584070797,
+      "reservoir_power_fraction": 0.06116814159292036,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 1.5,
+      "reflected_power_fraction": 0.9997581863979849,
+      "reservoir_power_fraction": 0.000241813602015113,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 2.0,
+      "reflected_power_fraction": 0.9660993540043568,
+      "reservoir_power_fraction": 0.03390064599564317,
+      "power_balance_error": 1.1102230246251565e-16
+    },
+    {
+      "omega_rad_per_s": 3.0,
+      "reflected_power_fraction": 0.5118081993594289,
+      "reservoir_power_fraction": 0.48819180064057094,
+      "power_balance_error": 2.220446049250313e-16
+    },
+    {
+      "omega_rad_per_s": 10.0,
+      "reflected_power_fraction": 0.9278593812161118,
+      "reservoir_power_fraction": 0.07214061878388817,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 100.0,
+      "reflected_power_fraction": 0.9993989336264403,
+      "reservoir_power_fraction": 0.0006010663735597462,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 1000.0,
+      "reflected_power_fraction": 0.9999939998934986,
+      "reservoir_power_fraction": 6.000106501372386e-06,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 10000.0,
+      "reflected_power_fraction": 0.9999999399999893,
+      "reservoir_power_fraction": 6.000001065000138e-08,
+      "power_balance_error": 1.1102230246251565e-16
+    }
+  ],
+  "one_port_control": [
+    {
+      "omega_rad_per_s": 0.1,
+      "reflected_power_fraction": 1.0000000000000009,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 8.881784197001252e-16
+    },
+    {
+      "omega_rad_per_s": 0.5,
+      "reflected_power_fraction": 1.0,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 1.0,
+      "reflected_power_fraction": 1.0,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 1.5,
+      "reflected_power_fraction": 1.0,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 2.0,
+      "reflected_power_fraction": 1.0,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 3.0,
+      "reflected_power_fraction": 0.9999999999999998,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 2.220446049250313e-16
+    },
+    {
+      "omega_rad_per_s": 10.0,
+      "reflected_power_fraction": 1.0,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 100.0,
+      "reflected_power_fraction": 1.0,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 1000.0,
+      "reflected_power_fraction": 1.0,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 0.0
+    },
+    {
+      "omega_rad_per_s": 10000.0,
+      "reflected_power_fraction": 1.0,
+      "reservoir_power_fraction": 0.0,
+      "power_balance_error": 0.0
+    }
+  ],
+  "asymptotic_omega_squared_absorption": 6.0,
+  "last_omega_squared_absorption": 6.000001065000138,
+  "eigenvalues_per_s": [
+    {
+      "real": -1.0272338630129414,
+      "imag": 3.5259804806642303
+    },
+    {
+      "real": -1.0272338630129414,
+      "imag": -3.5259804806642303
+    },
+    {
+      "real": -0.4449507669390236,
+      "imag": 0.0
+    },
+    {
+      "real": -1.4250639810090347e-15,
+      "imag": 0.0
+    },
+    {
+      "real": -0.00029075351754672546,
+      "imag": 1.558844145405847
+    },
+    {
+      "real": -0.00029075351754672546,
+      "imag": -1.558844145405847
+    }
+  ],
+  "neutral_translation_modes": 1,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux"
+  },
+  "limitations": [
+    "Complete energy and transverse momentum only within a linear reduced mechanical action; fixed longitudinal tensions and 3D supports are not modeled.",
+    "The finite strings are evaluated only before their first endpoint interaction. Their later reflections and recurrence are not simulated. Harmonic scattering separately uses ideal half-line ports; it is not the infinite-time absorption of a finite closed object.",
+    "No constitutive data, quantum state, finite-temperature material, nonlinear failure, 3+1 Hilbert stress tensor, ANEC test, gravitational scattering, metric response or FTL result.",
+    "The numerical quadrature error estimates are not rigorous enclosures. Exact algebraic identities are independent of these floating-point tests.",
+    "No physical restart, bounded shutdown reachability, actuator saturation or full continuum controllability is established.",
+    "Exact causal zeros follow the analytic outgoing characteristic solution and frozen causal initial data, not a numerical clamp on a fitted spectral response.",
+    "This is not a replay or repair of historical LOCAL-PUMP/QNM or W1 work; historical failures and budgets are unchanged."
+  ],
+  "full_3plus1_stress_tensor_complete": false,
+  "physical_ftl_demonstrated": false,
+  "covariant_field_certificate": {
+    "protocol_id": "SWG-COVARIANT-CLOSURE-01",
+    "model": "Four real classical minimally coupled canonical scalar fields with a nonnegative local polynomial potential",
+    "signature": "(-,+,+,+)",
+    "units": "c=hbar=1; hypothetical coefficients",
+    "potential": "p**2 + q**4/20 + q**2/2 + 2*reservoir**2 + 3*support**2/2 + (-p + q)**2/4 + (q - reservoir)**2/8 + (q - support)**2/6",
+    "potential_gradient": [
+      "-p/2 + q**3/5 + 25*q/12 - reservoir/4 - support/3",
+      "5*p/2 - q/2",
+      "-q/3 + 10*support/3",
+      "-q/4 + 17*reservoir/4"
+    ],
+    "stress_tensor": "T_mn=sum_a(d_m phi_a d_n phi_a)-g_mn*(0.5*sum_a(g^ab d_a phi d_b phi)+V)",
+    "on_shell_divergence": "nabla_mu T^mu_nu=sum_a(Box_g phi_a-dV/dphi_a)*d_nu phi_a=0",
+    "divergence_residuals_exact": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "null_energy": "T_mn k^m k^n=sum_a(k^m d_m phi_a)^2 >= 0 for real null k",
+    "null_identity_remainder_exact": "0",
+    "vacuum_mass_squared_matrix": [
+      [
+        "25/12",
+        "-1/2",
+        "-1/3",
+        "-1/4"
+      ],
+      [
+        "-1/2",
+        "5/2",
+        "0",
+        "0"
+      ],
+      [
+        "-1/3",
+        "0",
+        "10/3",
+        "0"
+      ],
+      [
+        "-1/4",
+        "0",
+        "0",
+        "17/4"
+      ]
+    ],
+    "sylvester_leading_minors_exact": [
+      "25/12",
+      "119/24",
+      "65/4",
+      "1645/24"
+    ],
+    "characteristic_polynomial": "(-xi0**2 + xi1**2 + xi2**2 + xi3**2)**4",
+    "checks": {
+      "four_stress_divergence_identities_exact": true,
+      "null_contraction_is_sum_of_real_squares": true,
+      "positive_vacuum_mass_matrix": true,
+      "principal_characteristics_are_metric_null": true
+    },
+    "full_tensor_within_declared_field_class": true,
+    "physical_material_identified": false,
+    "pointwise_NEC_violating_target_match": "EXCLUDED within this classical canonical minimally coupled source class",
+    "scope_limits": [
+      "Local inertial symbolic identity extends covariantly by the scalar commutator and metric compatibility; it is not a numerical spacetime evolution.",
+      "Field role names do not identify a real elastic solid, support structure, actuator or thermal bath.",
+      "Finite conservative reservoir field exchanges energy; irreversible dissipation is not established.",
+      "Local characteristics do not prove global existence, finite actuator reachability, vehicle stability or FTL.",
+      "Quantum renormalized stress, noncanonical kinetic terms, nonminimal coupling and alternative gravitational equations are outside this certificate.",
+      "Negative conclusion applies only to target tensors that require pointwise NEC violation under the same Einstein-matter matching assumptions."
+    ],
+    "physical_ftl_demonstrated": false,
+    "sympy_version": "1.14.0"
+  }
+}

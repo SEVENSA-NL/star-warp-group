@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "T1-PHYSICAL-LATENCY-20261213-v1",
+  "campaign_id": "vehicle-v2-execution-20261213",
+  "candidate_id": "T1",
+  "status_at_authoring": "FROZEN_BEFORE_EXECUTION",
+  "question": "Does identifying a neighbor-only continuous-time jump-chain clock with physical seconds manufacture a pre-light-front response, and does an explicit local flight-time law remove it without changing the visible destination?",
+  "new_obligation": "Continuous physical latency and fixed local sender intervention; no rerun of discrete hidden-padding or uncontrolled trace-kernel tests.",
+  "classification": "KNOWN_CAUSAL_DISCRIMINATION_BENCHMARK_NOT_PHYSICAL_FTL_CANDIDATE",
+  "n_links": 4,
+  "distance_per_link_m": [1, 1],
+  "c_m_per_s": 299792458,
+  "baseline_rate_per_s": 1000000000,
+  "rates_per_s": [500000000, 1000000000, 2000000000],
+  "visible_states": [0, 4],
+  "hidden_states": [1, 2, 3],
+  "graph": [[0, 1], [1, 2], [2, 3], [3, 4]],
+  "reference": "Straight stationary laboratory path of length D = n_links * distance_per_link_m; reference front D/c in the ideal vacuum model.",
+  "models": {
+    "naive_ctmc": "Each hop takes Exp(rate). T0=sum(X_i). Spatial jumps are instantaneous after a holding time.",
+    "causal_semi_markov": "Each hop takes d/c + Exp(rate). Tc=D/c+sum(X_i). The minimum flight time is in the transition law, not an output filter."
+  },
+  "intervention": {
+    "location": "Sender state 0 only",
+    "u0": "No carrier is released; ideal signal-only detection probability is zero.",
+    "u1": "One carrier is released at local event t0.",
+    "delayed_release_s": [1, 100000000],
+    "rate_control": "Each rate is a separate preset configuration completed before release; no instantaneous global kernel modification.",
+    "background": "Not modeled; a physical detector may have receiver events with u=0. Only the message-dependent difference is constrained."
+  },
+  "time_grid": [
+    {"label": "zero", "front_multiple": [0, 1], "offset_s": [0, 1]},
+    {"label": "1ps", "front_multiple": [0, 1], "offset_s": [1, 1000000000000]},
+    {"label": "1ns", "front_multiple": [0, 1], "offset_s": [1, 1000000000]},
+    {"label": "5ns", "front_multiple": [0, 1], "offset_s": [1, 200000000]},
+    {"label": "10ns", "front_multiple": [0, 1], "offset_s": [1, 100000000]},
+    {"label": "half_front", "front_multiple": [1, 2], "offset_s": [0, 1]},
+    {"label": "front_exact", "front_multiple": [1, 1], "offset_s": [0, 1]},
+    {"label": "front_plus_1ns", "front_multiple": [1, 1], "offset_s": [1, 1000000000]},
+    {"label": "twice_front", "front_multiple": [2, 1], "offset_s": [0, 1]},
+    {"label": "40ns", "front_multiple": [0, 1], "offset_s": [1, 25000000]}
+  ],
+  "numerics": {
+    "canonical_cdf": "Decimal finite Erlang polynomial; no probability clipping",
+    "decimal_precision": 80,
+    "independent_diagnostic": "Binary64 positive Poisson-tail series",
+    "poisson_tail_term_cap": 512,
+    "poisson_tail_relative_term_stop": 5.551115123125783e-17,
+    "absolute_agreement_tolerance": 5e-14,
+    "laplace_s_per_s": 100000000,
+    "proof_scope": "Exact support and mean identities are analytic; numerical agreement is not a general interval-arithmetic certificate."
+  },
+  "checks": [
+    "C01_probability_bounds",
+    "C02_independent_cdf_agreement",
+    "C03_naive_positive_before_front",
+    "C04_causal_zero_before_front",
+    "C05_causal_zero_at_front",
+    "C06_causal_positive_after_front",
+    "C07_cdf_monotonicity",
+    "C08_same_embedded_destination",
+    "C09_exact_mean_shift",
+    "C10_rate_cannot_move_hard_front",
+    "C11_sender_off_has_no_signal",
+    "C12_local_release_time_translation",
+    "C13_independent_laplace_shift",
+    "C14_mean_proxy_does_not_establish_front"
+  ],
+  "decision_rule": {
+    "benchmark_acceptance": "All 14 controls pass on the fixed 30-point rate/time grid and auxiliary predeclared release/Laplace checks.",
+    "any_failure": "Retain output, mark FAIL, investigate within the parent campaign rerun budget; do not broaden the grid to rescue the claim.",
+    "physical_claim": "Neither a PASS nor positive naive early mass constitutes an experiment, new anomaly, physical clock calibration, or FTL evidence."
+  },
+  "execution": {
+    "owner": "Central registered campaign runner",
+    "maximum_seconds": 30,
+    "standalone_pre_registration_execution": false,
+    "scientific_runs_at_authoring": 0,
+    "output_overwrite": false,
+    "network_access": false,
+    "dependencies": "Python standard library only",
+    "entrypoint": "python3 experiments/vehicle_v2/run_trace_candidate.py --output PATH"
+  }
+}

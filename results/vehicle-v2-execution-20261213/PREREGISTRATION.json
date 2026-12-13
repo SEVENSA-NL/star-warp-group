@@ -1,0 +1,107 @@
+{
+  "campaign": "vehicle-v2-execution-20261213",
+  "registered_at": "2026-12-13T17:33:23.009167+00:00",
+  "status_at_registration": "NOT_RUN",
+  "authorization": "Chris explicitly requested execution of the vehicle workpackages and public sharing of findings.",
+  "source_parents": [
+    "2ba44475b2f2095eb648700b240c3c631e13c19f",
+    "010f491bd5a626c0c37d58970c9e6fa3cc067449"
+  ],
+  "scientific_code_digest": "9ba6c3eba437eee8996cae7ddd1837375c835c9219307839c1904ea15f522f55",
+  "code_and_input_files": [
+    {
+      "path": "experiments/vehicle_v2/MISSION_PROTOCOL.json",
+      "sha256": "b3459a1e192ad9b2320ad0fb7cb859417b562065ec6775afd34d3c0b988383fb"
+    },
+    {
+      "path": "experiments/vehicle_v2/QUANTUM_PROTOCOL.json",
+      "sha256": "c901e5c5706ee534b27a96b6e434ab3800a36f3815ef45f2fba43abe524ebaac"
+    },
+    {
+      "path": "experiments/vehicle_v2/TAIL_PROTOCOL.json",
+      "sha256": "ab5cfbcf70739ec9f99fca73daa78d1da170b6fc50698771ef0f288d3ba10dae"
+    },
+    {
+      "path": "experiments/vehicle_v2/TRACE_PROTOCOL.json",
+      "sha256": "3c352ef562df86ef88ea430deefb1de530585a63a1913dabb8fcff4a4226db05"
+    },
+    {
+      "path": "experiments/vehicle_v2/run_mission_contract.py",
+      "sha256": "da9980d62607dc52a604fb42d5d4b7924dcd7728aed82fc7d223e29b2bb4e9df"
+    },
+    {
+      "path": "experiments/vehicle_v2/run_quantum_candidate.py",
+      "sha256": "fd4c19ccf54ff8c6975c91f69a2c4cdafe7530aab5c53540aff27168ee8fea89"
+    },
+    {
+      "path": "experiments/vehicle_v2/run_tail_refinement.py",
+      "sha256": "9a354d2ac4dc6a227a96b4a55b8de2ef16bd69ef3286e48f7671b4902e3a331c"
+    },
+    {
+      "path": "experiments/vehicle_v2/run_trace_candidate.py",
+      "sha256": "62c511bfa27a150e00618079d332b3904c57dc049e9499339ca3dfbdfe120db5"
+    },
+    {
+      "path": "results/response-source-20261213/response_audit.json",
+      "sha256": "a30a9a481f46b9f7bd8d860c9aab8854c2d9b221a68d7d13e0160f4895630746"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "45336ec600673591c10794bd70e0ebdc3cabe2308f30459af16994d3cdeaf341"
+    }
+  ],
+  "command": "python -B scripts/reproduce.py --campaign vehicle-v2-execution-20261213 --output-dir run-output/vehicle-v2-first",
+  "suites": [
+    {
+      "name": "mission",
+      "script": "experiments/vehicle_v2/run_mission_contract.py",
+      "output": "mission_contract.json",
+      "maximum_seconds": 30
+    },
+    {
+      "name": "quantum_source",
+      "script": "experiments/vehicle_v2/run_quantum_candidate.py",
+      "output": "quantum_candidate.json",
+      "maximum_seconds": 30
+    },
+    {
+      "name": "trace_latency",
+      "script": "experiments/vehicle_v2/run_trace_candidate.py",
+      "output": "trace_candidate.json",
+      "maximum_seconds": 30
+    },
+    {
+      "name": "tail_refinement",
+      "script": "experiments/vehicle_v2/run_tail_refinement.py",
+      "output": "tail_refinement.json",
+      "maximum_seconds": 120
+    }
+  ],
+  "new_questions": [
+    "Exact interval mission discrimination with 15 synthetic fixtures; two valid specifications and thirteen named failures; all remain nonphysical.",
+    "One fixed squeezed electromagnetic source screen, including full-mode energy, averaging and omitted local field/source closure.",
+    "Four-link continuous latency model: exponential jump clock versus per-link d/c minimum flight law, with local release/hold intervention.",
+    "Exact integration of the existing reflection majorant using 32 terms, independent 16-term nesting, rational remainders and fixed cutoff multipliers 1/2/4."
+  ],
+  "attempt_policy": {
+    "maximum_attempts": 2,
+    "corrective_attempt_only_after": "recorded nonzero outcome plus documented changed source",
+    "closed_old_campaigns_remain_closed": true,
+    "success_closes_new_campaign": true,
+    "parameter_retuning_to_rescue_outcome": false
+  },
+  "historical_ledgers": {
+    "run-output/attempts.json": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2",
+    "run-output/campaign-response-source-20261213/attempts.json": "a774697900cc8e33b7931e7dc1d0a1fba177d4449bb28dfc0dac55be9bd94f9f"
+  },
+  "review_files": {
+    "TRACE_REVIEW.json": "d8737ca78d819ecf7f125acc01ef309ea8bf1527fbff3353c8798b0b663957c5",
+    "INTEGRATION_REVIEW.json": "6b0ce433bdaa2c756a19ed1622f2c06a3db4a2dddcbe20a25deff6b1a7cf5ff0",
+    "QUANTUM_REVIEW.json": "c51752340e018779488b84facff27fc56cfa7010ac6885102d0f2e8d2020c2ea",
+    "TAIL_REVIEW.json": "007ac6647f5d60028bcda1f908b3c9ba5e104c2b89d13b80473be86d2840cb33"
+  },
+  "external_physical_replication": false,
+  "physical_ftl_demonstrated": false,
+  "complete_integral_certificate": false,
+  "publication_order": "Publish this protocol, source and digest before the first scientific attempt; retain all outcomes."
+}

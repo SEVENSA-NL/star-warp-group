@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-13",
+  "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+  "context_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/9",
+  "campaign": "response-source-20261213",
+  "workpackages": [
+    {
+      "id": "I01",
+      "title": "Bron en data vastpinnen",
+      "status": "done",
+      "dependencies": [],
+      "acceptance": "DOI-archief, Git-tag, originele grid en licentie zijn bytevast gecontroleerd.",
+      "next_action": "Geen herhaling op ongewijzigde invoer nodig."
+    },
+    {
+      "id": "I02",
+      "title": "Normalisatie en analytische controles",
+      "status": "done",
+      "dependencies": [
+        "I01"
+      ],
+      "acceptance": "Acht exacte controles; onder meer de homogene bol met R2=6/7 en correcte frequentie-eenheden.",
+      "next_action": "Behoud de onafhankelijk geschreven controlecode."
+    },
+    {
+      "id": "I03",
+      "title": "Opgeslagen respons onafhankelijk integreren",
+      "status": "done",
+      "dependencies": [
+        "I02"
+      ],
+      "acceptance": "Drie momentschattingen met 49 modi en 10.061 punten; kern en staarten afzonderlijk gerapporteerd.",
+      "next_action": "Gebruik dit als gegevensreproductie, zonder claim van een nieuwe golfoplossing."
+    },
+    {
+      "id": "I04",
+      "title": "Interpolatiemodel exact integreren",
+      "status": "done",
+      "dependencies": [
+        "I03"
+      ],
+      "acceptance": "Naar buiten afgeronde rationale grenzen voor alle segmenten van de gespecificeerde interpolant.",
+      "next_action": "Koppel pas aan de fysieke integraal na een bewezen interpolatiefout."
+    },
+    {
+      "id": "I05",
+      "title": "Hoge-frequentierest begrenzen",
+      "status": "partial",
+      "dependencies": [
+        "I02"
+      ],
+      "acceptance": "Analytische intervallen geleverd; breedten 0,6704%, 1,3393% en 1,7573% overschrijden het toegewezen budget van 0,1%.",
+      "next_action": "Bewijs een scherpere reflectiegrens of valideer een extra frequentieband; sluit pas bij een relatieve restgrens <=0,001 per moment."
+    },
+    {
+      "id": "I06",
+      "title": "Gevalideerde golfoplossing",
+      "status": "open",
+      "dependencies": [
+        "I01",
+        "I02"
+      ],
+      "acceptance": "Horizon- en verre-randreeksen, ODE-buizen met afronding, matching en fluxbalans voor iedere frequentiecel.",
+      "next_action": "Ontwikkel een interval-Taylor- of Volterra-oplossing met bewezen randresttermen; doel: ODE <=0,002 en rand <=0,001 per moment."
+    },
+    {
+      "id": "I07",
+      "title": "Echte functie en lage frequenties insluiten",
+      "status": "open",
+      "dependencies": [
+        "I06"
+      ],
+      "acceptance": "Integraalinsluiting van de echte transmissie, inclusief het hele interval 0..xmin voor alle modi.",
+      "next_action": "Bewijs een uniforme lage-frequentierest en intervalinterpolatie; budget: quadratuur 0,002 en lage frequenties 0,001."
+    },
+    {
+      "id": "I08",
+      "title": "Oneindige modisom begrenzen",
+      "status": "open",
+      "dependencies": [
+        "I06"
+      ],
+      "acceptance": "Uniforme boven- en ondergrens voor alle modi boven 50 en gekoppelde frequentiegebieden; fout <=0,003 per moment.",
+      "next_action": "Combineer een transmissiebovengrens onder de barrière met de hoge-frequentiegrens, zodat de gewogen staart sommeerbaar is."
+    },
+    {
+      "id": "I09",
+      "title": "Volledige R2-claim beslissen",
+      "status": "blocked",
+      "dependencies": [
+        "I05",
+        "I06",
+        "I07",
+        "I08"
+      ],
+      "acceptance": "Volledige positieve momentintervallen en N2_onder^2/(N1_boven*N3_boven)>1; iedere foutpost heeft bewijs.",
+      "next_action": "Publiceer ook een inconclusieve uitkomst of tegenbewijs. Een interval dat 1 bevat certificeert geen overschrijding."
+    },
+    {
+      "id": "M01",
+      "title": "Dynamische eindige bron definiëren",
+      "status": "done",
+      "dependencies": [],
+      "acceptance": "Materiaalmassa, bewegende steun en pomp, twee veren en twee eindige golfkanalen met bevroren initialisatie.",
+      "next_action": "Uitbreiding buiten de transversale modelklasse vereist een volledige materiaalwet."
+    },
+    {
+      "id": "M02",
+      "title": "Behoud en causale respons toetsen",
+      "status": "done",
+      "dependencies": [
+        "M01"
+      ],
+      "acceptance": "18/18 controles binnen scope: behoud, vertraagd signaal, pomp-uit, tekenomkering, twee kanalen en negatieve controle.",
+      "next_action": "Verwar rang 6 niet met begrensde fysieke besturing of een voltooide stilzetprocedure."
+    },
+    {
+      "id": "M03",
+      "title": "Covariante bronklasse exact toetsen",
+      "status": "done",
+      "dependencies": [],
+      "acceptance": "4/4 symbolische controles; de volledige tensor van vier klassieke canonieke velden sluit en T(k,k)>=0.",
+      "next_action": "Sluit deze klasse uit voor een doel dat puntgewijze negatieve nullenergie vereist, binnen dezelfde zwaartekrachtaannames."
+    },
+    {
+      "id": "M04",
+      "title": "Materiaalwet vastleggen",
+      "status": "open",
+      "dependencies": [],
+      "acceptance": "Dichtheid, opslagenergie, constitutieve wet, druk, afschuiving, temperatuur en verliezen hebben een bereik en onzekerheden.",
+      "next_action": "Kies een expliciete isotrope hyperelastische benchmark; gebruik materiaalmetingen voordat een fysiek ontwerp wordt geclaimd."
+    },
+    {
+      "id": "M05",
+      "title": "Eindige actuator en stilzetten",
+      "status": "open",
+      "dependencies": [
+        "M04"
+      ],
+      "acceptance": "Ruimtelijke pomp, vermogensgrenzen, latentie, verzadiging, impulsafvoer, meetbaarheid en eindtoestand zijn gespecificeerd.",
+      "next_action": "Bewijs begrensde bereikbaarheid en shutdown. Het huidige model houdt na 60 s nog 39,29% van zijn energie lokaal."
+    },
+    {
+      "id": "M06",
+      "title": "Volledige apparaatbron in 3+1 dimensies",
+      "status": "blocked",
+      "dependencies": [
+        "M04",
+        "M05"
+      ],
+      "acceptance": "Een gezamenlijke actie levert alle componenten van de totale tensor, covariant behoud en causaal goedgestelde dynamica.",
+      "next_action": "Vervang voorgeschreven koppelingen en verborgen steunspanningen door dynamische componenten."
+    },
+    {
+      "id": "M07",
+      "title": "Gravitationele koppeling en brontoets",
+      "status": "blocked",
+      "dependencies": [
+        "M06"
+      ],
+      "acceptance": "Vertraagde koppeling, elastische bolmodi en bewezen staarten; energievoorwaarden met aantoonbare toepasbaarheid.",
+      "next_action": "Koppel vereiste geometrie en materie gezamenlijk. Historische W1/W2-W6-blokkades blijven afzonderlijk gelden."
+    },
+    {
+      "id": "X01",
+      "title": "Open publicatie en inhoudelijke controle",
+      "status": "done",
+      "dependencies": [
+        "I03",
+        "I04",
+        "I05",
+        "M02",
+        "M03"
+      ],
+      "acceptance": "Bevindingen, schema/hashvalidatie en aparte AI-review; ruwe uitvoer en negatieve resultaten blijven behouden.",
+      "next_action": "Externe wetenschappelijke replicatie blijft een aparte open verplichting."
+    },
+    {
+      "id": "X02",
+      "title": "Bronmerge en externe replicatie",
+      "status": "open",
+      "dependencies": [
+        "X01"
+      ],
+      "acceptance": "Vereiste interne CI en onafhankelijke bronreview op de exacte commit; externe replicatie apart aantonen.",
+      "next_action": "Publiceer de reviewbare PR; claim geen merge of externe replicatie zolang bewijs ontbreekt."
+    }
+  ],
+  "status_definitions": {
+    "done": "Accepted only within the explicitly stated bounded scope",
+    "partial": "Concrete result exists but requested precision or scope incomplete",
+    "open": "Not completed",
+    "blocked": "Cannot accept before named scientific dependencies"
+  },
+  "physical_ftl_demonstrated": false,
+  "complete_integral_certificate": false
+}

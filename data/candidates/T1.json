@@ -1,0 +1,110 @@
+{
+  "schema_version": "vehicle-candidate-v2",
+  "record_type": "populated_candidate_assessment",
+  "candidate_id": "T1",
+  "title": "Clock-aware controlled trace: local release and finite link flight time",
+  "source_versions": [
+    {
+      "id": "TRACE",
+      "url": "https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf",
+      "scope": "Working paper, sections 1.2 and 6.5; inspected 2026-12-13; no immutable publisher version identified"
+    },
+    {
+      "id": "CTMC",
+      "url": "https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/087af3cedbc9def5b156c5e1665ac79c_MIT6_436JF18_lec24.pdf",
+      "scope": "MIT 6.436J Fall 2018 Lecture 24, pp. 5-7; inspected 2026-12-13"
+    }
+  ],
+  "architecture": "Known-physics comparison between a pure jump chain and a semi-Markov chain with physical link latency. Four collinear directed 1 m links; fixed visible endpoints 0 and 4.",
+  "requested_claim": "A visible endpoint trace alone does not determine physical arrival time. Artificial early mass from instantaneous jumps must not be interpreted as physical FTL.",
+  "admission_A": {
+    "status": "BENCHMARK_ONLY_NOT_A_NEW_ANOMALY",
+    "physical_intervention": "Prospective physical counterpart: locally choose hold or release a carrier. The current execution is mathematical, with no apparatus.",
+    "intervention_location_and_time": "Sender state 0 at local release event t0; rate configurations are completed before message selection.",
+    "observable_with_units": "Ideal signal CDF P(T<=t|release) and its difference from sender-off, dimensionless, against elapsed laboratory seconds.",
+    "clock_calibration": null,
+    "predicted_effect_or_predeclared_detection_threshold": "Analytic support: causal signal difference is exactly zero for t<D/c under the declared local law; naive jump-model CDF is positive for every t>0. This is a comparator prediction, not a physical anomaly threshold.",
+    "valid_parameter_domain": "n=4; d=1 m/link; rates 0.5e9, 1e9, 2e9 per second; fixed 10-time grid; ideal straight stationary vacuum reference.",
+    "conventional_null_model": "T=D/c+sum of four independent exponential nonnegative holding times; real receiver background, if present, must be independent of randomized input before the front.",
+    "positive_control": "Positive arrival CDF after D/c; receiver must remain responsive when an ordinary causal signal arrives.",
+    "blinding_and_sham": "Proposed measurement only: blind the input assignment during analysis; compare randomized hold/release blocks and a deliberately disconnected signal path.",
+    "systematic_error_budget": null,
+    "held_out_data_or_fixed_analysis": "TRACE_PROTOCOL.json fixes all mathematical cases and controls before the central campaign run. No measured or held-out physical data exist.",
+    "rejection_criterion": "Reject a physical FTL interpretation of a response whose only cause is neglecting finite link time. A prospective physical discrepancy is unresolved without calibrated clocks, local input selection and bounded systematic errors.",
+    "bounded_protocol_and_resources": "One stdlib run, at most 30 seconds in the parent campaign; 30 fixed rate/time records and 14 mathematical control families.",
+    "full_fundamental_theory_required": false
+  },
+  "admission_B": {
+    "status": "NOT_ACCEPTED_AS_VEHICLE_OR_FTL_MODEL",
+    "predictive_effective_dynamics": "Naive Q[i,i+1]=lambda, Q[i,i]=-lambda for i<4, Q[4,4]=0. Causal law uses link time 1/c+Exp(lambda), which is semi-Markov on positions alone.",
+    "total_source_and_constitutive_law_or_explicit_replacement": null,
+    "initial_and_boundary_data": "At t0 sender either releases one ideal carrier at state 0 or leaves the signal channel empty. State 4 is absorbing. No carrier exists before release.",
+    "finite_actuator_latency_and_saturation": "t0 is the actual local release event, so command-to-release latency is not silently removed from a mission clock. Physical actuator specification and saturation are unknown.",
+    "energy_momentum_heat_reservoir_support": null,
+    "causal_reachability_of_all_required_controls": "Only source release is changed at message time. Rate settings are established beforehand. Physical implementation of any deeper trace actuator is unknown.",
+    "formation_change_shutdown": "Mathematical preparation is fixed topology and fixed rates. Hold prevents new carrier release; stopping release does not retract a carrier already in flight. Physical formation and reset budgets are unknown.",
+    "relevant_no_go_hypotheses_and_applicability": "With each link time at least d/c, the sum is at least D/c. This conditional support proof is not a theorem about every conceivable nonlocal physical theory.",
+    "stability_and_validity_range": "Finite directed chain with positive preset rates; excludes branching, feedback, fields, material response, detector noise and vehicle dynamics.",
+    "physical_scale_and_error_bounds": "Lengths and rates are illustrative model inputs, not measured apparatus values. No physical uncertainty bounds exist.",
+    "payload_coupling": null,
+    "full_theory_of_everything_required": false,
+    "preliminary_model_screen_status": "ADMITTED_FOR_BOUNDED_KNOWN_PHYSICS_CONSISTENCY_CALCULATION_ONLY",
+    "bounded_model_decisive_obligation": "Determine whether early signal mass survives replacing instantaneous jumps by finite local flight time while keeping the embedded visible destination unchanged.",
+    "full_acceptance_requires": "A physically operational trace-to-clock and source map, an energy and control model, relevant independent physical evidence, and separate payload validation."
+  },
+  "mission": {
+    "reference_light_protocol": "Prospective comparator: calibrated straight stationary vacuum path of D=4 m; record actual local release event and receiver event on a documented common time convention.",
+    "earth_elapsed_time_and_uncertainty": null,
+    "vehicle_elapsed_time_and_uncertainty": null,
+    "payload_mass_volume_integrity": null,
+    "preparation_and_prepositioning": "Model assumes nodes and rates are prepared before release. It does not cost, construct or move any endpoint.",
+    "onboard_vs_external_resources": "Mathematical chain with two endpoints; no onboard implementation or external facility has been built or specified.",
+    "information_or_payload_front_criterion": "A claimed physical information effect must distinguish locally selected inputs before the independently calibrated reference front, including clock and path uncertainty. A mean transit-time ratio is insufficient.",
+    "global_causality_operating_rules": null
+  },
+  "evidence": {
+    "calculation": [
+      "Analytic support and mean derivations in TRACE_LATENCY_MODEL.md; numeric verification remains with the registered central run.",
+      "Registered campaign attempt1 succeeded; 14 controls on 30 fixed rate/time records. Output results/vehicle-v2-execution-20261213/trace_candidate.json. No physical clock calibration or FTL evidence."
+    ],
+    "simulation": [],
+    "physical_measurement": [],
+    "external_replication": [],
+    "negative_results": [
+      "Analytically, the declared causal local-latency model has no pre-front message-dependent signal."
+    ]
+  },
+  "decision": {
+    "A": "KNOWN_CAUSAL_BENCHMARK_ONLY",
+    "B": "PRELIMINARY_MATHEMATICAL_SCREEN_ONLY; NO_FTL_OR_VEHICLE_PROMOTION",
+    "reason": "An uncalibrated abstract trace does not supply physical time, transport, actuation or material sources. The declared finite-latency model has no FTL front.",
+    "next_discriminating_action": "A materially new physical intake must specify a real local actuator, fixed clock/detector mapping and a predicted discrepancy from the conventional causal benchmark; no repetition of the closed comparator run.",
+    "missing_information": [
+      "Physical trace state and local actuator correspondence",
+      "Clock calibration and total physical timing uncertainty",
+      "Measured material/source dynamics and energy/heat budget",
+      "Endpoint preparation, reset and navigation cost",
+      "Independent physical evidence",
+      "Payload coupling and vehicle trajectory with elapsed times"
+    ]
+  },
+  "invariants": [
+    "Null means unknown, never zero or passed",
+    "Mathematical benchmark acceptance is not evidence of an anomaly",
+    "No physical measurement or independent laboratory replication is claimed",
+    "No instantaneous global kernel modification is an allowed message input",
+    "Rate scenarios are preset before local release",
+    "The hard front belongs to the transition law, not output clipping",
+    "Mean arrival time is not the earliest information front",
+    "The conditional locality proof does not rule out unspecified new physics",
+    "This data record contains no executable command"
+  ],
+  "execution": {
+    "campaign": "vehicle-v2-execution-20261213",
+    "attempt": 1,
+    "status": "succeeded",
+    "source_digest": "9ba6c3eba437eee8996cae7ddd1837375c835c9219307839c1904ea15f522f55",
+    "physical_ftl_demonstrated": false,
+    "original_preregistration_commit": "3095dd5a254dfd4053855a18a63a243d767e1211"
+  }
+}
