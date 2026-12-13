@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-13",
+  "scope": "Document/package consistency; not a physical or scientific-result certificate",
+  "base_commit": "5098454acb059fa28ed7752b7dc608d0c95ed62c",
+  "base_blob_count": 46,
+  "checks": [
+    {
+      "name": "JSON parses without duplicate keys",
+      "passed": true
+    },
+    {
+      "name": "Exactly thirteen unique VP00 through VP12 tasks",
+      "passed": true
+    },
+    {
+      "name": "Dependencies valid and acyclic",
+      "passed": true
+    },
+    {
+      "name": "Human plan contains all machine task IDs",
+      "passed": true
+    },
+    {
+      "name": "Mission and evidence claims bounded",
+      "passed": true
+    },
+    {
+      "name": "Distinct preliminary and full B admission; no full theory needed for A",
+      "passed": true
+    },
+    {
+      "name": "Proposed allocation totals one hundred",
+      "passed": true
+    },
+    {
+      "name": "Owning issues reuse existing programme",
+      "passed": true
+    },
+    {
+      "name": "Blank candidate never preaccepted",
+      "passed": true
+    },
+    {
+      "name": "Limited sensitive-text and private-path scan",
+      "passed": true
+    },
+    {
+      "name": "Every immutable baseline Git blob preserved in checked snapshot",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "reviewed_document_hashes": [
+    {
+      "path": "data/workpackages/vehicle-program-v2.json",
+      "sha256": "a7b904bee6cebee88893cf856a1796713d2abc2dfbcb76baec7089b7d85c11f2"
+    },
+    {
+      "path": "docs/VEHICLE_PROGRAM_V2_NL.md",
+      "sha256": "ea294396f3daa951aaa3a19e1c270372f000b2ec5c2619fd194bdfe214a76f5b"
+    },
+    {
+      "path": "reviews/vehicle-program-v2/CONSENSUS.md",
+      "sha256": "f086dc4f2d0a2dce8374af2e97e9a3955bec8357ec1c6c9dc326c4ff3cad644f"
+    },
+    {
+      "path": "templates/vehicle-candidate-v2.json",
+      "sha256": "4c6493ae68459c9a7c164abc29ca3a801f62d0410ca8493a5c488ac704ef9a5e"
+    }
+  ],
+  "unit_test_receipt": "UNIT_TEST_RECEIPT.json"
+}

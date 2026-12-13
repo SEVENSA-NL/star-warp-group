@@ -1,0 +1,256 @@
+{
+  "schema_version": "2.0-plan",
+  "date": "2026-12-13",
+  "purpose": "Vehicle-directed research decision programme, not an engine or execution authorisation",
+  "baseline_commit": "2ba44475b2f2095eb648700b240c3c631e13c19f",
+  "baseline_pr": "https://github.com/SEVENSA-NL/star-warp-group/pull/10",
+  "coordination_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/1",
+  "new_scientific_runs_this_plan": 0,
+  "physical_ftl_demonstrated": false,
+  "vehicle_capable_source_identified": false,
+  "mission": {
+    "events": [
+      "O_departure",
+      "A_arrival",
+      "R_reunion"
+    ],
+    "clock_metric": "abs(tau_earth - tau_vehicle) / tau_earth",
+    "proposed_max_clock_mismatch": 0.01,
+    "numeric_target_status": "proposal_not_user_selected_or_demonstrated",
+    "transport_gain": "calibrated_reference_vacuum_light_time / mission_time",
+    "gain_alone_proves_ftl": false,
+    "absolute_earth_duration_limit": "required_per_candidate_not_fixed_here",
+    "architectures": [
+      "self_contained_vehicle",
+      "prepared_infrastructure"
+    ],
+    "destination_worldline": "B"
+  },
+  "admission": {
+    "A": "Bounded local discovery protocol; full fundamental theory not required. Input, observable, effect/detection threshold, comparator, calibration, systematic controls and reject criterion required.",
+    "B": "Promotion to transport modelling: closed predictive effective source/dynamics in stated domain, real finite actuator, resources, causal reachability, formation/change/shutdown and scale.",
+    "paths": "A physical test may precede B. A theoretical candidate may prepare B before testing. Both need independent relevant physical evidence before vehicle scaling.",
+    "no_candidate_auto_accepted": true,
+    "B_prescreen": "Explicit source hypothesis, real control parameter, valid domain and one decisive bounded model obligation admit VP07. This is not full B acceptance.",
+    "B_full_acceptance": "Closed model from VP07 plus relevant physical evidence from VP08 before payload promotion."
+  },
+  "attention_allocation_proposal_percent": {
+    "candidate_source_scale_causality": 45,
+    "metrology_mission": 25,
+    "integral_certification_cap": 15,
+    "trace_alternative_foundations_cap": 10,
+    "integration_publication": 5
+  },
+  "allocation_limitations": [
+    "Not a mathematical optimum or probability",
+    "No obligation to fill a quota without a new falsifiable question",
+    "No new compute, API, hardware or financial authorisation"
+  ],
+  "workpackages": [
+    {
+      "id": "VP00",
+      "title": "Missiecontract",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/1",
+      "status": "specification_ready",
+      "dependencies": [],
+      "acceptance": [
+        "Gebeurtenissen O/B/A/R, beide eigentijden en onzekerheden",
+        "Operationele vacuümreferentie en absolute aardse missieduur",
+        "Zelfstandig voertuig en infrastructuur afzonderlijk"
+      ],
+      "next_action": "Vul de kandidaatgebonden waarden in; 1% klokverschil blijft voorstel.",
+      "stop_or_hold": "Geen voordeel uit coördinaten, ongelijke referenties of alleen korte boordtijd."
+    },
+    {
+      "id": "VP01",
+      "title": "Kandidaatselectie A/B",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "status": "template_and_screen_ready",
+      "dependencies": [
+        "VP00"
+      ],
+      "acceptance": [
+        "Maximaal twee inhoudelijk nieuwe kaarten per beslisronde",
+        "A en B afzonderlijk beoordeeld met expliciete UNKNOWN",
+        "Eén actieve promotiekandidaat"
+      ],
+      "next_action": "Selecteer uitsluitend concrete ingreep/voorspellingskaarten; geen bekende nuluitkomst herhalen.",
+      "stop_or_hold": "Geen onderscheidende voorspelling: parkeren; exact uitgesloten klasse: stoppen binnen scope."
+    },
+    {
+      "id": "VP02",
+      "title": "Metrologie en discriminatie",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "protocol_outline_ready",
+      "dependencies": [
+        "VP00"
+      ],
+      "acceptance": [
+        "Kandidaatgebonden effectgrootte of vooraf gekozen detectiedrempel",
+        "Calibratie, blinde/shamcontrole, conventionele lekpaden",
+        "Vooraf vaste analyse, alle pogingen en onzekerheidsinterval"
+      ],
+      "next_action": "Koppel het protocol aan VP01; specificeer instrumenten pas na een concrete meetvraag.",
+      "stop_or_hold": "Een fase-/pulspeakverschuiving of bekende koppeling sluit geen transportpoort."
+    },
+    {
+      "id": "VP03",
+      "title": "Volledig integraalbewijs",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "status": "existing_partial_evidence",
+      "dependencies": [],
+      "acceptance": [
+        "Bestaande I05-I09 en de oorspronkelijke foutbegroting",
+        "Bewezen ODE-, rand-, interpolatie-, lagefrequentie- en modistaartgrenzen",
+        "Volledige positieve momentintervallen en beslissende R2-ondergrens"
+      ],
+      "next_action": "Kies één inhoudelijk ontbrekende bewijsstap en registreer de gewijzigde methode vóór uitvoering.",
+      "stop_or_hold": "Geen transportclaim uit R2; geen reset of herhaling van de afgesloten campagne."
+    },
+    {
+      "id": "VP04",
+      "title": "Trace-meetbrug",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/2",
+      "status": "physical_mapping_open",
+      "dependencies": [],
+      "acceptance": [
+        "Vaste u-dynamica-klok-detektorkaart",
+        "Voorspelling op ongebruikte gegevens",
+        "Padding-, postselectie- en bekende-kanaalcontroles"
+      ],
+      "next_action": "Formuleer maximaal twee kaartkandidaten; houd hoogstens één concrete brug actief.",
+      "stop_or_hold": "Geen nieuwe fysieke voorspelling: foundationsstatus, geen voertuigpromotie."
+    },
+    {
+      "id": "VP05",
+      "title": "Alternatief en infrastructuur",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/5",
+      "status": "conditional_screen",
+      "dependencies": [],
+      "acceptance": [
+        "Actie of expliciete operationele hypothese voor de bedoelde claim",
+        "Voorbereiding, endpoints, koppeling en eerste bereikbaarheid",
+        "Volledige reis- en causaliteitsvergelijking"
+      ],
+      "next_action": "Vergelijk één concreet alternatief met de boordarchitectuur; geen dualiteit als fysieke tunnel tellen.",
+      "stop_or_hold": "Verborgen externe koppeling of ontbrekende endpointplaatsing blokkeert motorclaim."
+    },
+    {
+      "id": "VP06",
+      "title": "Begrensde besturingsreferentie",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "status": "conditional_not_started",
+      "dependencies": [],
+      "acceptance": [
+        "Alleen uitvoeren indien een volgende kandidaat dit bewijs nodig heeft",
+        "Eindige kracht, vertraging, saturatie en start/veranderen/stop",
+        "Meetbare eindtoestand, energie-, impuls- en warmteafvoer"
+      ],
+      "next_action": "Nieuwe inhoudelijke hypothese en protocol vastleggen; bestaand model niet ongewijzigd herhalen.",
+      "stop_or_hold": "Ideale onbeperkte kracht of rangbewijs alleen is onvoldoende; dit is geen warpresultaat."
+    },
+    {
+      "id": "VP07",
+      "title": "Gesloten transportmodel",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "status": "blocked_by_candidate_B_prescreen",
+      "dependencies": [
+        "VP01"
+      ],
+      "acceptance": [
+        "Effectief voorspellend model met totale bron en fysiek bedienbare input",
+        "Begin-/randdata, constitutief bereik, causale bereikbaarheid",
+        "Vorming, veranderen, afbouw en verdedigbare koppelschaal"
+      ],
+      "next_action": "Na voorlopige B-bronscreen: kleinste berekening voor één benoemde bewijsverplichting. Volledige B-acceptatie volgt uit dit model plus relevante VP08-bewijslast vóór payloadpromotie.",
+      "stop_or_hold": "Geen grote 3+1-uitbreiding als een goedkoper geldig criterium reeds faalt."
+    },
+    {
+      "id": "VP08",
+      "title": "Fysiek effect en onafhankelijke replicatie",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "blocked_by_concrete_protocol",
+      "dependencies": [
+        "VP01",
+        "VP02"
+      ],
+      "acceptance": [
+        "A-toelating, concrete apparatuur en uitvoermiddelen",
+        "Geblindeerde onderscheidende uitkomst met volledige systematiekcontrole",
+        "Onafhankelijke fysieke replicatie; AI-review apart"
+      ],
+      "next_action": "Pas een echte proef plannen wanneer een kandidaat en meetprotocol concreet zijn.",
+      "stop_or_hold": "Conventionele verklaring, onvoldoende gevoeligheid of slechts simulatie: geen anomaliepromotie."
+    },
+    {
+      "id": "VP09",
+      "title": "Niet-levende payload",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "blocked_by_physical_evidence",
+      "dependencies": [
+        "VP07",
+        "VP08"
+      ],
+      "acceptance": [
+        "Relevante fysieke replicatie en schaalwet",
+        "Intacte eindige lading met vertrek/aankomst en afremmen",
+        "Volledige massa-, energie- en impulsboekhouding"
+      ],
+      "next_action": "Kies de kleinste instrumenteerde payload zodra het mechanisme dit onderbouwt.",
+      "stop_or_hold": "Signaaloverdracht alleen bewijst geen massatransport."
+    },
+    {
+      "id": "VP10",
+      "title": "Voertuigintegratie",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "requirements_ready_dimensioning_blocked",
+      "dependencies": [
+        "VP09"
+      ],
+      "acceptance": [
+        "Alle elf interfaces in het menselijke plan",
+        "Gevalideerde parameters en onzekerheden per interface",
+        "Causale bediening, uitval, afbouw, omgeving en hergebruik"
+      ],
+      "next_action": "Dimensioneer pas op basis van de geaccepteerde kandidaat; houd eisen nu als contract beschikbaar.",
+      "stop_or_hold": "Onbekende warmte, steun, bron of afbouw niet als nul behandelen."
+    },
+    {
+      "id": "VP11",
+      "title": "Herhaalbare missie en hereniging",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "status": "blocked_by_vehicle",
+      "dependencies": [
+        "VP09",
+        "VP10"
+      ],
+      "acceptance": [
+        "Vertrek, sturen, aankomst, stop, terugkeer en reset",
+        "G met onzekerheidsmarge en delta_tau plus absolute aardse tijd",
+        "Globale causaliteitsanalyse en onafhankelijke missiereview"
+      ],
+      "next_action": "Eerst onbemand; bemande acceptatie is een latere afzonderlijke bewijsopdracht.",
+      "stop_or_hold": "Geen FTL-claim uit alleen G of een korte boordtijd."
+    },
+    {
+      "id": "VP12",
+      "title": "Open uitwisseling en review",
+      "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/7",
+      "status": "publication_package_ready",
+      "dependencies": [],
+      "acceptance": [
+        "Plan, register, template en reviewconclusies openbaar",
+        "Bestaand finding-contract voor wetenschappelijke uitkomsten",
+        "Negatieve resultaten, versies en correcties behouden"
+      ],
+      "next_action": "Koppel publicatie aan de bestaande owning issues; normale CI geldt voor bronmerge.",
+      "stop_or_hold": "Publicatie of AI-review is geen externe replicatie, runtime of motorbewijs."
+    }
+  ],
+  "preserved_scope": [
+    "Existing 100-experiment catalogue unchanged",
+    "Existing I/M/X statuses unchanged",
+    "Historical W1 and closed campaign ledgers unchanged",
+    "No automatic runner or live-machine action"
+  ]
+}
