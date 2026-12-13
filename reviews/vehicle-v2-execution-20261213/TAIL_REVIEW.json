@@ -1,0 +1,99 @@
+{
+  "schema_version": "star-warp-cross-review-v1",
+  "review_id": "Q1-REVIEWS-TAIL-2026-12-13",
+  "reviewer": "quantum-lane agent, separate from tail-lane author within the same project",
+  "review_type": "second_read_only_algebra_and_implementation_review_before_first_run",
+  "scientific_execution_performed_by_reviewer": false,
+  "runner_imported": false,
+  "independent_external_certification": false,
+  "reviewed_files": [
+    {
+      "path": "tail_lane/TAIL_SERIES_PROOF.md",
+      "sha256": "29444c8444eb442eb13bd5b0076884998382ee4754f2189abe95c865d5c25138"
+    },
+    {
+      "path": "tail_lane/run_tail_refinement.py",
+      "sha256": "9a354d2ac4dc6a227a96b4a55b8de2ef16bd69ef3286e48f7671b4902e3a331c"
+    },
+    {
+      "path": "tail_lane/TAIL_PROTOCOL.json",
+      "sha256": "ab5cfbcf70739ec9f99fca73daa78d1da170b6fc50698771ef0f288d3ba10dae"
+    }
+  ],
+  "supporting_prior_sources_read": [
+    {
+      "path": "star-warp-group/docs/RESPONSE_CERTIFICATION.md",
+      "sha256": "5ce1944f8216eaaaad80d4f6f1fcd703fd586f4ea37922a38c89ef761b64aa76",
+      "scope": "Normalization section, frequency convention and positive-weight moment formula"
+    },
+    {
+      "path": "star-warp-group/results/response-source-20261213/response_audit.json",
+      "sha256": "a30a9a481f46b9f7bd8d860c9aab8854c2d9b221a68d7d13e0160f4895630746",
+      "scope": "Input byte identity and diagnostic-estimate metadata; no sampled transmission values were integrated"
+    }
+  ],
+  "verdict": "ACCEPT_FOR_CENTRAL_BOUNDED_RUN_NO_BLOCKING_ALGEBRAIC_ISSUE_FOUND",
+  "checks": [
+    {
+      "id": "R01_POTENTIAL_AND_DOMAIN",
+      "assessment": "ALGEBRA_CONSISTENT_BY_INSPECTION",
+      "reason": "Differentiating L/r^2-(2L+6)/r^3+12/r^4 gives the stated quadratic numerator. Its positive value at r=2 and negative large-r behavior yield one exterior maximum. Removing the positive spin-two subtraction gives V_peak < L/27. The code requires b^2>q strictly and rejects equality. Physical validity remains conditional on the cited passive real Schwarzschild scattering theorem."
+    },
+    {
+      "id": "R02_SERIES_PREFACTOR_AND_POWER",
+      "assessment": "CORRECT",
+      "reason": "Factoring (2x^2-q)^-2 gives (1/4)x^-4(1-q/(2x^2))^-2. Termwise integration of x^(-p-4-2n) produces b^(-p-3-2n)/(p+3+2n). Thus A=(q^2/4)b^(-p-3), z=q/(2b^2), and coefficient A(n+1)z^n/(p+3+2n) have the correct powers and factor of four. Positive terms justify monotone convergence. Code and proof agree."
+    },
+    {
+      "id": "R03_GEOMETRIC_REMAINDER",
+      "assessment": "CORRECT",
+      "reason": "For n>=K, the denominator is at least p+3+2K. The omitted weighted geometric sum is z^K[(K+1)-Kz]/(1-z)^2. Multiplying by A and dividing by that denominator gives the stated upper remainder. The code uses the same K convention: retained indices 0 through K-1."
+    },
+    {
+      "id": "R04_RATIO_REMAINDER_AND_NESTING",
+      "assessment": "CORRECT",
+      "reason": "The coefficient ratio is z[(n+2)/(n+1)][(p+3+2n)/(p+5+2n)] = z[1+(p+1)/((n+1)(p+5+2n))]. For p>1 it decreases with n and is less than 2z<1. Hence c_K/(1-r_K) bounds the tail beginning at c_K. Both separate upper constructions are nonincreasing with K, so their minimum is too. Direct and recurrence coefficients in the code use matching indices."
+    },
+    {
+      "id": "R05_PHYSICAL_VERSUS_MAJORANT_LOWER_BOUND",
+      "assessment": "CORRECTLY_SEPARATED",
+      "reason": "S_K is only a lower bound on mathematical J, not on physical reflected E. The code keeps actual reflection lower-bound claims false and uses the physical statement 0<=E<=U_K. Therefore the transmitted integral is bounded by max(0,unity-U_K) and unity. The majorant-lower budget diagnostic is explicitly a limitation of that bounding method, not evidence that the actual reflection exceeds the budget."
+    },
+    {
+      "id": "R06_MOMENT_NORMALIZATION",
+      "assessment": "CONSISTENT_WITH_EXISTING_FREQUENCY_CONVENTION",
+      "reason": "The prefactor k^2/(2*pi*4^k), exponent p=2k+2 and positive weights match the prior normalization x=GM*omega/c^3. Independently changing variable to y=2x multiplies the integral by 2^(p-1)=2^(2k+1), giving the separately documented coefficient k^2/pi. No frequency-convention factor-of-two/four mismatch was found. This review checks consistency with the existing target, not a new derivation of the original physical response relation."
+    },
+    {
+      "id": "R07_PI_AND_OUTWARD_ARITHMETIC",
+      "assessment": "CORRECT_BY_INSPECTION",
+      "reason": "Forty alternating atan terms end on a negative term and give a lower sum; adding term 40, x^81/81, gives an upper sum. The minus four coefficient in Machin's identity correctly reverses the second interval. Reciprocation reverses the positive pi endpoints in C_k. Fraction arithmetic and floor/negative-floor dyadic rounding are outward. Positive channel weights preserve the interval order. Approximate float endpoints are used only for display."
+    },
+    {
+      "id": "R08_INDEPENDENT_FIXTURE",
+      "assessment": "VALID_ANALYTIC_CONTROL_DESIGN_NOT_EXECUTED",
+      "reason": "The substitution t=1/x gives q^2*t^(p+2)/(2-q*t^2)^2 dt with upper endpoint 1/b. On the specified fixture q=2, b=2, p=4 this function is nonnegative increasing. Eight exact left/right rectangles therefore bracket its integral independently of the series. Whether the series interval lies inside those deliberately coarse rectangles remains a registered execution check, not an outcome claimed here."
+    },
+    {
+      "id": "R09_CUTOFF_FORECAST",
+      "assessment": "CORRECTLY_SCOPED_AND_SCALED",
+      "reason": "Doubling b scales A by 2^(-p-3) and z by one quarter. The partial sum and both remainder bounds increase with z, so the exact upper bound decreases at least by the stated A factor. The code checks this before dyadic rounding. Multiplier-two/four bounds refer to their later tails only; intervening bands are explicitly unintegrated, and these forecasts do not replace the original-cutoff tail in the current moment."
+    },
+    {
+      "id": "R10_BUDGET_AND_COMPLETENESS",
+      "assessment": "APPROPRIATELY_LIMITED",
+      "reason": "The allocation is one thousandth of a fixed prior diagnostic estimate, not the unknown certified full moment. The code keeps relative-to-true-full-moment certification false and preserves the unresolved ODE, boundary, interpolation, low-frequency and infinite partial-wave obligations. A negative budget outcome is retained as a scientific outcome rather than changed parameters. No transport or complete-source conclusion follows."
+    }
+  ],
+  "blocking_findings": [],
+  "requested_changes_before_run": [],
+  "scope_conditions_to_retain": [
+    "The physical scattering bound is conditional on the stated real passive Schwarzschild potential and above-barrier domain; there is no Kerr or superradiant extrapolation.",
+    "The lower series endpoint certifies the integral of a majorant only. Physical reflection has lower bound zero in this argument.",
+    "Higher-cutoff cases are forecasts until the added finite bands are separately certified.",
+    "The diagnostic allocation is not a certified relative error for the complete physical moment.",
+    "A central first run and its preserved result are still required. This read-only review neither executed/imported the runner nor obtained numerical outcomes.",
+    "This is an internal second-agent algebra review, not external third-party or formally machine-checked certification."
+  ],
+  "changes_to_reviewed_files": false
+}

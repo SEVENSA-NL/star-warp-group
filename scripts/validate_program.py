@@ -28,8 +28,8 @@ def sha(relative):
     return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
 
 
-def verify_receipt(receipt, result_directory, historical_initial=False):
-    """Verify executed versions; only the dated original wrapper has an archive.
+def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False):
+    """Verify executed versions against explicitly pinned historical archives.
 
     Old results retain their original receipt and byte-identical wrapper.
     The current wrapper must separately match the new campaign receipt.
@@ -37,12 +37,19 @@ def verify_receipt(receipt, result_directory, historical_initial=False):
     """
     require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0,
             'Integration run did not succeed')
+    require(not (historical_initial and historical_response), 'Ambiguous historical identity')
+    if historical_response:
+        require(receipt.get('campaign') == 'response-source-20261213', 'Wrong historical response campaign')
     for file in receipt['code_files']:
         path = file['path']
         if historical_initial and path == 'scripts/reproduce.py':
             require(file['sha256'] == '23c6ff7ed7093d96da31651561a9471f7c3ea6bb3899e5806fc333ac877e17a8',
                     'Unexpected historical wrapper identity')
             path = 'results/initial-20261212/reproduce.py.txt'
+        if historical_response and path == 'scripts/reproduce.py':
+            require(file['sha256'] == 'ff945034c20575d1e5c53b6b7e2382574979595d11b76558a10ea1f0d9ff64de',
+                    'Unexpected historical response wrapper identity')
+            path = 'results/response-source-20261213/reproduce.py.txt'
         require(file['sha256'] == sha(path), 'Receipt source hash mismatch: ' + path)
     for suite in receipt['suites']:
         require(suite['status'] == 'succeeded', 'Suite did not succeed')
@@ -119,12 +126,51 @@ def main():
     campaign_dir = 'results/response-source-20261213'
     campaign_receipt = load(campaign_dir + '/run_receipt.json')
     require(campaign_receipt.get('campaign') == 'response-source-20261213', 'Wrong follow-up campaign identity')
-    verify_receipt(campaign_receipt, campaign_dir)
+    verify_receipt(campaign_receipt, campaign_dir, historical_response=True)
     require(load(campaign_dir + '/response_audit.json')['complete_integral_certificate'] is False,
             'Incomplete response certificate must remain explicit')
     tasks = load('data/workpackages/response-source-20261213.json')
     require(tasks['complete_integral_certificate'] is False and tasks['physical_ftl_demonstrated'] is False,
             'Task summary overstates scientific outcome')
+
+    vehicle_dir = 'results/vehicle-v2-execution-20261213'
+    vehicle_receipt = load(vehicle_dir + '/run_receipt.json')
+    require(vehicle_receipt.get('campaign') == 'vehicle-v2-execution-20261213', 'Wrong vehicle campaign identity')
+    verify_receipt(vehicle_receipt, vehicle_dir)
+    expected_suites = ['mission', 'quantum_source', 'trace_latency', 'tail_refinement']
+    require([s['name'] for s in vehicle_receipt['suites']] == expected_suites, 'Missing or reordered vehicle suite')
+    mission = load(vehicle_dir + '/mission_contract.json')
+    quantum = load(vehicle_dir + '/quantum_candidate.json')
+    trace = load(vehicle_dir + '/trace_candidate.json')
+    tail = load(vehicle_dir + '/tail_refinement.json')
+    require(mission['all_checks_passed'] is True and mission['checks_passed'] == mission['checks_total'] == 15,
+            'Mission fixture controls failed')
+    require(all(r['physical_ftl_demonstrated'] is False for r in mission['records']), 'Synthetic mission promoted to physical evidence')
+    require(mission['physical_ftl_demonstrated'] is False and mission['physical_measurements'] == 0, 'Invalid mission physical claim')
+    require(quantum['checks_passed'] == quantum['checks_total'] and all(c['passed'] is True for c in quantum['checks']),
+            'Quantum model controls failed')
+    require(quantum['physical_FTL_demonstrated'] is False and quantum['complete_apparatus_source'] is False
+            and quantum['physical_measurements_performed'] is False and quantum['new_anomaly_demonstrated'] is False,
+            'Quantum source screen overstates physical result')
+    require(trace['controls_passed'] == trace['control_count'] == 14 and trace['fixed_rate_time_records'] == 30
+            and all(c['passed'] is True for c in trace['checks']), 'Trace latency controls failed')
+    require(trace['physical_ftl_demonstrated'] is False and trace['laboratory_experiment'] is False
+            and trace['physical_trace_clock_calibration'] is False, 'Trace screen overstates physical result')
+    require(tail['checks_passed'] is True and all(c['passed'] is True for c in tail['checks'])
+            and tail['retained_channel_cutoff_witnesses'] == 432, 'Tail refinement controls failed')
+    require(tail['complete_integral_certificate'] is False and tail['physical_ftl_demonstrated'] is False
+            and tail['scattering_runs'] == 0 and tail['cached_gamma_reintegrations'] == 0,
+            'Tail refinement exceeds its proof scope')
+    for k in ('1', '2', '3'):
+        cases = tail['moments'][k]['cases']
+        require([c['cutoff_multiplier'] for c in cases] == [1, 2, 4], 'Wrong tail cutoff scenarios')
+        require(all(c['additional_band_integrated'] is False and c['full_current_moment_certified'] is False
+                    for c in cases), 'Forecast or partial tail promoted to full integral')
+    for payload, protocol in ((mission, 'MISSION_PROTOCOL.json'), (quantum, 'QUANTUM_PROTOCOL.json'),
+                              (tail, 'TAIL_PROTOCOL.json')):
+        require(payload['protocol_sha256'] == sha('experiments/vehicle_v2/' + protocol), 'Vehicle protocol hash mismatch')
+    require(trace['provenance']['protocol_sha256'] == sha('experiments/vehicle_v2/TRACE_PROTOCOL.json'),
+            'Trace protocol hash mismatch')
 
     findings = sorted((ROOT / 'findings').glob('SWG-F-*.json'))
     require(len(findings) > 0, 'No public finding records')
@@ -136,6 +182,9 @@ def main():
         'sources': len(source_registry), 'finding_ids': validated,
         'dependency_graph': 'acyclic', 'result_and_source_hashes': 'verified',
         'physical_ftl_demonstrated': False, 'scientific_truth_certified': False,
+        'vehicle_campaign': 'validated_against_current_source_and_published_outputs',
+        'mission_controls': mission['checks_total'], 'quantum_controls': quantum['checks_total'],
+        'trace_controls': trace['control_count'], 'tail_controls': len(tail['checks']),
     }
     print(json.dumps(report, indent=2))
     return 0

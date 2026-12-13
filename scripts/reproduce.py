@@ -34,6 +34,14 @@ RESPONSE_SOURCE_SUITES = (
     ("response", "experiments/response/run_response_audit.py", "response_audit.json"),
     ("source", "experiments/source/run_source_model.py", "source_model.json"),
 )
+VEHICLE_CAMPAIGN = "vehicle-v2-execution-20261213"
+VEHICLE_SUITES = (
+    ("mission", "experiments/vehicle_v2/run_mission_contract.py", "mission_contract.json"),
+    ("quantum_source", "experiments/vehicle_v2/run_quantum_candidate.py", "quantum_candidate.json"),
+    ("trace_latency", "experiments/vehicle_v2/run_trace_candidate.py", "trace_candidate.json"),
+    ("tail_refinement", "experiments/vehicle_v2/run_tail_refinement.py", "tail_refinement.json"),
+)
+VEHICLE_INPUT = "results/response-source-20261213/response_audit.json"
 STOP_FILES = ("STOP", "STOP_RESEARCH", "STOP_SWG")
 MAX_SUITE_SECONDS = 30
 MAX_RESPONSE_SOURCE_SECONDS = 120
@@ -85,6 +93,8 @@ def campaign_suites(campaign):
         return SUITES
     if campaign == NEW_CAMPAIGN:
         return RESPONSE_SOURCE_SUITES
+    if campaign == VEHICLE_CAMPAIGN:
+        return VEHICLE_SUITES
     raise Rejected("Unknown campaign; output names cannot create a new scientific budget")
 
 
@@ -92,7 +102,10 @@ def code_snapshot(root, campaign="initial"):
     """Hash the fixed entrypoints, their local Python helpers, and this wrapper."""
     suites = campaign_suites(campaign)
     paths = {root / "scripts/reproduce.py", *(root / item[1] for item in suites)}
-    folders = ("trace", "quantum") if campaign == "initial" else ("response", "source")
+    folders = {"initial": ("trace", "quantum"), NEW_CAMPAIGN: ("response", "source"),
+               VEHICLE_CAMPAIGN: ("vehicle_v2",)}[campaign]
+    if campaign == VEHICLE_CAMPAIGN:
+        paths.add(root / VEHICLE_INPUT)
     for folder in folders:
         directory = root / "experiments" / folder
         paths.update(directory.glob("*.py"))
@@ -302,6 +315,9 @@ def reproduce(root, output_dir, repair_reason=None, timeout_seconds=None, campai
                 scoped_timeout = timeout_seconds
                 if campaign == NEW_CAMPAIGN:
                     scoped_timeout = min(timeout_seconds, {"controls":30,"response":120,"source":60}[suite[0]])
+                elif campaign == VEHICLE_CAMPAIGN:
+                    scoped_timeout = min(timeout_seconds, {"mission":30,"quantum_source":30,
+                        "trace_latency":30,"tail_refinement":120}[suite[0]])
                 outcome = execute_suite(root, destination, suite, scoped_timeout)
                 attempt["suites"].append(outcome)
                 save_ledger(ledger_root, ledger)
@@ -337,7 +353,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True, help="Required new path: run-output/<simple-name>")
     parser.add_argument("--repair-reason", help="Only for one corrective attempt after failed execution and changed code")
-    parser.add_argument("--campaign", choices=("initial", NEW_CAMPAIGN), default="initial",
+    parser.add_argument("--campaign", choices=("initial", NEW_CAMPAIGN, VEHICLE_CAMPAIGN), default="initial",
                         help="Fixed separate scientific scope; never a way to restart a held historical run")
     args = parser.parse_args(argv)
     root = Path(__file__).resolve().parents[1]

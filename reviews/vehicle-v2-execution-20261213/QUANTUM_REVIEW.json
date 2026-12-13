@@ -1,0 +1,67 @@
+{
+  "schema_version": "static-peer-review-v1",
+  "review_id": "T1-REVIEW-Q1-20261213",
+  "reviewer": "Trace-lane agent, separate from Q1 author",
+  "review_kind": "STATIC_CODE_AND_PROTOCOL_REVIEW_NO_EXECUTION",
+  "reviewed_files": ["run_quantum_candidate.py", "QUANTUM_PROTOCOL.json"],
+  "reviewed_sha256": {
+    "run_quantum_candidate.py": "fd4c19ccf54ff8c6975c91f69a2c4cdafe7530aab5c53540aff27168ee8fea89",
+    "QUANTUM_PROTOCOL.json": "c901e5c5706ee534b27a96b6e434ab3800a36f3815ef45f2fba43abe524ebaac"
+  },
+  "reviewed_protocol_id": "VP01-Q1-2026-12-13",
+  "scientific_runs_by_reviewer": 0,
+  "primary_source_revalidation_in_this_review": false,
+  "independent_physical_replication": false,
+  "decision": "NO_BLOCKING_DEFECT_FOUND_FOR_THE_DECLARED_FIXED_MODEL_SCREEN",
+  "scope": "Read-only algebra, implementation and inference review; numerical results remain pending the central registered run. This is not external certification or laboratory validation.",
+  "findings": [
+    {
+      "id": "QR01",
+      "topic": "Local versus global energy",
+      "assessment": "SUPPORTED_BY_STATIC_INSPECTION",
+      "reason": "The local minimum uses n-m, but total mode energy uses photon_energy*n. The spatial cosine is integrated over a periodic box with an integer number of wavelengths. The tempting local_minimum*full_volume expression is explicitly labeled invalid, and positive total mode energy is retained.",
+      "limitation": "No apparatus-wide energy or material stress model follows from the normalized mode volume."
+    },
+    {
+      "id": "QR02",
+      "topic": "Finite time windows",
+      "assessment": "SUPPORTED_BY_STATIC_INSPECTION",
+      "reason": "A rectangular full-width window of the cos(2*omega*t) interference term gives sinc(omega*T). The code uses that full-width convention, declares exact half/full-period zeros, separately checks short windows with Simpson integration, and does not undersample the 1 ns window using the short-window quadrature.",
+      "limitation": "The window average is a fixed-model diagnostic, not a general quantum-energy-inequality bound."
+    },
+    {
+      "id": "QR03",
+      "topic": "Negative patch duration and quadratures",
+      "assessment": "SUPPORTED_BY_STATIC_INSPECTION",
+      "reason": "For positive r the negativity condition cos(2*phi)>tanh(r) yields the coded phase fraction acos(tanh(r))/pi and each time interval acos(tanh(r))/omega. The ideal quadrature ratios exp(-2r), exp(2r) have product one. Vacuum r=0 is handled separately.",
+      "limitation": "An ideal variance relation or a homodyne measurement alone does not measure local stress-energy directly."
+    },
+    {
+      "id": "QR04",
+      "topic": "Locality and physical control",
+      "assessment": "SUPPORTED_BY_STATIC_INSPECTION",
+      "reason": "The nonzero equal-time commutator is explicitly a truncated-mode closure warning. The code and protocol do not interpret it as a physical spacelike signal, and finite causal preparation remains unknown.",
+      "limitation": "The overall commutator sign depends on operator order; this diagnostic uses only its nonzero magnitude. A complete field and actuator model is required for a signalling claim."
+    },
+    {
+      "id": "QR05",
+      "topic": "Vehicle and source inference",
+      "assessment": "SUPPORTED_BY_STATIC_INSPECTION",
+      "reason": "Pump, walls, support, detector, heat, preparation dynamics and payload fields remain null. Physical measurement, independent replication, full apparatus closure and FTL are false. A and B decisions do not promote the ideal calculation to a vehicle.",
+      "limitation": "The fixed-mode lower bound is not a bound for all states, observers, apparatus geometries or unknown physics."
+    },
+    {
+      "id": "QR06",
+      "topic": "Registration and output integrity",
+      "assessment": "SUPPORTED_BY_STATIC_INSPECTION",
+      "reason": "Scientific parameters are loaded from the adjacent fixed protocol; the runner accepts only an output path, requires standard library modules, opens its result exclusively and reports runner/protocol hashes. A failed control returns nonzero. The central wrapper still owns the global stop switch and rerun counter.",
+      "limitation": "No syntax execution, numerical run or runtime-budget measurement was performed in this review."
+    }
+  ],
+  "nonblocking_reporting_notes": [
+    "Describe passed checks as model consistency controls, never as physical experiments or independent replications.",
+    "One always-true check records a stated scope policy. Do not treat the aggregate check count as the number of independent numerical or physical validations.",
+    "The periodic normalization box is not a built material cavity. Preserve that distinction in the combined report."
+  ],
+  "required_next_action": "The root freezes source and protocol hashes, then performs the single registered central attempt and preserves its complete output."
+}

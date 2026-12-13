@@ -1,0 +1,99 @@
+{
+  "schema_version": "vehicle-candidate-v2",
+  "record_type": "bounded_known_physics_control_candidate",
+  "candidate_id": "Q1-SQUEEZED-EM-CONTROL",
+  "title": "Prepared squeezed electromagnetic mode: local negative expectation, positive total field energy",
+  "source_versions": [
+    {"id": "HF2008", "version": "0806.1512v1", "url": "https://arxiv.org/abs/0806.1512", "location": "Appendix A20-A22"},
+    {"id": "M2009", "version": "0902.0670v1", "url": "https://arxiv.org/abs/0902.0670", "location": "abstract and experimental setup"},
+    {"id": "P2001", "version": "gr-qc/0107075v1", "url": "https://arxiv.org/abs/gr-qc/0107075", "location": "abstract and introduction"},
+    {"id": "FP2003", "version": "gr-qc/0303106v1", "url": "https://arxiv.org/abs/gr-qc/0303106", "location": "abstract"},
+    {"id": "FR2013", "version": "1302.2859v1", "url": "https://arxiv.org/abs/1302.2859", "location": "abstract"}
+  ],
+  "architecture": "Known electromagnetic source/metrology reference. One traveling field mode in a finite periodic normalization box, not a closed material apparatus or propulsion architecture.",
+  "requested_claim": "Check the published single-mode energy formula and explicit averaging/resource/locality limitations at fixed parameters. No new anomaly, gravitational effect or faster-than-light claim.",
+  "admission_A": {
+    "status": "KNOWN_PHYSICS_CONTROL_ONLY",
+    "physical_intervention": "Prospective physical route: optical parametric preparation in a nonlinear crystal; change pump amplitude and relative phase to prepare a selected squeezed optical mode. In this execution only the ideal prepared-state parameters are evaluated; no apparatus is operated.",
+    "intervention_location_and_time": "Physical preparation would be local to the crystal and propagate through the actual optical paths. A globally changed squeeze parameter is not modeled as an instantaneous local operation. Actual coordinates, ramp history and readiness time are unknown.",
+    "observable_with_units": "Balanced homodyne voltage-noise variance calibrated to vacuum variance (dimensionless ratio), with mode selection, bandwidth and loss calibration. The model separately predicts vacuum-subtracted u in J/m^3 and full-mode E in J. Homodyne variance is not by itself a direct local stress-energy measurement.",
+    "clock_calibration": "Model time derives from lambda/c. Prospective measurement needs the optical local-oscillator phase, detector bandwidth and integration window. Calibration uncertainties are unknown; there is no Earth/vehicle clock comparison.",
+    "predicted_effect_or_predeclared_detection_threshold": "Ideal variance ratios exp(-2r), exp(2r); u(phi) = (hc/(lambda V)) [sinh(r)^2 - sinh(r)cosh(r)cos(2phi)]; E_mode = (hc/lambda)sinh(r)^2. No experimentally detectable new-physics residual is predicted. Numerical acceptance uses the fixed dimensionless tolerance 1e-10.",
+    "valid_parameter_domain": "r = 0, 0.5, 1, 2; lambda = 1550 nm; V = 1e-9 m^3; box length = 1000 wavelengths; free-field, flat-spacetime, ideal prepared state, inertial observer. This does not certify achieved laboratory squeeze factors or a material cavity.",
+    "conventional_null_model": "Ordinary quantum electrodynamics is the complete null for this candidate. Pump-off/vacuum gives r=0 and zero normal-ordered mode energy. Phase randomization and full-mode spatial integration remove the negative interference contribution and leave nonnegative energy. No signal is inferred from shared noise.",
+    "positive_control": "Squeezed and anti-squeezed variance extrema with a pi/2 phase change; pure-state variance-ratio product one in the ideal calculation. A future instrument must recover vacuum noise and a calibrated coherent optical reference before any squeezing claim.",
+    "blinding_and_sham": "Prospective experiment: randomized pump-off, phase-scrambled and pump-on labels held by a separate controller; fixed detector analysis before label release. This campaign has no measured data or physical blinding, only deterministic predeclared model inputs.",
+    "systematic_error_budget": {
+      "optical_loss_and_detector_efficiency": null,
+      "homodyne_visibility_and_mode_overlap": null,
+      "electronic_noise_and_shot_noise_calibration": null,
+      "pump_phase_noise_and_drift": null,
+      "detector_response_and_averaging_window": null,
+      "crystal_thermal_state_and_spectral_modes": null,
+      "meaning": "Not measured. Physical anomaly admission is blocked until an actual apparatus and uncertainty budget exist."
+    },
+    "held_out_data_or_fixed_analysis": "QUANTUM_PROTOCOL.json fixes all model parameters, formulas, phase grid, quadrature rule, time windows and controls before the centrally registered first run. There are no held-out physical data.",
+    "rejection_criterion": "Any failed numerical consistency control rejects this implementation run. A local-negative-only or homodyne-only interpretation cannot pass as a complete energy-source or transport result. There is no A anomaly admission even if all expected controls pass.",
+    "bounded_protocol_and_resources": "One initial standard-library CPU model run, maximum 30 s under the central campaign, no network, parameter search, external hardware or costs. Only after a nonzero failure is one documented source-code correction and one corrective run allowed within the same campaign identity, with original evidence retained and unchanged scientific inputs/acceptance criteria. No automatic or silent reruns; another run identity does not reset the budget.",
+    "full_fundamental_theory_required": false
+  },
+  "admission_B": {
+    "status": "NOT_ADMITTED",
+    "predictive_effective_dynamics": "Prepared free-field expectation values only. Finite pump depletion, nonlinear interaction, spatial mode formation, dispersion, losses and controller dynamics are missing.",
+    "total_source_and_constitutive_law_or_explicit_replacement": "No complete total T_mu_nu. Crystal, pump, mirrors, support, detector and thermal reservoirs are not included. Unknown terms remain unknown and are never set to zero.",
+    "initial_and_boundary_data": "An ideal squeezed initial state is specified in a periodic normalization volume. A finite local preparation protocol, actual material boundaries and physical outgoing wave packet are absent.",
+    "finite_actuator_latency_and_saturation": null,
+    "energy_momentum_heat_reservoir_support": "Only E_mode = (hc/lambda)sinh(r)^2 is calculated. Pump, preparation, walls, support, local oscillator, detector, output loss and heat energy/momentum are open ledger entries.",
+    "causal_reachability_of_all_required_controls": "Not established. The single-mode field truncation has a nonzero equal-time separated-point commutator; it must not be used as a complete local field algebra or instantaneous physical control model. The full local electromagnetic field includes the other modes even if their normal-ordered mean energy is zero.",
+    "formation_change_shutdown": null,
+    "relevant_no_go_hypotheses_and_applicability": "Classical pointwise NEC arguments do not directly prohibit a quantum subvacuum patch. Applicable electromagnetic quantum inequalities depend on observer, sampling, state and geometry. This calculation does not test a universal QEI or evade it. No general exclusion of all quantum transport concepts follows from this example.",
+    "stability_and_validity_range": "Ideal finite r only. Material response, loss, multi-mode correlations, stress fluctuations, semiclassical gravitational validity and feedback stability have not been established.",
+    "physical_scale_and_error_bounds": "The calculation reports wavelength, normalization geometry, energy/density scale, negative-window duration, detector averages and dimensionless algebraic residuals. The error tolerance concerns computation, not a physical apparatus uncertainty.",
+    "payload_coupling": null,
+    "full_theory_of_everything_required": false,
+    "preliminary_model_screen_status": "PERMITTED_KNOWN_PHYSICS_CONTROL_ONLY",
+    "bounded_model_decisive_obligation": "Show that local negative expectation survives correct phase accounting without replacing the full positive mode energy; quantify finite readout averaging and explicitly identify missing causal/source closure. Results cannot establish a transport candidate.",
+    "full_acceptance_requires": "A closed predictive apparatus/source model, an operational transport prediction and relevant independent physical evidence before any payload promotion."
+  },
+  "mission": {
+    "reference_light_protocol": null,
+    "earth_elapsed_time_and_uncertainty": null,
+    "vehicle_elapsed_time_and_uncertainty": null,
+    "payload_mass_volume_integrity": null,
+    "preparation_and_prepositioning": "Preparation energy and time, all prepositioned apparatus and all outgoing light must be included in any later mission claim.",
+    "onboard_vs_external_resources": "Not assigned: no vehicle architecture has been specified or validated.",
+    "information_or_payload_front_criterion": "No advance of an information or payload front is predicted or measured.",
+    "global_causality_operating_rules": "No route to global spacetime geometry or causality rules is supplied by this source reference."
+  },
+  "evidence": {
+    "calculation": ["Published source formula and exact model algebra; registered numerical run pending at handoff."],
+    "simulation": [],
+    "physical_measurement": [],
+    "external_replication": [],
+    "negative_results": ["Literature/analytic scope assessment: no complete apparatus stress-energy, local actuator model, novel anomaly prediction or payload mechanism is supplied."]
+  },
+  "decision": {
+    "A": "KNOWN_PHYSICS_CONTROL_ONLY",
+    "B": "NOT_ADMITTED",
+    "reason": "A known optical subvacuum control is scientifically meaningful but offers no distinguishing new-physics prediction. Local negative energy is not a negative total source and does not provide vehicle propulsion or FTL.",
+    "next_discriminating_action": "Complete the registered fixed-input model screen. Pursue a finite wave-packet, locally prepared multi-mode apparatus model only if a concrete new operational observable is stated; do not scale up a single local minimum as vehicle fuel.",
+    "missing_information": [
+      "actual optical mode and loss calibration",
+      "physical detector transfer function and uncertainty budget",
+      "finite local preparation and shutdown dynamics",
+      "closed pump/material/support/heat energy-momentum accounting",
+      "full stress-energy fluctuations and validated gravity coupling",
+      "operational novel-effect or payload-transport prediction"
+    ]
+  },
+  "invariants": [
+    "Null means unknown, never zero or passed",
+    "A known-physics control does not admit a novel anomaly",
+    "B model acceptance is not physical validation",
+    "Ordinary source or metrology reference is not an FTL candidate",
+    "Local negative minimum times total volume is not total mode energy",
+    "A one-mode truncation is not a complete causal field or actuator model",
+    "Literature experiments are not new physical measurements performed by this project",
+    "No physical or numerical result is declared executed before the central registered run"
+  ]
+}

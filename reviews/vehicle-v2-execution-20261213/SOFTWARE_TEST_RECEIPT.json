@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "command": "python -B -m unittest discover -s tests -v",
+  "test_count": 47,
+  "result": "47 passed, 0 failures, 0 errors",
+  "python": "3.12.16",
+  "science_runners_executed_by_tests": false,
+  "elapsed_seconds": 1.422,
+  "earlier_launcher_error": "First unittest discovery was launched from workspace root, where tests was not this project directory; no project tests or scientific suites ran in that invocation. Corrected cwd then ran 47 tests once.",
+  "source_hashes": {
+    "tests/test_finding_validator.py": "fb49db0488f99894d83ff61904cb250ae6723fc90f4a8a017779eea3bd777d51",
+    "tests/test_versioned_receipts.py": "6b071ef945dd63bb6b39a9c0f6db3d75296fb806b0e83fdec94d2d00a223a40b",
+    "tests/test_response_certificates.py": "cac3280c9be25b08baff1224a9348d89425ba96a83b0675e4f9b3b8b77e7a34c",
+    "tests/test_reproduce.py": "960197f0cadf3e2d7aa9fc1baf5ad1ab905bbcdd6498201e4dfc7bb94e2de6d1",
+    "tests/test_response_campaign.py": "f4e4e10a00c5786b991e62ff18df453cfd9795f924cf9d8037e47900c5bde208",
+    "tests/test_vehicle_campaign.py": "e4e1ea5eaf0daa2cfce85c538695d25a75d8501cf7e85146438b2db5eb3818f5",
+    "scripts/reproduce.py": "45336ec600673591c10794bd70e0ebdc3cabe2308f30459af16994d3cdeaf341"
+  }
+}
