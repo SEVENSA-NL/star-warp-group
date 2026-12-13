@@ -28,6 +28,28 @@ def sha(relative):
     return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
 
 
+def verify_receipt(receipt, result_directory, historical_initial=False):
+    """Verify executed versions; only the dated original wrapper has an archive.
+
+    Old results retain their original receipt and byte-identical wrapper.
+    The current wrapper must separately match the new campaign receipt.
+    This is versioned provenance, never an exception to hash verification.
+    """
+    require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0,
+            'Integration run did not succeed')
+    for file in receipt['code_files']:
+        path = file['path']
+        if historical_initial and path == 'scripts/reproduce.py':
+            require(file['sha256'] == '23c6ff7ed7093d96da31651561a9471f7c3ea6bb3899e5806fc333ac877e17a8',
+                    'Unexpected historical wrapper identity')
+            path = 'results/initial-20261212/reproduce.py.txt'
+        require(file['sha256'] == sha(path), 'Receipt source hash mismatch: ' + path)
+    for suite in receipt['suites']:
+        require(suite['status'] == 'succeeded', 'Suite did not succeed')
+        require(suite['output_sha256'] == sha(result_directory + '/' + Path(suite['output']).name),
+                'Published output differs from execution')
+
+
 def main():
     register = load('data/experiments.json')
     entries = register['experiments']
@@ -93,12 +115,16 @@ def main():
         for name, digest in payload['code_sha256'].items():
             require(digest == sha(f'{folder}/{name}'), 'Executed implementation hash mismatch')
     receipt = load('results/integration_run_receipt.json')
-    require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0, 'Integration run did not succeed')
-    for file in receipt['code_files']:
-        require(file['sha256'] == sha(file['path']), 'Receipt source hash mismatch')
-    for suite in receipt['suites']:
-        require(suite['status'] == 'succeeded', 'Suite did not succeed')
-        require(suite['output_sha256'] == sha('results/' + Path(suite['output']).name), 'Published output differs from execution')
+    verify_receipt(receipt, 'results', historical_initial=True)
+    campaign_dir = 'results/response-source-20261213'
+    campaign_receipt = load(campaign_dir + '/run_receipt.json')
+    require(campaign_receipt.get('campaign') == 'response-source-20261213', 'Wrong follow-up campaign identity')
+    verify_receipt(campaign_receipt, campaign_dir)
+    require(load(campaign_dir + '/response_audit.json')['complete_integral_certificate'] is False,
+            'Incomplete response certificate must remain explicit')
+    tasks = load('data/workpackages/response-source-20261213.json')
+    require(tasks['complete_integral_certificate'] is False and tasks['physical_ftl_demonstrated'] is False,
+            'Task summary overstates scientific outcome')
 
     findings = sorted((ROOT / 'findings').glob('SWG-F-*.json'))
     require(len(findings) > 0, 'No public finding records')

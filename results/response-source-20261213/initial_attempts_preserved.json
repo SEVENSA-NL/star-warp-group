@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "output_dir": "run-output/integration-20261212",
+      "started_at": "2026-12-12T09:09:10Z",
+      "finished_at": "2026-12-12T09:09:10Z",
+      "status": "succeeded",
+      "exit_code": 0,
+      "code_digest": "74f2e14dc401429fd59823d87aea473488a81d43011a9725b65f0d3add9e7f74",
+      "code_files": [
+        {
+          "path": "experiments/physics_baselines.py",
+          "sha256": "198e3897f9a9b067adc9df7c6eb4ea76c703941f2bee601b666dc9248ad01051"
+        },
+        {
+          "path": "experiments/quantum/quantum_core.py",
+          "sha256": "791dc42290acecffb0ed25ec12b5eda6f6f21c25b790230a42c4b5538e9a1d3f"
+        },
+        {
+          "path": "experiments/quantum/run_quantum_baselines.py",
+          "sha256": "c297ee4182aaebd6f942eb0b03eca891fc3e9ecde34f8db9106dcfe5dd46dc2b"
+        },
+        {
+          "path": "experiments/trace/run_trace_suite.py",
+          "sha256": "571dc86310877d715abfb1405a1a11e9760ba6318d4ba7f2ad0653e6810011ed"
+        },
+        {
+          "path": "experiments/trace/trace_core.py",
+          "sha256": "096a3bb9e5f4abcf5bb995fed4688c63acd89d12274a9ec7dc40a61210dd13bf"
+        },
+        {
+          "path": "scripts/reproduce.py",
+          "sha256": "23c6ff7ed7093d96da31651561a9471f7c3ea6bb3899e5806fc333ac877e17a8"
+        }
+      ],
+      "repair_reason": null,
+      "per_suite_timeout_seconds": 30,
+      "suites": [
+        {
+          "name": "trace",
+          "script": "experiments/trace/run_trace_suite.py",
+          "output": "run-output/integration-20261212/trace_results.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "output_sha256": "915eb45cbc39315cd6378efb22bf6915cfaa9708cc052b159ab9baa44b7753a7",
+          "duration_seconds": 0.064282
+        },
+        {
+          "name": "physics",
+          "script": "experiments/physics_baselines.py",
+          "output": "run-output/integration-20261212/physics_baseline_results.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "output_sha256": "dedba914c4471324c71f49edf6508938006d5ad86a1df3e0880a1cf7d2c78081",
+          "duration_seconds": 0.032075
+        },
+        {
+          "name": "quantum",
+          "script": "experiments/quantum/run_quantum_baselines.py",
+          "output": "run-output/integration-20261212/quantum_baselines.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "output_sha256": "0b3030cb7473a58cd482c92929c6240b29fb4df702da633bd53ab78331a498fd",
+          "duration_seconds": 0.166541
+        }
+      ]
+    }
+  ]
+}

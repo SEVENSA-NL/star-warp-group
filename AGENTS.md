@@ -40,3 +40,24 @@ The validator is offline and checks bounded UTF-8 files, checksums, URL syntax, 
 Use the existing normal review/CI route for changes that require merge admission; a public research branch and its published findings are not a signed CI receipt or an installed live service.
 
 After changing data/experiments.json, regenerate its views with python3 scripts/render_catalog.py and run python3 scripts/validate_program.py.
+
+## Explicit response/source campaign, 13 December 2026
+
+Chris requested the next independent integral and source-model work in WP3.
+`scripts/reproduce.py --campaign response-source-20261213` is a fixed new scope,
+with frozen protocols in `experiments/response` and `experiments/source`.
+It does not replay the initial suite, historical W1, or LOCAL-PUMP. Their
+holds, negative outcomes and attempt histories remain unchanged. The new
+campaign has one initial attempt and at most one source-corrected attempt;
+its fixed ledger under `run-output/campaign-response-source-20261213` persists
+across output-name changes. A successful attempt closes that campaign budget.
+Keep the original `run-output/attempts.json` unchanged. The source receipt and
+both histories are retained in `results/response-source-20261213`.
+
+Timeouts are 30 seconds for analytic controls, 120 seconds for response
+integration, and 60 seconds for the source checks. No fresh scattering solver,
+paid service, scheduler or live deployment is part of this campaign. The
+published-artifact verifier does not execute scientific models and cannot prove
+the original machine's current live ledger state. A subsequent scientific
+question requires its own substantive hypothesis and admission; renaming an
+exhausted experiment never provides a new attempt.

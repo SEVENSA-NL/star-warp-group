@@ -1,0 +1,27 @@
+{
+  "source": "https://arxiv.org/html/2612.16383v1",
+  "source_date": "2026-12-10",
+  "discovery_date": "2026-12-13",
+  "locator": "Eq. (15), Table 2, k=2",
+  "inputs": [
+    "2.8431",
+    "20.022",
+    "131.44"
+  ],
+  "reported_R2": "1.0727",
+  "R2_exact": "11135569/10380474",
+  "R2_decimal": "1.07274186130614074077927462657",
+  "rounding_only_interval_exact": [
+    "69714863/64994409",
+    "1603602025/1494705107"
+  ],
+  "rounding_only_interval_decimal": [
+    "1.07262861640914374650287227014",
+    "1.07285511870536480344012098167"
+  ],
+  "central_rounds_to_reported": true,
+  "rounding_only_lower_bound_gt_one": true,
+  "physical_model_runs": 0,
+  "physical_ftl_demonstrated": false,
+  "python": "3.13.5"
+}
