@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded reproduction entrypoint for the three trusted local baseline scripts.
+"""Bounded reproduction entrypoint for explicitly registered research campaigns.
 
 No network, package installation, model call, or submitted command is involved.
 The attempt budget belongs to this checkout's run-output/attempts.json; it is not
@@ -28,8 +28,15 @@ SUITES = (
     ("physics", "experiments/physics_baselines.py", "physics_baseline_results.json"),
     ("quantum", "experiments/quantum/run_quantum_baselines.py", "quantum_baselines.json"),
 )
+NEW_CAMPAIGN = "response-source-20261213"
+RESPONSE_SOURCE_SUITES = (
+    ("controls", "experiments/response/independent_controls.py", "independent_controls.json"),
+    ("response", "experiments/response/run_response_audit.py", "response_audit.json"),
+    ("source", "experiments/source/run_source_model.py", "source_model.json"),
+)
 STOP_FILES = ("STOP", "STOP_RESEARCH", "STOP_SWG")
 MAX_SUITE_SECONDS = 30
+MAX_RESPONSE_SOURCE_SECONDS = 120
 MAX_LEDGER_BYTES = 64 * 1024
 MAX_SOURCE_BYTES = 1024 * 1024
 MAX_RESULT_BYTES = 16 * 1024 * 1024
@@ -73,11 +80,25 @@ def read_bounded(path, limit):
     return raw
 
 
-def code_snapshot(root):
+def campaign_suites(campaign):
+    if campaign == "initial":
+        return SUITES
+    if campaign == NEW_CAMPAIGN:
+        return RESPONSE_SOURCE_SUITES
+    raise Rejected("Unknown campaign; output names cannot create a new scientific budget")
+
+
+def code_snapshot(root, campaign="initial"):
     """Hash the fixed entrypoints, their local Python helpers, and this wrapper."""
-    paths = {root / "scripts/reproduce.py", *(root / item[1] for item in SUITES)}
-    for folder in (root / "experiments/trace", root / "experiments/quantum"):
-        paths.update(folder.glob("*.py"))
+    suites = campaign_suites(campaign)
+    paths = {root / "scripts/reproduce.py", *(root / item[1] for item in suites)}
+    folders = ("trace", "quantum") if campaign == "initial" else ("response", "source")
+    for folder in folders:
+        directory = root / "experiments" / folder
+        paths.update(directory.glob("*.py"))
+        if campaign != "initial":
+            paths.update(directory.glob("*.json"))
+            paths.update((directory / "data").glob("*.npz"))
     entries = []
     try:
         for path in sorted(paths):
@@ -206,7 +227,8 @@ def execute_suite(root, destination, suite, timeout_seconds):
     environment["PYTHONHASHSEED"] = "0"
     command = [sys.executable, "-B", script, "--output", result.relative_to(root).as_posix()]
     started = time.monotonic()
-    outcome = {"name": name, "script": script, "output": result.relative_to(root).as_posix(), "status": "failed", "exit_code": 1}
+    outcome = {"name": name, "script": script, "output": result.relative_to(root).as_posix(), "status": "failed", "exit_code": 1,
+               "timeout_seconds": timeout_seconds}
     process = None
     with stdout_path.open("xb") as stdout, stderr_path.open("xb") as stderr:
         try:
@@ -240,11 +262,15 @@ def execute_suite(root, destination, suite, timeout_seconds):
     return outcome
 
 
-def reproduce(root, output_dir, repair_reason=None, timeout_seconds=MAX_SUITE_SECONDS):
+def reproduce(root, output_dir, repair_reason=None, timeout_seconds=None, campaign="initial"):
     """Run fixed suites once. timeout_seconds is injectable for fast fixture tests."""
     root = Path(root).resolve(strict=True)
-    if not 0 < timeout_seconds <= MAX_SUITE_SECONDS:
-        raise Rejected("Per-suite timeout must be greater than zero and at most 30 seconds")
+    suites = campaign_suites(campaign)
+    limit = MAX_SUITE_SECONDS if campaign == "initial" else MAX_RESPONSE_SOURCE_SECONDS
+    if timeout_seconds is None:
+        timeout_seconds = limit
+    if not 0 < timeout_seconds <= limit:
+        raise Rejected(f"Per-suite timeout must be greater than zero and at most {limit} seconds")
     check_stop(root)
     destination = output_path(root, output_dir)
     run_root = root / "run-output"
@@ -254,31 +280,38 @@ def reproduce(root, output_dir, repair_reason=None, timeout_seconds=MAX_SUITE_SE
     with checkout_lock(run_root):
         check_stop(root)
         destination = output_path(root, output_dir)
-        digest, files = code_snapshot(root)
-        ledger = load_ledger(run_root)
+        ledger_root = run_root if campaign == "initial" else run_root / ("campaign-" + campaign)
+        if ledger_root.is_symlink():
+            raise Rejected("Campaign ledger directory must not be a symlink")
+        ledger_root.mkdir(mode=0o700, exist_ok=True)
+        digest, files = code_snapshot(root, campaign)
+        ledger = load_ledger(ledger_root)
         admit_attempt(ledger, digest, repair_reason)
         destination.mkdir(mode=0o700)
         attempt = {"attempt": len(ledger["attempts"]) + 1, "output_dir": output_dir,
                    "started_at": now(), "finished_at": None, "status": "running", "exit_code": None,
                    "code_digest": digest, "code_files": files, "repair_reason": repair_reason,
-                   "per_suite_timeout_seconds": timeout_seconds, "suites": []}
+                   "campaign": campaign, "per_suite_timeout_seconds": timeout_seconds, "suites": []}
         ledger["attempts"].append(attempt)
-        save_ledger(run_root, ledger)
+        save_ledger(ledger_root, ledger)
         try:
-            for suite in SUITES:
+            for suite in suites:
                 check_stop(root)
-                if code_snapshot(root)[0] != digest:
+                if code_snapshot(root, campaign)[0] != digest:
                     raise Rejected("Baseline code changed during reproduction; mixed-version execution stopped")
-                outcome = execute_suite(root, destination, suite, timeout_seconds)
+                scoped_timeout = timeout_seconds
+                if campaign == NEW_CAMPAIGN:
+                    scoped_timeout = min(timeout_seconds, {"controls":30,"response":120,"source":60}[suite[0]])
+                outcome = execute_suite(root, destination, suite, scoped_timeout)
                 attempt["suites"].append(outcome)
-                save_ledger(run_root, ledger)
+                save_ledger(ledger_root, ledger)
                 if outcome["exit_code"] != 0:
                     attempt.update(status="failed", exit_code=outcome["exit_code"])
                     attempt["failure_reason"] = f"{outcome['name']}: {outcome['status']}; inspect retained suite logs"
                     break
             else:
                 check_stop(root)
-                if code_snapshot(root)[0] != digest:
+                if code_snapshot(root, campaign)[0] != digest:
                     raise Rejected("Baseline code changed during reproduction")
                 attempt.update(status="succeeded", exit_code=0)
         except Stopped as error:
@@ -292,7 +325,7 @@ def reproduce(root, output_dir, repair_reason=None, timeout_seconds=MAX_SUITE_SE
             attempt["failure_reason"] = str(error)
         finally:
             attempt["finished_at"] = now()
-            save_ledger(run_root, ledger)
+            save_ledger(ledger_root, ledger)
             # New directory and exclusive creation preserve every prior run.
             with (destination / "run_receipt.json").open("x", encoding="utf-8") as handle:
                 json.dump(attempt, handle, indent=2, allow_nan=False)
@@ -304,10 +337,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True, help="Required new path: run-output/<simple-name>")
     parser.add_argument("--repair-reason", help="Only for one corrective attempt after failed execution and changed code")
+    parser.add_argument("--campaign", choices=("initial", NEW_CAMPAIGN), default="initial",
+                        help="Fixed separate scientific scope; never a way to restart a held historical run")
     args = parser.parse_args(argv)
     root = Path(__file__).resolve().parents[1]
     try:
-        outcome = reproduce(root, args.output_dir, args.repair_reason)
+        outcome = reproduce(root, args.output_dir, args.repair_reason, campaign=args.campaign)
     except Stopped as error:
         print(json.dumps({"started": False, "error": str(error)}), file=sys.stderr)
         return 130

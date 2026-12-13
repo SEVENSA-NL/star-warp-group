@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "output_dir": "run-output/response-source-20261213-first",
+      "started_at": "2026-12-13T07:23:59Z",
+      "finished_at": "2026-12-13T07:24:01Z",
+      "status": "succeeded",
+      "exit_code": 0,
+      "code_digest": "9b769093a30bbfb258b958ff6985c959b522b731d0f733de82adf6b6b1ab60ee",
+      "code_files": [
+        {
+          "path": "experiments/response/R2_PROTOCOL.json",
+          "sha256": "e55822f3f36ae05cb20f822da9e687ea2ad5344ffbf249e7441912b3ac903790"
+        },
+        {
+          "path": "experiments/response/data/r22_gamma_grids.npz",
+          "sha256": "cbe9e298e95742d0b2f847a6295c42c726cfe705c7896f5a070980bd87d94af8"
+        },
+        {
+          "path": "experiments/response/independent_controls.py",
+          "sha256": "d5d9fe9727998339cb158fd05e416214ba6e9d5b619f931a7ee9932aa64df2b2"
+        },
+        {
+          "path": "experiments/response/run_response_audit.py",
+          "sha256": "08bd967b4c210c6903228f8add7a4efb16139d11a18590bae5b12b2ad6da9090"
+        },
+        {
+          "path": "experiments/source/COVARIANT_PROTOCOL.json",
+          "sha256": "ca04e7e906f9cd2831794df57de34fc3e310eec7e82b7e1fd4ecea9c94bb1889"
+        },
+        {
+          "path": "experiments/source/causal_source.py",
+          "sha256": "344429cbc7a6d18d4a47adaed088690c33daf7962596a6c9ea91d2809f9c2c0b"
+        },
+        {
+          "path": "experiments/source/covariant_certificate.py",
+          "sha256": "d2fe66c4a1a3687845924bfdf9c33afab7cdfff3ab4041d83e42ac41e452c3ae"
+        },
+        {
+          "path": "experiments/source/run_source_model.py",
+          "sha256": "a63483126f8f27e367f4d2e90d9621d2a37f5a2180f56d5f29bd03d56f4a2075"
+        },
+        {
+          "path": "experiments/source/source_protocol.json",
+          "sha256": "7d2044ad6fff5634d43f73abdcba38526355ebc393de240372792580dcbea5bc"
+        },
+        {
+          "path": "scripts/reproduce.py",
+          "sha256": "ff945034c20575d1e5c53b6b7e2382574979595d11b76558a10ea1f0d9ff64de"
+        }
+      ],
+      "repair_reason": null,
+      "campaign": "response-source-20261213",
+      "per_suite_timeout_seconds": 120,
+      "suites": [
+        {
+          "name": "controls",
+          "script": "experiments/response/independent_controls.py",
+          "output": "run-output/response-source-20261213-first/independent_controls.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 30,
+          "output_sha256": "0fd4ae5bba484938cf40df8ec0b6424e3d446de8430bbff754ee2036e3bb430e",
+          "duration_seconds": 0.032183
+        },
+        {
+          "name": "response",
+          "script": "experiments/response/run_response_audit.py",
+          "output": "run-output/response-source-20261213-first/response_audit.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 120,
+          "output_sha256": "a30a9a481f46b9f7bd8d860c9aab8854c2d9b221a68d7d13e0160f4895630746",
+          "duration_seconds": 0.969998
+        },
+        {
+          "name": "source",
+          "script": "experiments/source/run_source_model.py",
+          "output": "run-output/response-source-20261213-first/source_model.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "output_sha256": "c93b6b18d1a5e7a3c034cd5446f62523b4c695cc77110d840da0df5c7f717cfa",
+          "duration_seconds": 0.923961
+        }
+      ]
+    }
+  ]
+}

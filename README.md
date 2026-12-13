@@ -2,7 +2,9 @@
 
 Open, reproducible research on trace models, emergent spacetime, warp-drive proposals and transport physics.
 
-**Current result: 100 specified research experiments; 21 executed mathematical/model investigations; zero laboratory transport experiments. No physical FTL or working warp engine has been demonstrated.**
+**Initial catalogue baseline: 100 specified research experiments; 21 executed mathematical/model investigations; zero laboratory transport experiments. No physical FTL or working warp engine has been demonstrated.**
+
+**13 December follow-up:** the archived Schwarzschild response data have now been independently reintegrated. Exact bounds certify a declared interpolant and the real retained-channel high-frequency tails; the complete response integral is still uncertified. A reduced causal source passed its 18 registered checks; four symbolic checks close a separate canonical scalar-field source class and exclude that class from matching a target requiring pointwise negative null energy. These results are additional bounded studies, not new physical experiments. See the [concrete work package and results](docs/WP3_INTEGRALS_SOURCE_PLAN_NL.md), [SWG-F-0005](findings/SWG-F-0005.json) and [SWG-F-0006](findings/SWG-F-0006.json).
 
 The intended long-term capability is controllable transport that beats an explicitly defined reference light-trip time while keeping traveller and Earth elapsed times close. The first release builds the evidence and replication infrastructure needed to test that ambition.
 
