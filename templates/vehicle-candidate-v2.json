@@ -1,0 +1,75 @@
+{
+  "schema_version": "vehicle-candidate-v2-template",
+  "record_type": "blank_template_not_candidate",
+  "candidate_id": null,
+  "title": null,
+  "source_versions": [],
+  "architecture": null,
+  "requested_claim": null,
+  "admission_A": {
+    "status": "NOT_ASSESSED",
+    "physical_intervention": null,
+    "intervention_location_and_time": null,
+    "observable_with_units": null,
+    "clock_calibration": null,
+    "predicted_effect_or_predeclared_detection_threshold": null,
+    "valid_parameter_domain": null,
+    "conventional_null_model": null,
+    "positive_control": null,
+    "blinding_and_sham": null,
+    "systematic_error_budget": null,
+    "held_out_data_or_fixed_analysis": null,
+    "rejection_criterion": null,
+    "bounded_protocol_and_resources": null,
+    "full_fundamental_theory_required": false
+  },
+  "admission_B": {
+    "status": "NOT_ASSESSED",
+    "predictive_effective_dynamics": null,
+    "total_source_and_constitutive_law_or_explicit_replacement": null,
+    "initial_and_boundary_data": null,
+    "finite_actuator_latency_and_saturation": null,
+    "energy_momentum_heat_reservoir_support": null,
+    "causal_reachability_of_all_required_controls": null,
+    "formation_change_shutdown": null,
+    "relevant_no_go_hypotheses_and_applicability": null,
+    "stability_and_validity_range": null,
+    "physical_scale_and_error_bounds": null,
+    "payload_coupling": null,
+    "full_theory_of_everything_required": false,
+    "preliminary_model_screen_status": "NOT_ASSESSED",
+    "bounded_model_decisive_obligation": null,
+    "full_acceptance_requires": "Closed predictive model plus relevant independent physical evidence before payload promotion."
+  },
+  "mission": {
+    "reference_light_protocol": null,
+    "earth_elapsed_time_and_uncertainty": null,
+    "vehicle_elapsed_time_and_uncertainty": null,
+    "payload_mass_volume_integrity": null,
+    "preparation_and_prepositioning": null,
+    "onboard_vs_external_resources": null,
+    "information_or_payload_front_criterion": null,
+    "global_causality_operating_rules": null
+  },
+  "evidence": {
+    "calculation": [],
+    "simulation": [],
+    "physical_measurement": [],
+    "external_replication": [],
+    "negative_results": []
+  },
+  "decision": {
+    "A": "NOT_ASSESSED",
+    "B": "NOT_ASSESSED",
+    "reason": null,
+    "next_discriminating_action": null,
+    "missing_information": []
+  },
+  "invariants": [
+    "Null means unknown, never zero or passed",
+    "A pass is permission to test a bounded hypothesis, not proof of an effect",
+    "B model acceptance is not physical validation",
+    "Ordinary source or metrology reference is not an FTL candidate",
+    "No executable command in this data template"
+  ]
+}
