@@ -1,0 +1,70 @@
+{
+  "attempt": 1,
+  "output_dir": "run-output/shell-slice-first",
+  "started_at": "2026-12-22T17:45:27Z",
+  "finished_at": "2026-12-22T17:45:27Z",
+  "status": "succeeded",
+  "exit_code": 0,
+  "code_digest": "df6aa3aca0828afe53fa7141a60532a23209ad5bb7ed1c39bb8fd26c4871cdc9",
+  "code_files": [
+    {
+      "path": "experiments/shell_slice/cavity.py",
+      "sha256": "0db811826c75fca177d17d15a182a0d18da300b30db3bda91f6018698e5534e1"
+    },
+    {
+      "path": "experiments/shell_slice/common.py",
+      "sha256": "bad5ec38625c8a9dfd4c61a338d50f3fca371975b986b7cb3235735063b7c69d"
+    },
+    {
+      "path": "experiments/shell_slice/protocol.json",
+      "sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd"
+    },
+    {
+      "path": "experiments/shell_slice/shell.py",
+      "sha256": "614872676f94e6c73f4a66632d77ee9287cd8e5489982c707e46441e6185aff7"
+    },
+    {
+      "path": "experiments/shell_slice/slice.py",
+      "sha256": "e6e9a84db4f09e5ba733cf10f8bd9cdfcdc6ae8bd9020400aecce9a9d75a9eec"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "bcebf782dd9666df6aa589b2d35b4e262241678f858e6c15ea1d2bba4c7c16b6"
+    }
+  ],
+  "repair_reason": null,
+  "campaign": "shell-slice-20261222",
+  "per_suite_timeout_seconds": 30,
+  "suites": [
+    {
+      "name": "shell",
+      "script": "experiments/shell_slice/shell.py",
+      "output": "run-output/shell-slice-first/shell.json",
+      "status": "succeeded",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_sha256": "784aa07083e0a0afc2316cffe285d82fa587cd16c46f7819addb483909a8b10d",
+      "duration_seconds": 0.064202
+    },
+    {
+      "name": "slice",
+      "script": "experiments/shell_slice/slice.py",
+      "output": "run-output/shell-slice-first/slice.json",
+      "status": "succeeded",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_sha256": "3b05b4802d2675ae81f23ae907704a5efedb6a829d9dd82a3b262c93809042a9",
+      "duration_seconds": 0.064035
+    },
+    {
+      "name": "cavity",
+      "script": "experiments/shell_slice/cavity.py",
+      "output": "run-output/shell-slice-first/cavity.json",
+      "status": "succeeded",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_sha256": "b721f3724d4edc0843eef92e0d28c83cf00b8122ab27e93d351ef2c47c5f8eac",
+      "duration_seconds": 0.063965
+    }
+  ]
+}
