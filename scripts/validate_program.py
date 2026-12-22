@@ -28,7 +28,7 @@ def sha(relative):
     return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
 
 
-def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False):
+def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False):
     """Verify executed versions against explicitly pinned historical archives.
 
     Old results retain their original receipt and byte-identical wrapper.
@@ -37,7 +37,11 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
     """
     require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0,
             'Integration run did not succeed')
-    require(not (historical_initial and historical_response), 'Ambiguous historical identity')
+    require(sum((historical_initial, historical_response, historical_vehicle)) <= 1, 'Ambiguous historical identity')
+    if historical_vehicle:
+        require(receipt.get('campaign') == 'vehicle-v2-execution-20261213', 'Wrong historical vehicle campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate historical vehicle wrapper')
     if historical_response:
         require(receipt.get('campaign') == 'response-source-20261213', 'Wrong historical response campaign')
     for file in receipt['code_files']:
@@ -46,6 +50,10 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
             require(file['sha256'] == '23c6ff7ed7093d96da31651561a9471f7c3ea6bb3899e5806fc333ac877e17a8',
                     'Unexpected historical wrapper identity')
             path = 'results/initial-20261212/reproduce.py.txt'
+        if historical_vehicle and path == 'scripts/reproduce.py':
+            require(file['sha256'] == '45336ec600673591c10794bd70e0ebdc3cabe2308f30459af16994d3cdeaf341',
+                    'Unexpected historical vehicle wrapper identity')
+            path = 'results/vehicle-v2-execution-20261213/reproduce.py.txt'
         if historical_response and path == 'scripts/reproduce.py':
             require(file['sha256'] == 'ff945034c20575d1e5c53b6b7e2382574979595d11b76558a10ea1f0d9ff64de',
                     'Unexpected historical response wrapper identity')
@@ -136,7 +144,7 @@ def main():
     vehicle_dir = 'results/vehicle-v2-execution-20261213'
     vehicle_receipt = load(vehicle_dir + '/run_receipt.json')
     require(vehicle_receipt.get('campaign') == 'vehicle-v2-execution-20261213', 'Wrong vehicle campaign identity')
-    verify_receipt(vehicle_receipt, vehicle_dir)
+    verify_receipt(vehicle_receipt, vehicle_dir, historical_vehicle=True)
     expected_suites = ['mission', 'quantum_source', 'trace_latency', 'tail_refinement']
     require([s['name'] for s in vehicle_receipt['suites']] == expected_suites, 'Missing or reordered vehicle suite')
     mission = load(vehicle_dir + '/mission_contract.json')
@@ -182,7 +190,7 @@ def main():
         'sources': len(source_registry), 'finding_ids': validated,
         'dependency_graph': 'acyclic', 'result_and_source_hashes': 'verified',
         'physical_ftl_demonstrated': False, 'scientific_truth_certified': False,
-        'vehicle_campaign': 'validated_against_current_source_and_published_outputs',
+        'vehicle_campaign': 'validated_against_historical_wrapper_and_published_outputs',
         'mission_controls': mission['checks_total'], 'quantum_controls': quantum['checks_total'],
         'trace_controls': trace['control_count'], 'tail_controls': len(tail['checks']),
     }

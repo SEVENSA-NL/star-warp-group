@@ -61,3 +61,16 @@ published-artifact verifier does not execute scientific models and cannot prove
 the original machine's current live ledger state. A subsequent scientific
 question requires its own substantive hypothesis and admission; renaming an
 exhausted experiment never provides a new attempt.
+
+## 22 December 2026 follow-up
+
+See [the three frozen questions](experiments/shell_slice/protocol.json) and
+[registration](results/shell-slice-20261222/PREREGISTRATION.json).
+The only new campaign is `shell-slice-20261222`, three offline analytic
+comparisons capped at 30 seconds each. It uses the same STOP controls and
+checkout lock, with its own fixed ledger. Success closes the campaign even
+when a design assumption fails. A correction requires a recorded failure,
+reviewed changed source, a retained prior registration and an explicit
+versioned amendment before the single corrective attempt. Old studies stay
+closed. E051 as a full tensor test, W1, LOCAL-PUMP, physical trials and any
+paid or unattended operations are outside this registration.
