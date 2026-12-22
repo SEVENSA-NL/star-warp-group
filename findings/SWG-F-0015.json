@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0015",
+  "title": "Whole-trip centered clearance follows from a uniform bound on the pulse embedding",
+  "created_at": "2026-12-22T18:13:44Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "positive",
+  "method": {
+    "summary": "Condition on the small first derivatives and flat embedding. Integrate the axial derivative at fixed u, then evaluate the resulting eventwise inequality on each simultaneous interior slice. At scale ell the centered wall distance is at least (1-e-e^2) ell. With e=10^-6, 25000 pairs bound whole-millimetre starting radii for a 1 m target. At peak speed 0.9c the sufficient strict value is 6859007 mm and the non-strict endpoint requirement is 6859000 mm. The analytical 6859001 mm result uses a separate tighter source estimate outside the registered decisions.",
+    "command": "python3 -B scripts/reproduce.py --campaign collective-100k-20261222 --output-dir run-output/collective-first",
+    "environment": "CPython 3.12.16 on Linux, standard library only. One offline program, first and only campaign attempt.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.29547v1",
+      "title": "Accelerating thin shells with geodesic passengers",
+      "version": "Bolívar, Abellán and Vasilev, arXiv:2612.29547v1, 2026-12-17, sections 2–4 and Appendix 6",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/COLLECTIVE_PROOFS.md",
+      "sha256": "fa5a5b591964c38803fc513846a7621c53e93c8fa7234515f5dc0ae832b5c207",
+      "description": "Derivations and limits of the model"
+    },
+    {
+      "path": "results/collective-100k-20261222/collective.json",
+      "sha256": "079b1bf50bcab13731bc38859f1f33f9c9184992b4a24d3fb7331a319376b2ec",
+      "description": "Complete exchange and controls for both questions"
+    },
+    {
+      "path": "experiments/collective/protocol.json",
+      "sha256": "93242d2f76d5a8ce33c342d6b6f77864d69c5c8870141a58dd40fa7d50583e8f",
+      "description": "Frozen hypotheses, boundaries and decisions"
+    },
+    {
+      "path": "results/collective-100k-20261222/run_receipt.json",
+      "sha256": "af1cbe30ae571c0872b48eed84426342642863bde891a8041999355e5f1c0373",
+      "description": "Execution record"
+    },
+    {
+      "path": "results/collective-100k-20261222/PREREGISTRATION.json",
+      "sha256": "8fb48428251e74e97e47ce400562eedcaa9ae956fbf56b75ed8bed7c1989a513",
+      "description": "Published pre-execution registration"
+    }
+  ],
+  "limitations": [
+    "The numerical exchange checks rounding under the supplied bound. It cannot verify the embedding theorem.",
+    "The centered volume has no backreaction. The extra 7 mm of starting radius is a conservative certificate gap. Material, stability and actual payload clearance remain open."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

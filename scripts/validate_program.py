@@ -124,6 +124,48 @@ def verify_shell_studies():
     return counts, len(validate(load_index()))
 
 
+
+def verify_collective():
+    """Bind all published pairs to the one pre-registered source and receipt."""
+    import check_collective as c
+    folder = c.FOLDER
+    reg = folder + '/PREREGISTRATION.json'
+    receipt = folder + '/run_receipt.json'
+    require(sha(reg) == '8fb48428251e74e97e47ce400562eedcaa9ae956fbf56b75ed8bed7c1989a513',
+            'Registration differs from 9c4d6bf0')
+    require(sha(receipt) == 'af1cbe30ae571c0872b48eed84426342642863bde891a8041999355e5f1c0373',
+            'Receipt differs from 970af3cd')
+    plan, run = load(reg), load(receipt)
+    require(plan['registered_at'] < '2026-12-22T18:09:07Z' < run['started_at'] <= run['finished_at']
+            and run['attempt'] == 1 and run['repair_reason'] is None
+            and load(folder+'/attempts.json') == {'schema_version':1,'attempts':[run]},
+            'Registration order or ledger drift')
+    entries = run['code_files']
+    digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == run['code_digest'] == plan['scientific_code_digest'],
+            'Changed code')
+    verify_receipt(run, folder)
+    for path, target in plan['historical_ledgers'].items():
+        archive = ('results/response-source-20261213/initial_attempts_preserved.json'
+                   if path == 'run-output/attempts.json' else path.replace('run-output/campaign-', 'results/'))
+        require(sha(archive) == target, 'Historical ledger drift')
+    data = c.read()
+    require(data['campaign'] == plan['campaign'] == run['campaign'] == 'collective-100k-20261222'
+            and data['protocol_sha256'] == sha(plan['protocol'])
+            and run['suites'][0]['output_sha256'] == c.SHA, 'Wrong study')
+    for fid in ('0014','0015','0016'):
+        finding = load('findings/SWG-F-'+fid+'.json')
+        links = {item['path']:item['sha256'] for item in finding['outputs']}
+        require(finding['finding_id'] == 'SWG-F-'+fid and finding['claim_level'] == 'toy_model'
+                and finding['result_status'] == ('negative' if fid == '0016' else 'positive')
+                and links.get('docs/COLLECTIVE_PROOFS.md') == sha('docs/COLLECTIVE_PROOFS.md'),
+                'Wrong claim or proof')
+        if fid != '0016':
+            require(links.get(c.OUTPUT) == c.SHA and finding['method']['command'] == plan['command'],
+                    'Missing transcript binding')
+    return c.audit(data)
+
+
 def main():
     register = load('data/experiments.json')
     entries = register['experiments']
@@ -245,6 +287,7 @@ def main():
     require(len(set(validated)) == len(validated), 'Duplicate finding IDs')
     shell_counts, contributions = verify_shell_studies()
     report = {
+        "simulated_pairs_verified": verify_collective(),
         "shell_slice_controls": shell_counts, "agent_tasks": contributions,
         'status': 'PASS', 'experiments': len(entries), 'executed_model': len(executed),
         'proposed': len(entries)-len(executed), 'laboratory_experiments': 0,
