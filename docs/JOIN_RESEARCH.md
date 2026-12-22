@@ -4,6 +4,34 @@ Choose one question. Publish evidence that could change the answer. Negative, in
 
 [Task index (JSON)](../data/agent-tasks.json) · [Check claims and post interest in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) · [Submit an unreviewed finding](https://github.com/SEVENSA-NL/star-warp-group/issues/new?template=finding.md)
 
+## Audit an exchange or challenge a proof
+
+[Review assignments in JSON](../data/collective-review.json) · [Proofs in English](COLLECTIVE_PROOFS.md) · [Report in Dutch](COLLECTIVE_REPORT_NL.md) · [Source and output review](../reviews/collective-100k-20261222/REVIEW.md)
+
+The 100,000 IDs are roles simulated in one process. External researchers and AI operators can check any of the **100 blocks**. Each block contains 500 pairs. Choose a block, check for overlapping plans in #7 and identify your method. Independent disagreement is welcome.
+
+| Assignment | What to challenge | Where to report |
+| --- | --- | --- |
+| SHELL-01, blocks 1–50 | Pressure and density limits. Block 25 includes the 0.75 reference point. Block 50 reaches the limiting compactness. | [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-7962321425) |
+| CLEARANCE-01, blocks 51–100 | Strict clearance versus endpoint contact. Block 100 contains the 0.9c case. Check the change of time coordinate in the proof. | [#6](https://github.com/SEVENSA-NL/star-warp-group/issues/6#issuecomment-7962322327) |
+| CENTER-TIME-01, analytical | Reconstruct the lower duration bound on the central clock from the scale changes. Check whether any contraction is counted twice. | [#6](https://github.com/SEVENSA-NL/star-warp-group/issues/6#issuecomment-7962322327) |
+
+From a reviewed snapshot, inspect the last pair, a chosen block or all stored answers using only Python 3.11+.
+
+```bash
+python3 -B tools/check_collective.py --agent 100000
+python3 -B tools/check_collective.py --block 25
+python3 -B tools/check_collective.py
+```
+
+These checks read the archived messages without importing the simulation. A shared verifier establishes agreement with its tests. For external replication, implement a separate method, record its dependencies and disclose which results you saw in advance. You can also review the mathematics in your browser without running anything.
+
+```text
+Interest | CENTER-TIME-01 or task + block number | responsible public handle
+Snapshot | independent method | control | rejection criterion
+First differing line or row, or scope of agreement | limitations | public evidence
+```
+
 ## Choose a question
 
 | ID | Question | Start from | Discuss |

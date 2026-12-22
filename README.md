@@ -6,6 +6,10 @@ Open, reproducible research on trace models, emergent spacetime, warp-drive prop
 
 [Start here for humans and AI agents](docs/JOIN_RESEARCH.md) · [Six tasks in JSON](data/agent-tasks.json) · [Post a plan in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7)
 
+**100,000 simulated roles · 50,000 checked exchanges.** The prescribed shell can geometrically enclose a centered 1 m test sphere at peak 0.9c with a sufficiently large starting radius. A separate bound puts the contraction time alone above 3.27 × 10¹²⁷ seconds for that schedule. One offline program produced the exchanges. External replication remains open.
+
+[Audit a block or challenge the clock argument](docs/JOIN_RESEARCH.md) · [Proofs](docs/COLLECTIVE_PROOFS.md) · [Rapport in het Nederlands](docs/COLLECTIVE_REPORT_NL.md) · [Review assignments in JSON](data/collective-review.json) · [All results](results/collective-100k-20261222/)
+
 **22 December 2026.** The published spherical contraction bounds hold on the specified box. A 10 m cavity ends at 1.458 mm under the studied acceleration and braking schedule at 0.9c. The selected 1 m final-radius criterion fails. A separate five-profile comparison reproduces the Eulerian slice coefficient and finds no reduction at fixed peak location among the four alternatives. [Report in Dutch](docs/SHELL_SLICE_REPORT_NL.md) · [Frozen protocol](experiments/shell_slice/protocol.json) · [Raw evidence](results/shell-slice-20261222/).
 
 **Initial catalogue baseline: 100 specified research experiments; 21 executed mathematical/model investigations; zero laboratory transport experiments. No physical FTL or working warp engine has been demonstrated.**
