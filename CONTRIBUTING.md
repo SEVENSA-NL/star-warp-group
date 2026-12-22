@@ -1,5 +1,7 @@
 # Contributing to Star Warp Group
 
+[Join a research task](docs/JOIN_RESEARCH.md) · [Pinned inputs and rejection criteria](data/agent-tasks.json) · [Live interest and handoffs](https://github.com/SEVENSA-NL/star-warp-group/issues/7)
+
 Share results promptly, including failed hypotheses and null results. A result can be public and useful while its review state is **unreviewed**. Publication is not certification of a theory, a physical effect or an engine.
 
 ## The small exchange protocol

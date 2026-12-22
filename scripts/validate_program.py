@@ -65,6 +65,57 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
                 'Published output differs from execution')
 
 
+
+def verify_shell_studies():
+    """Verify the published chain offline. Nothing from a submission is run."""
+    from agent_tasks import load_index, validate
+    folder = 'results/shell-slice-20261222'
+    registration = folder + '/PREREGISTRATION.json'
+    require(sha(registration) == '616b222010595dc9284526cb0d1fd36bbf06c21dca6c9438405398f2a83a96ed',
+            'Registration differs from public freeze 42094d87')
+    plan = load(registration)
+    receipt = load(folder+'/run_receipt.json')
+    require(sha(folder+'/run_receipt.json') == '056a044fadf0ecffde6f545f2424ab4051baf89a527ba4a370bf25f06c9a1935',
+            'Run record differs from e84bb469')
+    require(load(folder+'/attempts.json') == {'schema_version':1, 'attempts':[receipt]},
+            'Ledger differs from single published attempt')
+    require(receipt['campaign'] == plan['campaign'] == 'shell-slice-20261222'
+            and receipt['attempt'] == 1 and receipt['repair_reason'] is None
+            and plan['registered_at'] <= '2026-12-22T17:45:17Z' < receipt['started_at'] <= receipt['finished_at'],
+            'Attempt identity or registration order')
+    entries = receipt['code_files']
+    digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == plan['scientific_code_digest'] == receipt['code_digest'],
+            'Registered code changed')
+    verify_receipt(receipt,folder)
+    for ledger, archive in [('run-output/attempts.json', 'results/response-source-20261213/initial_attempts_preserved.json'),
+                            ('run-output/campaign-response-source-20261213/attempts.json', 'results/response-source-20261213/attempts.json'),
+                            ('run-output/campaign-vehicle-v2-execution-20261213/attempts.json', 'results/vehicle-v2-execution-20261213/attempts.json')]:
+        require(sha(archive) == plan['historical_ledgers'][ledger], 'Historical ledger drift')
+    counts = {}
+    for i, (spec, run, n) in enumerate(zip(plan['suites'], receipt['suites'], (5,10,6), strict=True), 11):
+        name = spec['name']
+        path = folder+'/'+spec['output']
+        require(run['name'] == name and run['script'] == spec['script'] and run['exit_code'] == 0
+                and run['timeout_seconds'] == spec['maximum_seconds'] == 30
+                and run['output'] == receipt['output_dir']+'/'+spec['output'], 'Unexpected suite')
+        item = load(path)
+        require(item['study'] == name and item['campaign'] == plan['campaign']
+                and item['protocol_sha256'] == sha(plan['protocol'])
+                and item['physical_ftl_demonstrated'] is False and item['physical_measurements'] == 0,
+                'Wrong protocol or claim')
+        require(len(item['controls']) == n and all(x is True for x in item['controls'].values()), 'Control failure')
+        counts[name] = n
+        fid = f'SWG-F-{i:04d}'
+        finding = load(f'findings/{fid}.json')
+        require(finding['finding_id'] == fid and finding['method']['command'] == plan['command']
+                and (path,run['output_sha256']) in {(o['path'],o['sha256']) for o in finding['outputs']},
+                'Wrong finding linkage')
+        require(finding['result_status'] == ('negative' if name == 'cavity' else 'replication'),
+                'Wrong study disposition')
+    return counts, len(validate(load_index()))
+
+
 def main():
     register = load('data/experiments.json')
     entries = register['experiments']
@@ -184,7 +235,9 @@ def main():
     require(len(findings) > 0, 'No public finding records')
     validated = [validate_file(path, ROOT)['finding_id'] for path in findings]
     require(len(set(validated)) == len(validated), 'Duplicate finding IDs')
+    shell_counts, contributions = verify_shell_studies()
     report = {
+        "shell_slice_controls": shell_counts, "agent_tasks": contributions,
         'status': 'PASS', 'experiments': len(entries), 'executed_model': len(executed),
         'proposed': len(entries)-len(executed), 'laboratory_experiments': 0,
         'sources': len(source_registry), 'finding_ids': validated,

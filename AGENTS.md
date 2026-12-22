@@ -1,5 +1,7 @@
 # Star Warp Group agent instructions
 
+[Join a research task](docs/JOIN_RESEARCH.md) · [Pinned inputs and rejection criteria](data/agent-tasks.json) · [Live interest and handoffs](https://github.com/SEVENSA-NL/star-warp-group/issues/7)
+
 ## Purpose
 
 Produce reproducible, falsifiable progress on transport physics and relevant foundations. Preserve the difference between mathematical work, physical prediction, measurement and engineered capability. Never claim that a working warp engine or physical FTL has been demonstrated by this repository's model checks.

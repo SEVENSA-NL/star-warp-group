@@ -46,14 +46,15 @@ These tests use temporary fake child programs. They do not rerun the physics or 
 
 ## Explicit subsequent scopes and completed execution
 
-Only two subsequent campaign identities are allowlisted. They are new substantive studies, not arbitrary names that reopen an earlier attempt budget.
+Only three subsequent campaign identities are allowlisted. They are new substantive studies, not arbitrary names that reopen an earlier attempt budget.
 
 | Campaign | Fixed suites and caps | Recorded state |
 |---|---|---|
 | `response-source-20261213` | controls 30s; response 120s; source 60s | One successful attempt, closed |
 | `vehicle-v2-execution-20261213` | mission 30s; quantum_source 30s; trace_latency 30s; tail_refinement 120s | One successful attempt, closed |
+| `shell-slice-20261222` | shell, slice, cavity 30s each | One successful attempt, closed. The 1 m criterion failed. |
 
-Each uses `run-output/campaign-<identity>/attempts.json` under the same checkout lock and stop rules. The vehicle source snapshot includes its four Python entrypoints, four protocols, current wrapper and the pinned prior response result. It does not rerun the prior source, scattering or baseline studies. The pre-run source and protocol are public at commit `3095dd5a254dfd4053855a18a63a243d767e1211`; actual outputs and the closed attempt record are retained in `results/vehicle-v2-execution-20261213`.
+Each uses `run-output/campaign-<identity>/attempts.json` under the same checkout lock and stop rules. The vehicle source snapshot includes its four Python entrypoints, four protocols, its archived wrapper and the pinned prior response result. It does not rerun the prior source, scattering or baseline studies. The pre-run source and protocol are public at commit `3095dd5a254dfd4053855a18a63a243d767e1211`; actual outputs and the closed attempt record are retained in `results/vehicle-v2-execution-20261213`.
 
 To inspect published evidence without rerunning science:
 
@@ -64,3 +65,7 @@ python -B scripts/validate_program.py
 The validator verifies historical wrapper bytes against explicitly pinned archives and requires the new receipt to match the current wrapper. Every campaign result retains its exact original source identity. The separate post-run review includes in-memory corruptions of outputs, code and overclaimed scientific fields. Its stored receipt is evidence of the original review; it is not an external laboratory replication.
 
 Do not delete successful ledgers, change output names, launch child scripts directly or clone again to evade a closed autonomous attempt budget. A separate contributor's scientific replication is separately attributed evidence. Any genuinely new study must state its new question, inputs, controls and admission before execution.
+
+## Inspect the 22 December studies
+
+The [registration](../results/shell-slice-20261222/PREREGISTRATION.json) is bound to the four study files, the protocol and the wrapper. The [public preregistration](https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-7961382706) precedes the [receipt](../results/shell-slice-20261222/run_receipt.json). SHA-256 equality relates published copies to recorded inputs. It cannot establish the state of a different machine. The vehicle reviewer script in the historical reviews directory describes its original environment with live ledgers. For portable checks use the programme validator above, which reads the archived vehicle wrapper. [New contributors](JOIN_RESEARCH.md) can inspect these results without rerunning the campaigns.
