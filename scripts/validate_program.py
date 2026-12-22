@@ -28,7 +28,7 @@ def sha(relative):
     return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
 
 
-def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False):
+def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False, historical_shell=False):
     """Verify executed versions against explicitly pinned historical archives.
 
     Old results retain their original receipt and byte-identical wrapper.
@@ -37,7 +37,11 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
     """
     require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0,
             'Integration run did not succeed')
-    require(sum((historical_initial, historical_response, historical_vehicle)) <= 1, 'Ambiguous historical identity')
+    require(sum((historical_initial, historical_response, historical_vehicle, historical_shell)) <= 1, 'Ambiguous historical identity')
+    if historical_shell:
+        require(receipt.get('campaign') == 'shell-slice-20261222', 'Wrong historical shell campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate historical shell wrapper')
     if historical_vehicle:
         require(receipt.get('campaign') == 'vehicle-v2-execution-20261213', 'Wrong historical vehicle campaign')
         require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
@@ -46,6 +50,10 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
         require(receipt.get('campaign') == 'response-source-20261213', 'Wrong historical response campaign')
     for file in receipt['code_files']:
         path = file['path']
+        if historical_shell and path == 'scripts/reproduce.py':
+            require(file['sha256'] == 'bcebf782dd9666df6aa589b2d35b4e262241678f858e6c15ea1d2bba4c7c16b6',
+                    'Unexpected historical shell wrapper identity')
+            path = 'results/shell-slice-20261222/reproduce.py.txt'
         if historical_initial and path == 'scripts/reproduce.py':
             require(file['sha256'] == '23c6ff7ed7093d96da31651561a9471f7c3ea6bb3899e5806fc333ac877e17a8',
                     'Unexpected historical wrapper identity')
@@ -87,7 +95,7 @@ def verify_shell_studies():
     digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     require(entries == plan['code_and_input_files'] and digest == plan['scientific_code_digest'] == receipt['code_digest'],
             'Registered code changed')
-    verify_receipt(receipt,folder)
+    verify_receipt(receipt,folder,historical_shell=True)
     for ledger, archive in [('run-output/attempts.json', 'results/response-source-20261213/initial_attempts_preserved.json'),
                             ('run-output/campaign-response-source-20261213/attempts.json', 'results/response-source-20261213/attempts.json'),
                             ('run-output/campaign-vehicle-v2-execution-20261213/attempts.json', 'results/vehicle-v2-execution-20261213/attempts.json')]:

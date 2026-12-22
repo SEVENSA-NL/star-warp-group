@@ -76,3 +76,15 @@ reviewed changed source, a retained prior registration and an explicit
 versioned amendment before the single corrective attempt. Old studies stay
 closed. E051 as a full tensor test, W1, LOCAL-PUMP, physical trials and any
 paid or unattended operations are outside this registration.
+
+## 100,000 simulated roles, 22 December 2026
+
+The [collective protocol](experiments/collective/protocol.json) extends the
+spherical acceleration domain and tests a whole-trip clearance bound. The
+fixed campaign is `collective-100k-20261222`, one 30-second offline suite
+subject to the same stop controls, exclusive ledger, code freeze and single
+correction policy above. A successful attempt closes all 50,000 pairs.
+These are simulated roles in one program. Count independent replications
+and physical measurements separately. Check a published block without
+restarting this campaign. The previous shell study remains frozen at
+60986d90 with its original runner preserved as a byte-identical archive.

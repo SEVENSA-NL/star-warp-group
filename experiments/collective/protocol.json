@@ -1,0 +1,24 @@
+{
+  "campaign": "collective-100k-20261222",
+  "source": "https://arxiv.org/html/2612.29547v1",
+  "source_status": "Preprint v1. All inferences conditional on the specified construction.",
+  "population": "100000 simulated rule-based roles in one offline Python process. No votes, language-model ensemble, external identities or independent experimental replications.",
+  "assignment": "100 blocks numbered 1..100, 500 pairs per block. For zero-based pair j in the ordered concatenation, ID 2j+1 proposes column 1 and ID 2j+2 proposes column 2. Each checks its peer. Store one ordered two-integer message per accepted pair. Reject on any failed exchange. Consecutive bands share a boundary.",
+  "shell": {
+    "task": "SHELL-01, equations 27-31 and Figure 6. Extend the pointwise lower and upper thresholds to the full spherical box. Does the original |y| <= 1/10000 fit throughout?",
+    "variables": "G=c=1, x=2M/R, v=dR/dtau in [-1/10000,0], h=1+v^2, y=R*d^2R/dtau^2, S=8*pi*R*sigma, P=8*pi*R*p. All dimensionless. Impose S>=0, S+/-P>=0 and S+2P>=0 without a half-unit reserve.",
+    "bands": "Blocks 1..50. Split [37/50,19/25] into 25000 equal x bands, right edges (925000+i)/1250000 for i=1..25000. Use the proof of monotonicity in x,h to take h=1 at the right edge.",
+    "messages": "For -L<=y<=U send floor(10^9 L), floor(10^9 U), L=(h+sqrt(h(h-x)))/2 and U=(5sqrt(h(h-x))-h)/2. Integer square root for L, binary search for U. Peers check the adjacent integer by exact squaring and consistency of U=5L-3 at h=1.",
+    "controls": "At x=.75 expect both .75, reject +/- .76 outside the respective bounds. At x=.96 expect U=0. Reject a one-unit corrupted proposal. Return the minima and whether both admit .0001. Equality is allowed for the energy inequalities. No assertion about a material or a realized trajectory."
+  },
+  "clearance": {
+    "task": "CLEARANCE-01, equations 7, 11-14, 26, 32-36, 68. Bound the centered sphere through the entire model itinerary including nonspherical phases. At peak speed .9c is at most 7 extra millimetres of starting radius above the endpoint requirement enough for this certificate?",
+    "hypothesis": "Given the normalized pulse bounds |R-1|,|R_q| <= e=10^-6, flat interior embedding and monotone contractions, the centered inradius is at least C=1-e-e^2 times the final radius throughout. Check the geometric proof separately. No backreaction or hardware.",
+    "bands": "Blocks 51..100. Split peak beta in [0,.9] into 25000 equal bands with right edges 9i/250000 for i=1..25000. Radius retention Q=((1-beta)/(1+beta))^3 decreases. One fixed 1000 mm target radius.",
+    "messages": "Column 1 is the smallest integer initial radius m in mm with m*C*Q > 1000, via integer division. Column 2 is the smallest n with n*Q >= 1000 via binary search. Check adjacent millimetres in both directions. The first is sufficient for strict clearance. The second is necessary for the non-strict endpoint floor at the band maximum. Their difference is a certificate gap.",
+    "controls": "At rest expect [1001,1000], at 1/3 expect [8001,8000]. Test exact contact separately. At .9 expect endpoint 6859000. Reject one millimetre corruption. A gap above 7 at .9 rejects the 7 mm hypothesis. Smaller than the sufficient value alone never proves failure."
+  },
+  "acceptance": "Require 100000 distinct IDs, 50000 reciprocal approvals, all controls, complete ordered coverage, nonincreasing shell limits and nondecreasing radii. Record both hypothesis decisions even if negative. No floating tolerances. An invalid control or proof voids the affected inference.",
+  "attempt_policy": "One bounded initial attempt via scripts/reproduce.py. Stop files and checkout ledger apply. One documented source-corrected attempt at most after a recorded failure. Never rerun on success.",
+  "physical_ftl_demonstrated": false
+}

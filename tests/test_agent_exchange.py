@@ -48,7 +48,7 @@ class ExchangeTests(unittest.TestCase):
 
     def test_changed_wrapper_or_output_rejected(self):
         real = v.sha
-        for path in ('scripts/reproduce.py','results/shell-slice-20261222/slice.json',
+        for path in ('results/shell-slice-20261222/reproduce.py.txt','results/shell-slice-20261222/slice.json',
                      'results/vehicle-v2-execution-20261213/attempts.json'):
             def changed(p):
                 return hashlib.sha256(b'changed').hexdigest() if p==path else real(p)

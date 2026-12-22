@@ -49,6 +49,11 @@ SHELL_SUITES = (
     ("cavity", "experiments/shell_slice/cavity.py", "cavity.json"),
 )
 SHELL_REGISTRATION = "results/shell-slice-20261222/PREREGISTRATION.json"
+COLLECTIVE_CAMPAIGN = "collective-100k-20261222"
+COLLECTIVE_SUITES = (
+    ("collective", "experiments/collective/run.py", "collective.json"),
+)
+COLLECTIVE_REGISTRATION = "results/collective-100k-20261222/PREREGISTRATION.json"
 STOP_FILES = ("STOP", "STOP_RESEARCH", "STOP_SWG")
 MAX_SUITE_SECONDS = 30
 MAX_RESPONSE_SOURCE_SECONDS = 120
@@ -104,6 +109,8 @@ def campaign_suites(campaign):
         return VEHICLE_SUITES
     if campaign == SHELL_CAMPAIGN:
         return SHELL_SUITES
+    if campaign == COLLECTIVE_CAMPAIGN:
+        return COLLECTIVE_SUITES
     raise Rejected("Unknown campaign; output names cannot create a new scientific budget")
 
 
@@ -112,7 +119,8 @@ def code_snapshot(root, campaign="initial"):
     suites = campaign_suites(campaign)
     paths = {root / "scripts/reproduce.py", *(root / item[1] for item in suites)}
     folders = {"initial": ("trace", "quantum"), NEW_CAMPAIGN: ("response", "source"),
-               VEHICLE_CAMPAIGN: ("vehicle_v2",), SHELL_CAMPAIGN: ("shell_slice",)}[campaign]
+               VEHICLE_CAMPAIGN: ("vehicle_v2",), SHELL_CAMPAIGN: ("shell_slice",),
+               COLLECTIVE_CAMPAIGN: ("collective",)}[campaign]
     if campaign == VEHICLE_CAMPAIGN:
         paths.add(root / VEHICLE_INPUT)
     for folder in folders:
@@ -288,7 +296,7 @@ def reproduce(root, output_dir, repair_reason=None, timeout_seconds=None, campai
     """Run fixed suites once. timeout_seconds is injectable for fast fixture tests."""
     root = Path(root).resolve(strict=True)
     suites = campaign_suites(campaign)
-    limit = MAX_SUITE_SECONDS if campaign in ("initial", SHELL_CAMPAIGN) else MAX_RESPONSE_SOURCE_SECONDS
+    limit = MAX_SUITE_SECONDS if campaign in ("initial", SHELL_CAMPAIGN, COLLECTIVE_CAMPAIGN) else MAX_RESPONSE_SOURCE_SECONDS
     if timeout_seconds is None:
         timeout_seconds = limit
     if not 0 < timeout_seconds <= limit:
@@ -307,8 +315,9 @@ def reproduce(root, output_dir, repair_reason=None, timeout_seconds=None, campai
             raise Rejected("Campaign ledger directory must not be a symlink")
         ledger_root.mkdir(mode=0o700, exist_ok=True)
         digest, files = code_snapshot(root, campaign)
-        if campaign == SHELL_CAMPAIGN:
-            registration = json.loads(read_bounded(root / SHELL_REGISTRATION, MAX_LEDGER_BYTES))
+        if campaign in (SHELL_CAMPAIGN, COLLECTIVE_CAMPAIGN):
+            path = SHELL_REGISTRATION if campaign == SHELL_CAMPAIGN else COLLECTIVE_REGISTRATION
+            registration = json.loads(read_bounded(root / path, MAX_LEDGER_BYTES))
             if (not isinstance(registration, dict) or registration.get("campaign") != campaign
                     or registration.get("scientific_code_digest") != digest
                     or registration.get("code_and_input_files") != files):
@@ -368,7 +377,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True, help="Required new path: run-output/<simple-name>")
     parser.add_argument("--repair-reason", help="Only for one corrective attempt after failed execution and changed code")
-    parser.add_argument("--campaign", choices=("initial", NEW_CAMPAIGN, VEHICLE_CAMPAIGN, SHELL_CAMPAIGN), default="initial",
+    parser.add_argument("--campaign", choices=("initial", NEW_CAMPAIGN, VEHICLE_CAMPAIGN, SHELL_CAMPAIGN, COLLECTIVE_CAMPAIGN), default="initial",
                         help="Fixed separate scientific scope; never a way to restart a held historical run")
     args = parser.parse_args(argv)
     root = Path(__file__).resolve().parents[1]
