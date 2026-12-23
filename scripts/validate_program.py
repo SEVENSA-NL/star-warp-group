@@ -177,6 +177,50 @@ def verify_collective():
     return c.audit(data)
 
 
+def verify_six():
+    """No replay. Bind the release to the preregistered source, ledger and six dispositions."""
+    folder = 'results/six-20261223/'
+    reg, evidence = folder+'PREREGISTRATION.json', folder+'run_receipt.json'
+    require(sha(reg)=='81d7b4858fd00fc0465a0f790a8d6222d072c0376967587af685a1d939676391'
+            and sha(evidence)=='a4e1b85ce2b2c5146aabbfee71e08c05deff8878eb576a2aa90d6adf0cff2fb3',
+            'Original registration or receipt differs')
+    plan, receipt = load(reg), load(evidence)
+    require(plan['registered_at'] < '2026-12-23T06:34:17Z' < receipt['started_at'] <= receipt['finished_at']
+            and load(folder+'attempts.json') == {'schema_version':1,'attempts':[receipt]}
+            and receipt['attempt']==1 and receipt['repair_reason'] is None, 'Six-priority history')
+    entries = receipt['code_files']
+    digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == receipt['code_digest'] == plan['scientific_code_digest'],
+            'Changed six-priority source')
+    verify_receipt(receipt,folder[:-1])
+    for key, target in plan['historical_ledgers'].items():
+        archive = ('results/response-source-20261213/initial_attempts_preserved.json'
+                   if key == 'run-output/attempts.json' else key.replace('run-output/campaign-', 'results/'))
+        require(sha(archive)==target,'Earlier ledger changed')
+    output = folder+'six.json'
+    result = load(output)
+    require(result['campaign']==receipt['campaign']==plan['campaign']=='six-20261223'
+            and result['protocol_sha256']==sha(plan['protocol'])
+            and result['new_laboratory_trials']==0 and result['physical_ftl_demonstrated'] is False,
+            'Invalid scope or source')
+    studies = result['studies']
+    counts = dict(time=8,geometry=22,source=4,stability=7,replication=4,metrology=5)
+    require(set(studies)==set(counts) and studies['replication']['independent_external_replication'] is False
+            and studies['metrology']['new_measurements']==0, 'Scope drift')
+    for num,(name,count) in enumerate(counts.items(),17):
+        checks = studies[name]['controls']
+        require(len(checks)==count and all(x is True for x in checks.values()),'Control failure '+name)
+        fid = f'SWG-F-{num:04d}'
+        item = load('findings/'+fid+'.json')
+        links = {a['path']:a['sha256'] for a in item['outputs']}
+        require(item['finding_id']==fid and item['method']['command']==plan['command']
+                and links.get(output)==sha(output) and links.get('docs/SIX_METHODS.md')==sha('docs/SIX_METHODS.md')
+                and item['result_status']=={21:'positive',22:'replication'}.get(num,'negative')
+                and item['claim_level']==('numerical_replication' if num==22 else 'toy_model'),
+                'Wrong evidence or disposition '+fid)
+    return counts
+
+
 def main():
     register = load('data/experiments.json')
     entries = register['experiments']
@@ -299,6 +343,7 @@ def main():
     shell_counts, contributions = verify_shell_studies()
     report = {
         "simulated_pairs_verified": verify_collective(),
+        "six_priority_controls": verify_six(),
         "shell_slice_controls": shell_counts, "agent_tasks": contributions,
         'status': 'PASS', 'experiments': len(entries), 'executed_model': len(executed),
         'proposed': len(entries)-len(executed), 'laboratory_experiments': 0,

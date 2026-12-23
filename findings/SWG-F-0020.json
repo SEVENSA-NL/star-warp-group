@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0020",
+  "title": "The equilibrium pressure ratio of one quarter is insufficient for linear radial stability at compactness 0.75",
+  "created_at": "2026-12-23T06:39:08Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "Compare the critical slope to a separate differentiation of the equilibrium curve. At x=0.75 the threshold is 0.55 and the squared frequency for slope 0.25 is -0.75 in units c squared over R squared. Include 16 classifications and a separate analytic uniqueness test for passive startup.",
+    "command": "python3 -B scripts/reproduce.py --campaign six-20261223 --output-dir run-output/six-first",
+    "environment": "CPython 3.12.16 on Linux, standard library, offline. One registered execution. Study key stability.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.29547v1",
+      "title": "Accelerating thin shells with geodesic passengers",
+      "version": "Bolívar, Abellán and Vasilev, arXiv:2612.29547v1, sections 2–4 and Appendix 6",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.17629v1",
+      "title": "Exact radial stability threshold for a Minkowski–Schwarzschild thin shell",
+      "version": "Idrissov, arXiv:2610.17629v1, equations 19–23",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.05980v1",
+      "title": "Self-gravitating thin shells are dynamically unstable on all angular scales",
+      "version": "arXiv:2604.05980v1, even-parity caveat",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/SIX_METHODS.md",
+      "sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "description": "Methods, proofs and caveats"
+    },
+    {
+      "path": "results/six-20261223/six.json",
+      "sha256": "3591179dc2fcb14b3535ffa33f8a0d32b08b1ec22023543a36bb75df2ce06f28",
+      "description": "Results under studies.stability"
+    },
+    {
+      "path": "experiments/six/protocol.json",
+      "sha256": "bb5e54ab23bd455714596cec9569ab5489eb1d8dfcb8d662792266ce1c9b726c",
+      "description": "Frozen inputs, units and exclusions"
+    },
+    {
+      "path": "results/six-20261223/run_receipt.json",
+      "sha256": "a4e1b85ce2b2c5146aabbfee71e08c05deff8878eb576a2aa90d6adf0cff2fb3",
+      "description": "Execution record"
+    },
+    {
+      "path": "results/six-20261223/PREREGISTRATION.json",
+      "sha256": "81d7b4858fd00fc0465a0f790a8d6222d072c0376967587af685a1d939676391",
+      "description": "Public registration before execution"
+    }
+  ],
+  "limitations": [
+    "Local static with fixed outer mass. This does not exclude other constitutive laws, applied forcing or internal variables. Nonradial stability is unresolved here."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

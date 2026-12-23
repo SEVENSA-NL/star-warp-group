@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0022",
+  "title": "Published optical-clock comparisons pass a gravitational signal and a separate corrected null screen",
+  "created_at": "2026-12-23T06:39:08Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "numerical_replication",
+  "result_status": "replication",
+  "method": {
+    "summary": "Use the nominal 1 cm spacing in the Sr array. In units 1e-19 the predicted frequency shift is -10.9073 and the observed value is -11.96 with standard uncertainty 2.93. Check all ten residuals and ten triangle closures without pooling. The corrected Yb null has absolute standardized magnitude 0.742.",
+    "command": "python3 -B scripts/reproduce.py --campaign six-20261223 --output-dir run-output/six-first",
+    "environment": "CPython 3.12.16 on Linux, standard library, offline. One registered execution. Study key metrology.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2207.07145v2#page=53",
+      "title": "A lab-based test of the gravitational redshift with a miniature clock network",
+      "version": "Zheng et al., arXiv:2207.07145v2, Supplementary Table 1, p. 53",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41467-023-40629-8",
+      "title": "A lab-based test of the gravitational redshift with a miniature clock network",
+      "version": "Zheng et al., Nature Communications 14, 4886 (2023), CC BY 4.0",
+      "publication_status": "peer_reviewed"
+    },
+    {
+      "url": "https://arxiv.org/abs/1807.11282",
+      "title": "Atomic clock performance beyond the geodetic limit",
+      "version": "McGrew et al., arXiv:1807.11282v1, Fig. 4, p. 26",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/SIX_METHODS.md",
+      "sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "description": "Methods, proofs and caveats"
+    },
+    {
+      "path": "results/six-20261223/six.json",
+      "sha256": "3591179dc2fcb14b3535ffa33f8a0d32b08b1ec22023543a36bb75df2ce06f28",
+      "description": "Results under studies.metrology"
+    },
+    {
+      "path": "experiments/six/protocol.json",
+      "sha256": "bb5e54ab23bd455714596cec9569ab5489eb1d8dfcb8d662792266ce1c9b726c",
+      "description": "Frozen inputs, units and exclusions"
+    },
+    {
+      "path": "results/six-20261223/run_receipt.json",
+      "sha256": "a4e1b85ce2b2c5146aabbfee71e08c05deff8878eb576a2aa90d6adf0cff2fb3",
+      "description": "Execution record"
+    },
+    {
+      "path": "results/six-20261223/PREREGISTRATION.json",
+      "sha256": "81d7b4858fd00fc0465a0f790a8d6222d072c0376967587af685a1d939676391",
+      "description": "Public registration before execution"
+    },
+    {
+      "path": "docs/SIX_REPLICATION.md",
+      "sha256": "8fd4bfbbb553a57383385b39e234de53ef727c8a946983090cd512f81eb3f88e",
+      "description": "Prospective lab protocol"
+    },
+    {
+      "path": "tools/clock_control.py",
+      "sha256": "edfed15aba1e9ab638181698b111a8a1813b9a48200e192701c1e1693d158246",
+      "description": "Offline prospective summary screen"
+    },
+    {
+      "path": "templates/clock-control.csv",
+      "sha256": "e453ea59748ec45523be9da273adb18bcbfa42e280bce678def76750751b1c9d",
+      "description": "Blank input template"
+    }
+  ],
+  "limitations": [
+    "Archival summaries, fixed nominal local gravity, known results and correlated Sr pairs. No re-fit to raw runs, independent new observation, travel or propagation measurement."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
