@@ -1,0 +1,46 @@
+{
+  "campaign": "six-20261223",
+  "registered_at": "2026-12-23T06:33:39Z",
+  "status_at_registration": "NOT_RUN",
+  "base": "c2f477e58010c22bb1f20c761500414543a36810",
+  "owner_issues": [
+    4,
+    6,
+    7
+  ],
+  "protocol": "experiments/six/protocol.json",
+  "scientific_code_digest": "a8142d41b188fa1d5055ed9ef3d8561465feba5a4f764b570e8d927d23dfe640",
+  "code_and_input_files": [
+    {
+      "path": "experiments/six/protocol.json",
+      "sha256": "bb5e54ab23bd455714596cec9569ab5489eb1d8dfcb8d662792266ce1c9b726c"
+    },
+    {
+      "path": "experiments/six/run.py",
+      "sha256": "8bacb13b069d87a7a5535d0d599bfcf8c426157df22a1c4f373ddf6331989bcd"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "686a2baa221cbb050950c7445185b8b1e6072f359b4ed6ff39dd3c5f191d596c"
+    }
+  ],
+  "admission": "Six owner-requested new priorities. Analytical expectations and historical clock measurements known before registration. One offline suite. No past campaign replay or new measurements.",
+  "historical_ledgers": {
+    "run-output/attempts.json": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2",
+    "run-output/campaign-collective-100k-20261222/attempts.json": "196b1e4fb39e99fbc0fb481334e00424082e234c998dfd70ed0503087dd33067",
+    "run-output/campaign-response-source-20261213/attempts.json": "a774697900cc8e33b7931e7dc1d0a1fba177d4449bb28dfc0dac55be9bd94f9f",
+    "run-output/campaign-shell-slice-20261222/attempts.json": "d8323a4534af71ad8e510d032d7fa7f6bd3d541ee2bcbe37509564e76e040841",
+    "run-output/campaign-vehicle-v2-execution-20261213/attempts.json": "48604f53cc82f91db44eeb0c48b6c91e2534360d0b513631e4f830b52b690b6f"
+  },
+  "command": "python3 -B scripts/reproduce.py --campaign six-20261223 --output-dir run-output/six-first",
+  "suites": [
+    {
+      "name": "six",
+      "script": "experiments/six/run.py",
+      "output": "six.json",
+      "maximum_seconds": 30
+    }
+  ],
+  "review": "Three same-session AI reviewers read the draft before execution. Applied mean-speed witness, exterior mass label, force and offset controls, cutoff regularity and exact midpoint handling. External review outstanding.",
+  "physical_ftl_demonstrated": false
+}

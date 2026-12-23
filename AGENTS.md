@@ -88,3 +88,12 @@ These are simulated roles in one program. Count independent replications
 and physical measurements separately. Check a published block without
 restarting this campaign. The previous shell study remains frozen at
 60986d90 with its original runner preserved as a byte-identical archive.
+
+## Six priorities, 23 December 2026
+
+[Protocol](experiments/six/protocol.json) and [registration](results/six-20261223/PREREGISTRATION.json)
+cover one 30-second offline suite, `six-20261223`. Keep the prior five ledgers
+closed. The checkout lock, stop controls and single recorded correction policy
+above apply. The collective wrapper is archived byte for byte. Static screens,
+internal checks and secondary analysis of published measurements do not count
+as fresh laboratory trials or independent external replication.
