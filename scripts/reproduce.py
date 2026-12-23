@@ -57,8 +57,11 @@ COLLECTIVE_REGISTRATION = "results/collective-100k-20261222/PREREGISTRATION.json
 SIX_CAMPAIGN = "six-20261223"
 SIX_SUITES = (("six", "experiments/six/run.py", "six.json"),)
 SIX_REGISTRATION = "results/six-20261223/PREREGISTRATION.json"
+MATTER_CAMPAIGN = "material-20261223"
+MATTER_SUITES = (("material", "experiments/material/run.py", "material.json"),)
+MATTER_REGISTRATION = "results/material-20261223/PREREGISTRATION.json"
 REGISTRATIONS = {SHELL_CAMPAIGN: SHELL_REGISTRATION, COLLECTIVE_CAMPAIGN: COLLECTIVE_REGISTRATION,
-                 SIX_CAMPAIGN: SIX_REGISTRATION}
+                 SIX_CAMPAIGN: SIX_REGISTRATION, MATTER_CAMPAIGN: MATTER_REGISTRATION}
 STOP_FILES = ("STOP", "STOP_RESEARCH", "STOP_SWG")
 MAX_SUITE_SECONDS = 30
 MAX_RESPONSE_SOURCE_SECONDS = 120
@@ -118,6 +121,8 @@ def campaign_suites(campaign):
         return COLLECTIVE_SUITES
     if campaign == SIX_CAMPAIGN:
         return SIX_SUITES
+    if campaign == MATTER_CAMPAIGN:
+        return MATTER_SUITES
     raise Rejected("Unknown campaign; output names cannot create a new scientific budget")
 
 
@@ -127,7 +132,8 @@ def code_snapshot(root, campaign="initial"):
     paths = {root / "scripts/reproduce.py", *(root / item[1] for item in suites)}
     folders = {"initial": ("trace", "quantum"), NEW_CAMPAIGN: ("response", "source"),
                VEHICLE_CAMPAIGN: ("vehicle_v2",), SHELL_CAMPAIGN: ("shell_slice",),
-               COLLECTIVE_CAMPAIGN: ("collective",), SIX_CAMPAIGN: ("six",)}[campaign]
+               COLLECTIVE_CAMPAIGN: ("collective",), SIX_CAMPAIGN: ("six",),
+               MATTER_CAMPAIGN: ("material",)}[campaign]
     if campaign == VEHICLE_CAMPAIGN:
         paths.add(root / VEHICLE_INPUT)
     for folder in folders:

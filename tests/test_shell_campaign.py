@@ -110,3 +110,20 @@ class SixCampaign(ShellCampaign):
                 guard.verify_receipt(changed, path, historical_collective=True)
         with self.assertRaises(ValueError):
             guard.verify_receipt(r, path)
+
+
+class MatterCampaign(ShellCampaign):
+    name = runner.MATTER_CAMPAIGN
+    folder = 'material'
+    registration = runner.MATTER_REGISTRATION
+
+    def test_exact_archived_wrapper(self):
+        path = 'results/six-20261223'
+        r = guard.load(path+'/run_receipt.json')
+        guard.verify_receipt(r, path, historical_six=True)
+        for changed in [dict(r, campaign=self.name), dict(r, code_files=[]),
+                        dict(r, code_files=r['code_files'] * 2)]:
+            with self.assertRaises(ValueError):
+                guard.verify_receipt(changed, path, historical_six=True)
+        with self.assertRaises(ValueError):
+            guard.verify_receipt(r, path)

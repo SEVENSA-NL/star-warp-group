@@ -1,0 +1,21 @@
+{
+  "campaign": "material-20261223",
+  "question": "Can initially stored internal energy start radial contraction from zero wall velocity AND zero initial radial acceleration, without prescribing R(t), and keep a perturbed shell inside a finite radial band?",
+  "base": "651557495f78f56182e16cd05f4a5a11875df62b",
+  "references": ["https://arxiv.org/pdf/1208.5479", "https://arxiv.org/abs/2604.05980", "docs/SIX_METHODS.md section 4", "findings/SWG-F-0020.json"],
+  "units": "G=c=R0=1. Time is wall proper time in R0/c. Surface density S and pressure P include the common factor 4 pi R0. Total proper shell mass m=R^2 S, exterior M=m(sqrt(1+v^2)-m/(2R)).",
+  "model": "Flat interior, fixed Schwarzschild mass per trajectory, no flux. Comoving affine surface fluid with slope eta plus a homogeneous canonical massive scalar phi. Initially R=1, total S=1/2, P=1/8, phi=0, phi_dot=sqrt(2e). Fluid reference Sf=1/2-e and Pf=1/8-e. The intercept changes across e and eta but stays fixed for each frequency and perturbation comparison. Only total density funds the initial oscillator. Conserve fluid and scalar separately. Integrate the junction acceleration, scalar and pressure work by classical RK4 with no projection.",
+  "eta": [0.6,0.8],
+  "e": [0.0001,0.001],
+  "frequencies": ["1","half_linear"],
+  "half_linear": "omega = 0.5 sqrt(2.5(eta-0.55)). A resonance probe relative to the zero-field reference only.",
+  "seeds": [0.0,-0.00001,0.00001],
+  "end": 100,
+  "steps_per_unit": [32,64,128],
+  "samples": [0,1,5,10,25,50,75,100],
+  "decision": "Keep all eight triples. Startup requires |a(0)|<1e-12 and R(1)<1-1e-9 for the unperturbed shell on all grids. Report the first observed crossing of |R-1|>=0.05, or a negative DEC or SEC margin, and terminate that trajectory at the crossing. A bounded triple must start, pass diagnostics, and finish every grid and seed without a crossing. Also flag return to |R-1|<1e-5 and |v|<1e-5 at final time on all unperturbed grids. No claim of permanent settling.",
+  "diagnostics": "Require max absolute reconstructed exterior mass drift, |m+integral(2 R v P dt)-0.5| and |A-B-R S| below 1e-7 on finest grid. Require common disposition across grids and max absolute R,v differences at shared saved times on finest two grids <1e-5. For exits require first crossing times within 0.05 across grids. Otherwise classify as unresolved. Record extrema on step nodes, not continuous bounds. Region R>2M and normal branch A>R S mandatory.",
+  "controls": "Zero field at eta=.6 stays static. With v=+/-1e-5, eta=.6 remains in band and eta=.25 departs it. All controls must be numerically resolved. Record nonzero perturbation energy by solving M from initial data. No external forcing. Reject an unbalanced positive mass offset of 0.001. Record an inconclusive case rather than tuning if diagnostics fail.",
+  "limits": "Phenomenological radial toy model. No prescribed radius, translation, anisotropic modes, full hyperbolicity test, physical material, free launch from full equilibrium, laboratory test or FTL. The BDNK benchmark and historical holds remain separate.",
+  "physical_ftl_demonstrated": false
+}

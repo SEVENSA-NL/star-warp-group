@@ -97,3 +97,14 @@ closed. The checkout lock, stop controls and single recorded correction policy
 above apply. The collective wrapper is archived byte for byte. Static screens,
 internal checks and secondary analysis of published measurements do not count
 as fresh laboratory trials or independent external replication.
+
+## Material dynamics is the primary research question
+
+Start with a specified source, state equations, stresses, initial energy and
+conservation checks. Derive the motion and document unstable cases before
+optimizing geometry. Keep local radial dynamics distinct from transport.
+The [new forward study](experiments/material/protocol.json) uses one offline
+30-second suite under `material-20261223`. All grid sizes and controls belong
+to that single attempt. The usual stop controls and single recorded correction
+policy apply. Preserve the six previous campaigns. No BDNK run, hardware,
+historical replay, paid service or unattended task is part of this study.
