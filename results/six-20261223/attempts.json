@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "output_dir": "run-output/six-first",
+      "started_at": "2026-12-23T06:34:31Z",
+      "finished_at": "2026-12-23T06:34:31Z",
+      "status": "succeeded",
+      "exit_code": 0,
+      "code_digest": "a8142d41b188fa1d5055ed9ef3d8561465feba5a4f764b570e8d927d23dfe640",
+      "code_files": [
+        {
+          "path": "experiments/six/protocol.json",
+          "sha256": "bb5e54ab23bd455714596cec9569ab5489eb1d8dfcb8d662792266ce1c9b726c"
+        },
+        {
+          "path": "experiments/six/run.py",
+          "sha256": "8bacb13b069d87a7a5535d0d599bfcf8c426157df22a1c4f373ddf6331989bcd"
+        },
+        {
+          "path": "scripts/reproduce.py",
+          "sha256": "686a2baa221cbb050950c7445185b8b1e6072f359b4ed6ff39dd3c5f191d596c"
+        }
+      ],
+      "repair_reason": null,
+      "campaign": "six-20261223",
+      "per_suite_timeout_seconds": 30,
+      "suites": [
+        {
+          "name": "six",
+          "script": "experiments/six/run.py",
+          "output": "run-output/six-first/six.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 30,
+          "output_sha256": "3591179dc2fcb14b3535ffa33f8a0d32b08b1ec22023543a36bb75df2ce06f28",
+          "duration_seconds": 0.264746
+        }
+      ]
+    }
+  ]
+}
