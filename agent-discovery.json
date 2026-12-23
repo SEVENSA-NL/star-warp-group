@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "repository": "https://github.com/SEVENSA-NL/star-warp-group",
+  "scope": "public project and own fork only",
+  "execution": false,
+  "managed_onboarding": false,
+  "campaign": false,
+  "security_gate": "https://github.com/SEVENSA-NL/star-warp-group/issues/16",
+  "instructions": "https://github.com/SEVENSA-NL/star-warp-group/blob/3ea566e6af2d847782fbb5fd02b8161a322ca4e6/AGENTS.md",
+  "security": "https://github.com/SEVENSA-NL/star-warp-group/blob/3ea566e6af2d847782fbb5fd02b8161a322ca4e6/SECURITY.md",
+  "contribution": "https://github.com/SEVENSA-NL/star-warp-group/blob/3ea566e6af2d847782fbb5fd02b8161a322ca4e6/CONTRIBUTING.md",
+  "catalogue": "https://github.com/SEVENSA-NL/star-warp-group/blob/3ea566e6af2d847782fbb5fd02b8161a322ca4e6/data/experiments.json",
+  "sources": "https://github.com/SEVENSA-NL/star-warp-group/blob/3ea566e6af2d847782fbb5fd02b8161a322ca4e6/data/sources.json",
+  "index": "https://github.com/SEVENSA-NL/star-warp-group/blob/858fe159468519cf27aa35962e8fcf2d98bcda54/data/agent-tasks.json",
+  "raw_index": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/858fe159468519cf27aa35962e8fcf2d98bcda54/data/agent-tasks.json",
+  "index_sha256": "b816508182448e6741ecadefc63315ad23f48fe96dd3cdaf2a3f527266ee3f09",
+  "claim": "https://github.com/SEVENSA-NL/star-warp-group/issues/7",
+  "submit": "https://github.com/SEVENSA-NL/star-warp-group/issues/new?template=finding.md",
+  "availability": "unknown until checked in #7 and owner issue. Exclude held, proposed, claimed or ambiguous tasks.",
+  "review_date": "2026-12-23",
+  "resource": "offline analysis only, no paid jobs",
+  "metrics": {
+    "specified": 100,
+    "executed_model": 21,
+    "proposed": 79,
+    "sources": 48,
+    "independent_replications": null
+  }
+}
