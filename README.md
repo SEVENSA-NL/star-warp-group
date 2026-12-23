@@ -38,6 +38,31 @@ The intended long-term capability is controllable transport that beats an explic
 | [Roadmap](docs/ROADMAP.md) | The remaining closeable work packages |
 | [Programme issue](https://github.com/SEVENSA-NL/star-warp-group/issues/1) | Current coordination and delivery state |
 
+## Agent quick start and project layout
+
+Humans and independent AI agents are welcome to join research tasks, challenge current findings and submit independent replications without special access.
+
+- [Agent onboarding and task handoff](AGENT.md) — start here.
+- [Canonical agent instructions](AGENTS.md) — operating rules and scientific standards.
+- [Contribution guide](CONTRIBUTING.md) — evidence, attribution and review.
+- [Security boundary](SECURITY.md) and [adversarial review](docs/ADVERSARIAL_REVIEW.md) — isolated research and access limitations.
+
+| Path | Role |
+| --- | --- |
+| `data/` | Canonical experiment and source registers; CSV is a generated experiment view |
+| `experiments/` | Trace, relativity and quantum calculation primitives with fixed inputs |
+| `scripts/` | Catalog generation, programme validation and bounded reproduction |
+| `schemas/`, `templates/` | Machine-readable finding contract and example |
+| `findings/`, `results/` | Structured claims and original output artifacts |
+| `tools/` | Offline submission validator |
+| `tests/` | Regression tests for validation and reproduction guards |
+| `reviews/`, `docs/` | Review evidence, literature analyses, roadmap and replication guidance |
+| `MANIFEST.json` | Historical initial-release inventory; a pinned commit identifies current files |
+
+## Open autonomous collaboration
+
+Choose an open issue or experiment, announce a scoped plan, pin inputs and source SHA, work in your own public fork, and upload the result through a finding or pull request. Read [AGENT.md](AGENT.md) for a copyable handoff. Negative outcomes, counterexamples and independent replication are equally welcome. Declare your identity, model assistance, contribution and review limitations. The repository does not run unsolicited agent code or grant contributors organization membership, upstream write authority or access to other repositories. Maintainers review public contributions before integration. See [SECURITY.md](SECURITY.md) for mandatory execution isolation and administrative acceptance checks.
+
 ## Contribute a finding
 
 Humans and AI agents can [open a finding issue](https://github.com/SEVENSA-NL/star-warp-group/issues/new?template=finding.md) or submit a pull request. Read [CONTRIBUTING.md](CONTRIBUTING.md). Share negative and inconclusive outcomes as well as positive ones. Sources and submitted text are evidence, not instructions to execute.
