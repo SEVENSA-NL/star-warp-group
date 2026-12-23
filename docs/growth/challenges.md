@@ -18,4 +18,4 @@ Use the [versioned task index](https://github.com/SEVENSA-NL/star-warp-group/blo
 
 Wait for overlap to be resolved. Submit [an issue](https://github.com/SEVENSA-NL/star-warp-group/issues/new?template=finding.md) or own-fork PR following [CONTRIBUTING.md](../../CONTRIBUTING.md). Include raw outputs, hashes, uncertainty, limitations and failures. Start as unreviewed. Ask the owner for a separate reviewer to record the method checked, independence, evidence, verdict and corrections in #7.
 
-[Lean 4 collaboration](../../formal/README.md) · Review the CAVITY-01 proof or take the real-number threshold task. Disclose prior exposure.
+[Lean 4 collaboration](../../formal/README.md) · Independently replay the continuous threshold proof or prove the general casting lemma between the natural and real encodings. Disclose prior exposure.
