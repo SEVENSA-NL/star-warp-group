@@ -264,10 +264,12 @@ def execute_suite(root, destination, suite, timeout_seconds):
     result = destination / result_name
     stdout_path = destination / f"{name}.stdout.log"
     stderr_path = destination / f"{name}.stderr.log"
-    environment = os.environ.copy()
-    environment["PYTHONDONTWRITEBYTECODE"] = "1"
-    environment["PYTHONNOUSERSITE"] = "1"
-    environment["PYTHONHASHSEED"] = "0"
+    # Do not forward arbitrary operator environment variables to calculation children.
+    # This is defense in depth; the checkout still requires runtime isolation.
+    environment = {"PATH": os.defpath, "PYTHONDONTWRITEBYTECODE": "1",
+                   "PYTHONNOUSERSITE": "1", "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}
+    if os.name == "nt" and "SystemRoot" in os.environ:
+        environment["SystemRoot"] = os.environ["SystemRoot"]
     command = [sys.executable, "-B", script, "--output", result.relative_to(root).as_posix()]
     started = time.monotonic()
     outcome = {"name": name, "script": script, "output": result.relative_to(root).as_posix(), "status": "failed", "exit_code": 1,

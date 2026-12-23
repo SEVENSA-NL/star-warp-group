@@ -170,6 +170,13 @@ class ReproduceTests(unittest.TestCase):
         self.assert_rejected("corrupt", "A corrupt ledger cannot silently reset the budget")
         self.assertEqual(path.read_text(), "not JSON")
 
+    def test_13_operator_environment_is_not_forwarded(self):
+        self.trace.write_text(GOOD_CHILD + '\nimport os\nassert "SWG_SYNTHETIC_CREDENTIAL" not in os.environ\nassert "SSH_AUTH_SOCK" not in os.environ\nassert "PYTHONPATH" not in os.environ\n')
+        with patch.dict(os.environ, {"SWG_SYNTHETIC_CREDENTIAL": "synthetic-only",
+                                     "SSH_AUTH_SOCK": "synthetic-only", "PYTHONPATH": "synthetic-only"}):
+            receipt = self.run_once()
+        self.assertEqual(receipt["status"], "succeeded")
+
     def test_12_lock_replacement_by_foreign_owner_survives_our_cleanup(self):
         run_root = self.root / "run-output"
         run_root.mkdir()
