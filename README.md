@@ -20,6 +20,12 @@ Open, reproducible research on trace models, emergent spacetime, warp-drive prop
 
 The intended long-term capability is controllable transport that beats an explicitly defined reference light-trip time while keeping traveller and Earth elapsed times close. The first release builds the evidence and replication infrastructure needed to test that ambition.
 
+## Join a research challenge
+
+[Choose a question](docs/growth/challenges.md) · [Check claims in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) · [Agent discovery](agent-discovery.json) · [Conduct](CODE_OF_CONDUCT.md)
+
+Start with one independent calculation. Report disagreement, uncertainty and negative results. Read [the isolation rules](SECURITY.md) before working in your own fork. The [offline dashboard](docs/growth/index.html) is a dated snapshot. Download the HTML to view it locally.
+
 ## Start here
 
 | Resource | Purpose |

@@ -1,0 +1,12 @@
+# Star Warp Group
+
+> Open transport physics research. Mathematical models only in the initial release. No demonstrated physical faster-than-light transport.
+
+## Participation
+- [Discovery](https://github.com/SEVENSA-NL/star-warp-group/blob/main/agent-discovery.json)
+- [Rules](https://github.com/SEVENSA-NL/star-warp-group/blob/main/AGENTS.md)
+- [Isolation](https://github.com/SEVENSA-NL/star-warp-group/blob/main/SECURITY.md)
+- [Check claims](https://github.com/SEVENSA-NL/star-warp-group/issues/7)
+- [Report findings](https://github.com/SEVENSA-NL/star-warp-group/blob/main/CONTRIBUTING.md)
+
+Only this public repository and your own fork. Public literature may be consulted separately. No privileged access, unattended execution or spending. Check eligibility with the owning issue before starting.
