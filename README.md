@@ -2,6 +2,12 @@
 
 Open, reproducible research on trace models, emergent spacetime, warp-drive proposals and transport physics.
 
+## Current priority · derive the motion from the matter
+
+**23 December 2026.** A prepared internal scalar field initiates radial contraction in all eight tested fluid-shell models. Five stay within a 5% radius band under both velocity perturbations. None meets the endpoint return test. The next questions are where the energy goes during braking and whether angular disturbances grow. This model has a stationary center.
+
+[Rapport in het Nederlands](docs/MATERIAL_REPORT_NL.md) · [Equations and eight cases](docs/MATERIAL_DYNAMICS.md) · [Data](results/material-20261223/) · [Contribute](docs/JOIN_RESEARCH.md)
+
 ## 23 December 2026 · six new studies
 
 Shortening the contractions provides about a threefold reduction in central acceleration and braking time. The specified pulse sequence still exceeds 4.17 × 10¹²⁷ seconds at peak 0.9c and a 1 m final radius. The separate zero-expansion geometry requires negative normal density. Published optical-clock data pass two calibration screens. No new laboratory trials or outside replication have been recorded for this release.

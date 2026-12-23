@@ -229,6 +229,65 @@ def verify_six():
     return counts
 
 
+def verify_material():
+    """Verify recorded outputs and decisions without running a research script."""
+    folder = 'results/material-20261223/'
+    reg, evidence = folder+'PREREGISTRATION.json', folder+'run_receipt.json'
+    require(sha(reg)=='508c13defbad2a32ce99930afe8288315f53be28ef8b961aba8b8cbb840c65e6'
+            and sha(evidence)=='a927ee8091af3755eae5363106e58323a82f525767dcd72f3626d895ca1d9099',
+            'Material registration or receipt differs')
+    plan, receipt = load(reg), load(evidence)
+    require(plan['registered_at'] < '2026-12-23T14:28:34Z' < receipt['started_at'] <= receipt['finished_at']
+            and load(folder+'attempts.json') == {'schema_version':1,'attempts':[receipt]}
+            and receipt['attempt']==1 and receipt['repair_reason'] is None, 'Material history')
+    entries = receipt['code_files']
+    digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == receipt['code_digest'] == plan['scientific_code_digest'],
+            'Material source changed')
+    verify_receipt(receipt,folder[:-1])
+    for key, target in plan['historical_ledgers'].items():
+        archive = ('results/response-source-20261213/initial_attempts_preserved.json'
+                   if key == 'run-output/attempts.json' else key.replace('run-output/campaign-', 'results/'))
+        require(sha(archive)==target,'Earlier ledger changed')
+    output = folder+'material.json'
+    data, p = load(output), load(plan['protocol'])
+    require(data['campaign']==receipt['campaign']==plan['campaign']=='material-20261223'
+            and data['protocol_sha256']==sha(plan['protocol']) and data['measurements']==0
+            and data['physical_ftl_demonstrated'] is False and data['nonspherical_modes'] is False,
+            'Invalid scope or source')
+    require(len(data['checks'])==len(data['controls'])==5 and all(v is True for v in data['checks'].values()),
+            'Missing or failed controls')
+    models = data['models']
+    require([(r['eta'],r['e'],r['frequency']) for r in models] ==
+            [(s,e,t) for s in p['eta'] for e in p['e'] for t in p['frequencies']], 'Missing parameter set')
+    for row in models:
+        cases = row['cases']
+        require([case['kick'] for case in cases]==p['seeds'], 'Missing kick')
+        for case in cases:
+            grids = case['grids']
+            require([g['n'] for g in grids]==p['steps_per_unit'] and case['resolved'] is True
+                    and all(g['status']==case['status'] for g in grids), 'Grid mismatch')
+            fine = grids[-1]
+            require(max(fine[k] for k in ('mass_error','work_error','junction_error'))<1e-7
+                    and case['grid_deltas'][1]<1e-5, 'Numerical uncertainty')
+            for g in grids:
+                done = g['status']=='finished'
+                require(done == (g['max_abs_displacement']<0.05) and (not done or g['time']==p['end'])
+                        and min(g['min_DEC'],g['min_SEC'])>=0, 'Wrong exit')
+        ref = cases[0]['grids']
+        require(row['starts'] is all(abs(g['acceleration0'])<1e-12 and g['samples']['1'][0]<1-1e-9 for g in ref)
+                and row['bounded_triple'] is (row['starts'] and all(c['status']=='finished' for c in cases))
+                and row['returns'] is all(g['status']=='finished' and abs(g['final_state'][0]-1)<1e-5
+                                          and abs(g['final_state'][1])<1e-5 for g in ref), 'Decision drift')
+    for num,status in [(23,'positive'),(24,'negative')]:
+        finding = load(f'findings/SWG-F-{num:04d}.json')
+        links = {a['path']:a['sha256'] for a in finding['outputs']}
+        require(finding['result_status']==status and finding['claim_level']=='toy_model'
+                and finding['method']['command']==plan['command'] and links.get(output)==sha(output)
+                and links.get('docs/MATERIAL_DYNAMICS.md')==sha('docs/MATERIAL_DYNAMICS.md'), 'Material claim drift')
+    return {k:sum(m[k] for m in models) for k in ('starts','bounded_triple','returns')}
+
+
 def main():
     register = load('data/experiments.json')
     entries = register['experiments']
@@ -352,6 +411,7 @@ def main():
     report = {
         "simulated_pairs_verified": verify_collective(),
         "six_priority_controls": verify_six(),
+        "material_models": verify_material(),
         "shell_slice_controls": shell_counts, "agent_tasks": contributions,
         'status': 'PASS', 'experiments': len(entries), 'executed_model': len(executed),
         'proposed': len(entries)-len(executed), 'laboratory_experiments': 0,

@@ -4,6 +4,10 @@ Choose one question. Publish evidence that could change the answer. Negative, in
 
 [Task index (JSON)](../data/agent-tasks.json) · [Check claims and post interest in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) · [Submit an unreviewed finding](https://github.com/SEVENSA-NL/star-warp-group/issues/new?template=finding.md)
 
+## Current priority · material dynamics
+
+Start from [the frozen input](https://github.com/SEVENSA-NL/star-warp-group/blob/b77596c217b33d80948a222e4d5f7b39ba303c75/experiments/material/protocol.json). Choose MAT-01 for an independent integration of the matched frequency pair, MAT-02 for an energy-conserving heat reservoir, or MAT-03 for angular modes. The [equations and results](MATERIAL_DYNAMICS.md) include all exits and the failed return test. Record any prior exposure and submit a proof, independent trajectory or counterexample to [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4). Do not rerun an already closed campaign.
+
 ## 23 December · six independent checks
 
 [Choose a task](SIX_REPLICATION.md) · [Download the pinned assignments and hashes](../data/six-replication.json) · [Read the methods](SIX_METHODS.md)
