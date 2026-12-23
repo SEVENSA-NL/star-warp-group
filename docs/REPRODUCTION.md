@@ -43,3 +43,7 @@ python -m unittest discover -s tests -p 'test_reproduce.py' -v
 ```
 
 These tests use temporary fake child programs. They do not rerun the physics or quantum research suites.
+
+## Security boundary
+
+Run in the isolated environment described by [SECURITY.md](../SECURITY.md). The main wrapper supplies a minimal child environment instead of forwarding arbitrary operator variables. This does not isolate a malicious process from the filesystem or network, prevent parent interpreter startup from accessing resources, or substitute for an unprivileged disposable runtime.
