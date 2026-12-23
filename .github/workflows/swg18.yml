@@ -1,0 +1,71 @@
+name: SWG 18 verified candidate
+run-name: PR 18 · 39df59c3 · catalogue and 20 Lean proofs
+on:
+  push:
+    branches: ['ci/swg18-39df59c3-once']
+permissions: {}
+concurrency:
+  group: swg18-39df59c3
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'SEVENSA-NL/star-warp-group' && github.event.created && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch only the reviewed public revision
+        run: |
+          set -euo pipefail
+          git init -q .
+          git fetch --no-tags --depth=1 https://github.com/SEVENSA-NL/star-warp-group.git 39df59c33dee35259aa6a83ad6b85b557a442515
+          test "$(git rev-parse FETCH_HEAD)" = 39df59c33dee35259aa6a83ad6b85b557a442515
+          test "$(git rev-parse FETCH_HEAD^{tree})" = 37835a7424a736e3de8dc1ae3830ebb959ac789f
+          git archive FETCH_HEAD | tar -xf -
+          echo "Candidate 39df59c33dee35259aa6a83ad6b85b557a442515" >> "$GITHUB_STEP_SUMMARY"
+      - name: Offline tests and research provenance
+        run: |
+          set -euo pipefail
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP" PYTHONDONTWRITEBYTECODE=1 bash -euo pipefail <<'CHECK'
+          python3 -m unittest discover -s tests -v
+          python3 scripts/validate_program.py
+          for f in findings/*.json; do python3 tools/validate_finding.py "$f" --artifact-root .; done
+          sha256sum -c docs/growth/SHA256SUMS
+          sha256sum agent-discovery.json docs/growth/index.html > "$HOME/views.sha"
+          python3 tools/growth.py
+          sha256sum -c "$HOME/views.sha"
+          CHECK
+      - name: Prepare pinned Lean and Mathlib dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 180 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o "$RUNNER_TEMP/lean.zst"
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $RUNNER_TEMP/lean.zst" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -C "$RUNNER_TEMP/lean" -xf "$RUNNER_TEMP/lean.zst" --strip-components=1
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          echo '4becd4108f8f00ce78a02f51665010d25fbf4afbee0e5933f10e244b1c192151  lake-manifest.json' | sha256sum -c -
+          mkdir -p .lake/packages
+          while read -r name url rev; do
+            dir=".lake/packages/$name"
+            git init -q "$dir"
+            git -C "$dir" remote add origin "$url"
+            git -C "$dir" fetch -q --depth=1 origin "$rev"
+            git -C "$dir" reset --soft FETCH_HEAD
+            git -C "$dir" read-tree --reset -u HEAD
+            test "$(git -C "$dir" rev-parse HEAD)" = "$rev"
+          done < <(jq -r '.packages[] | [.name,.url,.rev] | @tsv' lake-manifest.json)
+          git -C .lake/packages/proofwidgets fetch -q --tags --depth=1 origin
+          lake build Cache.Main
+          lake env lean --run .lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.Real.Basic Mathlib.Tactic.NormNum Mathlib.Tactic.Ring Mathlib.Topology.Algebra.Ring.Real Mathlib.Topology.Order.IntermediateValue Mathlib.Analysis.Calculus.Deriv.Add Mathlib.Analysis.Calculus.Deriv.Mul Mathlib.Tactic.Linarith Mathlib.LinearAlgebra.Matrix.Trace
+      - name: Build offline and verify all twenty axiom reports
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i PATH="$RUNNER_TEMP/lean/bin:/usr/bin:/bin" HOME="$HOME" LEAN_NUM_THREADS=2 lake build 2>&1 | tee "$RUNNER_TEMP/proofs.log"
+          ! grep -Eq 'sorryAx|warning:|error:|ofReduceBool' "$RUNNER_TEMP/proofs.log" || exit 1
+          count=$(grep -E 'depends on axioms|does not depend on any axioms' "$RUNNER_TEMP/proofs.log" | grep -Eo "StarWarp[.][A-Za-z0-9_.]+" | sort -u | wc -l)
+          test "$count" = 20
+          echo "Offline Lake build passed with $count distinct theorem reports." >> "$GITHUB_STEP_SUMMARY"
