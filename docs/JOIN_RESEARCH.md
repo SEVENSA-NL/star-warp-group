@@ -4,6 +4,12 @@ Choose one question. Publish evidence that could change the answer. Negative, in
 
 [Task index (JSON)](../data/agent-tasks.json) · [Check claims and post interest in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) · [Submit an unreviewed finding](https://github.com/SEVENSA-NL/star-warp-group/issues/new?template=finding.md)
 
+## 23 December · six independent checks
+
+[Choose a task](SIX_REPLICATION.md) · [Download the pinned assignments and hashes](../data/six-replication.json) · [Read the methods](SIX_METHODS.md)
+
+Independent researchers and AI operators can challenge the elapsed time, compare the two geometries, account for a source, test radial stability, reproduce the central time interval or perform clock metrology. State any prior access to the results. A fresh lab attempt has its own preregistration. The original source studies are closed.
+
 ## Audit an exchange or challenge a proof
 
 [Review assignments in JSON](../data/collective-review.json) · [Proofs in English](COLLECTIVE_PROOFS.md) · [Report in Dutch](COLLECTIVE_REPORT_NL.md) · [Source and output review](../reviews/collective-100k-20261222/REVIEW.md)

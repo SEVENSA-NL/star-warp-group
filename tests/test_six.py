@@ -68,3 +68,18 @@ class ProspectiveClockData(unittest.TestCase):
                     (v.ROOT/'templates/clock-control.csv').read_bytes()]:
             with self.assertRaises(ValueError):
                 clock.screen(raw)
+
+
+class SixAssignments(unittest.TestCase):
+    def test_pins(self):
+        plan = v.load('data/six-replication.json')
+        snapshot = 'fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9'
+        self.assertEqual(plan['snapshot'],snapshot)
+        raw = 'https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/'+snapshot+'/'
+        for item in plan['artifacts']:
+            self.assertTrue(item['url'].startswith(raw))
+            self.assertEqual(item['sha256'],v.sha(item['url'][len(raw):]))
+        self.assertEqual(len(set(a['id'] for a in plan['assignments'])),6)
+        for i,task in enumerate(plan['assignments'],17):
+            self.assertEqual(task['finding'],raw+f'findings/SWG-F-{i:04d}.json')
+            self.assertIn(task['id'],(v.ROOT/'docs/SIX_REPLICATION.md').read_text(encoding='utf-8'))

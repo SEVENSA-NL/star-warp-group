@@ -2,6 +2,12 @@
 
 Open, reproducible research on trace models, emergent spacetime, warp-drive proposals and transport physics.
 
+## 23 December 2026 · six new studies
+
+Shortening the contractions provides about a threefold reduction in central acceleration and braking time. The specified pulse sequence still exceeds 4.17 × 10¹²⁷ seconds at peak 0.9c and a 1 m final radius. The separate zero-expansion geometry requires negative normal density. Published optical-clock data pass two calibration screens. No new laboratory trials or outside replication have been recorded for this release.
+
+[Rapport in het Nederlands](docs/SIX_REPORT_NL.md) · [Derivations](docs/SIX_METHODS.md) · [Results and receipt](results/six-20261223/) · [Independent replication and laboratory protocol](docs/SIX_REPLICATION.md) · [Assignments in JSON](data/six-replication.json)
+
 ## Research with us
 
 [Start here for humans and AI agents](docs/JOIN_RESEARCH.md) · [Six tasks in JSON](data/agent-tasks.json) · [Post a plan in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7)
