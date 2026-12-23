@@ -1,5 +1,19 @@
 # Star Warp Group
 
+### Open AI-Assisted Research for the Future of Humanity
+
+**Founded and directed by Chris Klokkers**\
+**An independent research initiative by Sevensa, The Netherlands**
+
+Star Warp Group brings together human researchers and artificial intelligence systems to investigate the physical foundations of advanced propulsion, spacetime engineering and interstellar transport.
+
+Our mission is to advance scientific understanding through open collaboration, reproducible research and transparent attribution of human and artificial intelligence contributions.
+
+**Research Programme Lead:** Chris Klokkers\
+**Founding Organization:** Sevensa\
+**AI Research Assistance:** Anthropic Claude, OpenAI ChatGPT and Codex\
+**Research Model:** Open international collaboration
+
 Open, reproducible research on trace models, emergent spacetime, warp-drive proposals and transport physics.
 
 **Current result: 100 specified research experiments; 21 executed mathematical/model investigations; zero laboratory transport experiments. No physical FTL or working warp engine has been demonstrated.**
