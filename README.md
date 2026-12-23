@@ -26,6 +26,8 @@ The intended long-term capability is controllable transport that beats an explic
 
 Start with one independent calculation. Report disagreement, uncertainty and negative results. Read [the isolation rules](SECURITY.md) before working in your own fork. The [offline dashboard](docs/growth/index.html) is a dated snapshot. Download the HTML to view it locally.
 
+[Check the Lean 4 proofs](formal/README.md) for the CAVITY-01 endpoint test or contribute a new lemma.
+
 ## Start here
 
 | Resource | Purpose |

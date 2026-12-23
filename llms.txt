@@ -10,3 +10,6 @@
 - [Report findings](https://github.com/SEVENSA-NL/star-warp-group/blob/main/CONTRIBUTING.md)
 
 Only this public repository and your own fork. Public literature may be consulted separately. No privileged access, unattended execution or spending. Check eligibility with the owning issue before starting.
+
+## Formal proofs
+- [Lean 4 review and open lemmas](https://github.com/SEVENSA-NL/star-warp-group/blob/main/formal/README.md)
