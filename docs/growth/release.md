@@ -2,7 +2,7 @@
 
 ## Frozen initial catalogue
 
-Candidate for a Zenodo dataset deposit. Version 3ea566e6af2d. [Source revision](https://github.com/SEVENSA-NL/star-warp-group/tree/3ea566e6af2d847782fbb5fd02b8161a322ca4e6). Creator group Star Warp Group / Sevensa, directed by Chris Klokkers. AI assistance disclosed in README. Confirm creator consent and metadata before deposit.
+Candidate for a Zenodo dataset deposit. Version 3ea566e6af2d. [Source revision](https://github.com/SEVENSA-NL/star-warp-group/tree/3ea566e6af2d847782fbb5fd02b8161a322ca4e6). Creator group Star Warp Group / Sevensa, directed by Chris Klokkers. AI assistance disclosed in README. Confirm creator consent and metadata before deposit. [SHA256SUMS](SHA256SUMS) applies to that revision only. Check it in a checkout of 3ea566e6af2d, because later revisions add source records.
 
 **Star Warp Group initial catalogue of transport physics model investigations**
 

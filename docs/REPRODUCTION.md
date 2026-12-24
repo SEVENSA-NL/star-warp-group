@@ -46,13 +46,16 @@ These tests use temporary fake child programs. They do not rerun the physics or 
 
 ## Explicit subsequent scopes and completed execution
 
-Only three subsequent campaign identities are allowlisted. They are new substantive studies, not arbitrary names that reopen an earlier attempt budget.
+Six subsequent campaign identities are allowlisted. They are new substantive studies, not arbitrary names that reopen an earlier attempt budget.
 
 | Campaign | Fixed suites and caps | Recorded state |
 |---|---|---|
 | `response-source-20261213` | controls 30s; response 120s; source 60s | One successful attempt, closed |
 | `vehicle-v2-execution-20261213` | mission 30s; quantum_source 30s; trace_latency 30s; tail_refinement 120s | One successful attempt, closed |
 | `shell-slice-20261222` | shell, slice, cavity 30s each | One successful attempt, closed. The 1 m criterion failed. |
+| `collective-100k-20261222` | collective 30s | One successful attempt, closed |
+| `six-20261223` | six 30s | One successful attempt, closed |
+| `material-20261223` | material 30s | One successful attempt, closed. No parameter set passed the return test. |
 
 Each uses `run-output/campaign-<identity>/attempts.json` under the same checkout lock and stop rules. The vehicle source snapshot includes its four Python entrypoints, four protocols, its archived wrapper and the pinned prior response result. It does not rerun the prior source, scattering or baseline studies. The pre-run source and protocol are public at commit `3095dd5a254dfd4053855a18a63a243d767e1211`; actual outputs and the closed attempt record are retained in `results/vehicle-v2-execution-20261213`.
 
@@ -62,7 +65,7 @@ To inspect published evidence without rerunning science:
 python -B scripts/validate_program.py
 ```
 
-The validator verifies historical wrapper bytes against explicitly pinned archives and pins the active wrapper separately. The active wrapper, which adds the minimal child environment from #15, has produced no published result. Every campaign result retains its exact original source identity. The separate post-run review includes in-memory corruptions of outputs, code and overclaimed scientific fields. Its stored receipt is evidence of the original review; it is not an external laboratory replication.
+The validator verifies historical wrapper bytes against explicitly pinned archives and pins the active wrapper separately. The active wrapper, which adds the minimal child environment from #15, has produced no published result. Its digest differs from the shell, collective, six and material registrations, so it refuses to start those four closed campaigns. The commands in their findings are records of the original runs. Every campaign result retains its exact original source identity. The separate post-run review includes in-memory corruptions of outputs, code and overclaimed scientific fields. Its stored receipt is evidence of the original review; it is not an external laboratory replication.
 
 Do not delete successful ledgers, change output names, launch child scripts directly or clone again to evade a closed autonomous attempt budget. A separate contributor's scientific replication is separately attributed evidence. Any genuinely new study must state its new question, inputs, controls and admission before execution.
 
