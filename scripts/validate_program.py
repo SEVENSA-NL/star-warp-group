@@ -28,6 +28,22 @@ def sha(relative):
     return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
 
 
+def check_receipt_sources(receipt):
+    """Match the initial run to 5098454 and check the hardened #15 wrapper separately."""
+    require(sha('results/integration_run_receipt.json') ==
+            'd644720e2989322c8697c0570341667877cd90bccf529d0c8905271efeb3325c',
+            'Initial receipt changed')
+    require(sha('scripts/reproduce.py') ==
+            '43ad54ad899e4fcaa491a099ad9ea988697a03211cbc0ec89b66c7d6d17200f6',
+            'Current wrapper changed; review its isolation before updating this pin')
+    for file in receipt['code_files']:
+        path = file['path']
+        if path == 'scripts/reproduce.py':
+            # Inert historical evidence only. Never import or execute the archived runner.
+            path = 'reviews/initial-wrapper.txt'
+        require(file['sha256'] == sha(path), 'Receipt source hash mismatch: ' + path)
+
+
 def main():
     register = load('data/experiments.json')
     entries = register['experiments']
@@ -94,8 +110,7 @@ def main():
             require(digest == sha(f'{folder}/{name}'), 'Executed implementation hash mismatch')
     receipt = load('results/integration_run_receipt.json')
     require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0, 'Integration run did not succeed')
-    for file in receipt['code_files']:
-        require(file['sha256'] == sha(file['path']), 'Receipt source hash mismatch')
+    check_receipt_sources(receipt)
     for suite in receipt['suites']:
         require(suite['status'] == 'succeeded', 'Suite did not succeed')
         require(suite['output_sha256'] == sha('results/' + Path(suite['output']).name), 'Published output differs from execution')
