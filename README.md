@@ -18,7 +18,7 @@ Open, reproducible research on trace models, emergent spacetime, warp-drive prop
 
 ## Current priority · derive the motion from the matter
 
-**24 December 2026.** With damping and all heat kept in the shell, 32 of 40 model trajectories come to rest and eight still leave the 5% band. An ordinary heat reservoir leaves the shell slightly smaller. Only a limiting reservoir with sound speed c returns it to the starting radius. These shells were forced to stay spherical. [A follow-up derivation](docs/ANGULAR_STABILITY.md) shows that in weak gravity a thin fluid wall does not stay round and that friction cannot prevent it. [A thicker elastic wall](docs/ELASTIC_WALL.md) can carry similar gravity in a spherical model, assuming a material with sound speed near c that nobody knows. Whether it stays round is the next open question.
+**24 December 2026.** With damping and all heat kept in the shell, 32 of 40 model trajectories come to rest and eight still leave the 5% band. An ordinary heat reservoir leaves the shell slightly smaller. Only a limiting reservoir with sound speed c returns it to the starting radius. These shells were forced to stay spherical. [A follow-up derivation](docs/ANGULAR_STABILITY.md) shows that in weak gravity a thin fluid wall does not stay round and that friction cannot prevent it. [A thicker elastic wall](docs/ELASTIC_WALL.md) can carry similar gravity in a spherical model, assuming a material with sound speed near c that nobody knows. It does not stay round when it is 10% to 25% thick: [in a preregistered test](docs/ELASTIC_ANGULAR.md) all four walls lose their stability against dents at 49% to 91% of the target gravity. Whether a thicker wall holds is open.
 
 [Rapport in het Nederlands](docs/RESERVOIR_REPORT_NL.md) · [Equations and outcomes](docs/RESERVOIR_DYNAMICS.md) · [Data](results/reservoir-20261224/)
 
@@ -79,7 +79,8 @@ These are proposals, not results. They are ordered by how directly they bear on 
 
 **Question:** does an elastic wall of finite thickness stay round in strong gravity? A perfect-fluid thin shell was unstable at every compactness and angular order [sampled in general relativity](https://arxiv.org/abs/2604.05980). [Le](https://arxiv.org/abs/2605.25417) shows that tangential elastic stress can support a shell in weak gravity, and leaves even-parity nonspherical and rotating stability open.
 
-- **First step:** follow the lowest even-parity modes with ℓ≥2 from weak to strong gravity, with the protocol frozen before the run.
+- **First result:** [four walls 10% to 25% thick](docs/ELASTIC_ANGULAR.md) reach a zero-frequency mode before the target compactness and are rejected.
+- **Next step:** register thicker walls, with relaxed radius ratios of 0.6 to 0.75, and have one limit reproduced by someone else.
 - **After that:** rotation, built-in stress, other material laws and nonlinear growth.
 - **Redirect if:** a mode reaches zero frequency before the target compactness. That rejects the wall tested, not every wall.
 

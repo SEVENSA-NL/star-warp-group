@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0029",
+  "title": "Four causal elastic walls 10 to 25 percent thick reach a zero-frequency angular mode before GM/(R c^2)=0.375",
+  "created_at": "2026-12-24T23:20:00Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "Solve the coupled static even-parity deformation of an elastic wall and its metric for l=2 to 12 along equilibria from compactness 0.01 to 0.375. A zero of the determinant of the outer conditions is a mode of zero frequency. Three grids and five weak-gravity controls, preregistered, one run.",
+    "command": "python3 -B scripts/reproduce.py --campaign elastic-angular-20261224 --output-dir run-output/elastic-angular-first",
+    "environment": "Linux, CPython 3.13.18, NumPy 2.5.5, SciPy 1.18.1, one offline process.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "title": "MAT-04 preregistration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/fb48744962f393af58ad7bfb8c5466a887b1b890/results/elastic-angular-20261224/PREREGISTRATION.json",
+      "version": "fb487449, registered on issue 4 before the run",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Static relativistic elastic walls",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/fb48744962f393af58ad7bfb8c5466a887b1b890/docs/ELASTIC_WALL.md",
+      "version": "fb487449, finding SWG-F-0028",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Relativistic elastic shells: material support and cavity geometry",
+      "url": "https://arxiv.org/abs/2605.25417",
+      "version": "arXiv:2605.25417, abstract",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/ELASTIC_ANGULAR.md",
+      "sha256": "bff52e57160058d4f8f519ced52d0398229896b32c1a96f8adffdb4a7e46147c",
+      "description": "Outcome and limits"
+    },
+    {
+      "path": "docs/ELASTIC_ANGULAR_METHOD.md",
+      "sha256": "b22be3c4c6ab14aff4e9c79e35c2dab12728e2aeca7efc8b84764a4d4bd7dd33",
+      "description": "Equations, boundary conditions and checks"
+    },
+    {
+      "path": "results/elastic-angular-20261224/angular.json",
+      "sha256": "6f0dffe6f2e1f4d8131aa7a4a827cb0a3a4ec28ae911e4a826e68de1440f2a3a",
+      "description": "All walls, orders, grids and controls"
+    },
+    {
+      "path": "results/elastic-angular-20261224/run_receipt.json",
+      "sha256": "74e7934def7c2340078ed273ce51ad6dcddc14b9b37f60c1a66e0a5ba1a46f48",
+      "description": "Receipt of the single run"
+    }
+  ],
+  "limitations": [
+    "Linear, static, nonrotating and even-parity l=2 to 12 only. No growth rates. Loss of stability at a zero mode is the standard energy argument, assumed here.",
+    "Compactness uses the mean of the two face radii. The material law is assumed, with relaxed sound speed c, and is not known in nature.",
+    "Controls cover weak gravity only. Strong gravity rests on unit tests and a separate AI review in the same session, before the run. Corrections and results were not reviewed again.",
+    "Two unregistered walls were scanned before registration, so the A/B=0.9 outcome was strongly expected. No external replication, propulsion or laboratory observation."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

@@ -133,5 +133,5 @@ parameters only. A return at chi=1 is a limiting case, not a design.
 
 MAT-04 has its own [protocol](experiments/elastic_angular/protocol.json) under
 `elastic-angular-20261224`: one offline suite capped at 60 seconds under the
-same policy. The reservoir campaign stays closed. Before the run, search for
-modes only on unregistered walls or in weak gravity.
+same policy. The run is done and this campaign is closed. A wall
+that passes a future test is a model result, not a design.

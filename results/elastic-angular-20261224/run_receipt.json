@@ -1,0 +1,54 @@
+{
+  "attempt": 1,
+  "output_dir": "run-output/elastic-angular-first",
+  "started_at": "2026-12-24T23:12:21Z",
+  "finished_at": "2026-12-24T23:12:47Z",
+  "status": "succeeded",
+  "exit_code": 0,
+  "code_digest": "83e6d703697f3d90fa725c4ad20ac47b4f7e42b3a15a8339704b3ae1ae144fc9",
+  "code_files": [
+    {
+      "path": "experiments/angular/newtonian.py",
+      "sha256": "53fc25e5d66cf653f5fe8d2c8796f9366a60a0407721b383422fc359985d5b3f"
+    },
+    {
+      "path": "experiments/elastic/static.py",
+      "sha256": "70c52f4a4f3cab3b20381a52acd631086e5dbc4f704c9a7e3ae6c47b9cfc10be"
+    },
+    {
+      "path": "experiments/elastic_angular/energy.py",
+      "sha256": "c891237dc4cbe2c9014e66b3f5cc9530ef5a8d526313908ea55f661ac75f62dc"
+    },
+    {
+      "path": "experiments/elastic_angular/modes.py",
+      "sha256": "1df206428622c4e7d39c4ae3aa1e3655481ecbece80fdee61879d9f149367a7d"
+    },
+    {
+      "path": "experiments/elastic_angular/protocol.json",
+      "sha256": "3bb9eaa43701350411b2298806761e7aa96ba7fec36547f5e200de3447a306c3"
+    },
+    {
+      "path": "experiments/elastic_angular/run.py",
+      "sha256": "b939039d58d75f94a967b912e01f2b2b12143648f2afa1964e1a0174e26b6a7d"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "99a43bf82924a985d0318e2649a5b45e53695430b4197aa0158e447d030ec2ea"
+    }
+  ],
+  "repair_reason": null,
+  "campaign": "elastic-angular-20261224",
+  "per_suite_timeout_seconds": 60,
+  "suites": [
+    {
+      "name": "angular",
+      "script": "experiments/elastic_angular/run.py",
+      "output": "run-output/elastic-angular-first/angular.json",
+      "status": "succeeded",
+      "exit_code": 0,
+      "timeout_seconds": 60,
+      "output_sha256": "6f0dffe6f2e1f4d8131aa7a4a827cb0a3a4ec28ae911e4a826e68de1440f2a3a",
+      "duration_seconds": 26.37267
+    }
+  ]
+}
