@@ -46,20 +46,37 @@ def scan(ratio, nu, orders, targets, steps, c0=1.0):
 
 
 def wall(p, ratio, nu):
-    """One registered wall on all grids, with its decision."""
+    """One wall with its decision. A numerical failure leaves this wall unresolved, not the others."""
+    try:
+        return examine(p, ratio, nu)
+    except (ArithmeticError, np.linalg.LinAlgError) as error:
+        return dict(relaxed_ratio=ratio, poisson=nu, valid=False, first_zero=None,
+                    disposition='unresolved', failure=str(error))
+
+
+def slowest_wave(strains, sizes, ratio, nu):
+    """Smallest squared speed of short waves in any direction, over the path and the wall."""
+    return min(modes.static.profile(float(e), ratio, float(B), nu, steps=40)['smallest_speed2']
+               for e, B in zip(strains, sizes))
+
+
+def examine(p, ratio, nu):
     targets = np.linspace(p['start'], p['end'], p['points'])
     grids = [scan(ratio, nu, p['orders'], targets, steps) for steps in p['steps']]
     start = float(modes.path_to(targets[:1], ratio, nu, 1.0, p['steps'][-1])[0][0])
     size = float(modes.sizes_for([start], ratio, nu, 1.0, 100)[0])
     energies = {str(l): energy.lowest(start, size, ratio, nu, l, 1.0, cells=100) for l in p['orders']}
+    e, B, _ = modes.path_to(targets, ratio, nu, 1.0, p['steps'][0])
+    slowest = slowest_wave(e[::7], B[::7], ratio, nu)
     drift, agree = 0.0, True
     for rows in zip(*(g['orders'] for g in grids)):
         agree &= len({len(row['zeros']) for row in rows}) == 1 and not any(row['touches'] for row in rows)
         for a, b in zip(rows[-2]['zeros'], rows[-1]['zeros']):
             drift = max(drift, abs(a/b-1))
     first = [(row['zeros'][0], row['l']) for row in grids[-1]['orders'] if row['zeros']]
-    valid = bool(agree and drift < p['grid_tolerance'] and min(energies.values()) > 0)
+    valid = bool(agree and drift < p['grid_tolerance'] and min(energies.values()) > 0 and slowest > 0)
     return dict(relaxed_ratio=ratio, poisson=nu, valid=valid, grid_drift=drift, start_energies=energies,
+                slowest_wave_speed2=slowest,
                 first_zero=dict(compactness=min(first)[0], l=min(first)[1]) if first else None,
                 disposition='unresolved' if not valid else 'rejected' if first else 'no_mode_found', grids=grids)
 

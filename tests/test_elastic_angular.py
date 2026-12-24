@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+import unittest.mock
 
 import numpy as np
 
@@ -38,9 +39,46 @@ class Equations(unittest.TestCase):
         y[2], y[3] = -y[0]*b['pr1'], y[0]*b['pt']
         c = modes.constraints(b, y, 12)
         H0, r, nu1, el = y[4], b['r'], b['nu1'], b['el']
-        beyond = y[5]-nu1*(H0+c['H2'])/2+8*np.pi*el*y[0]*(b['rho']+2*b['pt'])
+        beyond = y[5]+modes.edge_jump(b, y[0], -H0-c['H2'])
         outer = (r*r*(-nu1*H0-beyond)*nu1-12*H0*el+2*H0)/(10*el)
         np.testing.assert_allclose(outer, c['K'], rtol=1e-10)
+
+    def test_stresses_match_the_nonlinear_material_law_in_strong_gravity(self):
+        # Deform the wall and metric slightly and compare with central differences.
+        nu, l, angle = 0.2, 3, 1.1
+        L, cos, sin = l*(l+1), np.cos(angle), np.sin(angle)
+        Y, Y1 = (5*cos**3-3*cos)/2, -sin*(15*cos**2-3)/2
+        Y2 = -L*Y-Y1*cos/sin
+        e, B, _ = modes.path_to(np.array([0.3]), 0.7, nu)
+        for X, base, y in modes.integrate(e, B, 0.7, nu, l, steps=40, path=True)[5::10]:
+            b = modes.background(X, base, nu, 1.0)
+            c, dy = modes.constraints(b, y, L), modes.slopes(b, y, L)
+            r, x1 = b['r'][0], b['x1'][0]
+            x2 = x1*(b['lam1'][0]/2-b['er1'][0])
+            for j in range(3):
+                w, v, w1, v1 = y[0, j, 0], y[1, j, 0], dy[0, j, 0], dy[1, j, 0]
+
+                def mixed(eps):
+                    layer, stretch = X[0]-eps*w*Y*x1, x1-eps*w*Y*x2
+                    # rows: gradients of the relaxed radius and of the relaxed angle in (r, theta)
+                    grad = np.array([[stretch-x1*eps*w1*Y, -x1*eps*w*Y1],
+                                     [-layer*eps*v1*Y1, layer*(1-eps*v*Y2)]])
+                    metric = np.array([b['el'][0]*(1+eps*c['H2'][j, 0]*Y), r*r*(1+eps*c['K'][j, 0]*Y)])
+                    grad = grad/np.sqrt(metric)
+                    square, axes = np.linalg.eigh(grad.T @ grad)
+                    ring = layer*np.sin(angle-eps*v*Y1)/(np.sqrt(metric[1])*sin)
+                    strain = -np.log(np.append(square, ring**2))/2
+                    s = strain.sum()
+                    n, dev = np.exp(-s), strain-s/3
+                    p = -n*(b['stiff']*s+2*b['mu']*dev)
+                    T = axes @ np.diag(p[:2]) @ axes.T
+                    density = n*(1+b['stiff']*s*s/2+b['mu']*np.sum(dev**2))
+                    return np.array([density, T[0, 0], T[0, 1]*np.sqrt(metric[1]/metric[0]), (T[1, 1]+p[2])/2])
+
+                h = 1e-5/max(1, np.max(np.abs(y[:, j])))
+                change = (mixed(h)-mixed(-h))/(2*h)
+                ours = np.array([c['drho'][j, 0]*Y, y[2, j, 0]*Y, y[3, j, 0]*Y1, c['dpt'][j, 0]*Y])
+                np.testing.assert_allclose(ours, change, atol=1e-6*np.max(np.abs(change)))
 
     def test_exterior_solution_solves_the_vacuum_equation(self):
         r, m, l, h = np.array([1.0]), np.array([0.3]), 3, 1e-4
@@ -84,6 +122,10 @@ class Decisions(unittest.TestCase):
                          dict(H1='inconclusive', H2='inconclusive'))
         self.assertEqual(run.verdicts(walls(bad, bad, none, none), False),
                          dict(H1='inconclusive', H2='inconclusive'))
+
+    def test_numerical_failure_leaves_only_that_wall_unresolved(self):
+        with unittest.mock.patch.object(modes, 'path_to', side_effect=ArithmeticError('lost')):
+            self.assertEqual(run.wall(PROTOCOL, 0.85, 0.2)['disposition'], 'unresolved')
 
     def test_sign_changes_and_touches(self):
         x = np.linspace(0, 1, 21)

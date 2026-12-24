@@ -33,7 +33,7 @@ $$
 (L-2)e^{\lambda}K=r^2\nu'K'+2r(Z-H_2\nu')-Le^{\lambda}H_0-2H_2-16\pi r^2e^{\lambda}\delta p_r ,
 $$
 
-and one second-order equation for $H_0$ from $R^t{}_t$. Together with the two components of energy-momentum conservation and the definitions of $\delta e_r$ and S, this is a sixth-order linear system for $(w,v,\delta p_r,S,H_0,H_0')$. The equation for K' is not integrated, so it is an independent check. The numerical K satisfies it with second-order convergence, also at compactness 0.30 and 0.37 on walls outside the protocol.
+and one second-order equation for $H_0$ from $R^t{}_t$. Together with the two components of energy-momentum conservation and the definitions of $\delta e_r$ and S, this is a sixth-order linear system for $(w,v,\delta p_r,S,H_0,H_0')$. The equation for K' is not integrated, so it checks the field and conservation equations for given stresses. It does not test the material law or the edge conditions. The numerical K satisfies it with second-order convergence, also at compactness 0.30 and 0.37 on walls outside the protocol.
 
 ## Boundary conditions
 
@@ -46,14 +46,16 @@ Three solutions are regular in the cavity and three conditions remain outside. A
 
 ## Why a zero-frequency mode matters
 
-The wall does not rotate and has no friction, and its material has an energy function. The linear dynamics then conserve a quadratic energy apart from gravitational waves, which carry energy away. If every deformation has positive energy at the start of the path, the lowest one can become negative only by passing through a static mode. This is the standard argument for static stars. We assume it for the elastic wall and do not prove it here. Starting stability is checked separately in weak gravity.
+The wall does not rotate and has no friction, and its material has an energy function. The linear dynamics then conserve a quadratic energy apart from gravitational waves, which carry energy away. If every even-parity deformation of a given ℓ has positive energy at the start of the path, and short waves keep a real speed, the lowest energy can become negative only by passing through a static mode. This is the standard argument for static stars. We assume it for the elastic wall and do not prove it here. The starting point is checked with a Newtonian energy estimate at compactness 0.01, and the wave speeds at sampled points of the path.
 
 ## Checks before registration
 
 A second code uses none of these equations. It takes the Newtonian energy of the same finite strain material and finds the lowest eigenvalue of its second variation. For six unregistered walls with A/B from 0.7 to 0.97 the onset strain from both methods agrees to about 1e-5 or better. Thin walls approach the published limit in [the thin-wall study](ANGULAR_STABILITY.md) within 0.2% at 1% thickness.
 
-The Newtonian comparison does not test strong gravity. There we rely on the unused Einstein equation, the continuity of K and the exact exterior solution.
+The Newtonian comparison does not test strong gravity. There the unit tests cover three things: the unused Einstein equation, the continuity of K at a free face, and the stresses, which are compared with the nonlinear material law of a slightly deformed wall.
+
+A separate AI agent derived the linearized Einstein tensor and the edge conditions itself. Our solutions satisfied them to about 2e-8 and 1e-10 on unregistered walls. It asked for the stress test, which was missing, and narrower wording. Its scripts are not archived. It ran in a shared session, so this is not external replication. It also scanned two unregistered walls, listed in the protocol.
 
 ## Limits
 
-The analysis is linear and covers ℓ=2 to 12. The material is assumed and not known in nature. Rotation, friction, cracks, defects and the making of such a wall are outside the model. A wall that passes shows no propulsion or FTL.
+The analysis is linear and covers even-parity ℓ=2 to 12. Twisting deformations and ℓ=1 are not tested. The material is assumed and not known in nature. Rotation, friction, cracks, defects and the making of such a wall are outside the model. A wall that passes shows no propulsion or FTL.

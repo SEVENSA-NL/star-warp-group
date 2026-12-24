@@ -94,6 +94,11 @@ def outside(r, m, l):
     return -(l+1+z/(1-z)+change/total)/r
 
 
+def edge_jump(b, w, H2_change=0.0):
+    """H0' in the vacuum minus H0' in the matter at a displaced free face."""
+    return b['nu1']*H2_change/2+8*PI*b['el']*w*(b['rho']+2*b['pt'])
+
+
 def integrate(strain, B, ratio, nu, l, c0=1.0, steps=40, path=False):
     """Three regular solutions through the wall, for arrays strain and B."""
     strain, B = np.atleast_1d(np.asarray(strain, float)), np.atleast_1d(np.asarray(B, float))
@@ -105,8 +110,8 @@ def integrate(strain, B, ratio, nu, l, c0=1.0, steps=40, path=False):
     w = np.stack([zero, r, zero])
     v = np.stack([zero, zero, one])
     H0 = np.stack([one, zero, zero])
-    # Free inner face, and the slope jump caused by the displaced edge of the matter.
-    y = np.array([w, v, -w*b['pr1'], w*b['pt'], H0, l*H0/r-8*PI*b['el']*w*(b['rho']+2*b['pt'])])
+    # Free inner face with nu' = 0, so only the displaced edge changes the slope.
+    y = np.array([w, v, -w*b['pr1'], w*b['pt'], H0, l*H0/r-edge_jump(b, w)])
 
     def rate(X, base, y):
         b = background(X, base, nu, c0)
@@ -135,7 +140,7 @@ def mismatch(strain, B, ratio, nu, l, c0=1.0, steps=40, free=True):
     c = constraints(b, y, l*(l+1))
     w, v, dpr, S, H0, H1 = y
     r, m = base[0], base[1]
-    beyond = H1+b['nu1']*(-H0-c['H2'])/2+8*PI*b['el']*w*(b['rho']+2*b['pt'])
+    beyond = H1+edge_jump(b, w, -H0-c['H2'])
     rows = [(dpr+w*b['pr1'])/c0, (S-b['pt']*w)/(c0*r), r*(beyond-outside(r, m, l)*H0)]
     if not free:
         rows[:2] = [w/r, v]
