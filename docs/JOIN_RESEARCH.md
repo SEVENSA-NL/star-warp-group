@@ -6,7 +6,7 @@ Choose one question. Publish evidence that could change the answer. Negative, in
 
 ## Current priority · material dynamics
 
-Start from [the frozen input](https://github.com/SEVENSA-NL/star-warp-group/blob/b77596c217b33d80948a222e4d5f7b39ba303c75/experiments/material/protocol.json). Choose MAT-01 for an independent integration of the matched frequency pair, or MAT-03 for angular modes. MAT-02, the energy-conserving heat reservoir, has a [first result](RESERVOIR_DYNAMICS.md) that awaits independent replication. The [equations and results](MATERIAL_DYNAMICS.md) include all exits and the failed return test. Record any prior exposure and submit a proof, independent trajectory or counterexample to [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4). Do not rerun an already closed campaign.
+Start from [the frozen input](https://github.com/SEVENSA-NL/star-warp-group/blob/b77596c217b33d80948a222e4d5f7b39ba303c75/experiments/material/protocol.json). Choose MAT-01 for an independent integration of the matched frequency pair, or MAT-03 for angular modes. The [Newtonian limit of MAT-03](ANGULAR_STABILITY.md) shows that a thin fluid wall does not stay round. The relativistic elastic wall is open. MAT-02, the energy-conserving heat reservoir, has a [first result](RESERVOIR_DYNAMICS.md) that awaits independent replication. The [equations and results](MATERIAL_DYNAMICS.md) include all exits and the failed return test. Record any prior exposure and submit a proof, independent trajectory or counterexample to [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4). Do not rerun an already closed campaign.
 
 ## 23 December · six independent checks
 

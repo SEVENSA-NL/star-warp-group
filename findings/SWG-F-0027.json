@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0027",
+  "title": "The thin fluid wall is unstable to angular disturbances and friction cannot remove the growth",
+  "created_at": "2026-12-24T22:20:00Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "Derive the 2 by 2 stiffness matrix for each angular order of a self-gravitating thin shell. Its determinant matches a published formula and is negative for every order from 2 when the shell is radially stable, so one mode grows for any linear friction. An elastic wall removes the growth only above a stiffness that rises as the wall gets thinner.",
+    "command": "python3 -B experiments/angular/newtonian.py",
+    "environment": "Linux, CPython 3.13, standard library, algebra and bisection only.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "title": "Self-gravitating thin shells are dynamically unstable on all angular scales",
+      "url": "https://arxiv.org/abs/2604.05980v1",
+      "version": "arXiv:2604.05980v1, Eq. 221 and relativistic modes",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Self-gravitating fluid shells and their non-spherical oscillations in Newtonian theory",
+      "url": "https://arxiv.org/abs/gr-qc/9903021",
+      "version": "gr-qc/9903021, abstract",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Relativistic elastic shells: material support and cavity geometry",
+      "url": "https://arxiv.org/abs/2605.25417",
+      "version": "arXiv:2605.25417, abstract",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/ANGULAR_STABILITY.md",
+      "sha256": "8e24428f0155df7c638eb3d2a160be68bc5ec457efbcd5e9aafd2a1bcd131391",
+      "description": "Derivation, table and limits"
+    },
+    {
+      "path": "experiments/angular/newtonian.py",
+      "sha256": "d3b87174eafb6bdef83fcc63759f3ffa5cf374a4b3fca0c1335859137c927abd",
+      "description": "Stiffness matrix and thresholds"
+    },
+    {
+      "path": "results/angular-20261224/newtonian.json",
+      "sha256": "8fc4c6570188ca33e13ac596f1ca1c71758d629f5790cb98269dd2e384afcc53",
+      "description": "Computed values"
+    }
+  ],
+  "limitations": [
+    "Exploratory linear Newtonian algebra, not preregistered. The fluid instability is a known published result.",
+    "The strong-field statement rests on the cited relativistic study. Elastic estimates extrapolated to GM/(R c^2)=0.375 give only a scale.",
+    "The elastic extension has had no separate review. No propulsion, laboratory observation or material realization."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
