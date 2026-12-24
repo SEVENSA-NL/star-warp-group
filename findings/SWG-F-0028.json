@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0028",
+  "title": "In a spherical model causal elastic walls 5 to 30 percent thick reach GM/(R c^2)=0.375 on the radially stable branch",
+  "created_at": "2026-12-24T22:40:00Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "positive",
+  "method": {
+    "summary": "Integrate static elastic shells with two free faces in general relativity for twelve combinations of Poisson ratio and relaxed thickness. Follow each family from weak gravity to its radial fold. A separate calculation that makes the total mass stationary reproduces the shape and the sign change of the lowest radial mode at the fold.",
+    "command": "python3 -B experiments/elastic/static.py",
+    "environment": "Linux, CPython 3.13, NumPy, deterministic quadrature and bisection.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "title": "Relativistic elastic shells: material support and cavity geometry",
+      "url": "https://arxiv.org/abs/2605.25417",
+      "version": "arXiv:2605.25417, abstract",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Angular stability of the thin wall in the Newtonian limit",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/772a1f1106ea10826999162dde565a878a9ebc81/docs/ANGULAR_STABILITY.md",
+      "version": "772a1f11, finding SWG-F-0027",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/ELASTIC_WALL.md",
+      "sha256": "d5004a2c4352cb302a0e5cec75ad034a905abc0d4f0cce31c466a4bcc2a1ac75",
+      "description": "Model, table and limits"
+    },
+    {
+      "path": "experiments/elastic/static.py",
+      "sha256": "d069a06c9a29124fe37bcf253478a860528ff855eb2c08dafa5cb9b07b6f4bc2",
+      "description": "Equilibrium solver and radial fold"
+    },
+    {
+      "path": "results/elastic-20261224/static.json",
+      "sha256": "580d0492642e412641f19ee14e365ea818b5bc5c0b258ca9a9b1c51b211a1d04",
+      "description": "Computed walls"
+    }
+  ],
+  "limitations": [
+    "Exploratory static spherical calculation, not preregistered. Angular stability was not tested.",
+    "The assumed logarithmic-strain material has relaxed sound speed c and hoop strains near -0.2. No known material does this.",
+    "The margin to the radial fold is small, below one percent in compactness for the closest wall.",
+    "No separate or external review. No propulsion, laboratory observation or material realization."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

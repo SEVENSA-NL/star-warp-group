@@ -1,0 +1,223 @@
+{
+  "scope": "static spherical equilibria and radial fold, exploratory, no angular modes",
+  "target_compactness": 0.375,
+  "walls": [
+    {
+      "poisson": 0.0,
+      "relaxed_ratio": 0.95,
+      "fold_compactness": 0.3860469388611114,
+      "fold_outer_compactness": 0.3765272414228156,
+      "fold_thickness": 0.050565783247570245,
+      "at_target": {
+        "compactness": 0.37500132725703317,
+        "outer_compactness": 0.3658582381466131,
+        "thickness": 0.04998159482064782,
+        "hoop_strain_inner": -0.2545559581975374,
+        "hoop_strain_outer": -0.25585724869597076,
+        "largest_pressure_over_density": 0.2401371658094862,
+        "largest_longitudinal_speed2": 0.9519563556998648,
+        "largest_shear_speed2": 0.5995438915623283,
+        "outer_radial_pressure": 0.0
+      }
+    },
+    {
+      "poisson": 0.0,
+      "relaxed_ratio": 0.9,
+      "fold_compactness": 0.3932031028992235,
+      "fold_outer_compactness": 0.37379660993855696,
+      "fold_thickness": 0.10383450488679671,
+      "at_target": {
+        "compactness": 0.37500110867738357,
+        "outer_compactness": 0.3567833510832347,
+        "thickness": 0.10212224050723055,
+        "hoop_strain_inner": -0.24176708578813647,
+        "hoop_strain_outer": -0.24491646951182708,
+        "largest_pressure_over_density": 0.23105674398070708,
+        "largest_longitudinal_speed2": 0.9569246351190128,
+        "largest_shear_speed2": 0.5966276691171074,
+        "outer_radial_pressure": 0.0
+      }
+    },
+    {
+      "poisson": 0.0,
+      "relaxed_ratio": 0.8,
+      "fold_compactness": 0.41003200596175665,
+      "fold_outer_compactness": 0.3694644159725301,
+      "fold_thickness": 0.21960214968167768,
+      "at_target": {
+        "compactness": 0.37500004318224694,
+        "outer_compactness": 0.3387088625902239,
+        "thickness": 0.2142912961561846,
+        "hoop_strain_inner": -0.21737598337817146,
+        "hoop_strain_outer": -0.2254025083815355,
+        "largest_pressure_over_density": 0.2145043385810114,
+        "largest_longitudinal_speed2": 0.965542110027845,
+        "largest_shear_speed2": 0.5911084012015483,
+        "outer_radial_pressure": 0.0
+      }
+    },
+    {
+      "poisson": 0.15,
+      "relaxed_ratio": 0.95,
+      "fold_compactness": 0.39394637945909633,
+      "fold_outer_compactness": 0.38356070384350865,
+      "fold_thickness": 0.05415401271046241,
+      "at_target": {
+        "compactness": 0.37500122764271976,
+        "outer_compactness": 0.36540155969751825,
+        "thickness": 0.052543114228347516,
+        "hoop_strain_inner": -0.22692611256504347,
+        "hoop_strain_outer": -0.22566419938924578,
+        "largest_pressure_over_density": 0.23911853003970734,
+        "largest_longitudinal_speed2": 0.9578178779794427,
+        "largest_shear_speed2": 0.5211400944126322,
+        "outer_radial_pressure": 4.0250360238710195e-17
+      }
+    },
+    {
+      "poisson": 0.15,
+      "relaxed_ratio": 0.9,
+      "fold_compactness": 0.4029254121955138,
+      "fold_outer_compactness": 0.3817082291220736,
+      "fold_thickness": 0.1111696392935493,
+      "at_target": {
+        "compactness": 0.3750015913363228,
+        "outer_compactness": 0.35597503550818227,
+        "thickness": 0.10689825931741927,
+        "hoop_strain_inner": -0.2159460576693847,
+        "hoop_strain_outer": -0.21430634317969835,
+        "largest_pressure_over_density": 0.2287205031128278,
+        "largest_longitudinal_speed2": 0.9626165513701064,
+        "largest_shear_speed2": 0.5168617522791048,
+        "outer_radial_pressure": 0.0
+      }
+    },
+    {
+      "poisson": 0.15,
+      "relaxed_ratio": 0.8,
+      "fold_compactness": 0.4225224572075269,
+      "fold_outer_compactness": 0.37816833088033125,
+      "fold_thickness": 0.23457345687273465,
+      "at_target": {
+        "compactness": 0.3750006023443457,
+        "outer_compactness": 0.3374317797936125,
+        "thickness": 0.22267506975016949,
+        "hoop_strain_inner": -0.19531810344091982,
+        "hoop_strain_outer": -0.19485958363111458,
+        "largest_pressure_over_density": 0.2087479688359694,
+        "largest_longitudinal_speed2": 0.9706039268380836,
+        "largest_shear_speed2": 0.5085013406907715,
+        "outer_radial_pressure": 0.0
+      }
+    },
+    {
+      "poisson": 0.3,
+      "relaxed_ratio": 0.95,
+      "fold_compactness": 0.3940258355379877,
+      "fold_outer_compactness": 0.3819989411328758,
+      "fold_thickness": 0.06296820807641162,
+      "at_target": {
+        "compactness": 0.3750004837144358,
+        "outer_compactness": 0.3641226462796844,
+        "thickness": 0.0597482059734132,
+        "hoop_strain_inner": -0.23916219615202017,
+        "hoop_strain_outer": -0.23068950070728525,
+        "largest_pressure_over_density": 0.23928034120909547,
+        "largest_longitudinal_speed2": 0.9571576687073182,
+        "largest_shear_speed2": 0.40648833345548036,
+        "outer_radial_pressure": 1.4451397965368484e-16
+      }
+    },
+    {
+      "poisson": 0.3,
+      "relaxed_ratio": 0.9,
+      "fold_compactness": 0.40533408048183567,
+      "fold_outer_compactness": 0.38075232677301013,
+      "fold_thickness": 0.12912201439273274,
+      "at_target": {
+        "compactness": 0.37500176128379337,
+        "outer_compactness": 0.35376996642307407,
+        "thickness": 0.12003164132552796,
+        "hoop_strain_inner": -0.22841931736142052,
+        "hoop_strain_outer": -0.21360376550107527,
+        "largest_pressure_over_density": 0.22968648001992858,
+        "largest_longitudinal_speed2": 0.9631113730887186,
+        "largest_shear_speed2": 0.40161515091618594,
+        "outer_radial_pressure": 1.0628961877698759e-16
+      }
+    },
+    {
+      "poisson": 0.3,
+      "relaxed_ratio": 0.8,
+      "fold_compactness": 0.42993953553016373,
+      "fold_outer_compactness": 0.3785322461754771,
+      "fold_thickness": 0.2716137918187066,
+      "at_target": {
+        "compactness": 0.3750004056745948,
+        "outer_compactness": 0.33407277102666977,
+        "thickness": 0.24502227177717342,
+        "hoop_strain_inner": -0.20951192284170417,
+        "hoop_strain_outer": -0.18639619876344554,
+        "largest_pressure_over_density": 0.2124430122272668,
+        "largest_longitudinal_speed2": 0.9721672028549389,
+        "largest_shear_speed2": 0.3928584659092204,
+        "outer_radial_pressure": 3.434515532864328e-17
+      }
+    },
+    {
+      "poisson": 0.4,
+      "relaxed_ratio": 0.95,
+      "fold_compactness": 0.3779474791623099,
+      "fold_outer_compactness": 0.3631150969322731,
+      "fold_thickness": 0.0816952109969871,
+      "at_target": {
+        "compactness": 0.37500043348597667,
+        "outer_compactness": 0.36048091926210135,
+        "thickness": 0.08055635373764908,
+        "hoop_strain_inner": -0.3307511740699062,
+        "hoop_strain_outer": -0.30144450922880633,
+        "largest_pressure_over_density": 0.23707881523904806,
+        "largest_longitudinal_speed2": 0.9458506183733567,
+        "largest_shear_speed2": 0.3014854193074759,
+        "outer_radial_pressure": 8.483349738419668e-16
+      }
+    },
+    {
+      "poisson": 0.4,
+      "relaxed_ratio": 0.9,
+      "fold_compactness": 0.39450377922461993,
+      "fold_outer_compactness": 0.3638760629641265,
+      "fold_thickness": 0.16834147325328705,
+      "at_target": {
+        "compactness": 0.3750002913344853,
+        "outer_compactness": 0.347917055817317,
+        "thickness": 0.15568788631845074,
+        "hoop_strain_inner": -0.31528315002661234,
+        "hoop_strain_outer": -0.26464015813369207,
+        "largest_pressure_over_density": 0.22762191151938374,
+        "largest_longitudinal_speed2": 0.956804619005748,
+        "largest_shear_speed2": 0.29546777437323923,
+        "outer_radial_pressure": 1.6555466255390868e-16
+      }
+    },
+    {
+      "poisson": 0.4,
+      "relaxed_ratio": 0.8,
+      "fold_compactness": 0.4313380163676245,
+      "fold_outer_compactness": 0.3660110826692927,
+      "fold_thickness": 0.3569669706278131,
+      "at_target": {
+        "compactness": 0.3750005781281077,
+        "outer_compactness": 0.32592646476750015,
+        "thickness": 0.30113610685535824,
+        "hoop_strain_inner": -0.29284113867125244,
+        "hoop_strain_outer": -0.2125414590070724,
+        "largest_pressure_over_density": 0.2135235127839033,
+        "largest_longitudinal_speed2": 0.9708873371892114,
+        "largest_shear_speed2": 0.28659890852840725,
+        "outer_radial_pressure": 1.7589357793707786e-16
+      }
+    }
+  ],
+  "physical_ftl_demonstrated": false
+}
