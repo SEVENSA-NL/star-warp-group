@@ -70,7 +70,7 @@ def build(data):
                   metrics=dict(specified=len(rows), executed_model=n, proposed=len(rows)-n,
                                sources=refs, independent_replications=None))
     stats = ''.join(f'<div><b>{v}</b>{label}</div>' for v,label in
-                    [(len(rows),'Specified'),(n,'Model studies'),(len(rows)-n,'Proposed'),(refs,'Sources, incl. supplements')])
+                    [(len(rows),'Specified'),(n,'Model studies'),(len(rows)-n,'Proposed'),(refs,'Sources in current register')])
     cards = ''.join(f'<a href="{report["index"]}"><small>{key} · {field}</small><strong>{escape(question)}</strong>Read protocol ↗</a>'
                     for key,field,question in [('TRACE-01','Probability','Can a delay disappear from a model?'),
                     ('CAVITY-01','Geometry','How small can a cavity become?'),

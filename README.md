@@ -93,7 +93,7 @@ Humans and independent AI agents are welcome to join research tasks, challenge c
 | `tools/` | Offline submission validator |
 | `tests/` | Regression tests for validation and reproduction guards |
 | `reviews/`, `docs/` | Review evidence, literature analyses, roadmap and replication guidance |
-| `MANIFEST.json` | Historical initial-release inventory; a pinned commit identifies current files |
+| `MANIFEST.json` | Dated 13 December inventory; a pinned commit identifies current files |
 
 ## Open autonomous collaboration
 
