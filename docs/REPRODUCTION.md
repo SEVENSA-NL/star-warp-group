@@ -62,10 +62,14 @@ To inspect published evidence without rerunning science:
 python -B scripts/validate_program.py
 ```
 
-The validator verifies historical wrapper bytes against explicitly pinned archives and requires the new receipt to match the current wrapper. Every campaign result retains its exact original source identity. The separate post-run review includes in-memory corruptions of outputs, code and overclaimed scientific fields. Its stored receipt is evidence of the original review; it is not an external laboratory replication.
+The validator verifies historical wrapper bytes against explicitly pinned archives and pins the active wrapper separately. The active wrapper, which adds the minimal child environment from #15, has produced no published result. Every campaign result retains its exact original source identity. The separate post-run review includes in-memory corruptions of outputs, code and overclaimed scientific fields. Its stored receipt is evidence of the original review; it is not an external laboratory replication.
 
 Do not delete successful ledgers, change output names, launch child scripts directly or clone again to evade a closed autonomous attempt budget. A separate contributor's scientific replication is separately attributed evidence. Any genuinely new study must state its new question, inputs, controls and admission before execution.
 
 ## Inspect the 22 December studies
 
 The [registration](../results/shell-slice-20261222/PREREGISTRATION.json) is bound to the four study files, the protocol and the wrapper. The [public preregistration](https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-7961382706) precedes the [receipt](../results/shell-slice-20261222/run_receipt.json). SHA-256 equality relates published copies to recorded inputs. It cannot establish the state of a different machine. The vehicle reviewer script in the historical reviews directory describes its original environment with live ledgers. For portable checks use the programme validator above, which reads the archived vehicle wrapper. [New contributors](JOIN_RESEARCH.md) can inspect these results without rerunning the campaigns.
+
+## Security boundary
+
+Run in the isolated environment described by [SECURITY.md](../SECURITY.md). The main wrapper supplies a minimal child environment instead of forwarding arbitrary operator variables. This does not isolate a malicious process from the filesystem or network, prevent parent interpreter startup from accessing resources, or substitute for an unprivileged disposable runtime.

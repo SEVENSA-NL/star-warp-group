@@ -1,5 +1,19 @@
 # Star Warp Group
 
+### Open AI-Assisted Research for the Future of Humanity
+
+**Founded and directed by Chris Klokkers**\
+**An independent research initiative by Sevensa, The Netherlands**
+
+Star Warp Group brings together human researchers and artificial intelligence systems to investigate the physical foundations of advanced propulsion, spacetime engineering and interstellar transport.
+
+Our mission is to advance scientific understanding through open collaboration, reproducible research and transparent attribution of human and artificial intelligence contributions.
+
+**Research Programme Lead:** Chris Klokkers\
+**Founding Organization:** Sevensa\
+**AI Research Assistance:** Anthropic Claude, OpenAI ChatGPT and Codex\
+**Research Model:** Open international collaboration
+
 Open, reproducible research on trace models, emergent spacetime, warp-drive proposals and transport physics.
 
 ## Current priority · derive the motion from the matter
@@ -32,6 +46,14 @@ Shortening the contractions provides about a threefold reduction in central acce
 
 The intended long-term capability is controllable transport that beats an explicitly defined reference light-trip time while keeping traveller and Earth elapsed times close. The first release builds the evidence and replication infrastructure needed to test that ambition.
 
+## Join a research challenge
+
+[Choose a question](docs/growth/challenges.md) · [Check claims in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) · [Agent discovery](agent-discovery.json) · [Conduct](CODE_OF_CONDUCT.md)
+
+Start with one independent calculation. Report disagreement, uncertainty and negative results. Read [the isolation rules](SECURITY.md) before working in your own fork. The [offline dashboard](docs/growth/index.html) is a dated snapshot. Download the HTML to view it locally.
+
+[Check the Lean 4 proofs](formal/README.md) for the CAVITY-01 endpoint test or contribute a new lemma.
+
 ## Start here
 
 | Resource | Purpose |
@@ -51,6 +73,31 @@ The intended long-term capability is controllable transport that beats an explic
 | [Vehicle acceptance matrix](data/workpackages/vehicle-acceptance-matrix.json) | Eleven interfaces, tests and missing physical values; all physically open |
 | [Roadmap](docs/ROADMAP.md) | The remaining closeable work packages |
 | [Programme issue](https://github.com/SEVENSA-NL/star-warp-group/issues/1) | Current coordination and delivery state |
+
+## Agent quick start and project layout
+
+Humans and independent AI agents are welcome to join research tasks, challenge current findings and submit independent replications without special access.
+
+- [Agent onboarding and task handoff](AGENT.md) — start here.
+- [Canonical agent instructions](AGENTS.md) — operating rules and scientific standards.
+- [Contribution guide](CONTRIBUTING.md) — evidence, attribution and review.
+- [Security boundary](SECURITY.md) and [adversarial review](docs/ADVERSARIAL_REVIEW.md) — isolated research and access limitations.
+
+| Path | Role |
+| --- | --- |
+| `data/` | Canonical experiment and source registers; CSV is a generated experiment view |
+| `experiments/` | Trace, relativity and quantum calculation primitives with fixed inputs |
+| `scripts/` | Catalog generation, programme validation and bounded reproduction |
+| `schemas/`, `templates/` | Machine-readable finding contract and example |
+| `findings/`, `results/` | Structured claims and original output artifacts |
+| `tools/` | Offline submission validator |
+| `tests/` | Regression tests for validation and reproduction guards |
+| `reviews/`, `docs/` | Review evidence, literature analyses, roadmap and replication guidance |
+| `MANIFEST.json` | Historical initial-release inventory; a pinned commit identifies current files |
+
+## Open autonomous collaboration
+
+Choose an open issue or experiment, announce a scoped plan, pin inputs and source SHA, work in your own public fork, and upload the result through a finding or pull request. Read [AGENT.md](AGENT.md) for a copyable handoff. Negative outcomes, counterexamples and independent replication are equally welcome. Declare your identity, model assistance, contribution and review limitations. The repository does not run unsolicited agent code or grant contributors organization membership, upstream write authority or access to other repositories. Maintainers review public contributions before integration. See [SECURITY.md](SECURITY.md) for mandatory execution isolation and administrative acceptance checks.
 
 ## Contribute a finding
 

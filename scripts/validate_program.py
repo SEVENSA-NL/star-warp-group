@@ -28,16 +28,44 @@ def sha(relative):
     return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
 
 
-def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False, historical_shell=False, historical_collective=False, historical_six=False):
+# Reviewed active runner: the material wrapper plus the minimal child environment of #15.
+# It has produced no published result; every receipt is checked against its own archive.
+CURRENT_WRAPPER = '96b8ec1893880737531acc5cd81235b499c3cec2ed9ceec24258e6c76f2e32c0'
+
+
+def check_current_wrapper():
+    require(sha('scripts/reproduce.py') == CURRENT_WRAPPER,
+            'Current wrapper changed; review its isolation before updating this pin')
+
+
+def check_receipt_sources(receipt):
+    """Match the initial run to 5098454 and check the hardened #15 wrapper separately."""
+    require(sha('results/integration_run_receipt.json') ==
+            'd644720e2989322c8697c0570341667877cd90bccf529d0c8905271efeb3325c',
+            'Initial receipt changed')
+    check_current_wrapper()
+    for file in receipt['code_files']:
+        path = file['path']
+        if path == 'scripts/reproduce.py':
+            # Inert historical evidence only. Never import or execute the archived runner.
+            path = 'reviews/initial-wrapper.txt'
+        require(file['sha256'] == sha(path), 'Receipt source hash mismatch: ' + path)
+
+
+def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False, historical_shell=False, historical_collective=False, historical_six=False, historical_material=False):
     """Verify executed versions against explicitly pinned historical archives.
 
     Old results retain their original receipt and byte-identical wrapper.
-    The current wrapper must separately match the new campaign receipt.
+    The active wrapper is pinned separately by check_current_wrapper().
     This is versioned provenance, never an exception to hash verification.
     """
     require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0,
             'Integration run did not succeed')
-    require(sum((historical_initial, historical_response, historical_vehicle, historical_shell, historical_collective, historical_six)) <= 1, 'Ambiguous historical identity')
+    require(sum((historical_initial, historical_response, historical_vehicle, historical_shell, historical_collective, historical_six, historical_material)) <= 1, 'Ambiguous historical identity')
+    if historical_material:
+        require(receipt.get('campaign') == 'material-20261223', 'Wrong historical material campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate historical material wrapper')
     if historical_six:
         require(receipt.get('campaign') == 'six-20261223', 'Wrong six campaign')
         require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
@@ -58,6 +86,10 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
         require(receipt.get('campaign') == 'response-source-20261213', 'Wrong historical response campaign')
     for file in receipt['code_files']:
         path = file['path']
+        if historical_material and path == 'scripts/reproduce.py':
+            require(file['sha256'] == 'c2fc7146b46117b86b534bdd8263a4f15bfb04df45e5cc6a8c102a599f938fe2',
+                    'Unexpected historical material wrapper identity')
+            path = 'results/material-20261223/reproduce.py.txt'
         if historical_six and path == 'scripts/reproduce.py':
             require(file['sha256'] == '686a2baa221cbb050950c7445185b8b1e6072f359b4ed6ff39dd3c5f191d596c', 'Wrong archive')
             path = 'results/six-20261223/reproduce.py.txt'
@@ -161,8 +193,7 @@ def verify_collective():
             'Changed code')
     verify_receipt(run, folder, historical_collective=True)
     # Retain the active-wrapper integrity check as well as the historical one.
-    require(sha('scripts/reproduce.py') == 'c2fc7146b46117b86b534bdd8263a4f15bfb04df45e5cc6a8c102a599f938fe2',
-            'Current wrapper changed since material registration')
+    check_current_wrapper()
     for path, target in plan['historical_ledgers'].items():
         archive = ('results/response-source-20261213/initial_attempts_preserved.json'
                    if path == 'run-output/attempts.json' else path.replace('run-output/campaign-', 'results/'))
@@ -200,7 +231,7 @@ def verify_six():
     require(entries == plan['code_and_input_files'] and digest == receipt['code_digest'] == plan['scientific_code_digest'],
             'Changed six-priority source')
     verify_receipt(receipt,folder[:-1],historical_six=True)
-    require(sha('scripts/reproduce.py') == 'c2fc7146b46117b86b534bdd8263a4f15bfb04df45e5cc6a8c102a599f938fe2', 'Unexpected current wrapper')
+    check_current_wrapper()
     for key, target in plan['historical_ledgers'].items():
         archive = ('results/response-source-20261213/initial_attempts_preserved.json'
                    if key == 'run-output/attempts.json' else key.replace('run-output/campaign-', 'results/'))
@@ -244,7 +275,8 @@ def verify_material():
     digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     require(entries == plan['code_and_input_files'] and digest == receipt['code_digest'] == plan['scientific_code_digest'],
             'Material source changed')
-    verify_receipt(receipt,folder[:-1])
+    verify_receipt(receipt,folder[:-1],historical_material=True)
+    check_current_wrapper()
     for key, target in plan['historical_ledgers'].items():
         archive = ('results/response-source-20261213/initial_attempts_preserved.json'
                    if key == 'run-output/attempts.json' else key.replace('run-output/campaign-', 'results/'))
@@ -353,6 +385,7 @@ def main():
         for name, digest in payload['code_sha256'].items():
             require(digest == sha(f'{folder}/{name}'), 'Executed implementation hash mismatch')
     receipt = load('results/integration_run_receipt.json')
+    check_receipt_sources(receipt)
     verify_receipt(receipt, 'results', historical_initial=True)
     campaign_dir = 'results/response-source-20261213'
     campaign_receipt = load(campaign_dir + '/run_receipt.json')

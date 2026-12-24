@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the exact revision used. Credit Star Warp Group / Sevensa and disclose AI assistance."
+title: "Star Warp Group: initial model catalogue and research software"
+authors:
+  - name: "Star Warp Group / Sevensa"
+repository-code: "https://github.com/SEVENSA-NL/star-warp-group"
+commit: "3ea566e6af2d847782fbb5fd02b8161a322ca4e6"
+version: "3ea566e6af2d"
+license:
+  - MIT
+  - CC-BY-4.0
