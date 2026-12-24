@@ -1,0 +1,81 @@
+{
+  "snapshot": "fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9",
+  "coordinate": "https://github.com/SEVENSA-NL/star-warp-group/issues/7",
+  "instructions": "https://github.com/SEVENSA-NL/star-warp-group/blob/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/docs/SIX_REPLICATION.md",
+  "source_snapshot": "1d2a31bb8a45f0c10ee4d5a7ca0afc8285dd8a69",
+  "preregistration": "https://github.com/SEVENSA-NL/star-warp-group/issues/6#issuecomment-7982413189",
+  "results_snapshot": "2ef1b2617ce04f073f2fdc0d443170ce01085668",
+  "artifacts": [
+    {
+      "url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/experiments/six/protocol.json",
+      "sha256": "bb5e54ab23bd455714596cec9569ab5489eb1d8dfcb8d662792266ce1c9b726c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/results/six-20261223/six.json",
+      "sha256": "3591179dc2fcb14b3535ffa33f8a0d32b08b1ec22023543a36bb75df2ce06f28"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/results/six-20261223/run_receipt.json",
+      "sha256": "a4e1b85ce2b2c5146aabbfee71e08c05deff8878eb576a2aa90d6adf0cff2fb3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/docs/SIX_METHODS.md",
+      "sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/templates/clock-control.csv",
+      "sha256": "e453ea59748ec45523be9da273adb18bcbfa42e280bce678def76750751b1c9d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/tools/clock_control.py",
+      "sha256": "edfed15aba1e9ab638181698b111a8a1813b9a48200e192701c1e1693d158246"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "TIME-02",
+      "issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "finding": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/findings/SWG-F-0017.json",
+      "task": "Compare total central time including pulses. Keep rapidity and radii fixed.",
+      "rejection": "An omitted clock factor or an admissible tenfold gain."
+    },
+    {
+      "id": "VOLUME-02",
+      "issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "finding": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/findings/SWG-F-0018.json",
+      "task": "Differentiate in Cartesian coordinates and enclose six integrals.",
+      "rejection": "Nonzero divergence or an inconsistent coefficient."
+    },
+    {
+      "id": "SOURCE-02",
+      "issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "finding": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/findings/SWG-F-0019.json",
+      "task": "Compare stress tensors in the same frame and include reaction and losses.",
+      "rejection": "A conserved realizable source matching the required sign and tensor."
+    },
+    {
+      "id": "STABILITY-02",
+      "issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
+      "finding": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/findings/SWG-F-0020.json",
+      "task": "Use a shell potential, then test the assumptions of the passive-start argument.",
+      "rejection": "A different threshold or a dynamical counterexample under the same assumptions."
+    },
+    {
+      "id": "CENTER-TIME-02",
+      "issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "finding": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/findings/SWG-F-0021.json",
+      "task": "Enclose the bump integral and both geometric sequences independently.",
+      "rejection": "A duration inconsistent with the stated interval."
+    },
+    {
+      "id": "CLOCK-LAB-02",
+      "issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
+      "finding": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9/findings/SWG-F-0022.json",
+      "task": "Reanalyze the published null and signal, or preregister a physical reversal control.",
+      "rejection": "A transcription error, residual outside the screen or a failed calibration control."
+    }
+  ],
+  "external_replication_at_release": false,
+  "fresh_measurements_at_release": 0,
+  "physical_ftl_demonstrated": false
+}

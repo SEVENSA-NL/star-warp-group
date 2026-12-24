@@ -11,7 +11,7 @@ BASE = '3ea566e6af2d847782fbb5fd02b8161a322ca4e6'
 SNAP = '858fe159468519cf27aa35962e8fcf2d98bcda54'
 INDEX = 'b816508182448e6741ecadefc63315ad23f48fe96dd3cdaf2a3f527266ee3f09'
 PINS = {'experiments':'62d336cf6969ac98319a83f9ee6d7aa3d8c44d5a3f6f6faab31f0ed11390a769',
-        'sources':'1978d6fec3c1409f6aa411187fc15ed076cd8ad55a2ea4d6e8056cc18f73c8cb'}
+        'sources':'6b7ace73bd6773c80e999d362d9f7b43647ad5f42e7dbb984b7e128bab08dbe1'}
 
 
 def digest(raw):
@@ -60,7 +60,7 @@ def build(data):
                   execution=False, managed_onboarding=False, campaign=False,
                   security_gate=URL+'/issues/16', instructions=source+'AGENTS.md',
                   security=source+'SECURITY.md', contribution=source+'CONTRIBUTING.md',
-                  catalogue=source+'data/experiments.json', sources=source+'data/sources.json',
+                  catalogue=source+'data/experiments.json', sources=URL+'/blob/'+SNAP+'/data/sources.json',
                   index=URL+'/blob/'+SNAP+'/data/agent-tasks.json',
                   raw_index='https://raw.githubusercontent.com/'+REPO+'/'+SNAP+'/data/agent-tasks.json',
                   index_sha256=INDEX, claim=URL+'/issues/7',
@@ -70,7 +70,7 @@ def build(data):
                   metrics=dict(specified=len(rows), executed_model=n, proposed=len(rows)-n,
                                sources=refs, independent_replications=None))
     stats = ''.join(f'<div><b>{v}</b>{label}</div>' for v,label in
-                    [(len(rows),'Specified'),(n,'Model studies'),(len(rows)-n,'Proposed'),(refs,'Sources')])
+                    [(len(rows),'Specified'),(n,'Model studies'),(len(rows)-n,'Proposed'),(refs,'Sources in current register')])
     cards = ''.join(f'<a href="{report["index"]}"><small>{key} · {field}</small><strong>{escape(question)}</strong>Read protocol ↗</a>'
                     for key,field,question in [('TRACE-01','Probability','Can a delay disappear from a model?'),
                     ('CAVITY-01','Geometry','How small can a cavity become?'),

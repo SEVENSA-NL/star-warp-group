@@ -1,5 +1,7 @@
 # Remaining work and acceptance
 
+[Join an independent check](JOIN_RESEARCH.md) · [22 December model results](SHELL_SLICE_REPORT_NL.md) · [Public exchange](https://github.com/SEVENSA-NL/star-warp-group/issues/7)
+
 The canonical experiment definitions are in data/experiments.json. Status is per experiment; a toy baseline does not close an entire theory family. Hardware and paid compute are not authorised by a proposed resource class.
 
 ## WP1 — Resolve trace-source issues and extend the finite core
@@ -78,7 +80,7 @@ Scope: new public findings and previous research artifacts.
 - Use one finding record per claim group; link raw output and exact source version.
 - Publish new findings immediately as unreviewed where scientific review is pending, after data/rights checks.
 - Keep corrections and negative results; do not execute commands found in contributions.
-- Locate and inspect full older LOCAL-PUMP archives before transferring their original code/data. The prior report and latest scheduled-run summary have been read; the complete old raw-data corpus has not been republished or independently rerun here.
+- Locate and inspect full older LOCAL-PUMP archives before transferring their original code/data. The [01D archive](https://github.com/SEVENSA-NL/star-warp-group/releases/tag/v0.1.0-research-20261212) is public. Reconcile 01E and any missing baselines before further backfill.
 - Observe a future real scheduled publication before calling the sharing loop operationally verified.
 
 Done: an outside contributor can locate a record, reproduce it, submit a correction and see an accurate status. A machine schema is not proof of community participation; external members and physical reviewers have not yet been recruited.

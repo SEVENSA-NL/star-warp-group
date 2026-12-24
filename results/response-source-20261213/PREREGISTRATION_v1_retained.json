@@ -1,0 +1,66 @@
+{
+  "campaign": "response-source-20261213",
+  "registered_at": "2026-12-13T07:22:08.722289+00:00",
+  "status": "frozen_before_execution",
+  "scope": "Response-data integration audit, exact independent controls, causal reduced elastic-source model and covariant field closure certificate. No historical W1/LOCAL-PUMP/initial suite replay.",
+  "timeouts_seconds": {
+    "controls": 30,
+    "response": 120,
+    "source": 60
+  },
+  "initial_attempts": 1,
+  "corrective_attempts_max": 1,
+  "files": [
+    {
+      "path": "experiments/response/R2_PROTOCOL.json",
+      "sha256": "84d1e9356f3343ecfb6ba5b32df48ddb61137dda8ff00086ea00a1ad3c6878e2",
+      "bytes": 3493
+    },
+    {
+      "path": "experiments/response/data/LICENSE.upstream",
+      "sha256": "26e94a7f78152b968377bb73b7b11ba94cdc5208673bc4bdbc5a6042ffff9aa2",
+      "bytes": 1075
+    },
+    {
+      "path": "experiments/response/data/r22_gamma_grids.npz",
+      "sha256": "cbe9e298e95742d0b2f847a6295c42c726cfe705c7896f5a070980bd87d94af8",
+      "bytes": 184290
+    },
+    {
+      "path": "experiments/response/independent_controls.py",
+      "sha256": "d5d9fe9727998339cb158fd05e416214ba6e9d5b619f931a7ee9932aa64df2b2",
+      "bytes": 5067
+    },
+    {
+      "path": "experiments/response/run_response_audit.py",
+      "sha256": "7646a722baa7f1c5ec91608358716388a9163e1d0510616d4c1034a6492521da",
+      "bytes": 11490
+    },
+    {
+      "path": "experiments/source/COVARIANT_PROTOCOL.json",
+      "sha256": "ca04e7e906f9cd2831794df57de34fc3e310eec7e82b7e1fd4ecea9c94bb1889",
+      "bytes": 1693
+    },
+    {
+      "path": "experiments/source/causal_source.py",
+      "sha256": "344429cbc7a6d18d4a47adaed088690c33daf7962596a6c9ea91d2809f9c2c0b",
+      "bytes": 16458
+    },
+    {
+      "path": "experiments/source/covariant_certificate.py",
+      "sha256": "d2fe66c4a1a3687845924bfdf9c33afab7cdfff3ab4041d83e42ac41e452c3ae",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/source/run_source_model.py",
+      "sha256": "e0a3f81281cc96a3b887399dc3e501441f0041e989770326d2eb22a704235b40",
+      "bytes": 1069
+    },
+    {
+      "path": "experiments/source/source_protocol.json",
+      "sha256": "7d2044ad6fff5634d43f73abdcba38526355ebc393de240372792580dcbea5bc",
+      "bytes": 3947
+    }
+  ],
+  "historical_initial_ledger_sha256": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2"
+}

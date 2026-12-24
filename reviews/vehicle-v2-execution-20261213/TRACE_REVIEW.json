@@ -1,0 +1,60 @@
+{
+  "schema_version": "star-warp-cross-review-v1",
+  "review_id": "Q1-REVIEWS-T1-2026-12-13",
+  "reviewer": "quantum-lane agent, separate from trace-lane author within the same project",
+  "review_type": "read_only_conceptual_and_code_review_before_first_run",
+  "independent_external_certification": false,
+  "scientific_execution_performed_by_reviewer": false,
+  "reviewed_files": [
+    {"path": "trace_lane/run_trace_candidate.py", "sha256": "62c511bfa27a150e00618079d332b3904c57dc049e9499339ca3dfbdfe120db5"},
+    {"path": "trace_lane/TRACE_PROTOCOL.json", "sha256": "3c352ef562df86ef88ea430deefb1de530585a63a1913dabb8fcff4a4226db05"}
+  ],
+  "verdict": "ACCEPT_FOR_BOUNDED_MODEL_RUN_NO_BLOCKING_CONCEPTUAL_ISSUE_FOUND",
+  "checks": [
+    {
+      "id": "R01_LOCAL_FLIGHT_SUPPORT",
+      "assessment": "SUPPORTED_BY_CODE_AND_PROTOCOL",
+      "reason": "Each declared causal link has d/c plus a nonnegative exponential holding time. The exact support Tc >= D/c follows from that transition law. The CDF uses the corresponding shifted Erlang argument, rather than deleting early samples from an otherwise unchanged instantaneous-jump simulation."
+    },
+    {
+      "id": "R02_INTERVENTION_LOCALITY",
+      "assessment": "SUPPORTED_BY_CODE_AND_PROTOCOL",
+      "reason": "Sender intervention is release versus no release at state 0, including a delayed-release translation. Different rate values are preset whole configurations before release; the protocol does not interpret instantaneous remote changes to a rate kernel as a local physical actuator."
+    },
+    {
+      "id": "R03_DESTINATION_VERSUS_CLOCK",
+      "assessment": "APPROPRIATELY_DISTINGUISHED",
+      "reason": "The four-link directed graph and positive finite rates preserve the final visible destination with probability one in both constructions. This is correctly separated from physical time, response support and the proxy based on mean transit time. The model supplies no measured trace-to-clock map."
+    },
+    {
+      "id": "R04_NUMERICAL_SCOPE",
+      "assessment": "REASONABLE_FIXED_DOMAIN_NOT_EXECUTED",
+      "reason": "The canonical finite Erlang CDF uses 80-digit Decimal arithmetic, with a separate nonnegative Poisson-tail representation for diagnostics. Fraction inputs preserve the exact light-front comparison. The fixed rates and times avoid a necessary extrapolation to unbounded argument ranges. No clipping disguises invalid probabilities. Numerical agreement is correctly not called an interval-arithmetic certificate."
+    },
+    {
+      "id": "R05_NULL_AND_POSITIVE_CONTROLS",
+      "assessment": "COHERENT_FOR_IDEAL_MODEL",
+      "reason": "Sender off, before release, before the front, exact front and after-front cases distinguish zero signal support from a functioning delayed response. Receiver background is explicitly outside the ideal signal-only model and cannot be inferred absent in a future experiment."
+    },
+    {
+      "id": "R06_MEAN_AND_LAPLACE_IDENTITIES",
+      "assessment": "ANALYTICALLY_CONSISTENT_BY_INSPECTION",
+      "reason": "E[T0]=n/rate and E[Tc]=D/c+n/rate are consistent with the declared law. The per-link Laplace factors multiply to exp(-sD/c)(rate/(rate+s))^n. This checks the same support shift using another representation without pretending to supply new physical dynamics."
+    },
+    {
+      "id": "R07_NO_PHYSICAL_PROMOTION",
+      "assessment": "EXPLICITLY_BLOCKED",
+      "reason": "The protocol and runner state no apparatus, laboratory data, payload mechanism, physical clock calibration, independent physical replication or demonstrated FTL. The positive early probability in the instantaneous-jump model is classified as a modeling artifact."
+    }
+  ],
+  "blocking_findings": [],
+  "scope_conditions_to_retain": [
+    "The hard causal front is conditional on the specified ordinary local flight-time law. It does not derive that law from Hoffman's trace theory or exclude unknown dynamics.",
+    "The rate configurations must remain presets completed before sender release. A future remote live update would require its own finite causal control path.",
+    "A graph endpoint probability, a response CDF and a mean-speed proxy are not physical information-front measurements.",
+    "This review is internal cross-review by another agent, not independent external certification or laboratory replication.",
+    "The central registered first run and its retained result remain necessary; this review executed no scientific calculation."
+  ],
+  "requested_changes_before_run": [],
+  "changes_to_reviewed_files": false
+}

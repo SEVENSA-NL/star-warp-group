@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "output_dir": "run-output/collective-first",
+      "started_at": "2026-12-22T18:09:18Z",
+      "finished_at": "2026-12-22T18:09:18Z",
+      "status": "succeeded",
+      "exit_code": 0,
+      "code_digest": "bd1cca38de090e842da50c7a12852ae39d91f4caf73d0716fae11b6b81508f78",
+      "code_files": [
+        {
+          "path": "experiments/collective/protocol.json",
+          "sha256": "93242d2f76d5a8ce33c342d6b6f77864d69c5c8870141a58dd40fa7d50583e8f"
+        },
+        {
+          "path": "experiments/collective/run.py",
+          "sha256": "4c5d78b07d752ab3e0e1f924be52416cd8892e71beafd608b002628c1f6a69ea"
+        },
+        {
+          "path": "scripts/reproduce.py",
+          "sha256": "932e5acd1cad0411c1ebf225cc88bcfbdc543d8f9c2e2f651c7eaecf801d6ee5"
+        }
+      ],
+      "repair_reason": null,
+      "campaign": "collective-100k-20261222",
+      "per_suite_timeout_seconds": 30,
+      "suites": [
+        {
+          "name": "collective",
+          "script": "experiments/collective/run.py",
+          "output": "run-output/collective-first/collective.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 30,
+          "output_sha256": "079b1bf50bcab13731bc38859f1f33f9c9184992b4a24d3fb7331a319376b2ec",
+          "duration_seconds": 0.719679
+        }
+      ]
+    }
+  ]
+}

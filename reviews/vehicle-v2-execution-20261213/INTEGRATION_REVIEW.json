@@ -1,0 +1,98 @@
+{
+  "review_id": "VP03-INTEGRATION-STATIC-01",
+  "reviewer": "execute_tail_proof child agent; internal AI review, not external certification",
+  "date": "2026-12-13",
+  "review_root": "/workspace/scratch/bc3c7fbaec7d/execution_v2_work/integration",
+  "method": "Read-only source comparison, manual exact-arithmetic reasoning, JSON reads and SHA256 provenance checks. No target module imported and no research or fixture runner executed.",
+  "status_at_review": "INITIAL_FINDINGS_RESOLVED_BY_STATIC_READBACK; ready to freeze, runtime validation remains pending",
+  "research_runs_performed": 0,
+  "findings": [
+    {
+      "id": "IR01",
+      "severity": "medium",
+      "location": "experiments/vehicle_v2/run_mission_contract.py:57-58 at reviewed SHA256",
+      "claim": "The synthetic mission acceptance gate does not reject an unknown or missing architecture.",
+      "evidence": "The only architecture check is equality with self_contained before the endpoint rule. There is no allowlist or separate unknown-architecture rejection. All other common_fixture conditions can pass while architecture is unknown and prepositioned_endpoint is true.",
+      "static_counterexample": {
+        "base": "MISSION_PROTOCOL.json common_fixture",
+        "overrides": {"architecture": "unknown", "prepositioned_endpoint": true},
+        "predicted_current_result": "synthetic_specification_pass=true by direct branch inspection; not executed"
+      },
+      "impact": "An unclassified architecture can evade the distinction between a self-contained vehicle and prepared external infrastructure. This is a specification validation gap; no physical FTL claim follows from it.",
+      "recommended_fix": "Require architecture in {self_contained, prepared_infrastructure}; reject missing/unknown architecture and an unknown endpoint status. Preserve the explicitly allowed prepared_infrastructure case. Add a predeclared negative fixture before freezing the campaign.",
+      "acceptance": "A fixed unknown-architecture fixture is rejected for a named reason while M01 and the explicitly classified infrastructure fixture retain their intended specification decisions.",
+      "status": "resolved_before_freeze_by_static_readback",
+      "resolution": "Parent added the explicit architecture allowlist and fixed M15_unknown_architecture fixture. Readback confirms the demonstrated unknown-architecture path is rejected; 15 declared fixtures and the 2 accepted / 13 rejected control rule agree. No target execution was performed by this reviewer."
+    },
+    {
+      "id": "IR02",
+      "severity": "publication_gate",
+      "location": "scripts/validate_program.py:124-145 at reviewed SHA256",
+      "claim": "The current programme validator does not yet validate the new vehicle campaign receipt or its four outputs.",
+      "evidence": "main verifies the initial receipt and response-source-20261213 receipt, then proceeds directly to finding validation and a programme PASS. No vehicle-v2-execution-20261213 path is loaded.",
+      "impact": "Before publication, an unchanged validator PASS would cover historical evidence only. It must not be reported as validation of newly published vehicle results.",
+      "recommended_fix": "When the fixed run is complete and its outputs are published, require the exact vehicle campaign identity, current wrapper/source hashes, pinned input identity, all four expected suites/output hashes, suite scientific check fields, and explicit false physical-FTL/full-certificate flags. Use no historical wrapper exception for this new campaign.",
+      "acceptance": "Byte mutation of any vehicle output or its executed code is rejected; absent or failed suite records are rejected; original historical receipts continue to validate against their exact preserved wrappers.",
+      "status": "implementation_added_before_freeze; actual result validation pending",
+      "resolution": "Readback now finds the exact vehicle campaign identity, current-source receipt verification without a historical exception, ordered four-suite identity, output hash verification, result-specific controls and false-claim requirements, all four protocol hashes, and the explicit cutoff-forecast restrictions. Output field names were cross-read against the candidate implementations. The output-dependent programme validator and byte-tamper tests still require the centrally produced outputs."
+    }
+  ],
+  "positive_observations": [
+    "The diff against the byte-preserved response wrapper only adds the fixed vehicle campaign, its suite/input snapshot and suite caps. Existing admit_attempt, load_ledger, lock, output collision, STOP and historical timeout logic is unchanged.",
+    "Successful attempts still close their own ledger regardless of output renaming or code changes. A failed attempt can admit at most one source-changed documented corrective attempt. Unknown campaign names remain rejected.",
+    "Vehicle code_snapshot includes all top-level Python and JSON files in experiments/vehicle_v2 and the pinned prior response result. Before each suite and after the final suite the snapshot is rechecked.",
+    "The prior response JSON is 98748 bytes, below the wrapper's 1048576-byte source snapshot limit.",
+    "The exact archived response wrapper hash matches the historical receipt. All other historical response source hashes and all three output hashes match the current preserved bytes.",
+    "Both live historical attempt ledgers are byte-identical to their archived successful ledgers. No budget reset was observed in the reviewed integration directory.",
+    "New fake-child contract tests cover historical ledger preservation, input snapshot inclusion, mixed-version stopping, failed-only corrective admission, fixed [30,30,30,120] suite caps, STOP and unknown campaign rejection. These tests were inspected, not run by this reviewer.",
+    "Mission interval decisions use Fraction constructed from finite Decimal endpoints. Gain lower bound r0/e1 is conservative, equality at one is rejected, and max endpoint clock difference divided by the positive minimum earth duration is a conservative mismatch bound.",
+    "All mission records remain synthetic_fixture with physical_ftl_demonstrated=false. The supplied interval error bounds, event matching, causal review and resource assertions remain assumptions; the code explicitly does not certify their physical validity."
+  ],
+  "reviewed_files": {
+    "scripts/reproduce.py": "45336ec600673591c10794bd70e0ebdc3cabe2308f30459af16994d3cdeaf341",
+    "scripts/validate_program.py": "f34845b1cfd35a78411963d7b8f369a281f9c543ec9d6ca3063cfb4f3a0b2094",
+    "tests/test_vehicle_campaign.py": "e4e1ea5eaf0daa2cfce85c538695d25a75d8501cf7e85146438b2db5eb3818f5",
+    "tests/test_versioned_receipts.py": "6b071ef945dd63bb6b39a9c0f6db3d75296fb806b0e83fdec94d2d00a223a40b",
+    "experiments/vehicle_v2/run_mission_contract.py": "104de60c8ffec4ac837defc9dddeabea083562a66ced54103c0c10e2bc2c70f6",
+    "experiments/vehicle_v2/MISSION_PROTOCOL.json": "46d507f5461de2acdf4b308498910f71a0e14976750347b8ad41b6c18da67e54",
+    "results/response-source-20261213/reproduce.py.txt": "ff945034c20575d1e5c53b6b7e2382574979595d11b76558a10ea1f0d9ff64de",
+    "results/response-source-20261213/response_audit.json": "a30a9a481f46b9f7bd8d860c9aab8854c2d9b221a68d7d13e0160f4895630746"
+  },
+  "post_review_readback": {
+    "method": "Static source and JSON readback plus AST parsing only; no target module imports or execution",
+    "changed_file_sha256": {
+      "experiments/vehicle_v2/run_mission_contract.py": "da9980d62607dc52a604fb42d5d4b7924dcd7728aed82fc7d223e29b2bb4e9df",
+      "experiments/vehicle_v2/MISSION_PROTOCOL.json": "b3459a1e192ad9b2320ad0fb7cb859417b562065ec6775afd34d3c0b988383fb",
+      "scripts/validate_program.py": "becb278f0714f5f4400dc2c961161eb6aee0e14ac57e7e6c5f6b051c9ddab0b6"
+    },
+    "mission_fixture_count": 15,
+    "new_negative_fixture": "M15_unknown_architecture",
+    "new_negative_reason": "unknown_architecture",
+    "validator_vehicle_identity": "vehicle-v2-execution-20261213",
+    "validator_expected_suites": ["mission", "quantum_source", "trace_latency", "tail_refinement"],
+    "runtime_validation_pending": true,
+    "final_static_disposition": "No remaining blocking issue identified in the requested integration review scope. Freeze the reviewed code/protocol, execute only through the parent bounded campaign, then validate the actual output/provenance and retain any negative outcome."
+  },
+  "historical_ledger_checks": [
+    {
+      "live": "run-output/attempts.json",
+      "archive": "results/response-source-20261213/initial_attempts_preserved.json",
+      "byte_identical": true,
+      "sha256": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2",
+      "status": "succeeded_closed"
+    },
+    {
+      "live": "run-output/campaign-response-source-20261213/attempts.json",
+      "archive": "results/response-source-20261213/attempts.json",
+      "byte_identical": true,
+      "sha256": "a774697900cc8e33b7931e7dc1d0a1fba177d4449bb28dfc0dac55be9bd94f9f",
+      "status": "succeeded_closed"
+    }
+  ],
+  "limitations": [
+    "This review covers the recorded source hashes only; parent edits after review require explicit disposition of these findings.",
+    "No runtime numerical output, scientific candidate prediction or target test suite was evaluated by this reviewer.",
+    "The per-checkout attempt budget is intentionally not a global tamper-proof limit across filesystem owners or clones. This inherited documented limitation is not a new regression.",
+    "Generic receipt schema hardening beyond the new campaign publication requirements was not expanded into an unrelated task."
+  ]
+}

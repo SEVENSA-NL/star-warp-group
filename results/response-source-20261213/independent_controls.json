@@ -1,0 +1,68 @@
+{
+  "scope": "exact analytic controls and conditional arithmetic only",
+  "source": "https://arxiv.org/html/2612.16383v1",
+  "formula_locations": [
+    "Eq. (15)",
+    "Eq. (24)",
+    "Section 3.5"
+  ],
+  "uniform_sphere_normalized_moments_exact": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      8,
+      35
+    ],
+    [
+      16,
+      105
+    ]
+  ],
+  "uniform_sphere_R2_exact": [
+    6,
+    7
+  ],
+  "table_R2_central_exact": [
+    11135569,
+    10380474
+  ],
+  "table_rounding_only_interval_exact": [
+    [
+      69714863,
+      64994409
+    ],
+    [
+      1603602025,
+      1494705107
+    ]
+  ],
+  "conditional_extra_per_moment_relative_bound": [
+    1,
+    100
+  ],
+  "conditional_R2_lower_exact": [
+    75919485807,
+    73667551801
+  ],
+  "conditional_R2_lower_display_only": 1.030568872603276,
+  "underlying_moment_error_bound_established": false,
+  "all_infinite_frequency_and_channel_tails_enclosed": false,
+  "schwarzschild_R2_independently_certified": false,
+  "physical_ftl_demonstrated": false,
+  "assertions": {
+    "sphere_N0_exact": true,
+    "sphere_N1_exact": true,
+    "sphere_N2_exact": true,
+    "sphere_N3_exact": true,
+    "sphere_R2_exact_6_over_7": true,
+    "one_percent_conditional_error_margin_positive": true,
+    "pi_interval_ordered_positive": true,
+    "high_frequency_bound_halving_cutoff_scaling": true
+  }
+}

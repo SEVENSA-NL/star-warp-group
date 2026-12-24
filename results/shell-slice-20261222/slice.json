@@ -1,0 +1,60 @@
+{
+  "controls": {
+    "zero_speed": true,
+    "constant_shift": true,
+    "reverse": true,
+    "double_speed": true,
+    "double_length": true,
+    "beta_n1": true,
+    "beta_n2": true,
+    "beta_n4": true,
+    "beta_n8": true,
+    "beta_n16": true
+  },
+  "rows": [
+    {
+      "n": 1,
+      "E_over_pi_v2_ell": "-15/1024",
+      "beta_route": "-15/1024",
+      "fixed_scale_magnitude_ratio": "1",
+      "fixed_peak_magnitude_ratio_squared": "1"
+    },
+    {
+      "n": 2,
+      "E_over_pi_v2_ell": "-175/8192",
+      "beta_route": "-175/8192",
+      "fixed_scale_magnitude_ratio": "35/24",
+      "fixed_peak_magnitude_ratio_squared": "1225/1152"
+    },
+    {
+      "n": 4,
+      "E_over_pi_v2_ell": "-65637/2097152",
+      "beta_route": "-65637/2097152",
+      "fixed_scale_magnitude_ratio": "21879/10240",
+      "fixed_peak_magnitude_ratio_squared": "478690641/419430400"
+    },
+    {
+      "n": 8,
+      "E_over_pi_v2_ell": "-6244557385/137438953472",
+      "beta_route": "-6244557385/137438953472",
+      "fixed_scale_magnitude_ratio": "1248911477/402653184",
+      "fixed_peak_magnitude_ratio_squared": "1559779877382321529/1297036692682702848"
+    },
+    {
+      "n": 16,
+      "E_over_pi_v2_ell": "-38539007669822124465/590295810358705651712",
+      "beta_route": "-38539007669822124465/590295810358705651712",
+      "fixed_scale_magnitude_ratio": "2569267177988141631/576460752303423488",
+      "fixed_peak_magnitude_ratio_squared": "6601133831887149047487515256915340161/5316911983139663491615228241121378304"
+    }
+  ],
+  "decision": "coefficient_reproduced",
+  "lower_at_fixed_peak_n": [],
+  "adm_or_apparatus_energy_computed": false,
+  "study": "slice",
+  "campaign": "shell-slice-20261222",
+  "units": "G=c=1 except endpoint lengths in metres. In the contraction x=2M/R, v=dR/dtau (proper-time derivative), y=R*d^2R/dtau^2, S=8*pi*R*sigma, P=8*pi*R*p. Peak beta is the dimensionless exterior speed. Slice energy has dimensions of length, v_s is a shift amplitude in c units.",
+  "protocol_sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd",
+  "physical_ftl_demonstrated": false,
+  "physical_measurements": 0
+}

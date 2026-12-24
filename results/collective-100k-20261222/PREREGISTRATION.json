@@ -1,0 +1,45 @@
+{
+  "campaign": "collective-100k-20261222",
+  "registered_at": "2026-12-22T18:08:26Z",
+  "status_at_registration": "NOT_RUN",
+  "base": "60986d900a94e421bbc8cab95aed1bc497983a3c",
+  "owner_issues": [
+    4,
+    6,
+    7
+  ],
+  "protocol": "experiments/collective/protocol.json",
+  "scientific_code_digest": "bd1cca38de090e842da50c7a12852ae39d91f4caf73d0716fae11b6b81508f78",
+  "code_and_input_files": [
+    {
+      "path": "experiments/collective/protocol.json",
+      "sha256": "93242d2f76d5a8ce33c342d6b6f77864d69c5c8870141a58dd40fa7d50583e8f"
+    },
+    {
+      "path": "experiments/collective/run.py",
+      "sha256": "4c5d78b07d752ab3e0e1f924be52416cd8892e71beafd608b002628c1f6a69ea"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "932e5acd1cad0411c1ebf225cc88bcfbdc543d8f9c2e2f651c7eaecf801d6ee5"
+    }
+  ],
+  "admission": "Owner-requested 100000 simulated agents. New questions about a continuous acceleration envelope and a whole-trip clearance certificate. Analytic expectations known in advance. No statistical inference, new physical test or historical replay.",
+  "historical_ledgers": {
+    "run-output/attempts.json": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2",
+    "run-output/campaign-response-source-20261213/attempts.json": "a774697900cc8e33b7931e7dc1d0a1fba177d4449bb28dfc0dac55be9bd94f9f",
+    "run-output/campaign-shell-slice-20261222/attempts.json": "d8323a4534af71ad8e510d032d7fa7f6bd3d541ee2bcbe37509564e76e040841",
+    "run-output/campaign-vehicle-v2-execution-20261213/attempts.json": "48604f53cc82f91db44eeb0c48b6c91e2534360d0b513631e4f830b52b690b6f"
+  },
+  "command": "python3 -B scripts/reproduce.py --campaign collective-100k-20261222 --output-dir run-output/collective-first",
+  "suites": [
+    {
+      "name": "collective",
+      "script": "experiments/collective/run.py",
+      "output": "collective.json",
+      "maximum_seconds": 30
+    }
+  ],
+  "review": "Two separate in-session AI reviewers read the protocol and simulator before execution. They reviewed the spherical envelope, the conservative geometry argument, integer inequalities and controls. No external replication.",
+  "physical_ftl_demonstrated": false
+}

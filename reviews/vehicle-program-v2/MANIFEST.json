@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-13",
+  "scope": "Only the vehicle-program-v2 documentation additions; historical root MANIFEST retains its initial-release scope",
+  "base_commit": "5098454acb059fa28ed7752b7dc608d0c95ed62c",
+  "files": [
+    {
+      "path": "data/workpackages/vehicle-program-v2.json",
+      "sha256": "a7b904bee6cebee88893cf856a1796713d2abc2dfbcb76baec7089b7d85c11f2",
+      "bytes": 11761
+    },
+    {
+      "path": "docs/VEHICLE_PROGRAM_V2_NL.md",
+      "sha256": "ea294396f3daa951aaa3a19e1c270372f000b2ec5c2619fd194bdfe214a76f5b",
+      "bytes": 29103
+    },
+    {
+      "path": "reviews/vehicle-program-v2/CONSENSUS.md",
+      "sha256": "f086dc4f2d0a2dce8374af2e97e9a3955bec8357ec1c6c9dc326c4ff3cad644f",
+      "bytes": 3803
+    },
+    {
+      "path": "reviews/vehicle-program-v2/DOCUMENT_CHECK.json",
+      "sha256": "a7eabd598e3076268fff919c4a54988ae25034f306dbb10f05c77847dc0e6567",
+      "bytes": 1974
+    },
+    {
+      "path": "reviews/vehicle-program-v2/UNIT_TEST_RECEIPT.json",
+      "sha256": "08ea7e9cfe1d9679ddde68562fbaa4c6c06921c4973c335762a4536de0629a8a",
+      "bytes": 515
+    },
+    {
+      "path": "templates/vehicle-candidate-v2.json",
+      "sha256": "4c6493ae68459c9a7c164abc29ca3a801f62d0410ca8493a5c488ac704ef9a5e",
+      "bytes": 2712
+    }
+  ]
+}

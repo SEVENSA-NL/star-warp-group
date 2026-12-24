@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0013",
+  "title": "A 10 m cavity fails a 1 m final-radius floor at peak speed 0.9c under the specified schedule",
+  "created_at": "2026-12-22T17:46:13Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "Use the rest-to-rest endpoint relation and 48 exact bisections. Test final radius >= 1 m from initial 10 m. At beta=0.9 only 10/6859 m remains. The minimum starting radius at this speed is 6859 m for the specified endpoint floor. Threshold beta lies between 0.365971973 and 0.365971974. Rest, rational reference points, monotonicity and both bracket checks passed.",
+    "command": "python3 -B scripts/reproduce.py --campaign shell-slice-20261222 --output-dir run-output/shell-slice-first",
+    "environment": "CPython 3.12.16 on Linux, standard library only, first and only attempt",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.29547v1",
+      "title": "Accelerating thin shells with geodesic passengers",
+      "version": "Bolívar, Abellán and Vasilev, arXiv:2612.29547v1, 2026-12-17, sections 3.2, 4.1 and 4.3",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/shell-slice-20261222/cavity.json",
+      "sha256": "b721f3724d4edc0843eef92e0d28c83cf00b8122ab27e93d351ef2c47c5f8eac",
+      "description": "Raw exact results and control outcomes"
+    },
+    {
+      "path": "experiments/shell_slice/protocol.json",
+      "sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd",
+      "description": "Frozen questions, domains, controls and rejection criteria"
+    },
+    {
+      "path": "results/shell-slice-20261222/run_receipt.json",
+      "sha256": "056a044fadf0ecffde6f545f2424ab4051baf89a527ba4a370bf25f06c9a1935",
+      "description": "Execution record, input hashes and outputs"
+    },
+    {
+      "path": "results/shell-slice-20261222/PREREGISTRATION.json",
+      "sha256": "616b222010595dc9284526cb0d1fd36bbf06c21dca6c9438405398f2a83a96ed",
+      "description": "Protocol registration before execution"
+    }
+  ],
+  "limitations": [
+    "One illustrative floor and one prescribed subluminal acceleration and braking schedule. This is not a general speed limit.",
+    "Endpoints alone do not ensure clearance during the motion. A geodesic test passenger has no modeled finite payload, support or backreaction."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

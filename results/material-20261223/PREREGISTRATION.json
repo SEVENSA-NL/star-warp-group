@@ -1,0 +1,45 @@
+{
+  "campaign": "material-20261223",
+  "registered_at": "2026-12-23T14:28:04Z",
+  "status_at_registration": "NOT_RUN",
+  "base": "651557495f78f56182e16cd05f4a5a11875df62b",
+  "owner_issues": [
+    4,
+    7
+  ],
+  "protocol": "experiments/material/protocol.json",
+  "scientific_code_digest": "48337156f2e9a82483ddf10fa29e7732f2db17effd55afe5f838bd70a4525f78",
+  "code_and_input_files": [
+    {
+      "path": "experiments/material/protocol.json",
+      "sha256": "40ca6987112a9a37352f7794599a0a30efbde5e32f8457553319ebdb7e0dd598"
+    },
+    {
+      "path": "experiments/material/run.py",
+      "sha256": "e4a3fae3c1e87e47c15b4800af538397ae552c6d9ba721d1c01c9bac5ea3b4a1"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "c2fc7146b46117b86b534bdd8263a4f15bfb04df45e5cc6a8c102a599f938fe2"
+    }
+  ],
+  "admission": "Owner-directed material dynamics study following F0020. Isolated checkout verified against the complete public Git tree. Six archived closed ledgers copied byte for byte. No earlier host state inferred. Same-day BDNK source triage remains separate and on hold.",
+  "historical_ledgers": {
+    "run-output/attempts.json": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2",
+    "run-output/campaign-collective-100k-20261222/attempts.json": "196b1e4fb39e99fbc0fb481334e00424082e234c998dfd70ed0503087dd33067",
+    "run-output/campaign-response-source-20261213/attempts.json": "a774697900cc8e33b7931e7dc1d0a1fba177d4449bb28dfc0dac55be9bd94f9f",
+    "run-output/campaign-shell-slice-20261222/attempts.json": "d8323a4534af71ad8e510d032d7fa7f6bd3d541ee2bcbe37509564e76e040841",
+    "run-output/campaign-six-20261223/attempts.json": "32113dcf507960dc264f65402294443d74565084ba8e4957948b5027721a7200",
+    "run-output/campaign-vehicle-v2-execution-20261213/attempts.json": "48604f53cc82f91db44eeb0c48b6c91e2534360d0b513631e4f830b52b690b6f"
+  },
+  "command": "python3 -B scripts/reproduce.py --campaign material-20261223 --output-dir run-output/material-first",
+  "suites": [
+    {
+      "name": "material",
+      "script": "experiments/material/run.py",
+      "output": "material.json",
+      "maximum_seconds": 30
+    }
+  ],
+  "physical_ftl_demonstrated": false
+}

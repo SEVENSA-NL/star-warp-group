@@ -1,0 +1,47 @@
+{
+  "valid": true,
+  "finding_id": "SWG-F-0006",
+  "claim_level": "toy_model",
+  "result_status": "positive",
+  "review_state": "reviewed_same_session",
+  "physical_ftl_demonstrated": false,
+  "artifacts": [
+    {
+      "path": "results/response-source-20261213/source_model.json",
+      "sha256": "c93b6b18d1a5e7a3c034cd5446f62523b4c695cc77110d840da0df5c7f717cfa",
+      "bytes": 15906
+    },
+    {
+      "path": "experiments/source/causal_source.py",
+      "sha256": "344429cbc7a6d18d4a47adaed088690c33daf7962596a6c9ea91d2809f9c2c0b",
+      "bytes": 16458
+    },
+    {
+      "path": "experiments/source/source_protocol.json",
+      "sha256": "7d2044ad6fff5634d43f73abdcba38526355ebc393de240372792580dcbea5bc",
+      "bytes": 3947
+    },
+    {
+      "path": "experiments/source/covariant_certificate.py",
+      "sha256": "d2fe66c4a1a3687845924bfdf9c33afab7cdfff3ab4041d83e42ac41e452c3ae",
+      "bytes": 5024
+    },
+    {
+      "path": "experiments/source/COVARIANT_PROTOCOL.json",
+      "sha256": "ca04e7e906f9cd2831794df57de34fc3e310eec7e82b7e1fd4ecea9c94bb1889",
+      "bytes": 1693
+    },
+    {
+      "path": "results/response-source-20261213/run_receipt.json",
+      "sha256": "1b872287ae7e614423ae704395db0e6d6218487d785a11779428e00a14de9967",
+      "bytes": 3122
+    },
+    {
+      "path": "reviews/response-source-20261213/FINAL_REVIEW.json",
+      "sha256": "887dbf8b5674113b0609ce6cdef7807ee0df7fbd5b0f47dbe188d2726621b145",
+      "bytes": 14785
+    }
+  ],
+  "checks": "format, local checksums, bounded reads, limited sensitive-text heuristics",
+  "scientific_validity_certified": false
+}

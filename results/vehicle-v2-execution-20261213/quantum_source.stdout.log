@@ -1,0 +1,1 @@
+{"status": "PASS_MODEL_CONTROLS", "checks_passed": 77, "checks_total": 77, "output": "run-output/vehicle-v2-first/quantum_candidate.json", "A": "KNOWN_PHYSICS_CONTROL_ONLY; no admission as a novel anomaly or FTL effect", "B": "NOT_ADMITTED; apparatus source, causal actuation and transport prediction remain absent even if every algebraic control passes"}

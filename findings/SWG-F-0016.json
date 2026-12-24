@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0016",
+  "title": "The prescribed pulse schedule takes over 3.27 times 10^127 central seconds for a 1 m final radius at peak exterior speed 0.9c",
+  "created_at": "2026-12-22T18:13:44Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "Supplementary analytical constraint outside the registered role exchange. Use the pulse cap b0, bound the decrease per spherical contraction by 3 b0 times its initial radius and sum over both legs. Total shrinkage is 6858 final radii. Combine the specified 1000 scale units per contraction with dT/dtau >= 1 in the flat interior. Exact rational checks cover the constants in the final bound.",
+    "command": "python3 -B -m unittest discover -s tests -p test_collective.py -v",
+    "environment": "Analytical derivation with rational constant checks in CPython 3.12.16 on Linux. No research campaign for the supplementary bound.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.29547v1",
+      "title": "Accelerating thin shells with geodesic passengers",
+      "version": "Bolívar, Abellán and Vasilev, arXiv:2612.29547v1, 2026-12-17, sections 2–4 and Appendix 6",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/COLLECTIVE_PROOFS.md",
+      "sha256": "fa5a5b591964c38803fc513846a7621c53e93c8fa7234515f5dc0ae832b5c207",
+      "description": "Derivations and limits of the model"
+    },
+    {
+      "path": "tests/test_collective.py",
+      "sha256": "b62d4751fe12888fcc2a28c99352ec7cd758fbdb3c3e37581eb4d89f41820d1b",
+      "description": "Exact inequalities for the supplementary analytical estimates"
+    }
+  ],
+  "limitations": [
+    "The duration bound assumes the published constructive pulse cap, connecting schedule, same interior clock, peak beta=0.9 and final radius at least 1 m.",
+    "It does not constrain a different construction or give a measured travel time. The pulse sequence was bounded algebraically. No physical deployment."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

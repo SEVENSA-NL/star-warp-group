@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0012",
+  "title": "Eulerian slice energy of the prescribed profile and five equal-peak-radius comparisons",
+  "created_at": "2026-12-22T17:46:13Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "numerical_replication",
+  "result_status": "replication",
+  "method": {
+    "summary": "Apply the product rule and angular integral analytically, then integrate through even sine powers and compare with a factorial form of the beta function. Exact E/(pi v_s^2 ell) = -15/1024 for n=1. All five coefficients agree. None of n=2,4,8,16 reduces absolute energy at fixed peak location relative to n=1. Ten controls passed, including zero and scaling cases.",
+    "command": "python3 -B scripts/reproduce.py --campaign shell-slice-20261222 --output-dir run-output/shell-slice-first",
+    "environment": "CPython 3.12.16 on Linux, standard library only, first and only attempt",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://doi.org/10.1140/epjc/s10052-026-16621-z",
+      "title": "Quantum-gravity-inspired Alcubierre warp-drive geometries",
+      "version": "Jusufi and Lobo, Eur. Phys. J. C 86, 1358 (2026), journal version 2026-11-24, sections 3-4",
+      "publication_status": "peer_reviewed"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/shell-slice-20261222/slice.json",
+      "sha256": "3b05b4802d2675ae81f23ae907704a5efedb6a829d9dd82a3b262c93809042a9",
+      "description": "Raw exact results and control outcomes"
+    },
+    {
+      "path": "experiments/shell_slice/protocol.json",
+      "sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd",
+      "description": "Frozen questions, domains, controls and rejection criteria"
+    },
+    {
+      "path": "results/shell-slice-20261222/run_receipt.json",
+      "sha256": "056a044fadf0ecffde6f545f2424ab4051baf89a527ba4a370bf25f06c9a1935",
+      "description": "Execution record, input hashes and outputs"
+    },
+    {
+      "path": "results/shell-slice-20261222/PREREGISTRATION.json",
+      "sha256": "616b222010595dc9284526cb0d1fd36bbf06c21dca6c9438405398f2a83a96ed",
+      "description": "Protocol registration before execution"
+    }
+  ],
+  "limitations": [
+    "This is the Eulerian integral on the specified slice. No ADM charge, total device energy, Einstein tensor or material source was calculated.",
+    "The derivative and shift null are analytic inputs by construction. The two integrations share the profile. Full E051 remains open.",
+    "Matching the radius of maximum slope does not equalize wall thickness or payload. Comparing through n=16 at a positive minimum length requires ell_1 >= 4*l0."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

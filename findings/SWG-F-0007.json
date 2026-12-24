@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-13T17:37:47Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa project maintainer; no claim of personal scientific endorsement"
+  },
+  "independent_review": {
+    "state": "reviewed_same_session",
+    "reviewers": [
+      "Separate AI source/algebra reviewers and read-only output reviewer; not external physical replication"
+    ],
+    "evidence_urls": [
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/QUANTUM_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/TRACE_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/TAIL_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/INTEGRATION_REVIEW.json"
+    ]
+  },
+  "publication": {
+    "status": "reviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false,
+  "finding_id": "SWG-F-0007",
+  "title": "Squeezed electromagnetic mode: local negative expectation is not a negative total vehicle source",
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "Fixed r=0,0.5,1,2 at 1550nm in a periodic normalization volume. 77 model/scope controls pass, including one scope declaration. At r=1 local minimum is -5.5406762723789774e-11 J/m3 while full mode energy is +1.7699845765121613e-19 J. Finite time windows and truncated-mode commutator expose readout/local-source limitations. Source and transport promotion remain not admitted.",
+    "command": "python -B scripts/reproduce.py --campaign vehicle-v2-execution-20261213 --output-dir run-output/vehicle-v2-first",
+    "environment": "Python 3.12.16, standard library only; one initial successful central attempt, no rerun, no physical experiment.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/0806.1512v1",
+      "title": "Recoherence by Squeezed States in Electron Interferometry",
+      "version": "0806.1512v1, Appendix A20-A22",
+      "publication_status": "peer_reviewed"
+    }
+  ],
+  "limitations": [
+    "Known prepared-state calculation only; no novel anomaly or physical measurement.",
+    "Normalization volume is not a material cavity and local minimum times full volume is invalid.",
+    "Pump, nonlinear material, support, loss, heat, full local field and causal preparation are not closed.",
+    "The single-mode lower bound and rectangular detector average are not universal quantum-energy inequalities."
+  ],
+  "outputs": [
+    {
+      "path": "results/vehicle-v2-execution-20261213/quantum_candidate.json",
+      "sha256": "2011b92ea49e808467276564f8ac0c472946425783456ea6ce2db3c1d4d0bc7b",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "experiments/vehicle_v2/QUANTUM_PROTOCOL.json",
+      "sha256": "c901e5c5706ee534b27a96b6e434ab3800a36f3815ef45f2fba43abe524ebaac",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "docs/Q1_SOURCE_SCREEN_NL.md",
+      "sha256": "6b6cd3df8883ca56ade849761a3c065d087924ef7715a76a1f13ac8c9905b22b",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "results/vehicle-v2-execution-20261213/run_receipt.json",
+      "sha256": "8da8a0b1820bbcfe40d0a81dfb4fb14071053cfdbeea19a53abfd83c55358328",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "results/vehicle-v2-execution-20261213/PREREGISTRATION.json",
+      "sha256": "00a3368282869810afb8c691bfd784db6b5f20d44705b68c92ca0b4fd00236f3",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "reviews/vehicle-v2-execution-20261213/OUTPUT_REVIEW.json",
+      "sha256": "6ccd5e970f8dba28c8b9bb0e715aaad34ef5093e015ccada3f5d929fd0f98844",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    }
+  ]
+}

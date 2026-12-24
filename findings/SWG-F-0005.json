@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-13T07:28:03Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer; no claim of personal scientific endorsement"
+  },
+  "independent_review": {
+    "state": "reviewed_same_session",
+    "reviewers": [
+      "Separate AI reviewer; no external scientific or laboratory replication"
+    ],
+    "evidence_urls": [
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/research/response-source-certification-20261213/reviews/response-source-20261213/FINAL_REVIEW.json"
+    ]
+  },
+  "publication": {
+    "status": "reviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false,
+  "finding_id": "SWG-F-0005",
+  "title": "Schwarzschild response: exact surrogate integrals and rigorous but insufficient high-frequency bounds",
+  "claim_level": "numerical_replication",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "One registered audit of 10061 cached transmission values in49partial-wave channels. Exact rational integration certifies the declared piecewise-linear surrogate only. Boonserm-Visser bounds separately enclose the real retained-channel high-frequency integral. Simpson/PCHIP/half-grid and Hurwitz-zeta fitted-tail estimates remain diagnostic. Complete R2 certification fails closed because five error classes are unknown and the high-frequency bound exceeds its allocated precision budget.",
+    "command": "python3 scripts/reproduce.py --campaign response-source-20261213 --output-dir run-output/response-source-20261213-first",
+    "environment": "Python3.12.16; NumPy2.3.5; SciPy1.17.0; one initial campaign attempt; no fresh scattering ODE, historical replay or paid service",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.16383v1",
+      "title": "Absorption of impulsive gravitational fronts by matter and by black holes",
+      "version": "arXiv:2612.16383v1; Eq24,Table2,AppendixB; discovered2026-12-13",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.24733200",
+      "title": "Gravitational Camera archive v1.1.0, letters/code/r22_gamma_grids.npz",
+      "version": "v1.1.0; Git93d4ad9a071281025037f6645ed99f527086312b; byte-verified archive",
+      "publication_status": "dataset"
+    },
+    {
+      "url": "https://arxiv.org/pdf/0806.2209",
+      "title": "Bounding the greybody factors for Schwarzschild black holes",
+      "version": "arXiv:0806.2209v2; equations15and24",
+      "publication_status": "preprint"
+    }
+  ],
+  "limitations": [
+    "The full Schwarzschild integrals and robust R2>1 claim remain uncertified. Cached-sample reproduction is not an independent scattering solution.",
+    "Exact surrogate widths exclude true-function interpolation error, ODE error, asymptotic boundary error and model errors. Displayed decimal endpoints are approximations; exact rational endpoints are authoritative.",
+    "Rigorous retained-channel high-frequency widths are about0.6704%,1.3393%,1.7573%of estimated moments, exceeding the allocated0.1%; these are upper bounds, not measured original errors.",
+    "The infinite angular-momentum tail is fitted, not bounded. Low-frequency omitted regions and Page-series remainders remain unknown.",
+    "Agreement of Simpson,PCHIP and half-grid estimates does not certify their errors. Small stored Gamma>1 values are retained, not clipped.",
+    "The 1%per-moment target is sufficient only conditionally; this run does not establish that accuracy.",
+    "Same-session AI review is not external scientific peer review. W1 and LOCAL-PUMP holds and attempt ledgers remain unchanged."
+  ],
+  "outputs": [
+    {
+      "path": "results/response-source-20261213/response_audit.json",
+      "sha256": "a30a9a481f46b9f7bd8d860c9aab8854c2d9b221a68d7d13e0160f4895630746",
+      "description": "Raw moment and exact certificate results"
+    },
+    {
+      "path": "results/response-source-20261213/independent_controls.json",
+      "sha256": "0fd4ae5bba484938cf40df8ec0b6424e3d446de8430bbff754ee2036e3bb430e",
+      "description": "Exact independently written analytic controls"
+    },
+    {
+      "path": "experiments/response/run_response_audit.py",
+      "sha256": "08bd967b4c210c6903228f8add7a4efb16139d11a18590bae5b12b2ad6da9090",
+      "description": "Original audit and certificate implementation"
+    },
+    {
+      "path": "experiments/response/R2_PROTOCOL.json",
+      "sha256": "e55822f3f36ae05cb20f822da9e687ea2ad5344ffbf249e7441912b3ac903790",
+      "description": "Frozen protocolv2"
+    },
+    {
+      "path": "results/response-source-20261213/PREREGISTRATION.json",
+      "sha256": "fa3c62718ee8bc466d3f75df2d25b06ad46e49147534e99a8d6cf0a9cc4d9a2a",
+      "description": "Complete preregistration before first run"
+    },
+    {
+      "path": "results/response-source-20261213/run_receipt.json",
+      "sha256": "1b872287ae7e614423ae704395db0e6d6218487d785a11779428e00a14de9967",
+      "description": "Single initial campaign receipt"
+    },
+    {
+      "path": "reviews/response-source-20261213/FINAL_REVIEW.json",
+      "sha256": "887dbf8b5674113b0609ce6cdef7807ee0df7fbd5b0f47dbe188d2726621b145",
+      "description": "Separate-agent review with explicit limits"
+    }
+  ]
+}

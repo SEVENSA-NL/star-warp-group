@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0004",
+  "title": "Rounded-table certificate for the Schwarzschild moment ratio R2",
+  "created_at": "2026-12-13T06:44:18Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer; no claim of personal scientific endorsement"
+  },
+  "claim_level": "literature_observation",
+  "result_status": "replication",
+  "method": {
+    "summary": "One exact rational arithmetic check of the printed normalized moments in Eq. (15) and Table 2, k=2, with a conditional nearest-last-digit rounding enclosure. Reject if central ratio does not round to 1.0727 or the lower bound is not greater than one. No physical model execution, new source model, historical rerun or budget reset.",
+    "command": "timeout 5s python3 results/swg-0004-certificate.py > results/swg-0004-certificate.json",
+    "environment": "Python 3.13.5, standard library, isolated evidence directory; one arithmetic invocation; no paid services",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.16383v1",
+      "title": "Absorption of impulsive gravitational fronts by matter and by black holes",
+      "version": "arXiv:2612.16383v1, submitted 2026-12-10; discovered 2026-12-13; Eq. (15), Table 2",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results/swg-0004-certificate.py",
+      "sha256": "260d5b6ebba1cca6bbbdf5a40ded37a19e824ef2091ab373227d6c931d3af8d4",
+      "description": "Original exact arithmetic certificate"
+    },
+    {
+      "path": "results/swg-0004-certificate.json",
+      "sha256": "fec448950f4940411724be997f0765654a21e15dc6a2dd5810b8119ab8bd8187",
+      "description": "Raw output including rational rounding-only interval"
+    }
+  ],
+  "limitations": [
+    "Arithmetic reproduction of published rounded values, not independent reproduction of wave scattering, numerical integration or physical absorption.",
+    "Rounding enclosure assumes nearest-last-digit rounding; it does not bound discretization, model, integration or systematic errors.",
+    "The source compares effective response moments to minimally coupled localized test matter. The black-hole case is not evidence that realizable test matter violates ANEC.",
+    "No physical proper time, parent-model step or trace-step conversion is inferred; ratio is dimensionless.",
+    "No new physical model run; historical W1 and LOCAL-PUMP holds and attempt counters unchanged.",
+    "No official validator execution: retrieval of the validator file into this isolated environment failed. Local hash and limited text checks only. Issue contains exact UTF-8 LF artifact contents, not a merged repository file."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

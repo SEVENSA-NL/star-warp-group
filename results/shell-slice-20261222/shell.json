@@ -1,0 +1,87 @@
+{
+  "controls": {
+    "static": true,
+    "sec_boundary": true,
+    "dec_upper_boundary": true,
+    "sec_fail_outside": true,
+    "dec_fail_outside": true
+  },
+  "static": {
+    "A": "1",
+    "B": "1/2",
+    "d": "1/2",
+    "t": "3/4",
+    "S": "1",
+    "P": "1/4",
+    "S+P": "5/4",
+    "S+2P": "3/2",
+    "S-P": "3/4"
+  },
+  "intervals_exact": {
+    "A": [
+      "1",
+      "200000001/200000000"
+    ],
+    "B": [
+      "122474487139/250000000000",
+      "254950980583/500000000000"
+    ],
+    "d": [
+      "245049019417/500000000000",
+      "127525514111/250000000000"
+    ],
+    "t": [
+      "1849245049019417/2549509805830000",
+      "950372474487139/1224744871390000"
+    ],
+    "S": [
+      "245049019417/250000000000",
+      "127525514111/125000000000"
+    ],
+    "P": [
+      "13718371353534771493287/63737745145750000000000",
+      "17506370747345022222037/61237243569500000000000"
+    ],
+    "S+P": [
+      "154937740242237606980111/127475490291500000000000",
+      "39377933800060507518429/30618621784750000000000"
+    ],
+    "S+2P": [
+      "1849245049019417/1274754902915000",
+      "950372474487139/612372435695000"
+    ],
+    "S-P": [
+      "42518135206678833333889/61237243569500000000000",
+      "51307138390366535520139/63737745145750000000000"
+    ]
+  },
+  "lower_bounds_down_9dp": {
+    "A": "1.000000000",
+    "B": "0.489897948",
+    "d": "0.490098038",
+    "t": "0.725333569",
+    "S": "0.980196077",
+    "P": "0.215231513",
+    "S+P": "1.215431608",
+    "S+2P": "1.450667139",
+    "S-P": "0.694318240"
+  },
+  "published_bounds_certified": {
+    "S": true,
+    "S+P": true,
+    "S+2P": true
+  },
+  "strict_dec_margin_certified": {
+    "S": true,
+    "S+P": true,
+    "S-P": true
+  },
+  "decision": "certified_on_box",
+  "nonspherical_pulses_tested": false,
+  "study": "shell",
+  "campaign": "shell-slice-20261222",
+  "units": "G=c=1 except endpoint lengths in metres. In the contraction x=2M/R, v=dR/dtau (proper-time derivative), y=R*d^2R/dtau^2, S=8*pi*R*sigma, P=8*pi*R*p. Peak beta is the dimensionless exterior speed. Slice energy has dimensions of length, v_s is a shift amplitude in c units.",
+  "protocol_sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd",
+  "physical_ftl_demonstrated": false,
+  "physical_measurements": 0
+}

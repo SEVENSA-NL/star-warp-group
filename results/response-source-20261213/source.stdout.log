@@ -1,0 +1,1 @@
+{"model_checks_passed": 18, "model_checks_total": 18, "symbolic_checks": {"four_stress_divergence_identities_exact": true, "null_contraction_is_sum_of_real_squares": true, "positive_vacuum_mass_matrix": true, "principal_characteristics_are_metric_null": true}, "physical_ftl_demonstrated": false}
