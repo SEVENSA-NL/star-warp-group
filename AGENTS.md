@@ -128,3 +128,10 @@ MAT-02 has its own [protocol](experiments/reservoir/protocol.json) under
 controls, exclusive ledger, code freeze and single recorded correction policy
 above. The material campaign stays closed. Unit tests may evolve unregistered
 parameters only. A return at chi=1 is a limiting case, not a design.
+
+## Angular test of the elastic wall, 24 December 2026
+
+MAT-04 has its own [protocol](experiments/elastic_angular/protocol.json) under
+`elastic-angular-20261224`: one offline suite capped at 60 seconds under the
+same policy. The reservoir campaign stays closed. Before the run, search for
+modes only on unregistered walls or in weak gravity.

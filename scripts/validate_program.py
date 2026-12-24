@@ -28,9 +28,9 @@ def sha(relative):
     return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
 
 
-# Reviewed active runner: the minimal child environment of #15 plus the reservoir campaign.
+# Reviewed active runner: the minimal child environment of #15 plus the reservoir and angular campaigns.
 # Every earlier receipt is checked against its own archived runner.
-CURRENT_WRAPPER = 'a8ba79e0da9e8f02db81548e697f051132ce2baa4770f06315fdec55c33b7da3'
+CURRENT_WRAPPER = '99a43bf82924a985d0318e2649a5b45e53695430b4197aa0158e447d030ec2ea'
 
 
 def check_current_wrapper():
