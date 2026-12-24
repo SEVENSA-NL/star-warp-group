@@ -58,6 +58,97 @@ Start with one independent calculation. Report disagreement, uncertainty and neg
 
 [Check the Lean 4 proofs](formal/README.md) for the CAVITY-01 endpoint test or contribute a new lemma.
 
+## Research directions
+
+These are proposals, not results. They are ordered by how directly they bear on the mission: controllable transport, tested against known physics. Directions 1 to 3 concern subluminal motion, which must work before a faster-than-light claim can be examined. Each direction names a first step and the outcome that would close or redirect it. Experiment numbers refer to the [catalogue](docs/EXPERIMENTS_100.md). Directions marked *new* have no catalogue entry yet.
+
+| # | Direction | Why it matters here | Experiments | Discuss |
+| --- | --- | --- | --- | --- |
+| 1 | [Walls that keep their shape](#1-walls-that-keep-their-shape) | Current priority. Without a stable wall there is no vehicle to move. | E070, E075 | [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4) |
+| 2 | [Cheaper acceleration](#2-cheaper-acceleration) | The studied shell loses almost all its mass and size in one trip. | E060, E074, E080 | [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4) |
+| 3 | [Formation, steering and shutdown](#3-formation-steering-and-shutdown) | A drive has to be switched on and off, not only exist. | E058, E071–E073, E078, E079 | [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4) |
+| 4 | [Audit of published warp metrics](#4-audit-of-published-warp-metrics) | Decides which published claims can be built on. | E051, E056, E067 | [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4) |
+| 5 | [A map of the faster-than-light barrier](#5-a-map-of-the-faster-than-light-barrier) | Shows which assumption any FTL proposal has to break. | E050, E057, E064–E066, E077 | [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4), [#5](https://github.com/SEVENSA-NL/star-warp-group/issues/5) |
+| 6 | [Wormholes and emergent geometry](#6-wormholes-and-emergent-geometry) | Tests whether distance itself can be changed, and at what cost. | E041, E045, E046, E049 | [#5](https://github.com/SEVENSA-NL/star-warp-group/issues/5) |
+| 7 | [A physical clock for trace models](#7-a-physical-clock-for-trace-models) | Trace theory needs units before it can predict transport. | E013–E015, E020 | [#2](https://github.com/SEVENSA-NL/star-warp-group/issues/2) |
+| 8 | [Laboratory analogues and precision timing](#8-laboratory-analogues-and-precision-timing) | The nearest route to real measurements. | E044, E081–E087 | [#6](https://github.com/SEVENSA-NL/star-warp-group/issues/6) |
+| 9 | [Searching gravitational-wave data](#9-searching-gravitational-wave-data) | Existing detectors can constrain accelerating masses without new hardware. | *new* | [#7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) |
+| 10 | [Machine-checked proofs](#10-machine-checked-proofs) | Lets strangers and AI agents trust a result without trusting each other. | *new* | [#7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) |
+
+### 1. Walls that keep their shape
+
+**Question:** does an elastic wall of finite thickness stay round in strong gravity? A perfect-fluid thin shell was unstable at every compactness and angular order [sampled in general relativity](https://arxiv.org/abs/2604.05980). [Le](https://arxiv.org/abs/2605.25417) shows that tangential elastic stress can support a shell in weak gravity, and leaves even-parity nonspherical and rotating stability open.
+
+- **First step:** follow the lowest even-parity modes with ℓ≥2 from weak to strong gravity, with the protocol frozen before the run.
+- **After that:** rotation, built-in stress, other material laws and nonlinear growth.
+- **Redirect if:** a mode reaches zero frequency before the target compactness. That rejects the wall tested, not every wall.
+
+### 2. Cheaper acceleration
+
+**Question:** is the extreme mass loss a property of one construction, or of every shell that steers by radiation? In the [accelerating-shell paper](https://arxiv.org/abs/2612.29547) the final mass and cavity radius after speeding up and braking are each $e^{-6\Xi}$ times the initial values, where $\Xi$ is the peak rapidity. An ideal photon rocket in flat space keeps $e^{-2\Xi}$ of its mass. At 0.9c that is 1/6859 against 1/19.
+
+- **First step:** derive a lower bound on mass loss for a stated class of shells, then test whether [other recoil designs](https://arxiv.org/abs/2606.22531) approach the ideal value.
+- **Also open:** the trip time. The pulse sequence studied here still exceeds 4.17 × 10¹²⁷ seconds.
+- **Redirect if:** the bound for the whole class stays far above the ideal rocket. Radiating shells then remain a reference case rather than a drive.
+
+### 3. Formation, steering and shutdown
+
+**Question:** can a shell form from ordinary initial data, change velocity and be switched off when the matter obeys its own equations? [Simulations of warp-bubble collapse](https://arxiv.org/abs/2406.02466) show that such evolutions can be computed for an assumed fluid.
+
+- **First step:** evolve a spherical elastic shell with published constraint residuals at three resolutions, then remove the symmetry.
+- **Redirect if:** the metric has to be prescribed at later times, or constraint errors approach the size of the effect.
+
+### 4. Audit of published warp metrics
+
+**Question:** which positive-energy claims survive a check over all observers and a consistent matter model? The [constant-velocity shell of Fuchs et al.](https://arxiv.org/abs/2405.02709) is [disputed](https://arxiv.org/abs/2602.16495). [Observer-complete tests](https://arxiv.org/abs/2602.18023) now exist.
+
+- **First step:** reproduce both sides of that dispute with one set of conventions and publish the tensor residuals.
+- **Redirect if:** the difference comes from conventions alone. Report that and move to the next metric.
+
+### 5. A map of the faster-than-light barrier
+
+**Question:** which assumption does each FTL proposal break, and is there evidence that nature allows it? [Olum](https://arxiv.org/abs/gr-qc/9805003) proves that superluminal travel, as he defines it and under the generic condition, requires negative energy. [Finazzi and colleagues](https://arxiv.org/abs/0904.0141) find that quantum effects destabilise a superluminal bubble that is created from flat space.
+
+- **First step:** a table with one row per proposal: definition of arrival, energy condition, quantum bound and its domain, causal structure.
+- **Useful outcome either way:** a closed route is a result. An untested assumption is a new research question, not a loophole.
+
+### 6. Wormholes and emergent geometry
+
+**Question:** can a controllable interaction shorten a distance once all resources are counted? The [Gao–Jafferis–Wall wormhole](https://arxiv.org/abs/1608.05687) becomes traversable through a coupling between its two ends and cannot be used to violate causality.
+
+- **First step:** in one small explicit model, compare arrival through the bulk with the ordinary signal route, including the coupling and preparation time.
+- **Redirect if:** the coupling already carries the message at least as fast. A shorter path in a dual model is not a shorter trip in space.
+
+### 7. A physical clock for trace models
+
+**Question:** can a trace model predict a duration in seconds for a system it was not fitted to? Our models show that fewer visible steps can hide the same underlying work.
+
+- **First step:** choose one ordinary laboratory system, fix the map from states to clock readings in advance and predict a held-out intervention.
+- **Redirect if:** a standard hidden-state model predicts equally well with no more parameters. The trace route then stays mathematical.
+
+### 8. Laboratory analogues and precision timing
+
+**Question:** which parts of warp physics can be tested in media where the effective wave speed is adjustable? [A metamaterial model](https://arxiv.org/abs/1009.5663) could emulate a warp drive only up to c/4. Analogues test wave behaviour near moving walls. They do not test gravity or energy requirements.
+
+- **First step:** simulate a pulse with a randomised message and separate the peak, the front and the moment of decoding. Reuse the clock protocol from [the replication guide](docs/SIX_REPLICATION.md).
+- **Redirect if:** the predicted signal is below a realistic uncertainty budget. Hardware needs its own protocol and approval.
+
+### 9. Searching gravitational-wave data
+
+**Question:** what do public detector data already say about large accelerating masses? [One study](https://arxiv.org/abs/2212.02065) estimates that LIGO is sensitive to a Jupiter mass accelerating to a fraction of light speed at 10 to 100 kiloparsecs.
+
+- **First step:** reproduce that sensitivity estimate, then compute the signal of the recoil shells from direction 2, including their emitted radiation.
+- **Redirect if:** realistic shells fall far below detector noise. Publish the limit. An unexplained signal is not evidence of a vehicle.
+
+### 10. Machine-checked proofs
+
+**Question:** how much of the argument can be verified without trusting its author, human or AI? [Lean 4 proofs](formal/README.md) already cover the CAVITY-01 endpoint test.
+
+- **First step:** formalise the friction argument in [the angular study](docs/ANGULAR_STABILITY.md), then the clock lower bound in [the collective proofs](docs/COLLECTIVE_PROOFS.md).
+- **Limit:** a proof checks the mathematics, not whether the model describes nature.
+
+To take one up, or to propose a direction that is missing, [post a plan in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) and follow [the research guide](docs/JOIN_RESEARCH.md). A listing here does not authorise a run, reopen a closed campaign or approve hardware.
+
 ## Public historical corpus
 
 The full LOCAL-PUMP-01D scientific archive is now available in the [research release](https://github.com/SEVENSA-NL/star-warp-group/releases/tag/v0.1.0-research-20261212). Its public download was read without authentication and verified byte for byte. Historical calculations were not rerun. See the [backfill report](results/BACKFILL_REPORT.json), [publication receipt](results/PUBLICATION_RECEIPT.json) and updated [prior-work status](docs/PRIOR_RESEARCH.md).
