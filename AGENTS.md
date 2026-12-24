@@ -120,3 +120,11 @@ The [new forward study](experiments/material/protocol.json) uses one offline
 to that single attempt. The usual stop controls and single recorded correction
 policy apply. Preserve the six previous campaigns. No BDNK run, hardware,
 historical replay, paid service or unattended task is part of this study.
+
+## Heat reservoir follow-up, 24 December 2026
+
+MAT-02 has its own [protocol](experiments/reservoir/protocol.json) under
+`reservoir-20261224`: one offline suite capped at 60 seconds, with the stop
+controls, exclusive ledger, code freeze and single recorded correction policy
+above. The material campaign stays closed. Unit tests may evolve unregistered
+parameters only. A return at chi=1 is a limiting case, not a design.
