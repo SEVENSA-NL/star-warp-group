@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0025",
+  "title": "A damped shell that keeps its heat settles at a smaller radius unless the reservoir has sound speed c",
+  "created_at": "2026-12-24T22:10:00Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "positive",
+  "method": {
+    "summary": "Evolve 40 trajectories with scalar friction, wall viscosity and a tracked heat reservoir on three grids to time 200. All 32 trajectories that stay in the 5 percent band end within 1e-6 of the static radius fixed in advance by exterior mass and force balance. Only the eight with reservoir pressure equal to energy density return to the starting radius.",
+    "command": "python3 -B scripts/reproduce.py --campaign reservoir-20261224 --output-dir run-output/reservoir-first",
+    "environment": "Linux, CPython 3.13.18, standard library, one bounded registered attempt.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "title": "Expanding and Collapsing Scalar Field Thin Shell",
+      "url": "https://arxiv.org/pdf/1208.5479",
+      "version": "Sharif and Abbas, arXiv:1208.5479v1, scalar surface stress and field equation",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Earlier static sequence and passive startup argument",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/651557495f78f56182e16cd05f4a5a11875df62b/docs/SIX_METHODS.md",
+      "version": "65155749 section 4",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Undamped excited shell study",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/1d5b66625f648d22432cddf98d3a72772375bcd2/docs/MATERIAL_DYNAMICS.md",
+      "version": "1d5b6662, findings SWG-F-0023 and SWG-F-0024",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/RESERVOIR_DYNAMICS.md",
+      "sha256": "d6d170be06b0dbfa6615d9479a1047fcf6508130735a7f78eacdbb99a16a7fcc",
+      "description": "Derivation, outcomes and limits"
+    },
+    {
+      "path": "results/reservoir-20261224/reservoir.json",
+      "sha256": "19853ad4d719a8e8fec4ec5668819f977ed9e49457b09b8f6424032950e04607",
+      "description": "Three grids for every trajectory and control"
+    },
+    {
+      "path": "experiments/reservoir/protocol.json",
+      "sha256": "50e3fa1854a28f053dc3c9a8411e4f885e881fd0ad63a7dcc2a39b1b23f9c82e",
+      "description": "Frozen hypotheses and decision rules"
+    },
+    {
+      "path": "results/reservoir-20261224/run_receipt.json",
+      "sha256": "22cd943cbd24c9d351ff487cbcf42f509fcb4df9933a1978ebf414b0e7148b00",
+      "description": "Execution record"
+    },
+    {
+      "path": "results/reservoir-20261224/PREREGISTRATION.json",
+      "sha256": "6c34873b1728cff190f40a32add98ac8842d021aece573c27ae0b9184eb93841",
+      "description": "Public registration"
+    }
+  ],
+  "limitations": [
+    "The radius shift follows algebraically from the model once the shell settles. The run confirms settling, not a new physical law.",
+    "A reservoir with sound speed c is a limiting case, not an ordinary material or a design.",
+    "Dimensionless spherical toy model with a fixed centre, one pair of damping constants and no radiation loss. No propulsion, laboratory observation or external replication.",
+    "Constant first-order viscosity can be acausal or unstable outside pure radial motion. Angular stability was not tested."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

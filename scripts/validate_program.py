@@ -52,7 +52,7 @@ def check_receipt_sources(receipt):
         require(file['sha256'] == sha(path), 'Receipt source hash mismatch: ' + path)
 
 
-def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False, historical_shell=False, historical_collective=False, historical_six=False, historical_material=False):
+def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False, historical_shell=False, historical_collective=False, historical_six=False, historical_material=False, historical_reservoir=False):
     """Verify executed versions against explicitly pinned historical archives.
 
     Old results retain their original receipt and byte-identical wrapper.
@@ -61,7 +61,11 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
     """
     require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0,
             'Integration run did not succeed')
-    require(sum((historical_initial, historical_response, historical_vehicle, historical_shell, historical_collective, historical_six, historical_material)) <= 1, 'Ambiguous historical identity')
+    require(sum((historical_initial, historical_response, historical_vehicle, historical_shell, historical_collective, historical_six, historical_material, historical_reservoir)) <= 1, 'Ambiguous historical identity')
+    if historical_reservoir:
+        require(receipt.get('campaign') == 'reservoir-20261224', 'Wrong historical reservoir campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate historical reservoir wrapper')
     if historical_material:
         require(receipt.get('campaign') == 'material-20261223', 'Wrong historical material campaign')
         require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
@@ -86,6 +90,10 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
         require(receipt.get('campaign') == 'response-source-20261213', 'Wrong historical response campaign')
     for file in receipt['code_files']:
         path = file['path']
+        if historical_reservoir and path == 'scripts/reproduce.py':
+            require(file['sha256'] == 'a8ba79e0da9e8f02db81548e697f051132ce2baa4770f06315fdec55c33b7da3',
+                    'Unexpected historical reservoir wrapper identity')
+            path = 'results/reservoir-20261224/reproduce.py.txt'
         if historical_material and path == 'scripts/reproduce.py':
             require(file['sha256'] == 'c2fc7146b46117b86b534bdd8263a4f15bfb04df45e5cc6a8c102a599f938fe2',
                     'Unexpected historical material wrapper identity')
@@ -320,6 +328,75 @@ def verify_material():
     return {k:sum(m[k] for m in models) for k in ('starts','bounded_triple','returns')}
 
 
+
+def verify_reservoir():
+    """Recompute the registered MAT-02 decisions from saved endpoints. Nothing is integrated."""
+    folder = 'results/reservoir-20261224/'
+    reg, evidence = folder+'PREREGISTRATION.json', folder+'run_receipt.json'
+    require(sha(reg) == '6c34873b1728cff190f40a32add98ac8842d021aece573c27ae0b9184eb93841'
+            and sha(evidence) == '22cd943cbd24c9d351ff487cbcf42f509fcb4df9933a1978ebf414b0e7148b00',
+            'Reservoir registration or receipt differs')
+    plan, receipt = load(reg), load(evidence)
+    require(plan['registered_at'] < '2026-12-24T22:05:43Z' < receipt['started_at'] <= receipt['finished_at']
+            and load(folder+'attempts.json') == {'schema_version': 1, 'attempts': [receipt]}
+            and receipt['attempt'] == 1 and receipt['repair_reason'] is None, 'Reservoir history')
+    entries = receipt['code_files']
+    digest = hashlib.sha256(json.dumps(entries, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == receipt['code_digest'] == plan['scientific_code_digest'],
+            'Reservoir source changed')
+    verify_receipt(receipt, folder[:-1], historical_reservoir=True)
+    check_current_wrapper()
+    for key, target in plan['historical_ledgers'].items():
+        archive = ('results/response-source-20261213/initial_attempts_preserved.json'
+                   if key == 'run-output/attempts.json' else key.replace('run-output/campaign-', 'results/'))
+        require(sha(archive) == target, 'Earlier ledger changed')
+    output = folder+'reservoir.json'
+    data, p = load(output), load(plan['protocol'])
+    require(data['campaign'] == receipt['campaign'] == plan['campaign'] == 'reservoir-20261224'
+            and data['protocol_sha256'] == sha(plan['protocol']) and data['measurements'] == 0
+            and data['physical_ftl_demonstrated'] is False and data['nonspherical_modes'] is False,
+            'Invalid scope or source')
+    require(set(data['checks']) == set(p['controls']) == set(data['controls'])
+            and all(value is True for value in data['checks'].values()), 'Missing or failed controls')
+    rows = data['models']
+    expected = [(eta, e, chi, kick) for eta in p['eta'] for e in p['e'] for _ in p['frequencies']
+                for chi in p['chi'] for kick in p['seeds'][str(chi)]]
+    require([tuple(r['parameters'][k] for k in ('eta', 'e', 'chi', 'kick')) for r in rows] == expected,
+            'Missing trajectory')
+    counts = dict(settled=0, returned=0, exits=0)
+    for row in rows:
+        grids, target = row['grids'], row['predicted_radius']
+        require([g['n'] for g in grids] == p['steps_per_unit'] and row['valid'] is True
+                and all(g['status'] == row['status'] for g in grids)
+                and max(max(g['errors'].values()) for g in grids[-1:]) < 1e-7 and max(row['grid_deltas']) < 1e-6
+                and grids[-1]['largest_heat_decrease'] <= 0, 'Numerical uncertainty')
+        for g in grids:
+            finished = g['status'] == 'finished'
+            require(finished == (g['max_abs_displacement'] < p['band']) and (not finished or g['time'] == p['end'])
+                    and min(g['min_DEC'], g['min_SEC']) >= 0, 'Wrong exit')
+
+        def rests(radius, tolerance):
+            return row['status'] == 'finished' and radius is not None and all(
+                abs(g['final_state'][0]-radius) < tolerance and abs(g['final_state'][1]) < tolerance for g in grids)
+        require(row['settled'] is rests(target, 1e-6) and row['returned'] is rests(1, 1e-5), 'Decision drift')
+        require(row['settled'] is (row['status'] == 'finished')
+                and row['returned'] is (row['settled'] and row['parameters']['chi'] == 1), 'Verdict drift')
+        counts['settled'] += row['settled']
+        counts['returned'] += row['returned']
+        counts['exits'] += row['status'] == 'radius_exit'
+    verdict = data['decision']
+    require(verdict['H1'] == verdict['H2'] == 'supported' and verdict['unresolved'] == 0
+            and all(verdict[k] == value for k, value in counts.items())
+            and counts['settled']+counts['exits'] == len(rows), 'Registered verdict drift')
+    for num, status in [(25, 'positive'), (26, 'negative')]:
+        finding = load(f'findings/SWG-F-{num:04d}.json')
+        links = {a['path']: a['sha256'] for a in finding['outputs']}
+        require(finding['result_status'] == status and finding['claim_level'] == 'toy_model'
+                and finding['method']['command'] == plan['command'] and links.get(output) == sha(output)
+                and links.get('docs/RESERVOIR_DYNAMICS.md') == sha('docs/RESERVOIR_DYNAMICS.md'), 'Reservoir claim drift')
+    return counts
+
+
 def main():
     register = load('data/experiments.json')
     entries = register['experiments']
@@ -444,7 +521,7 @@ def main():
     report = {
         "simulated_pairs_verified": verify_collective(),
         "six_priority_controls": verify_six(),
-        "material_models": verify_material(),
+        "material_models": verify_material(), "reservoir_models": verify_reservoir(),
         "shell_slice_controls": shell_counts, "agent_tasks": contributions,
         'status': 'PASS', 'experiments': len(entries), 'executed_model': len(executed),
         'proposed': len(entries)-len(executed), 'laboratory_experiments': 0,
