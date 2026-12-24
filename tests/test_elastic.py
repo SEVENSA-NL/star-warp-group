@@ -84,6 +84,54 @@ class Elastic(unittest.TestCase):
             self.assertAlmostEqual(mass/shot, 1, delta=2e-4)
             self.assertGreater(sign*lowest, 0)
 
+    def test_wave_speeds_from_the_energy_function(self):
+        # Second derivative of energy density under a small shear, built without stress formulas.
+        er, et, nu, h = 0.18, -0.24, 0.0, 1e-3
+        stretch = np.diag(np.exp([er, et, et]))
+        n, rho, pr, pt = s.matter(er, et, nu)
+        K, mu = s.moduli(nu)
+
+        def energy(gradient):
+            e = np.log(np.linalg.eigvalsh((np.eye(3)+gradient)@stretch@stretch@(np.eye(3)+gradient).T))/2
+            t = e.sum()
+            return 1+K*t*t/2+mu*(np.sum(e*e)-t*t/3)
+
+        def speed2(direction, polarization):
+            step = h*np.outer(np.eye(3)[polarization], np.eye(3)[direction])
+            return n*(energy(step)-2*energy(0*step)+energy(-step))/h**2/(rho+(pr, pt, pt)[polarization])
+        saved = [speed2(0, 1), speed2(1, 0)]
+        ar, at = np.exp(-2*er), np.exp(-2*et)
+        self.assertAlmostEqual(saved[0], at*(pt-pr)/((rho+pt)*(at-ar)), places=5)
+        self.assertAlmostEqual(saved[1], ar*(pt-pr)/((rho+pr)*(at-ar)), places=5)
+        self.assertAlmostEqual(speed2(1, 2), n*mu/(rho+pt), places=5)
+        self.assertAlmostEqual(speed2(0, 0), (n+pr)/(rho+pr), places=5)
+        low, high = s.characteristic_speeds(er, et, nu)
+        self.assertLessEqual(low, min(saved)+1e-5)
+        self.assertGreaterEqual(high, (n+pr)/(rho+pr)-1e-12)
+
+    def test_thin_limit_matches_published_radial_threshold(self):
+        # Idrissov, arXiv:2610.17629, Eq. 19, with dP/dS of a wall whose faces are free.
+        nu = 0.3
+
+        def membrane(e):
+            er = s.free_face(e, nu)
+            _, rho, _, pt = s.matter(er, e, nu)
+            return rho*np.exp(er), pt*np.exp(er)
+
+        def excess(e):
+            (S1, P1), (S2, P2), (S, P) = membrane(e-1e-6), membrane(e+1e-6), membrane(e)
+            root = 1/(1+4*P/S)
+            critical = (1+root+root**2-3*root**3)/(4*root**2*(1+3*root))
+            return (P2-P1)/(S2-S1)-critical, (1-root**2)/2
+        low, high = -0.5, -0.01
+        for _ in range(60):
+            middle = (low+high)/2
+            low, high = (middle, high) if excess(middle)[0] < 0 else (low, middle)
+        thin = excess(high)[1]
+        self.assertAlmostEqual(thin, 0.3828, places=3)
+        seq = s.sequence(0.99, nu, strains=np.linspace(-0.01, -0.4, 66))
+        self.assertAlmostEqual(s.at_fold(seq, 'compactness'), thin, delta=0.003)
+
     def test_saved_target_walls(self):
         self.assertEqual(len(SAVED['walls']), 12)
         for wall in SAVED['walls']:
@@ -91,15 +139,16 @@ class Elastic(unittest.TestCase):
             self.assertAlmostEqual(saved['compactness'], s.TARGET, places=3)
             self.assertLess(saved['compactness'], wall['fold_compactness'])
             self.assertLess(saved['outer_radial_pressure'], 1e-10)
-            for key in ('largest_pressure_over_density', 'largest_longitudinal_speed2', 'largest_shear_speed2'):
-                self.assertLess(saved[key], 1)
+            self.assertLess(saved['largest_pressure_over_density'], 1)
+            self.assertLess(saved['largest_speed2'], 1)
+            self.assertGreater(saved['smallest_speed2'], 0)
 
     def test_one_wall_is_reproduced(self):
         saved = next(w for w in SAVED['walls'] if (w['poisson'], w['relaxed_ratio']) == (0.3, 0.8))
         strain = saved['at_target']['hoop_strain_inner']
         seq = s.sequence(0.8, 0.3, strains=np.array([strain]))
         fresh = s.profile(strain, 0.8, s.refine(strain, float(seq['B'][0]), 0.8, 0.3), 0.3)
-        for key in ('compactness', 'thickness', 'hoop_strain_outer', 'largest_shear_speed2'):
+        for key in ('compactness', 'thickness', 'hoop_strain_outer', 'largest_principal_shear_speed2', 'largest_speed2'):
             self.assertAlmostEqual(float(fresh[key]), saved['at_target'][key], places=7)
 
 

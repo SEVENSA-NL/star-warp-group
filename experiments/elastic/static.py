@@ -4,7 +4,8 @@ Exploratory equilibrium study. G = c = 1 and the relaxed density is 1. The relax
 flat shell A <= X <= B, and r(X) is the areal radius of each layer in equilibrium.
 Material: energy per particle W = 1 + K s^2/2 + mu |dev e|^2 in logarithmic strains e.
 c0 = K + 4 mu/3 is the squared longitudinal speed of the relaxed solid. For c0 <= 1 the
-principal longitudinal speeds stay causal under compression. Needs NumPy.
+principal longitudinal speeds stay causal; characteristic_speeds() checks other directions.
+Needs NumPy. Relaxed sizes are scanned up to B = 4, enough for A/B up to about 0.995.
 """
 import json
 import math
@@ -68,8 +69,8 @@ def shoot(strain, ratio, B, nu, c0=1.0, steps=80, path=False):
 
 def sequence(ratio, nu, c0=1.0, strains=None, steps=80):
     """Equilibria for fixed A/B: relaxed size B for each inner strain, and compactness."""
-    strains = np.linspace(-0.004, -0.7, 350) if strains is None else strains
-    sizes = np.geomspace(0.01, 1.5, 80)
+    strains = np.linspace(-0.004, -0.7, 175) if strains is None else strains
+    sizes = np.geomspace(0.01, 4, 100)
     grid = shoot(strains[:, None], ratio, sizes[None, :], nu, c0, steps)[0]
     change = np.isfinite(grid[:, :-1]*grid[:, 1:]) & (grid[:, :-1]*grid[:, 1:] < 0)
     first = np.argmax(change, axis=1)
@@ -105,6 +106,38 @@ def fold(seq):
     raise ValueError('no fold in range')
 
 
+def at_fold(seq, key):
+    """Value of a sequence quantity at the interpolated maximum of B."""
+    i = fold(seq)
+    B, q = seq['B'][i-1:i+2], seq[key][i-1:i+2]
+    x = (B[0]-B[2])/(2*(B[0]-2*B[1]+B[2]))
+    return float(q[1]+x*(q[2]-q[0])/2+x*x*(q[0]-2*q[1]+q[2])/2)
+
+
+def characteristic_speeds(er, et, nu, c0=1.0, directions=91):
+    """Smallest and largest squared wave speed over all directions and polarizations.
+
+    Small waves on a strained hyperelastic solid with inertia rho + p_j for polarization j.
+    The two hoop directions are equal, so directions in the radial-hoop plane suffice.
+    """
+    K, mu = moduli(nu, c0)
+    n, rho, pr, pt = matter(er, et, nu, c0)
+    ar, at = np.exp(-2*er), np.exp(-2*et)
+    radial = at*(pt-pr)/(at-ar)  # propagation radial, polarization hoop
+    hoop = ar*(pt-pr)/(at-ar)    # propagation hoop, polarization radial
+    low, high = np.inf, -np.inf
+    for angle in np.linspace(0, np.pi/2, directions):
+        c2, s2 = np.cos(angle)**2, np.sin(angle)**2
+        a = ((n*c0+pr)*c2+hoop*s2)/(rho+pr)
+        b = ((n*c0+pt)*s2+radial*c2)/(rho+pt)
+        cross2 = (n*(K-2*mu/3)+radial+pr)**2*c2*s2/((rho+pr)*(rho+pt))
+        middle, half = (a+b)/2, np.sqrt((a-b)**2/4+cross2)
+        out_of_plane = (radial*c2+n*mu*s2)/(rho+pt)
+        low = min(low, np.min(middle-half), np.min(out_of_plane))
+        high = max(high, np.max(middle+half), np.max(out_of_plane))
+    return float(low), float(high)
+
+
 def profile(strain, ratio, B, nu, c0=1.0, steps=400):
     """Local checks through the wall: strain, energy condition and characteristic speeds."""
     pressure, states = shoot(strain, ratio, B, nu, c0, steps, path=True)
@@ -113,13 +146,22 @@ def profile(strain, ratio, B, nu, c0=1.0, steps=400):
     et = np.log(r/X)
     n, rho, pr, pt = matter(er, et, nu, c0)
     ar, at = np.exp(-2*er), np.exp(-2*et)
-    shear = np.maximum(ar*(pt-pr)/((rho+pt)*(at-ar)), at*(pt-pr)/((rho+pr)*(at-ar)))
+    shear = np.maximum(at*(pt-pr)/((rho+pt)*(at-ar)), ar*(pt-pr)/((rho+pr)*(at-ar)))
+    slowest, fastest = characteristic_speeds(er, et, nu, c0)
     mean = (r[0]+r[-1])/2
     return dict(compactness=m[-1]/mean, outer_compactness=m[-1]/r[-1], thickness=(r[-1]-r[0])/mean,
                 hoop_strain_inner=et[0], hoop_strain_outer=et[-1],
                 largest_pressure_over_density=np.max(np.abs([pr/rho, pt/rho])),
-                largest_longitudinal_speed2=max(np.max((p+n*c0)/(rho+p)) for p in (pr, pt)),
-                largest_shear_speed2=np.max(shear), outer_radial_pressure=abs(float(pressure)))
+                largest_principal_shear_speed2=np.max(shear), smallest_speed2=slowest, largest_speed2=fastest,
+                cavity_clock_rate=clock_rate(r, m, er, et, nu, c0), outer_radial_pressure=abs(float(pressure)))
+
+
+def clock_rate(r, m, er, et, nu, c0=1.0):
+    """Rate of a cavity clock relative to a distant one."""
+    _, _, pr, _ = matter(er, et, nu, c0)
+    pull = (m+4*np.pi*r**3*pr)/(r*(r-2*m))
+    rise = np.sum((pull[1:]+pull[:-1])/2*np.diff(r))
+    return float(np.sqrt(1-2*m[-1]/r[-1])*np.exp(-rise))
 
 
 def at_compactness(seq, target=TARGET):
@@ -146,10 +188,10 @@ def report():
     for nu in (0.0, 0.15, 0.3, 0.4):
         for ratio in (0.95, 0.9, 0.8):
             seq = sequence(ratio, nu)
-            end = fold(seq)
-            row = dict(poisson=nu, relaxed_ratio=ratio, fold_compactness=float(seq['compactness'][end]),
-                       fold_outer_compactness=float(seq['outer_compactness'][end]),
-                       fold_thickness=float(seq['thickness'][end]))
+            row = dict(poisson=nu, relaxed_ratio=ratio, fold_compactness=at_fold(seq, 'compactness'),
+                       fold_outer_compactness=at_fold(seq, 'outer_compactness'),
+                       fold_thickness=at_fold(seq, 'thickness'),
+                       fold_compactness_at_relaxed_speed2_0p8=at_fold(sequence(ratio, nu, 0.8), 'compactness'))
             found = at_compactness(seq)
             if found:
                 B = refine(found[0], found[1], ratio, nu)
