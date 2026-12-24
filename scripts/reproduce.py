@@ -63,12 +63,16 @@ MATTER_REGISTRATION = "results/material-20261223/PREREGISTRATION.json"
 RESERVOIR_CAMPAIGN = "reservoir-20261224"
 RESERVOIR_SUITES = (("reservoir", "experiments/reservoir/run.py", "reservoir.json"),)
 RESERVOIR_REGISTRATION = "results/reservoir-20261224/PREREGISTRATION.json"
+ANGULAR_CAMPAIGN = "elastic-angular-20261224"
+ANGULAR_SUITES = (("angular", "experiments/elastic_angular/run.py", "angular.json"),)
+ANGULAR_REGISTRATION = "results/elastic-angular-20261224/PREREGISTRATION.json"
 REGISTRATIONS = {SHELL_CAMPAIGN: SHELL_REGISTRATION, COLLECTIVE_CAMPAIGN: COLLECTIVE_REGISTRATION,
                  SIX_CAMPAIGN: SIX_REGISTRATION, MATTER_CAMPAIGN: MATTER_REGISTRATION,
-                 RESERVOIR_CAMPAIGN: RESERVOIR_REGISTRATION}
+                 RESERVOIR_CAMPAIGN: RESERVOIR_REGISTRATION, ANGULAR_CAMPAIGN: ANGULAR_REGISTRATION}
 STOP_FILES = ("STOP", "STOP_RESEARCH", "STOP_SWG")
 MAX_SUITE_SECONDS = 30
 MAX_RESERVOIR_SECONDS = 60
+MAX_ANGULAR_SECONDS = 60
 MAX_RESPONSE_SOURCE_SECONDS = 120
 MAX_LEDGER_BYTES = 64 * 1024
 MAX_SOURCE_BYTES = 1024 * 1024
@@ -130,6 +134,8 @@ def campaign_suites(campaign):
         return MATTER_SUITES
     if campaign == RESERVOIR_CAMPAIGN:
         return RESERVOIR_SUITES
+    if campaign == ANGULAR_CAMPAIGN:
+        return ANGULAR_SUITES
     raise Rejected("Unknown campaign; output names cannot create a new scientific budget")
 
 
@@ -140,7 +146,8 @@ def code_snapshot(root, campaign="initial"):
     folders = {"initial": ("trace", "quantum"), NEW_CAMPAIGN: ("response", "source"),
                VEHICLE_CAMPAIGN: ("vehicle_v2",), SHELL_CAMPAIGN: ("shell_slice",),
                COLLECTIVE_CAMPAIGN: ("collective",), SIX_CAMPAIGN: ("six",),
-               MATTER_CAMPAIGN: ("material",), RESERVOIR_CAMPAIGN: ("reservoir",)}[campaign]
+               MATTER_CAMPAIGN: ("material",), RESERVOIR_CAMPAIGN: ("reservoir",),
+               ANGULAR_CAMPAIGN: ("elastic_angular", "elastic", "angular")}[campaign]
     if campaign == VEHICLE_CAMPAIGN:
         paths.add(root / VEHICLE_INPUT)
     for folder in folders:
@@ -321,6 +328,8 @@ def reproduce(root, output_dir, repair_reason=None, timeout_seconds=None, campai
     limit = MAX_SUITE_SECONDS if campaign in ("initial", *REGISTRATIONS) else MAX_RESPONSE_SOURCE_SECONDS
     if campaign == RESERVOIR_CAMPAIGN:
         limit = MAX_RESERVOIR_SECONDS
+    if campaign == ANGULAR_CAMPAIGN:
+        limit = MAX_ANGULAR_SECONDS
     if timeout_seconds is None:
         timeout_seconds = limit
     if not 0 < timeout_seconds <= limit:

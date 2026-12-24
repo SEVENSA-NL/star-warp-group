@@ -1,0 +1,58 @@
+{
+  "campaign": "elastic-angular-20261224",
+  "task": "MAT-04",
+  "question": "Does an elastic wall stay round on the path from weak gravity to GM/(R c^2)=0.375?",
+  "base": "39f898ba00af8708a97a06ca590896934c8ca3bd",
+  "references": [
+    "docs/ELASTIC_ANGULAR_METHOD.md",
+    "docs/ELASTIC_WALL.md",
+    "docs/ANGULAR_STABILITY.md",
+    "findings/SWG-F-0027.json",
+    "findings/SWG-F-0028.json"
+  ],
+  "units": "G=c=1, relaxed density 1. R is the mean of the two areal face radii. Compactness is GM/(R c^2).",
+  "model": "Static spherical elastic shells of experiments/elastic/static.py with relaxed longitudinal sound speed c. Static even-parity deformations of wall and metric in Regge-Wheeler gauge, regular in the cavity, decaying outside, both faces free.",
+  "method": "A zero of the scaled 3x3 determinant of the outer conditions is a mode of zero frequency. The determinant is followed for each l at fixed relaxed shape along the first equilibrium branch.",
+  "hypotheses": {
+    "H1": "Every A/B=0.9 wall has at least one l from 2 to 12 with a zero-frequency mode at or before 0.375.",
+    "H2": "No A/B=0.8 wall has one."
+  },
+  "zero_frequency_argument": "The wall is nonrotating, frictionless and hyperelastic, so its linear dynamics follow from a quadratic conserved energy and gravitational waves can only remove energy. If every even-parity deformation of given l starts with positive energy and short waves keep a real speed, positivity can fail along a continuous path only through a static zero mode. The start is checked with a separate Newtonian energy estimate at compactness 0.01. The wave speeds are checked at sampled points of the path. This is the standard argument for static stars, stated here as an assumption for the elastic wall and not proven.",
+  "known_before_registration": "No determinant of a registered wall was computed at any compactness. In very weak gravity (c0=1e-6) both methods were run for (A/B, nu) = (0.97,0.3), (0.97,0.49), (0.85,0.2), (0.75,0.2), (0.7,0.35), (0.9,0.45), and the controls below. There the first zero mode appears at inner hoop strain about -0.017 or earlier for 0.97, -0.063 for 0.9, -0.139 for 0.85, -0.316 for 0.75. At 0.375 the registered walls have inner strain -0.21 to -0.24. If strain at onset changes little with gravity, H1 is likely and H2 is close to the edge. The wall (0.85,0.2) was scanned up to 0.05 as a timing test. A separate AI review then scanned two unregistered walls to 0.375. (0.85,0.15) has zero modes, first at 0.2797 for l=4, and also for l=5, 3, 6, 7, 8 and 2. (0.7,0.2) has none. So H1 is strongly expected, and the A/B=0.8 walls lie between a failing and a passing wall. Other strong-gravity work covered only equation consistency on unregistered walls, and wave speeds of the registered equilibria. Those are positive at the sampled points.",
+  "ratios": [0.9, 0.8],
+  "poisson": [0.0, 0.3],
+  "orders": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "start": 0.01,
+  "end": 0.375,
+  "points": 50,
+  "steps": [20, 40, 80],
+  "grid_tolerance": 0.01,
+  "controls": {
+    "c0": 1e-06,
+    "energy_walls": [
+      [0.85, 0.2, -0.3],
+      [0.9, 0.45, -0.2]
+    ],
+    "energy_orders": [3, 4, 6, 9],
+    "thin_ratios": [0.98, 0.99],
+    "thin_orders": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+    "soft_poisson": [0.49, 0.499],
+    "soft_orders": [3, 4, 5, 6, 7, 8, 9]
+  },
+  "control_rules": {
+    "energy": "Onset strain agrees with a separate Newtonian energy calculation within 1e-4 for two unregistered thick walls.",
+    "clamped_face": "Sensitivity demonstration only. A clamped outer face, a deliberately wrong condition, must move every onset by more than 5% or remove it.",
+    "translation": "The l=1 energy is below 1e-5 of the l=2 energy, and the determinant vanishes linearly as l approaches 1.",
+    "thin_limit": "For A/B=0.99 the required stiffness agrees within 5% with docs/ANGULAR_STABILITY.md, and better than for 0.98.",
+    "little_shear": "The compactness limit scales with the shear modulus within 10% as Poisson's ratio approaches 0.5, so a wall without shear stiffness is rejected in any gravity."
+  },
+  "decision": {
+    "valid": "All three grids give the same number of zeros for each l, zeros on the two finest grids differ by less than 1%, no near-double zero is flagged, every start energy is positive and the sampled squared wave speeds are positive. A numerical failure also counts as not valid. Otherwise the wall is unresolved.",
+    "rejected": "A valid wall with at least one zero mode at or before 0.375.",
+    "no_mode_found": "A valid wall without one. This covers only even-parity l=2 to 12 and this material.",
+    "verdict": "H1 is supported if both A/B=0.9 walls are rejected and refuted if a valid one is not. H2 is supported if both A/B=0.8 walls have no mode and refuted if a valid one has. Anything else, or a failed control, is inconclusive. Code labels refuted as 'rejected'.",
+    "publication": "Keep every wall, l and grid. No parameter changes after registration."
+  },
+  "limits": "The controls cover weak gravity only. Strong gravity rests on unit tests of the equations and on the separate review. Odd-parity (twisting) and l=1 deformations are not tested. Linear, static and nonrotating. Assumed material law, unknown in nature. No friction, cracks, defects, preparation, translation, propulsion, laboratory test or FTL.",
+  "physical_ftl_demonstrated": false
+}
