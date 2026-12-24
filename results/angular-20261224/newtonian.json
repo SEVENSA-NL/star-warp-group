@@ -61,31 +61,31 @@
       "thickness": 0.2,
       "required_E_over_rho": 1.4313261821500378,
       "classical": 2.065338955232288,
-      "largest_causal_compactness": 0.5189991995683856
+      "formal_causal_compactness_limit": 0.5189991995683856
     },
     {
       "thickness": 0.1,
       "required_E_over_rho": 3.065386687969551,
       "classical": 4.130677910464576,
-      "largest_causal_compactness": 0.24233717258986212
+      "formal_causal_compactness_limit": 0.24233717258986212
     },
     {
       "thickness": 0.03,
       "required_E_over_rho": 11.49988526076442,
       "classical": 13.768926368215254,
-      "largest_causal_compactness": 0.06459691779635753
+      "formal_causal_compactness_limit": 0.06459691779635753
     },
     {
       "thickness": 0.01,
       "required_E_over_rho": 37.176061282092085,
       "classical": 41.30677910464576,
-      "largest_causal_compactness": 0.019982136817032342
+      "formal_causal_compactness_limit": 0.019982136817032342
     },
     {
       "thickness": 0.001,
       "required_E_over_rho": 399.07963311390495,
       "classical": 413.0677910464576,
-      "largest_causal_compactness": 0.0018614258439120027
+      "formal_causal_compactness_limit": 0.0018614258439120027
     }
   ],
   "thinnest_causal_solid_at_compactness_0.375": 0.14763046289699822,

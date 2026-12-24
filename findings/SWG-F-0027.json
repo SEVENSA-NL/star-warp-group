@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "finding_id": "SWG-F-0027",
-  "title": "The thin fluid wall is unstable to angular disturbances and friction cannot remove the growth",
+  "title": "In the Newtonian limit a thin fluid wall is unstable to angular disturbances and friction cannot remove the growth",
   "created_at": "2026-12-24T22:20:00Z",
   "author": {
     "display_name": "Star Warp Group AI-assisted research",
@@ -11,7 +11,7 @@
   "claim_level": "toy_model",
   "result_status": "negative",
   "method": {
-    "summary": "Derive the 2 by 2 stiffness matrix for each angular order of a self-gravitating thin shell. Its determinant matches a published formula and is negative for every order from 2 when the shell is radially stable, so one mode grows for any linear friction. An elastic wall removes the growth only above a stiffness that rises as the wall gets thinner.",
+    "summary": "Derive the 2 by 2 stiffness matrix for each angular order of a self-gravitating thin shell. Its determinant matches a published formula and is negative for every order from 2 when the shell is radially stable, so one mode grows for any finite linear friction that leaves the static stiffness unchanged. An elastic wall removes the growth only above a stiffness that rises as the wall gets thinner.",
     "command": "python3 -B experiments/angular/newtonian.py",
     "environment": "Linux, CPython 3.13, standard library, algebra and bisection only.",
     "execution_status": "executed"
@@ -20,43 +20,50 @@
     {
       "title": "Self-gravitating thin shells are dynamically unstable on all angular scales",
       "url": "https://arxiv.org/abs/2604.05980v1",
-      "version": "arXiv:2604.05980v1, Eq. 221 and relativistic modes",
+      "version": "arXiv:2604.05980v1, Eq. 221 in HTML, (10.62) in PDF, and relativistic modes",
       "publication_status": "preprint"
     },
     {
       "title": "Self-gravitating fluid shells and their non-spherical oscillations in Newtonian theory",
       "url": "https://arxiv.org/abs/gr-qc/9903021",
-      "version": "gr-qc/9903021, abstract",
-      "publication_status": "preprint"
+      "version": "gr-qc/9903021, published as ApJ 521, 708 (1999)",
+      "publication_status": "peer_reviewed"
     },
     {
       "title": "Relativistic elastic shells: material support and cavity geometry",
       "url": "https://arxiv.org/abs/2605.25417",
       "version": "arXiv:2605.25417, abstract",
       "publication_status": "preprint"
+    },
+    {
+      "title": "Exact radial stability threshold for a Minkowski-Schwarzschild thin shell",
+      "url": "https://arxiv.org/abs/2610.17629",
+      "version": "arXiv:2610.17629v1, causal radial threshold",
+      "publication_status": "preprint"
     }
   ],
   "outputs": [
     {
       "path": "docs/ANGULAR_STABILITY.md",
-      "sha256": "e5ccd29d74597d29117f38c2d5e433a51c30dfa31e41cf173c37578ee7c15ac4",
+      "sha256": "35268019207987eda9227523adec67652dfccc3c48b29d47c4236d96106c5cb3",
       "description": "Derivation, table and limits"
     },
     {
       "path": "experiments/angular/newtonian.py",
-      "sha256": "d3b87174eafb6bdef83fcc63759f3ffa5cf374a4b3fca0c1335859137c927abd",
+      "sha256": "53fc25e5d66cf653f5fe8d2c8796f9366a60a0407721b383422fc359985d5b3f",
       "description": "Stiffness matrix and thresholds"
     },
     {
       "path": "results/angular-20261224/newtonian.json",
-      "sha256": "8fc4c6570188ca33e13ac596f1ca1c71758d629f5790cb98269dd2e384afcc53",
+      "sha256": "86fbac67f708c99e118349883c53b5d889671ed7e73a64930a62c0bc0501175e",
       "description": "Computed values"
     }
   ],
   "limitations": [
     "Exploratory linear Newtonian algebra, not preregistered. The fluid instability is a known published result.",
-    "The strong-field statement rests on the cited relativistic study. Elastic estimates extrapolated to GM/(R c^2)=0.375 give only a scale.",
-    "The elastic extension has had no separate review. No propulsion, laboratory observation or material realization."
+    "Published relativistic modes make the instability very likely at GM/(R c^2)=0.375, but it is not derived at our parameters. Elastic estimates there are formal extrapolations.",
+    "A separate AI agent in the same session rederived the thin-wall results. This is not external replication. For h/R of 0.1 or more the required stiffness can be up to about 30 percent higher.",
+    "No propulsion, laboratory observation or material realization."
   ],
   "independent_review": {
     "state": "unreviewed",

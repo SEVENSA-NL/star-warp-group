@@ -13,7 +13,7 @@ COMPRESSION = 0.25  # equilibrium P/S = GM/(4R): self-gravity balanced by surfac
 def stiffness(l, gamma, shear=0.0, bending=0.0, poisson=0.3):
     """Symmetric K with d2(W,v)/dt2 = -K(W,v); returns K_ww, K_wv, K_vv.
 
-    gamma is dlnP/dlnS. shear is (surface shear modulus)/S and bending is D/(S R^2), both over GM/R.
+    S is rest-mass density and gamma is dlnP/dlnS. shear is (surface shear modulus)/S and bending is D/(S R^2), both over GM/R.
     """
     L = l*(l+1)
     c2 = gamma*COMPRESSION
@@ -35,7 +35,7 @@ def growth_rate(l, gamma):
 
 
 def solid(e, thickness, poisson=0.3):
-    """Isotropic plate with e = (E/rho)/(GM/R) and thickness h/R as (gamma, shear, bending)."""
+    """Tangent moduli in the compressed wall: isotropic plate with e = (E/rho)/(GM/R) and thickness h/R as (gamma, shear, bending)."""
     return (e/(2*(1-poisson))/COMPRESSION, e/(2*(1+poisson)), e*thickness**2/(12*(1-poisson**2)))
 
 
@@ -63,13 +63,19 @@ def classical_buckling(thickness, poisson=0.3):
     return math.sqrt(3*(1-poisson**2))*COMPRESSION/thickness
 
 
+def stiffness_without_gravity_perturbation(l, gamma, shear=0.0, bending=0.0, poisson=0.3):
+    """Same wall held by a uniform external pressure that follows the surface (Zoelly's problem)."""
+    L, c2 = l*(l+1), gamma*COMPRESSION
+    return (-(L-2)/4 + 4*c2 + bending*(L-2)*(L-1-poisson), -2*c2*math.sqrt(L), c2*L + shear*(L-2))
+
+
 def causal_modulus(poisson=0.3):
     """E/(rho c^2) at which longitudinal sound in the bulk solid reaches c."""
     return (1+poisson)*(1-2*poisson)/(1-poisson)
 
 
 def thinnest_causal_solid(compactness, poisson=0.3):
-    """Smallest h/R whose required E/(rho c^2) stays causal at GM/(R c^2) = compactness."""
+    """Formal extrapolation: smallest h/R whose required E/(rho c^2) stays causal at GM/(R c^2) = compactness."""
     low, high = 1e-4, 1.0
     for _ in range(60):
         middle = math.sqrt(low*high)
@@ -88,7 +94,7 @@ def report():
         'fluid_growth_rate': {str(g): {str(l): growth_rate(l, g) for l in ells} for g in gammas},
         'solid': [{'thickness': h, 'required_E_over_rho': required_stiffness(h),
                    'classical': classical_buckling(h),
-                   'largest_causal_compactness': causal_modulus()/required_stiffness(h)} for h in thicknesses],
+                   'formal_causal_compactness_limit': causal_modulus()/required_stiffness(h)} for h in thicknesses],
         'thinnest_causal_solid_at_compactness_0.375': thinnest_causal_solid(0.375),
         'physical_ftl_demonstrated': False,
     }
