@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0024",
+  "title": "Five of eight excited shell models stay in the radial band and none meets both endpoint tolerances",
+  "created_at": "2026-12-23T14:31:08Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "Compare 24 seeded trajectories on three grids, monitoring exterior mass, pressure work and junction residuals. Five parameter triples stay within 5 percent through 100 wall time units. Three reach the stopping threshold. No completed unperturbed reference returns to both initial radius and zero speed within 1e-5 at the endpoint.",
+    "command": "python3 -B scripts/reproduce.py --campaign material-20261223 --output-dir run-output/material-first",
+    "environment": "Linux, CPython 3.12.16, standard library, one bounded registered attempt.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "title": "Expanding and Collapsing Scalar Field Thin Shell",
+      "url": "https://arxiv.org/pdf/1208.5479",
+      "version": "Sharif and Abbas, arXiv:1208.5479v1, scalar surface stress and field equation",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.29547v1",
+      "title": "Accelerating thin shells with geodesic passengers",
+      "version": "Bolívar, Abellán and Vasilev, arXiv:2612.29547v1, sections 2–4 and Appendix 6",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.17629v1",
+      "title": "Exact radial stability threshold for a Minkowski–Schwarzschild thin shell",
+      "version": "Idrissov, arXiv:2610.17629v1, equations 19–23",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.05980v1",
+      "title": "Self-gravitating thin shells are dynamically unstable on all angular scales",
+      "version": "arXiv:2604.05980v1, even-parity caveat",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Earlier static sequence and passive startup argument",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/651557495f78f56182e16cd05f4a5a11875df62b/docs/SIX_METHODS.md",
+      "version": "65155749 section 4",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/MATERIAL_DYNAMICS.md",
+      "sha256": "8c76fdae8e64c0a5b287e888327f80ee7df17d7f5afadf2b1b5d438ee872ee36",
+      "description": "Derivation, outcomes and limits"
+    },
+    {
+      "path": "results/material-20261223/material.json",
+      "sha256": "a355d8c7722cad64313aa041f95a49c50cc21236460b35e7a4b7b116f2e244e6",
+      "description": "Three grids for every trajectory and controls"
+    },
+    {
+      "path": "experiments/material/protocol.json",
+      "sha256": "40ca6987112a9a37352f7794599a0a30efbde5e32f8457553319ebdb7e0dd598",
+      "description": "Frozen hypotheses and decision rules"
+    },
+    {
+      "path": "results/material-20261223/run_receipt.json",
+      "sha256": "a927ee8091af3755eae5363106e58323a82f525767dcd72f3626d895ca1d9099",
+      "description": "Execution record"
+    },
+    {
+      "path": "results/material-20261223/PREREGISTRATION.json",
+      "sha256": "508c13defbad2a32ce99930afe8288315f53be28ef8b961aba8b8cbb840c65e6",
+      "description": "Public registration"
+    }
+  ],
+  "limitations": [
+    "Prepared internal motion, no full-equilibrium startup or physical actuator. Fluid intercept changes with the energy partition.",
+    "Finite radial model only. No full angular evolution, long-time stability, external replication or laboratory observation.",
+    "Junction and threshold formulas were taken from the archived SIX_METHODS.md and checked algebraically. The two linked 2026 source pages for those formulas were inaccessible during this round."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

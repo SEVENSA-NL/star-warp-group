@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-13T07:28:03Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer; no claim of personal scientific endorsement"
+  },
+  "independent_review": {
+    "state": "reviewed_same_session",
+    "reviewers": [
+      "Separate AI reviewer; no external scientific or laboratory replication"
+    ],
+    "evidence_urls": [
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/research/response-source-certification-20261213/reviews/response-source-20261213/FINAL_REVIEW.json"
+    ]
+  },
+  "publication": {
+    "status": "reviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false,
+  "finding_id": "SWG-F-0006",
+  "title": "Causal source bookkeeping and the limited NEC exclusion of a complete canonical scalar-field class",
+  "claim_level": "toy_model",
+  "result_status": "positive",
+  "method": {
+    "summary": "One registered source suite:18checks of a finite reduced transverse mechanical source with explicit pump,support and two wave ports; exact rational energy/momentum identities and delayed characteristic fields; independent matrix-exponential versus DOP853 numerical routes. Four additional symbolic identities close the separate minimally coupled classical four-scalar stress tensor and establish nonnegative null energy in that class. This excludes matching a target requiring pointwise NEC violation within the same assumptions.",
+    "command": "python3 scripts/reproduce.py --campaign response-source-20261213 --output-dir run-output/response-source-20261213-first",
+    "environment": "Python3.12.16; NumPy2.3.5; SciPy1.17.0; SymPy1.14.0; one initial campaign attempt; no laboratory experiment or historical QNM replay",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.16383v1",
+      "title": "Absorption of impulsive gravitational fronts by matter and by black holes",
+      "version": "arXiv:2612.16383v1; sections2.1,3.5,5 motivate source-completeness distinctions",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0211054v2",
+      "title": "Relativistic Elasticity",
+      "version": "v2,2003; formalism for the remaining full material model, not an executed elastic-sphere replication",
+      "publication_status": "peer_reviewed"
+    },
+    {
+      "url": "https://arxiv.org/html/2105.03079v2",
+      "title": "Generic warp drives violate the null energy condition",
+      "version": "v2,2022; target-framework conditions remain required",
+      "publication_status": "peer_reviewed"
+    }
+  ],
+  "limitations": [
+    "Complete energy and transverse momentum apply only within the stated reduced mechanical model. Longitudinal stresses and a full physical3+1apparatus tensor remain absent.",
+    "Finite360m ports are used before endpoint arrival at120s. The60s evolution is distinct from the half-line stationary scattering idealization.",
+    "Exact pre-front zeros follow a retarded analytic solution. They are not measurements and do not repair the historical QNM pre-response failure.",
+    "Rank6 controllability uses an ideal unbounded colocated force. Bounded actuators, feedback, shutdown and global continuum reachability remain open.",
+    "At60s about39.29%of initial energy remains locally stored; successful conservation is not a completed reset.",
+    "The full covariant four-scalar tensor is a separate theoretical field class, not the mechanical apparatus or an identified material or irreversible thermal reservoir.",
+    "The NEC exclusion is restricted to real classical minimally coupled canonical fields and a target requiring negative null energy under the same gravitational assumptions. Quantum, noncanonical and alternative-gravity possibilities are not covered.",
+    "Numerical quadrature and conservation residuals are not certified physical error intervals. No physical FTL or working warp source was demonstrated."
+  ],
+  "outputs": [
+    {
+      "path": "results/response-source-20261213/source_model.json",
+      "sha256": "c93b6b18d1a5e7a3c034cd5446f62523b4c695cc77110d840da0df5c7f717cfa",
+      "description": "Raw18mechanical and4symbolic source checks"
+    },
+    {
+      "path": "experiments/source/causal_source.py",
+      "sha256": "344429cbc7a6d18d4a47adaed088690c33daf7962596a6c9ea91d2809f9c2c0b",
+      "description": "Original finite source and two-port implementation"
+    },
+    {
+      "path": "experiments/source/source_protocol.json",
+      "sha256": "7d2044ad6fff5634d43f73abdcba38526355ebc393de240372792580dcbea5bc",
+      "description": "Frozen mechanical protocol"
+    },
+    {
+      "path": "experiments/source/covariant_certificate.py",
+      "sha256": "d2fe66c4a1a3687845924bfdf9c33afab7cdfff3ab4041d83e42ac41e452c3ae",
+      "description": "Exact canonical field identities"
+    },
+    {
+      "path": "experiments/source/COVARIANT_PROTOCOL.json",
+      "sha256": "ca04e7e906f9cd2831794df57de34fc3e310eec7e82b7e1fd4ecea9c94bb1889",
+      "description": "Frozen symbolic source protocol"
+    },
+    {
+      "path": "results/response-source-20261213/run_receipt.json",
+      "sha256": "1b872287ae7e614423ae704395db0e6d6218487d785a11779428e00a14de9967",
+      "description": "Single initial campaign receipt"
+    },
+    {
+      "path": "reviews/response-source-20261213/FINAL_REVIEW.json",
+      "sha256": "887dbf8b5674113b0609ce6cdef7807ee0df7fbd5b0f47dbe188d2726621b145",
+      "description": "Separate-agent source and output review"
+    }
+  ]
+}

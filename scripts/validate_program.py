@@ -28,6 +28,298 @@ def sha(relative):
     return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
 
 
+# Reviewed active runner: the material wrapper plus the minimal child environment of #15.
+# It has produced no published result; every receipt is checked against its own archive.
+CURRENT_WRAPPER = '96b8ec1893880737531acc5cd81235b499c3cec2ed9ceec24258e6c76f2e32c0'
+
+
+def check_current_wrapper():
+    require(sha('scripts/reproduce.py') == CURRENT_WRAPPER,
+            'Current wrapper changed; review its isolation before updating this pin')
+
+
+def check_receipt_sources(receipt):
+    """Match the initial run to 5098454 and check the hardened #15 wrapper separately."""
+    require(sha('results/integration_run_receipt.json') ==
+            'd644720e2989322c8697c0570341667877cd90bccf529d0c8905271efeb3325c',
+            'Initial receipt changed')
+    check_current_wrapper()
+    for file in receipt['code_files']:
+        path = file['path']
+        if path == 'scripts/reproduce.py':
+            # Inert historical evidence only. Never import or execute the archived runner.
+            path = 'reviews/initial-wrapper.txt'
+        require(file['sha256'] == sha(path), 'Receipt source hash mismatch: ' + path)
+
+
+def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False, historical_shell=False, historical_collective=False, historical_six=False, historical_material=False):
+    """Verify executed versions against explicitly pinned historical archives.
+
+    Old results retain their original receipt and byte-identical wrapper.
+    The active wrapper is pinned separately by check_current_wrapper().
+    This is versioned provenance, never an exception to hash verification.
+    """
+    require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0,
+            'Integration run did not succeed')
+    require(sum((historical_initial, historical_response, historical_vehicle, historical_shell, historical_collective, historical_six, historical_material)) <= 1, 'Ambiguous historical identity')
+    if historical_material:
+        require(receipt.get('campaign') == 'material-20261223', 'Wrong historical material campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate historical material wrapper')
+    if historical_six:
+        require(receipt.get('campaign') == 'six-20261223', 'Wrong six campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate six wrapper')
+    if historical_collective:
+        require(receipt.get('campaign') == 'collective-100k-20261222', 'Wrong historical collective campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate historical collective wrapper')
+    if historical_shell:
+        require(receipt.get('campaign') == 'shell-slice-20261222', 'Wrong historical shell campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate historical shell wrapper')
+    if historical_vehicle:
+        require(receipt.get('campaign') == 'vehicle-v2-execution-20261213', 'Wrong historical vehicle campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate historical vehicle wrapper')
+    if historical_response:
+        require(receipt.get('campaign') == 'response-source-20261213', 'Wrong historical response campaign')
+    for file in receipt['code_files']:
+        path = file['path']
+        if historical_material and path == 'scripts/reproduce.py':
+            require(file['sha256'] == 'c2fc7146b46117b86b534bdd8263a4f15bfb04df45e5cc6a8c102a599f938fe2',
+                    'Unexpected historical material wrapper identity')
+            path = 'results/material-20261223/reproduce.py.txt'
+        if historical_six and path == 'scripts/reproduce.py':
+            require(file['sha256'] == '686a2baa221cbb050950c7445185b8b1e6072f359b4ed6ff39dd3c5f191d596c', 'Wrong archive')
+            path = 'results/six-20261223/reproduce.py.txt'
+        if historical_collective and path == 'scripts/reproduce.py':
+            require(file['sha256'] == '932e5acd1cad0411c1ebf225cc88bcfbdc543d8f9c2e2f651c7eaecf801d6ee5',
+                    'Unexpected historical collective wrapper identity')
+            path = 'results/collective-100k-20261222/reproduce.py.txt'
+        if historical_shell and path == 'scripts/reproduce.py':
+            require(file['sha256'] == 'bcebf782dd9666df6aa589b2d35b4e262241678f858e6c15ea1d2bba4c7c16b6',
+                    'Unexpected historical shell wrapper identity')
+            path = 'results/shell-slice-20261222/reproduce.py.txt'
+        if historical_initial and path == 'scripts/reproduce.py':
+            require(file['sha256'] == '23c6ff7ed7093d96da31651561a9471f7c3ea6bb3899e5806fc333ac877e17a8',
+                    'Unexpected historical wrapper identity')
+            path = 'results/initial-20261212/reproduce.py.txt'
+        if historical_vehicle and path == 'scripts/reproduce.py':
+            require(file['sha256'] == '45336ec600673591c10794bd70e0ebdc3cabe2308f30459af16994d3cdeaf341',
+                    'Unexpected historical vehicle wrapper identity')
+            path = 'results/vehicle-v2-execution-20261213/reproduce.py.txt'
+        if historical_response and path == 'scripts/reproduce.py':
+            require(file['sha256'] == 'ff945034c20575d1e5c53b6b7e2382574979595d11b76558a10ea1f0d9ff64de',
+                    'Unexpected historical response wrapper identity')
+            path = 'results/response-source-20261213/reproduce.py.txt'
+        require(file['sha256'] == sha(path), 'Receipt source hash mismatch: ' + path)
+    for suite in receipt['suites']:
+        require(suite['status'] == 'succeeded', 'Suite did not succeed')
+        require(suite['output_sha256'] == sha(result_directory + '/' + Path(suite['output']).name),
+                'Published output differs from execution')
+
+
+
+def verify_shell_studies():
+    """Verify the published chain offline. Nothing from a submission is run."""
+    from agent_tasks import load_index, validate
+    folder = 'results/shell-slice-20261222'
+    registration = folder + '/PREREGISTRATION.json'
+    require(sha(registration) == '616b222010595dc9284526cb0d1fd36bbf06c21dca6c9438405398f2a83a96ed',
+            'Registration differs from public freeze 42094d87')
+    plan = load(registration)
+    receipt = load(folder+'/run_receipt.json')
+    require(sha(folder+'/run_receipt.json') == '056a044fadf0ecffde6f545f2424ab4051baf89a527ba4a370bf25f06c9a1935',
+            'Run record differs from e84bb469')
+    require(load(folder+'/attempts.json') == {'schema_version':1, 'attempts':[receipt]},
+            'Ledger differs from single published attempt')
+    require(receipt['campaign'] == plan['campaign'] == 'shell-slice-20261222'
+            and receipt['attempt'] == 1 and receipt['repair_reason'] is None
+            and plan['registered_at'] <= '2026-12-22T17:45:17Z' < receipt['started_at'] <= receipt['finished_at'],
+            'Attempt identity or registration order')
+    entries = receipt['code_files']
+    digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == plan['scientific_code_digest'] == receipt['code_digest'],
+            'Registered code changed')
+    verify_receipt(receipt,folder,historical_shell=True)
+    for ledger, archive in [('run-output/attempts.json', 'results/response-source-20261213/initial_attempts_preserved.json'),
+                            ('run-output/campaign-response-source-20261213/attempts.json', 'results/response-source-20261213/attempts.json'),
+                            ('run-output/campaign-vehicle-v2-execution-20261213/attempts.json', 'results/vehicle-v2-execution-20261213/attempts.json')]:
+        require(sha(archive) == plan['historical_ledgers'][ledger], 'Historical ledger drift')
+    counts = {}
+    for i, (spec, run, n) in enumerate(zip(plan['suites'], receipt['suites'], (5,10,6), strict=True), 11):
+        name = spec['name']
+        path = folder+'/'+spec['output']
+        require(run['name'] == name and run['script'] == spec['script'] and run['exit_code'] == 0
+                and run['timeout_seconds'] == spec['maximum_seconds'] == 30
+                and run['output'] == receipt['output_dir']+'/'+spec['output'], 'Unexpected suite')
+        item = load(path)
+        require(item['study'] == name and item['campaign'] == plan['campaign']
+                and item['protocol_sha256'] == sha(plan['protocol'])
+                and item['physical_ftl_demonstrated'] is False and item['physical_measurements'] == 0,
+                'Wrong protocol or claim')
+        require(len(item['controls']) == n and all(x is True for x in item['controls'].values()), 'Control failure')
+        counts[name] = n
+        fid = f'SWG-F-{i:04d}'
+        finding = load(f'findings/{fid}.json')
+        require(finding['finding_id'] == fid and finding['method']['command'] == plan['command']
+                and (path,run['output_sha256']) in {(o['path'],o['sha256']) for o in finding['outputs']},
+                'Wrong finding linkage')
+        require(finding['result_status'] == ('negative' if name == 'cavity' else 'replication'),
+                'Wrong study disposition')
+    return counts, len(validate(load_index()))
+
+
+
+def verify_collective():
+    """Bind all published pairs to the one pre-registered source and receipt."""
+    import check_collective as c
+    folder = c.FOLDER
+    reg = folder + '/PREREGISTRATION.json'
+    receipt = folder + '/run_receipt.json'
+    require(sha(reg) == '8fb48428251e74e97e47ce400562eedcaa9ae956fbf56b75ed8bed7c1989a513',
+            'Registration differs from 9c4d6bf0')
+    require(sha(receipt) == 'af1cbe30ae571c0872b48eed84426342642863bde891a8041999355e5f1c0373',
+            'Receipt differs from 970af3cd')
+    plan, run = load(reg), load(receipt)
+    require(plan['registered_at'] < '2026-12-22T18:09:07Z' < run['started_at'] <= run['finished_at']
+            and run['attempt'] == 1 and run['repair_reason'] is None
+            and load(folder+'/attempts.json') == {'schema_version':1,'attempts':[run]},
+            'Registration order or ledger drift')
+    entries = run['code_files']
+    digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == run['code_digest'] == plan['scientific_code_digest'],
+            'Changed code')
+    verify_receipt(run, folder, historical_collective=True)
+    # Retain the active-wrapper integrity check as well as the historical one.
+    check_current_wrapper()
+    for path, target in plan['historical_ledgers'].items():
+        archive = ('results/response-source-20261213/initial_attempts_preserved.json'
+                   if path == 'run-output/attempts.json' else path.replace('run-output/campaign-', 'results/'))
+        require(sha(archive) == target, 'Historical ledger drift')
+    data = c.read()
+    require(data['campaign'] == plan['campaign'] == run['campaign'] == 'collective-100k-20261222'
+            and data['protocol_sha256'] == sha(plan['protocol'])
+            and run['suites'][0]['output_sha256'] == c.SHA, 'Wrong study')
+    for fid in ('0014','0015','0016'):
+        finding = load('findings/SWG-F-'+fid+'.json')
+        links = {item['path']:item['sha256'] for item in finding['outputs']}
+        require(finding['finding_id'] == 'SWG-F-'+fid and finding['claim_level'] == 'toy_model'
+                and finding['result_status'] == ('negative' if fid == '0016' else 'positive')
+                and links.get('docs/COLLECTIVE_PROOFS.md') == sha('docs/COLLECTIVE_PROOFS.md'),
+                'Wrong claim or proof')
+        if fid != '0016':
+            require(links.get(c.OUTPUT) == c.SHA and finding['method']['command'] == plan['command'],
+                    'Missing transcript binding')
+    return c.audit(data)
+
+
+def verify_six():
+    """No replay. Bind the release to the preregistered source, ledger and six dispositions."""
+    folder = 'results/six-20261223/'
+    reg, evidence = folder+'PREREGISTRATION.json', folder+'run_receipt.json'
+    require(sha(reg)=='81d7b4858fd00fc0465a0f790a8d6222d072c0376967587af685a1d939676391'
+            and sha(evidence)=='a4e1b85ce2b2c5146aabbfee71e08c05deff8878eb576a2aa90d6adf0cff2fb3',
+            'Original registration or receipt differs')
+    plan, receipt = load(reg), load(evidence)
+    require(plan['registered_at'] < '2026-12-23T06:34:17Z' < receipt['started_at'] <= receipt['finished_at']
+            and load(folder+'attempts.json') == {'schema_version':1,'attempts':[receipt]}
+            and receipt['attempt']==1 and receipt['repair_reason'] is None, 'Six-priority history')
+    entries = receipt['code_files']
+    digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == receipt['code_digest'] == plan['scientific_code_digest'],
+            'Changed six-priority source')
+    verify_receipt(receipt,folder[:-1],historical_six=True)
+    check_current_wrapper()
+    for key, target in plan['historical_ledgers'].items():
+        archive = ('results/response-source-20261213/initial_attempts_preserved.json'
+                   if key == 'run-output/attempts.json' else key.replace('run-output/campaign-', 'results/'))
+        require(sha(archive)==target,'Earlier ledger changed')
+    output = folder+'six.json'
+    result = load(output)
+    require(result['campaign']==receipt['campaign']==plan['campaign']=='six-20261223'
+            and result['protocol_sha256']==sha(plan['protocol'])
+            and result['new_laboratory_trials']==0 and result['physical_ftl_demonstrated'] is False,
+            'Invalid scope or source')
+    studies = result['studies']
+    counts = dict(time=8,geometry=22,source=4,stability=7,replication=4,metrology=5)
+    require(set(studies)==set(counts) and studies['replication']['independent_external_replication'] is False
+            and studies['metrology']['new_measurements']==0, 'Scope drift')
+    for num,(name,count) in enumerate(counts.items(),17):
+        checks = studies[name]['controls']
+        require(len(checks)==count and all(x is True for x in checks.values()),'Control failure '+name)
+        fid = f'SWG-F-{num:04d}'
+        item = load('findings/'+fid+'.json')
+        links = {a['path']:a['sha256'] for a in item['outputs']}
+        require(item['finding_id']==fid and item['method']['command']==plan['command']
+                and links.get(output)==sha(output) and links.get('docs/SIX_METHODS.md')==sha('docs/SIX_METHODS.md')
+                and item['result_status']=={21:'positive',22:'replication'}.get(num,'negative')
+                and item['claim_level']==('numerical_replication' if num==22 else 'toy_model'),
+                'Wrong evidence or disposition '+fid)
+    return counts
+
+
+def verify_material():
+    """Verify recorded outputs and decisions without running a research script."""
+    folder = 'results/material-20261223/'
+    reg, evidence = folder+'PREREGISTRATION.json', folder+'run_receipt.json'
+    require(sha(reg)=='508c13defbad2a32ce99930afe8288315f53be28ef8b961aba8b8cbb840c65e6'
+            and sha(evidence)=='a927ee8091af3755eae5363106e58323a82f525767dcd72f3626d895ca1d9099',
+            'Material registration or receipt differs')
+    plan, receipt = load(reg), load(evidence)
+    require(plan['registered_at'] < '2026-12-23T14:28:34Z' < receipt['started_at'] <= receipt['finished_at']
+            and load(folder+'attempts.json') == {'schema_version':1,'attempts':[receipt]}
+            and receipt['attempt']==1 and receipt['repair_reason'] is None, 'Material history')
+    entries = receipt['code_files']
+    digest = hashlib.sha256(json.dumps(entries,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == receipt['code_digest'] == plan['scientific_code_digest'],
+            'Material source changed')
+    verify_receipt(receipt,folder[:-1],historical_material=True)
+    check_current_wrapper()
+    for key, target in plan['historical_ledgers'].items():
+        archive = ('results/response-source-20261213/initial_attempts_preserved.json'
+                   if key == 'run-output/attempts.json' else key.replace('run-output/campaign-', 'results/'))
+        require(sha(archive)==target,'Earlier ledger changed')
+    output = folder+'material.json'
+    data, p = load(output), load(plan['protocol'])
+    require(data['campaign']==receipt['campaign']==plan['campaign']=='material-20261223'
+            and data['protocol_sha256']==sha(plan['protocol']) and data['measurements']==0
+            and data['physical_ftl_demonstrated'] is False and data['nonspherical_modes'] is False,
+            'Invalid scope or source')
+    require(len(data['checks'])==len(data['controls'])==5 and all(v is True for v in data['checks'].values()),
+            'Missing or failed controls')
+    models = data['models']
+    require([(r['eta'],r['e'],r['frequency']) for r in models] ==
+            [(s,e,t) for s in p['eta'] for e in p['e'] for t in p['frequencies']], 'Missing parameter set')
+    for row in models:
+        cases = row['cases']
+        require([case['kick'] for case in cases]==p['seeds'], 'Missing kick')
+        for case in cases:
+            grids = case['grids']
+            require([g['n'] for g in grids]==p['steps_per_unit'] and case['resolved'] is True
+                    and all(g['status']==case['status'] for g in grids), 'Grid mismatch')
+            fine = grids[-1]
+            require(max(fine[k] for k in ('mass_error','work_error','junction_error'))<1e-7
+                    and case['grid_deltas'][1]<1e-5, 'Numerical uncertainty')
+            for g in grids:
+                done = g['status']=='finished'
+                require(done == (g['max_abs_displacement']<0.05) and (not done or g['time']==p['end'])
+                        and min(g['min_DEC'],g['min_SEC'])>=0, 'Wrong exit')
+        ref = cases[0]['grids']
+        require(row['starts'] is all(abs(g['acceleration0'])<1e-12 and g['samples']['1'][0]<1-1e-9 for g in ref)
+                and row['bounded_triple'] is (row['starts'] and all(c['status']=='finished' for c in cases))
+                and row['returns'] is all(g['status']=='finished' and abs(g['final_state'][0]-1)<1e-5
+                                          and abs(g['final_state'][1])<1e-5 for g in ref), 'Decision drift')
+    for num,status in [(23,'positive'),(24,'negative')]:
+        finding = load(f'findings/SWG-F-{num:04d}.json')
+        links = {a['path']:a['sha256'] for a in finding['outputs']}
+        require(finding['result_status']==status and finding['claim_level']=='toy_model'
+                and finding['method']['command']==plan['command'] and links.get(output)==sha(output)
+                and links.get('docs/MATERIAL_DYNAMICS.md')==sha('docs/MATERIAL_DYNAMICS.md'), 'Material claim drift')
+    return {k:sum(m[k] for m in models) for k in ('starts','bounded_triple','returns')}
+
+
 def main():
     register = load('data/experiments.json')
     entries = register['experiments']
@@ -93,23 +385,75 @@ def main():
         for name, digest in payload['code_sha256'].items():
             require(digest == sha(f'{folder}/{name}'), 'Executed implementation hash mismatch')
     receipt = load('results/integration_run_receipt.json')
-    require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0, 'Integration run did not succeed')
-    for file in receipt['code_files']:
-        require(file['sha256'] == sha(file['path']), 'Receipt source hash mismatch')
-    for suite in receipt['suites']:
-        require(suite['status'] == 'succeeded', 'Suite did not succeed')
-        require(suite['output_sha256'] == sha('results/' + Path(suite['output']).name), 'Published output differs from execution')
+    check_receipt_sources(receipt)
+    verify_receipt(receipt, 'results', historical_initial=True)
+    campaign_dir = 'results/response-source-20261213'
+    campaign_receipt = load(campaign_dir + '/run_receipt.json')
+    require(campaign_receipt.get('campaign') == 'response-source-20261213', 'Wrong follow-up campaign identity')
+    verify_receipt(campaign_receipt, campaign_dir, historical_response=True)
+    require(load(campaign_dir + '/response_audit.json')['complete_integral_certificate'] is False,
+            'Incomplete response certificate must remain explicit')
+    tasks = load('data/workpackages/response-source-20261213.json')
+    require(tasks['complete_integral_certificate'] is False and tasks['physical_ftl_demonstrated'] is False,
+            'Task summary overstates scientific outcome')
+
+    vehicle_dir = 'results/vehicle-v2-execution-20261213'
+    vehicle_receipt = load(vehicle_dir + '/run_receipt.json')
+    require(vehicle_receipt.get('campaign') == 'vehicle-v2-execution-20261213', 'Wrong vehicle campaign identity')
+    verify_receipt(vehicle_receipt, vehicle_dir, historical_vehicle=True)
+    expected_suites = ['mission', 'quantum_source', 'trace_latency', 'tail_refinement']
+    require([s['name'] for s in vehicle_receipt['suites']] == expected_suites, 'Missing or reordered vehicle suite')
+    mission = load(vehicle_dir + '/mission_contract.json')
+    quantum = load(vehicle_dir + '/quantum_candidate.json')
+    trace = load(vehicle_dir + '/trace_candidate.json')
+    tail = load(vehicle_dir + '/tail_refinement.json')
+    require(mission['all_checks_passed'] is True and mission['checks_passed'] == mission['checks_total'] == 15,
+            'Mission fixture controls failed')
+    require(all(r['physical_ftl_demonstrated'] is False for r in mission['records']), 'Synthetic mission promoted to physical evidence')
+    require(mission['physical_ftl_demonstrated'] is False and mission['physical_measurements'] == 0, 'Invalid mission physical claim')
+    require(quantum['checks_passed'] == quantum['checks_total'] and all(c['passed'] is True for c in quantum['checks']),
+            'Quantum model controls failed')
+    require(quantum['physical_FTL_demonstrated'] is False and quantum['complete_apparatus_source'] is False
+            and quantum['physical_measurements_performed'] is False and quantum['new_anomaly_demonstrated'] is False,
+            'Quantum source screen overstates physical result')
+    require(trace['controls_passed'] == trace['control_count'] == 14 and trace['fixed_rate_time_records'] == 30
+            and all(c['passed'] is True for c in trace['checks']), 'Trace latency controls failed')
+    require(trace['physical_ftl_demonstrated'] is False and trace['laboratory_experiment'] is False
+            and trace['physical_trace_clock_calibration'] is False, 'Trace screen overstates physical result')
+    require(tail['checks_passed'] is True and all(c['passed'] is True for c in tail['checks'])
+            and tail['retained_channel_cutoff_witnesses'] == 432, 'Tail refinement controls failed')
+    require(tail['complete_integral_certificate'] is False and tail['physical_ftl_demonstrated'] is False
+            and tail['scattering_runs'] == 0 and tail['cached_gamma_reintegrations'] == 0,
+            'Tail refinement exceeds its proof scope')
+    for k in ('1', '2', '3'):
+        cases = tail['moments'][k]['cases']
+        require([c['cutoff_multiplier'] for c in cases] == [1, 2, 4], 'Wrong tail cutoff scenarios')
+        require(all(c['additional_band_integrated'] is False and c['full_current_moment_certified'] is False
+                    for c in cases), 'Forecast or partial tail promoted to full integral')
+    for payload, protocol in ((mission, 'MISSION_PROTOCOL.json'), (quantum, 'QUANTUM_PROTOCOL.json'),
+                              (tail, 'TAIL_PROTOCOL.json')):
+        require(payload['protocol_sha256'] == sha('experiments/vehicle_v2/' + protocol), 'Vehicle protocol hash mismatch')
+    require(trace['provenance']['protocol_sha256'] == sha('experiments/vehicle_v2/TRACE_PROTOCOL.json'),
+            'Trace protocol hash mismatch')
 
     findings = sorted((ROOT / 'findings').glob('SWG-F-*.json'))
     require(len(findings) > 0, 'No public finding records')
     validated = [validate_file(path, ROOT)['finding_id'] for path in findings]
     require(len(set(validated)) == len(validated), 'Duplicate finding IDs')
+    shell_counts, contributions = verify_shell_studies()
     report = {
+        "simulated_pairs_verified": verify_collective(),
+        "six_priority_controls": verify_six(),
+        "material_models": verify_material(),
+        "shell_slice_controls": shell_counts, "agent_tasks": contributions,
         'status': 'PASS', 'experiments': len(entries), 'executed_model': len(executed),
         'proposed': len(entries)-len(executed), 'laboratory_experiments': 0,
         'sources': len(source_registry), 'finding_ids': validated,
         'dependency_graph': 'acyclic', 'result_and_source_hashes': 'verified',
         'physical_ftl_demonstrated': False, 'scientific_truth_certified': False,
+        'vehicle_campaign': 'validated_against_historical_wrapper_and_published_outputs',
+        'mission_controls': mission['checks_total'], 'quantum_controls': quantum['checks_total'],
+        'trace_controls': trace['control_count'], 'tail_controls': len(tail['checks']),
     }
     print(json.dumps(report, indent=2))
     return 0

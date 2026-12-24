@@ -1,0 +1,38 @@
+{
+  "attempt": 1,
+  "output_dir": "run-output/material-first",
+  "started_at": "2026-12-23T14:28:48Z",
+  "finished_at": "2026-12-23T14:28:53Z",
+  "status": "succeeded",
+  "exit_code": 0,
+  "code_digest": "48337156f2e9a82483ddf10fa29e7732f2db17effd55afe5f838bd70a4525f78",
+  "code_files": [
+    {
+      "path": "experiments/material/protocol.json",
+      "sha256": "40ca6987112a9a37352f7794599a0a30efbde5e32f8457553319ebdb7e0dd598"
+    },
+    {
+      "path": "experiments/material/run.py",
+      "sha256": "e4a3fae3c1e87e47c15b4800af538397ae552c6d9ba721d1c01c9bac5ea3b4a1"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "c2fc7146b46117b86b534bdd8263a4f15bfb04df45e5cc6a8c102a599f938fe2"
+    }
+  ],
+  "repair_reason": null,
+  "campaign": "material-20261223",
+  "per_suite_timeout_seconds": 30,
+  "suites": [
+    {
+      "name": "material",
+      "script": "experiments/material/run.py",
+      "output": "run-output/material-first/material.json",
+      "status": "succeeded",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_sha256": "a355d8c7722cad64313aa041f95a49c50cc21236460b35e7a4b7b116f2e244e6",
+      "duration_seconds": 5.186797
+    }
+  ]
+}

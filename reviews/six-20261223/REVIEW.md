@@ -1,0 +1,9 @@
+# Review scope
+
+Three AI reviewers in the originating session checked the proposed comparisons and data. A mean-speed counterexample replaced an insufficient upper-bound test. Other revisions before registration clarified the mass variable and differentiability, tested the actual force calculations, treated the midpoint exactly and passed an offset through the clock classifier.
+
+[Registration](https://github.com/SEVENSA-NL/star-warp-group/issues/6#issuecomment-7982413189) was posted before [one successful attempt](../../results/six-20261223/run_receipt.json). The five earlier ledgers remained unchanged. The research output contains 50 successful implementation checks, including controls deliberately designed to reject unsuitable inputs. Scientific decisions are recorded separately. The source permissions and sensitive-text review covered the research records before publication. Measurements are attributed in [the methods](../../docs/SIX_METHODS.md).
+
+Internal post-run checks used separate calculations. A reviewer evaluated the profile integral using the modified Bessel functions of the second kind. With $B_0=2e^2[K_1(2)-K_0(2)]$ the leading contraction estimate was about $8.53279 \times 10^{127}$ central seconds, within the enclosure. Another reviewer used beta-function moments for the wall coefficients and differentiated a shell potential for the radial spectrum. All six coefficient rows, four thresholds, 16 mode classifications and 15 SI displays were consistent to displayed precision. These checks used temporary code outside the evidence bundle. The reviewer and author sessions share context and resources.
+
+No external researcher is listed as a reviewer. Outside confirmation needs a separately documented method and checkable results. The methods do not include an actuator, full perturbation evolution, a complete vehicle budget, a calibrated independent transport observation or a new lab run. No signed integration CI is claimed.

@@ -1,0 +1,58 @@
+{
+  "review_id": "SWG-VALIDATOR-VERSIONED-RECEIPT-DELTA-20261213",
+  "reviewed_at": "2026-12-13T07:32:03.537883+00:00",
+  "reviewer": "Separate same-session AI reviewer",
+  "scope": "Static review of one programme-validator repair plus artifact readback; no new scientific review or scientific/model execution.",
+  "verdict": "PASS_SCOPED_VALIDATION_REPAIR",
+  "checks": {
+    "archived_original_wrapper_has_exact_historical_sha": true,
+    "all_nonwrapper_historical_source_paths_still_hash_match": true,
+    "actual_new_receipt_contains_current_wrapper_and_matches": true,
+    "frozen_scientific_review_unchanged": true
+  },
+  "files": [
+    {
+      "path": "scripts/validate_program.py",
+      "sha256": "1195339037387629ef5c4759364e565087705392662026ef7e2c2ae2d5f3f2e9"
+    },
+    {
+      "path": "tests/test_versioned_receipts.py",
+      "sha256": "d38c778ed5d0acf085f86948706c575e9148a1c38422d039db781c41a6ca1bf8"
+    },
+    {
+      "path": "results/initial-20261212/reproduce.py.txt",
+      "sha256": "23c6ff7ed7093d96da31651561a9471f7c3ea6bb3899e5806fc333ac877e17a8"
+    },
+    {
+      "path": "results/integration_run_receipt.json",
+      "sha256": "d644720e2989322c8697c0570341667877cd90bccf529d0c8905271efeb3325c"
+    },
+    {
+      "path": "results/response-source-20261213/program_validation_repair.json",
+      "sha256": "a8c9d09c7ae30a6fef884c25d1796da2e0be252a5812b243ed0721bd481c895e"
+    },
+    {
+      "path": "results/response-source-20261213/program_validation.json",
+      "sha256": "05cd1696bc9d23ac3f81a9a7a1e257f091aa5b7ef450767cc7bd3d792d92b57a"
+    },
+    {
+      "path": "results/response-source-20261213/unit_tests.log",
+      "sha256": "14936d8c35d1a23066534f52b8d883f1ec16e346480561fd057c211f0dcb67c3"
+    }
+  ],
+  "review_findings": [
+    "Historical redirect applies only while verifying the original integration receipt and only to scripts/reproduce.py with the one hard-coded original SHA. Archive bytes are still hash-checked.",
+    "All other historical source files retain their original direct current-file hash comparisons; actual current nonwrapper historical bytes were independently read back and matched.",
+    "The new response-source receipt is checked without the historical redirect and binds the actual current wrapper. Its expected campaign identifier is checked explicitly.",
+    "Published output hashes remain required for both receipts. Follow-up scientific-completeness flags remain false in validation.",
+    "Targeted fixture tests cover valid archived bytes, tampered historical bytes, wrong historical identity, the new wrapper not inheriting the redirect, and output tampering.",
+    "The root unit-test log reports39 passing tests and the saved programme validator result reportsPASS. The reviewer did not repeat those tests.",
+    "The original validator failure and one repair iteration are retained. The successful scientific run and its frozen independent review were not replaced."
+  ],
+  "validation_repair_iterations": 1,
+  "reviewer_scientific_runs": 0,
+  "reviewer_unit_test_reruns": 0,
+  "signed_ci_or_merge_admission_provided": false,
+  "scientific_claims_changed": false,
+  "physical_ftl_demonstrated": false
+}

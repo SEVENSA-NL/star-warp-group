@@ -1,0 +1,11 @@
+{
+  "command": "python scripts/validate_program.py",
+  "observed_result": {
+    "status": "FAIL",
+    "reason": "Receipt source hash mismatch"
+  },
+  "cause": "Initial integration receipt referenced the old wrapper at a path now containing the new campaign wrapper. Actual initial science implementations and outputs were unchanged.",
+  "repair": "Keep exact old wrapper bytes under a fixed archival path and verify against the unchanged historical SHA; separately verify the current wrapper against the new campaign receipt.",
+  "repair_iterations": 1,
+  "scientific_reruns": 0
+}

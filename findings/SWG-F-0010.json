@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-12-13T17:37:47Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa project maintainer; no claim of personal scientific endorsement"
+  },
+  "independent_review": {
+    "state": "reviewed_same_session",
+    "reviewers": [
+      "Separate AI source/algebra reviewers and read-only output reviewer; not external physical replication"
+    ],
+    "evidence_urls": [
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/QUANTUM_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/TRACE_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/TAIL_REVIEW.json",
+      "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/reviews/vehicle-v2-execution-20261213/INTEGRATION_REVIEW.json"
+    ]
+  },
+  "publication": {
+    "status": "reviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false,
+  "finding_id": "SWG-F-0010",
+  "title": "Mission acceptance rejects timing, reference, postselection and architecture shortcuts in15 synthetic cases",
+  "claim_level": "toy_model",
+  "result_status": "positive",
+  "method": {
+    "summary": "Exact rational comparisons on supplied decimal intervals accept two logically consistent specifications and reject13 predeclared defective cases. The added pre-run unknown-architecture fixture closes a peer-review finding. Clock mismatch, absolute Earth duration, reference validity, common events, payload/information observable and accounted infrastructure are required independently. Every result remains synthetic and nonphysical.",
+    "command": "python -B scripts/reproduce.py --campaign vehicle-v2-execution-20261213 --output-dir run-output/vehicle-v2-first",
+    "environment": "Python 3.12.16, standard library only; one initial successful central attempt, no rerun, no physical experiment.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/3095dd5a254dfd4053855a18a63a243d767e1211/docs/VEHICLE_PROGRAM_V2_NL.md",
+      "title": "Star Warp Group Vehicle Programme V2",
+      "version": "3095dd5a254dfd4053855a18a63a243d767e1211",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "limitations": [
+    "Synthetic intervals and labels only; no physical arrival, elapsed-time or detector data.",
+    "One-percent mismatch is an illustrative proposed threshold, not an accepted or achieved mission specification.",
+    "Exact arithmetic does not validate instrument error bounds, supplied resource claims or causal operating rules.",
+    "Specification passes do not certify a source, physical effect or vehicle."
+  ],
+  "outputs": [
+    {
+      "path": "results/vehicle-v2-execution-20261213/mission_contract.json",
+      "sha256": "7e4febef80960af823c666a93b649ee505090eedaf8dd9185e7c03e1eb75582d",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "experiments/vehicle_v2/MISSION_PROTOCOL.json",
+      "sha256": "b3459a1e192ad9b2320ad0fb7cb859417b562065ec6775afd34d3c0b988383fb",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "docs/VEHICLE_PROGRAM_V2_NL.md",
+      "sha256": "ea294396f3daa951aaa3a19e1c270372f000b2ec5c2619fd194bdfe214a76f5b",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "results/vehicle-v2-execution-20261213/run_receipt.json",
+      "sha256": "8da8a0b1820bbcfe40d0a81dfb4fb14071053cfdbeea19a53abfd83c55358328",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "results/vehicle-v2-execution-20261213/PREREGISTRATION.json",
+      "sha256": "00a3368282869810afb8c691bfd784db6b5f20d44705b68c92ca0b4fd00236f3",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    },
+    {
+      "path": "reviews/vehicle-v2-execution-20261213/OUTPUT_REVIEW.json",
+      "sha256": "6ccd5e970f8dba28c8b9bb0e715aaad34ef5093e015ccada3f5d929fd0f98844",
+      "description": "Original result, protocol, derivation or provenance/review evidence; no third-party full text."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "paper": "https://arxiv.org/html/2612.16383v1",
+  "doi": "10.5281/zenodo.24733200",
+  "archive_version": "v1.1.0",
+  "archive_git_commit": "93d4ad9a071281025037f6645ed99f527086312b",
+  "archive_bytes": 62152894,
+  "archive_md5": "8099b282d9fd36c83151016126abee5d",
+  "archive_sha256": "178f525155952b86fc720588dba060bac046826e1dcad931db02621348329608",
+  "input_path": "experiments/response/data/r22_gamma_grids.npz",
+  "input_sha256": "cbe9e298e95742d0b2f847a6295c42c726cfe705c7896f5a070980bd87d94af8",
+  "input_git_blob_sha": "a4476510b8c52bb19567f0c64ed59160c6c8a247",
+  "matching_later_git_commit": "c89bcaec5df147a4a7a7d8a6098509847743295c",
+  "license": "MIT per archived repository license and software record",
+  "license_file": "experiments/response/data/LICENSE.upstream",
+  "scope": "Only the184290-byte upstream grid is redistributed; code is an original implementation. Paper text/figures are linked, not copied.",
+  "no_raw_third_party_paper": true
+}

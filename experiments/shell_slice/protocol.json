@@ -1,0 +1,69 @@
+{
+  "campaign": "shell-slice-20261222",
+  "scope": "Three first-time analytic comparisons within WP3 and WP5. No lab, actuator, W1, LOCAL-PUMP, full E051, or transport run.",
+  "units": "G=c=1 except endpoint lengths in metres. In the contraction x=2M/R, v=dR/dtau (proper-time derivative), y=R*d^2R/dtau^2, S=8*pi*R*sigma, P=8*pi*R*p. Peak beta is the dimensionless exterior speed. Slice energy has dimensions of length, v_s is a shift amplitude in c units.",
+  "shell": {
+    "source": "https://arxiv.org/html/2612.29547v1",
+    "locator": "3.2, equations 27-31 and Figure 6. Preprint v1.",
+    "question": "Can the three published lower bounds and the separate strict dominant-energy inequality be certified throughout the spherical contraction box?",
+    "x": [
+      "37/50",
+      "19/25"
+    ],
+    "v": [
+      "-1/10000",
+      "0"
+    ],
+    "y": [
+      "-1/10000",
+      "1/10000"
+    ],
+    "scale": 1000000000000,
+    "targets": {
+      "S": "0.9800",
+      "S+P": "1.2152",
+      "S+2P": "1.4504"
+    },
+    "strict_dec_margin": "1/2",
+    "method": "Enclose A=sqrt(1+v^2), B=sqrt(1-x+v^2) at 10^-12 by integer square root. Evaluate S=2d, S+P=d+t, S+2P=2t and S-P=3d-t for d=A-B and t=(x/2+y)/B-y/A using rational interval endpoints. Single full box, no sampling or tuning.",
+    "controls": "At x=3/4, v=0 require S=1, P=1/4 at y=0, exact SEC and upper DEC equalities at y=-3/4 and +3/4, respectively. At y=-19/25 and +19/25 require negative S+2P and S-P, respectively. The last four points lie outside the box.",
+    "decision": "Each target requires lower endpoint >= target. S and S+/-P must each exceed 1/2. If a target is missed, a loose bound is inconclusive, never itself a counterexample. A failed control invalidates the run."
+  },
+  "slice": {
+    "source": "https://doi.org/10.1140/epjc/s10052-026-16621-z",
+    "locator": "Journal version, equations 3.3, 3.7, 3.9-3.17, 4.1 and 4.7",
+    "question": "Does an independent even-sine recurrence recover the prescribed Eulerian energy coefficient? How does relative magnitude change when comparing equal wall-slope peak radii instead of equal profile scales?",
+    "n": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "target_in_pi_units": "-15/1024",
+    "method": "Use product rule and angular integral, r=ell*tan(theta), I0/pi=1/2, I(k)/pi=(k-1)/k*I(k-2)/pi. Compare with half-integer beta formula for every n. At fixed peak, compute the squared magnitude ratio to n=1 exactly using ell_n/ell_1=1/sqrt(n).",
+    "controls": "Zero speed and constant shift give zero, reversing speed preserves E, doubling speed multiplies by four, doubling ell by two. Require coefficients to agree with the separate beta expression and derivative cancellation.",
+    "decision": "Reject published coefficient if exact n=1 disagrees. Test whether any sampled n>1 lowers magnitude at fixed peak relative to n=1. No inference between samples or about an ADM charge, actuator or complete curvature tensor.",
+    "restriction": "Equal peak location means the radius of maximum absolute slope, without matching wall thickness or payload. If a positive minimum length l0 applies, all fixed-peak comparisons require ell_1 >= 4*l0."
+  },
+  "cavity": {
+    "source": "https://arxiv.org/html/2612.29547v1",
+    "locator": "4.1 equations 35-36 and 4.3. Preprint v1.",
+    "question": "Under the prescribed acceleration and braking schedule, does a 10 m initial cavity retain at least 1 m of final radius at peak beta=0.9? At what peak beta is that floor crossed?",
+    "initial_radius_m": "10",
+    "illustrative_minimum_radius_m": "1",
+    "beta": [
+      "0",
+      "1/10",
+      "1/3",
+      "1/2",
+      "9/10"
+    ],
+    "bisection_steps": 48,
+    "method": "Use the endpoint law q=((1-beta)/(1+beta))^3, volume ratio q^3. Compute a rational bracket for the unique floor crossing using bisection on [0,1] with 1 a limiting endpoint only.",
+    "controls": "Rest keeps the full radius, beta=1/3 gives q=1/8, beta=0.9 gives q=1/6859. Ratios must strictly decrease. Test both bracket endpoints and width <= 2^-48.",
+    "decision": "Reject the illustrative floor for speeds with final radius below 1 m. The floor is our design assumption. This is a necessary endpoint condition only for this schedule. Ignore neither shape changes nor missing apparatus in interpreting results."
+  },
+  "attempt_policy": "One bounded initial attempt via scripts/reproduce.py. A successful attempt closes all three studies including negative results. At most one documented source correction after recorded nonzero failure. No parameter tuning, paid services or historical replays.",
+  "physical_ftl_demonstrated": false
+}

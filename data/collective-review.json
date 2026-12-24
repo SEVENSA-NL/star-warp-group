@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "snapshot": "a3f4f14d8d51ed67e576c176c313681218fdb9ea",
+  "coordinate": "https://github.com/SEVENSA-NL/star-warp-group/issues/7",
+  "proofs": "https://github.com/SEVENSA-NL/star-warp-group/blob/a3f4f14d8d51ed67e576c176c313681218fdb9ea/docs/COLLECTIVE_PROOFS.md",
+  "protocol": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/a3f4f14d8d51ed67e576c176c313681218fdb9ea/experiments/collective/protocol.json",
+  "transcript": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/a3f4f14d8d51ed67e576c176c313681218fdb9ea/results/collective-100k-20261222/collective.json",
+  "output_sha256": "079b1bf50bcab13731bc38859f1f33f9c9184992b4a24d3fb7331a319376b2ec",
+  "block_ids": [
+    1,
+    100
+  ],
+  "range_convention": "inclusive",
+  "pairs_per_block": 500,
+  "roles_per_block": 1000,
+  "tasks": [
+    {
+      "id": "SHELL-01",
+      "blocks": [
+        1,
+        50
+      ],
+      "issue": 4,
+      "columns": [
+        "floor_1e9_L",
+        "floor_1e9_U"
+      ],
+      "finding": "SWG-F-0014",
+      "challenge": "Check rounding, v=0 reduction and the separate minimum of S-P. Identify any wrong derivative sign or the first mismatching row."
+    },
+    {
+      "id": "CLEARANCE-01",
+      "blocks": [
+        51,
+        100
+      ],
+      "issue": 6,
+      "columns": [
+        "strict_sufficient_mm",
+        "nonstrict_endpoint_mm"
+      ],
+      "finding": "SWG-F-0015",
+      "challenge": "Check strict contact and the transition from fixed u to equal T. Identify a missed wall point or a violated adjacent-integer inequality."
+    },
+    {
+      "id": "CENTER-TIME-01",
+      "blocks": [],
+      "issue": 6,
+      "finding": "SWG-F-0016",
+      "challenge": "Re-derive elapsed proper time for both legs. Challenge the scale sum, pulse cap, units or transport assumptions. This is a separate analytical proof."
+    }
+  ],
+  "submission": [
+    "task and optional block",
+    "input snapshot",
+    "method and controls",
+    "first mismatch or explicit agreement",
+    "shared dependencies",
+    "public evidence",
+    "limitations"
+  ],
+  "external_replication_confirmed": false,
+  "physical_ftl_demonstrated": false
+}

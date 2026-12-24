@@ -1,0 +1,68 @@
+{
+  "campaign": "shell-slice-20261222",
+  "registered_at": "2026-12-22T17:44:31Z",
+  "status_at_registration": "NOT_RUN",
+  "base": "e4f54b0cbcc2eaac039874b0713ee017cc7814f3",
+  "owner_issues": [
+    4,
+    6,
+    7
+  ],
+  "protocol": "experiments/shell_slice/protocol.json",
+  "scientific_code_digest": "df6aa3aca0828afe53fa7141a60532a23209ad5bb7ed1c39bb8fd26c4871cdc9",
+  "code_and_input_files": [
+    {
+      "path": "experiments/shell_slice/cavity.py",
+      "sha256": "0db811826c75fca177d17d15a182a0d18da300b30db3bda91f6018698e5534e1"
+    },
+    {
+      "path": "experiments/shell_slice/common.py",
+      "sha256": "bad5ec38625c8a9dfd4c61a338d50f3fca371975b986b7cb3235735063b7c69d"
+    },
+    {
+      "path": "experiments/shell_slice/protocol.json",
+      "sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd"
+    },
+    {
+      "path": "experiments/shell_slice/shell.py",
+      "sha256": "614872676f94e6c73f4a66632d77ee9287cd8e5489982c707e46441e6185aff7"
+    },
+    {
+      "path": "experiments/shell_slice/slice.py",
+      "sha256": "e6e9a84db4f09e5ba733cf10f8bd9cdfcdc6ae8bd9020400aecce9a9d75a9eec"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "bcebf782dd9666df6aa589b2d35b4e262241678f858e6c15ea1d2bba4c7c16b6"
+    }
+  ],
+  "admission": "New owner-directed studies in a dedicated workspace verified against all 155 blobs and the exact Git tree of PR 12. Public closed ledgers copied byte for byte with exclusive creation. No live state of prior hosts inferred. No prior execution for these questions found on published branches or in owning issues. No historical resumption.",
+  "historical_ledgers": {
+    "run-output/attempts.json": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2",
+    "run-output/campaign-response-source-20261213/attempts.json": "a774697900cc8e33b7931e7dc1d0a1fba177d4449bb28dfc0dac55be9bd94f9f",
+    "run-output/campaign-vehicle-v2-execution-20261213/attempts.json": "48604f53cc82f91db44eeb0c48b6c91e2534360d0b513631e4f830b52b690b6f"
+  },
+  "command": "python3 -B scripts/reproduce.py --campaign shell-slice-20261222 --output-dir run-output/shell-slice-first",
+  "suites": [
+    {
+      "name": "shell",
+      "script": "experiments/shell_slice/shell.py",
+      "output": "shell.json",
+      "maximum_seconds": 30
+    },
+    {
+      "name": "slice",
+      "script": "experiments/shell_slice/slice.py",
+      "output": "slice.json",
+      "maximum_seconds": 30
+    },
+    {
+      "name": "cavity",
+      "script": "experiments/shell_slice/cavity.py",
+      "output": "cavity.json",
+      "maximum_seconds": 30
+    }
+  ],
+  "review": "Separate in-session AI reviewer checked the box, recurrence, endpoint tests and the four Python files without scientific execution. Clarified dimensions and the peak-location/minimum-length convention. No external replication.",
+  "physical_ftl_demonstrated": false
+}

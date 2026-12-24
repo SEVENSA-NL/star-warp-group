@@ -1,0 +1,21 @@
+{
+  "protocol_id": "SWG-COVARIANT-CLOSURE-01",
+  "status_at_freeze": "preregistered_before_confirmatory_run",
+  "scope": "Exact symbolic identities for a closed classical canonical four-scalar model, not an identified material or a spacetime evolution",
+  "signature": "(-,+,+,+)",
+  "units": "c=hbar=1; hypothetical dimensionally consistent natural-unit coefficients",
+  "fields": ["q", "p", "support", "reservoir"],
+  "kinetic_matrix": "positive identity",
+  "mass_squared_coefficients": [1, 2, 3, 4],
+  "potential": "(q^2+2p^2+3support^2+4reservoir^2)/2 + (q-p)^2/4 + (q-support)^2/6 + (q-reservoir)^2/8 + q^4/20",
+  "checks": [
+    "All four stress-divergence identities reduce exactly to equations of motion times field gradients",
+    "Null contraction is a sum of squares for all real null directions, without directional sampling",
+    "Vacuum mass-squared matrix positive definite by exact leading principal minors",
+    "Principal characteristic polynomial is the fourth power of the metric-null quadratic form"
+  ],
+  "rejection_criterion": "Any nonzero symbolic identity residual, nonpositive mass matrix minor, or non-null principal characteristic changes the stated result",
+  "decision": "If identities hold, this source class cannot match a target requiring pointwise negative null energy under the same Einstein-matter assumptions",
+  "excluded_from_claim": ["quantum renormalized stress", "noncanonical kinetics", "nonminimal curvature coupling", "modified gravity", "global spacetime existence", "full physical material or vehicle"],
+  "execution": "Part of the single source suite in response-source-20261213; no separate numerical simulation or repeated historical run"
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Two pinned primary texts, selected equations read. No third-party code or article files used.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.29547v1",
+      "title": "Accelerating thin shells with geodesic passengers",
+      "version": "Bolívar, Abellán and Vasilev, arXiv:2612.29547v1, 2026-12-17, sections 3.2, 4.1 and 4.3",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://doi.org/10.1140/epjc/s10052-026-16621-z",
+      "title": "Quantum-gravity-inspired Alcubierre warp-drive geometries",
+      "version": "Jusufi and Lobo, Eur. Phys. J. C 86, 1358 (2026), journal version 2026-11-24, sections 3-4",
+      "publication_status": "peer_reviewed"
+    }
+  ]
+}

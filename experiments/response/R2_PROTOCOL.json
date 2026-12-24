@@ -1,0 +1,65 @@
+{
+  "protocol_id": "R2-CERT-01",
+  "version": "2.0",
+  "scope": "Schwarzschild effective response moments k=1,2,3 in arXiv:2612.16383v1 Eq.24; independent audit of cached scattering data and a rigorous bound on the retained-channel high-frequency integral",
+  "upstream_commit": "c89bcaec5df147a4a7a7d8a6098509847743295c",
+  "input_path": "letters/code/r22_gamma_grids.npz",
+  "input_sha256": "cbe9e298e95742d0b2f847a6295c42c726cfe705c7896f5a070980bd87d94af8",
+  "controls": [
+    "exact positive-measure ratio <= 1",
+    "exact Machin-series rational enclosure of pi",
+    "no certificate when any uncertainty component is unknown",
+    "one unknown budget part may not be replaced by zero"
+  ],
+  "execution": {
+    "initial_runs": 1,
+    "corrective_runs_max": 1,
+    "wall_seconds_max": 120,
+    "workers": 1,
+    "fresh_scattering_ode_solves": 0,
+    "historical_W1_or_LOCAL_PUMP_runs": 0,
+    "no_paid_services": true,
+    "stop_checks": [
+      "SWG_STOP=1",
+      "STOP",
+      "STOP_RESEARCH",
+      "STOP_SWG"
+    ],
+    "command": "python experiments/response/run_response_audit.py --output results/response_results.json",
+    "managed_by": "Repository scripts/reproduce.py response-source-20261213 campaign; root runs once after review"
+  },
+  "registered_estimators": [
+    "author-like Simpson in log frequency for ell<=6 and linear frequency otherwise",
+    "independently assembled PCHIP piecewise-cubic integral on the same samples",
+    "half-density Simpson as sensitivity only",
+    "Exact rational integration of piecewise-linear interpolation of binary64 Gamma samples in linear frequency, segmentwise outward dyadic rounding at128bits; certifies surrogate only"
+  ],
+  "frequency_tails": {
+    "low": "For ell<=6 Page leading law plus tail factor used only as uncertified estimate; uniform remainder unknown. For ell>6 author-like diagnostic omits entire [0,xmin]; this omitted positive part remains unknown, not zero in the certification budget.",
+    "high": "For every retained ell and power p=2k+2, certify 0 <= integral_b^infinity Gamma_ell(x) x^-p dx <= b^(1-p)/(p-1), conditional on the real passive Schwarzschild scattering problem; exact rational evaluation and rational pi enclosure",
+    "partial_waves": "ell>50 fitted from ell34..50 to degree3 in(ell+1/2)^-2; reassembled infinite fitted ansatz with Hurwitz zeta, only numerical estimate; asymptotic remainder unknown",
+    "high_refinement": "For each b=xmax, check b^2>q=ell(ell+1)/27. Boonserm-Visser spin2 single-peak bound gives unity-tail error <= q^2/(2-q/b^2)^2 * b^(-p-3)/(p+3). Evaluate rationally with outward rounding. Retain the simple passive bound and the sharper interval separately.",
+    "high_refinement_source": "https://arxiv.org/pdf/0806.2209; v2 Eq15/24"
+  },
+  "candidate_full_certificate_target": {
+    "per_moment_relative_error_max": "0.01",
+    "allocation": {
+      "ODE_integration": "0.002",
+      "boundary_series": "0.001",
+      "frequency_quadrature_roundoff": "0.002",
+      "low_frequency": "0.001",
+      "high_frequency": "0.001",
+      "partial_wave_sum": "0.003"
+    },
+    "success": "All error terms independently bounded, positive moment intervals, and lower(N2)^2/(upper(N1)*upper(N3)) > 1",
+    "current_run": "Expected incomplete; neither cached-sample agreement nor this partial high-tail bound satisfies full certification"
+  },
+  "decision": "Publish all results. R2>1 robustness remains UNCERTIFIED when any source, boundary, ODE, quadrature or sum-tail term lacks a valid enclosure. No physical FTL or realizable-matter claim.",
+  "source_archive": {
+    "doi": "10.5281/zenodo.24733200",
+    "commit": "93d4ad9a071281025037f6645ed99f527086312b",
+    "sha256": "178f525155952b86fc720588dba060bac046826e1dcad931db02621348329608",
+    "live_grid_identity": "same SHA256 as pinned archival r22_gamma_grids.npz"
+  },
+  "amendment": "Before initial execution: independently checked Boonserm-Visser Eq15/24 bounds sharpen the existing retained-channel high-frequency enclosure; no run or outcome has occurred."
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "star-warp-quantum-protocol-v1",
+  "protocol_id": "VP01-Q1-2026-12-13",
+  "candidate_id": "Q1-SQUEEZED-EM-CONTROL",
+  "registered_execution_status": "AWAITING_ROOT_PREREGISTRATION_AND_FIRST_RUN",
+  "study_type": "bounded_known_physics_analytic_model_screen",
+  "execution_policy": {
+    "first_run_requires_root_protocol_record": true,
+    "maximum_scientific_runs": 2,
+    "initial_registered_runs": 1,
+    "maximum_corrective_reruns_after_nonzero_failure": 1,
+    "corrective_rerun_must_retain_campaign_identity": true,
+    "network_access": false,
+    "external_packages": false,
+    "physical_apparatus": false,
+    "automatic_parameter_search": false,
+    "output_overwrite": false
+  },
+  "model": {
+    "field": "one occupied traveling electromagnetic plane-wave mode; all other free-field modes in vacuum",
+    "reference": "vacuum-subtracted expectation value in flat spacetime",
+    "boundary": "periodic normalization box; not a material cavity model",
+    "phase": "phi = k*z - omega*t, with squeezing phase chosen for a minus cosine",
+    "energy_density_SI": "u(phi) = (h*c/(lambda*V)) * (sinh(r)^2 - sinh(r)*cosh(r)*cos(2*phi))",
+    "full_mode_energy_SI": "E = (h*c/lambda)*sinh(r)^2",
+    "time_window": "rectangular normalized full-width T at fixed inertial position; diagnostic, not a universal QEI sampling certificate",
+    "time_average_SI": "u_bar(T,phi) = (h*c/(lambda*V))*(sinh(r)^2 - sinh(r)*cosh(r)*cos(2*phi)*sinc(omega*T))",
+    "quadrature_normalization": "variance ratio to the vacuum variance; ideal ratios exp(-2*r) and exp(2*r)",
+    "spatial_integral": "box length is an integer number of wavelengths; full spatial integral of the interference term is zero",
+    "locality_scope": "single-mode truncation is not a complete local field algebra or causal actuator model"
+  },
+  "fixed_inputs": {
+    "planck_constant_J_s": "6.62607015e-34",
+    "speed_of_light_m_s": "299792458",
+    "wavelength_m": "1550e-9",
+    "normalization_volume_m3": "1e-9",
+    "longitudinal_box_wavelengths": 1000,
+    "r_values": [0.0, 0.5, 1.0, 2.0],
+    "phase_samples": 1024,
+    "simpson_subintervals": 1024,
+    "dimensionless_absolute_tolerance": "1e-10",
+    "time_windows": [
+      {"id": "instant", "optical_periods": 0.0, "exact_sinc_zero": false, "independent_simpson_check": false},
+      {"id": "tenth_optical_period", "optical_periods": 0.1, "exact_sinc_zero": false, "independent_simpson_check": true},
+      {"id": "half_optical_period", "optical_periods": 0.5, "exact_sinc_zero": true, "independent_simpson_check": true},
+      {"id": "full_optical_period", "optical_periods": 1.0, "exact_sinc_zero": true, "independent_simpson_check": true},
+      {"id": "one_nanosecond", "seconds": "1e-9", "exact_sinc_zero": false, "independent_simpson_check": false}
+    ],
+    "truncated_commutator_probe": {"equal_time": true, "separation_wavelengths": 0.25}
+  },
+  "predeclared_model_controls": [
+    "At r=0, normal-ordered local energy and total mode energy are zero; quadrature variance ratios equal one.",
+    "For r>0, the minimum is negative, but the full mode energy and phase/spatial average are positive.",
+    "Independent hyperbolic and exponential expressions for minima, maxima and occupation agree within the dimensionless tolerance.",
+    "A uniform phase grid reproduces the mean and extrema within the dimensionless tolerance.",
+    "The two ideal quadrature variance ratios have product one.",
+    "The negative local minimum is bounded below by minus one half of the single-photon density in this fixed one-mode model.",
+    "The full-box energy cannot be replaced by local_minimum times normalization_volume.",
+    "A half-period or full-period time window averages away the interference term exactly.",
+    "Composite Simpson integration independently checks each predeclared short nonzero time window against the closed form.",
+    "The one-nanosecond phase-optimized mean is nonnegative for the predeclared r values.",
+    "The equal-time single-mode field commutator is nonzero at lambda/4; flag incomplete local-field closure, never physical FTL.",
+    "No complete apparatus source, payload displacement, physical measurement or novel anomaly is claimed."
+  ],
+  "failure_rule": "Any failed numerical/model control makes the runner exit with code 1 and retain the complete failure record. The central campaign permits one initial attempt and at most one documented source-code correction followed by one corrective attempt, solely after a nonzero failure. The original campaign identity, failure record and original hashes remain retained; correction and new code hash are recorded before the corrective attempt. The fixed scientific inputs and acceptance criteria cannot be tuned to obtain a pass. Starting another run identity does not reset this limit. No silent rerun.",
+  "decision_rule": {
+    "A": "KNOWN_PHYSICS_CONTROL_ONLY; no admission as a novel anomaly or FTL effect",
+    "B": "NOT_ADMITTED; apparatus source, causal actuation and transport prediction remain absent even if every algebraic control passes",
+    "no_go_scope": "No universal impossibility claim is inferred from this finite single-mode example. Quantum inequalities require their actual state, geometry, observer and smooth sampling assumptions."
+  },
+  "unresolved_apparatus_terms": [
+    "pump energy, efficiency, depletion and preparation time",
+    "nonlinear crystal response, stress, mass and dispersion",
+    "mirror/wall/support energy and momentum",
+    "local oscillator, detector, clock and controller resources",
+    "loss channels, thermal noise, heat and reservoir balance",
+    "finite actuator bandwidth, local propagation and saturation",
+    "full stress-energy tensor, fluctuations and gravitational backreaction",
+    "payload coupling and any operational faster-than-light observable"
+  ],
+  "primary_sources": [
+    {"id": "HF2008", "url": "https://arxiv.org/abs/0806.1512", "pin": "0806.1512v1", "location": "Appendix A20-A22", "use": "single-mode electromagnetic energy density and positive full-mode energy"},
+    {"id": "M2009", "url": "https://arxiv.org/abs/0902.0670", "pin": "0902.0670v1", "location": "abstract and experimental setup", "use": "1550 nm parametric preparation and balanced homodyne measurement are established methods"},
+    {"id": "P2001", "url": "https://arxiv.org/abs/gr-qc/0107075", "pin": "gr-qc/0107075v1", "location": "abstract and introduction", "use": "electromagnetic quantum-inequality assumptions and observer/sampling dependence"},
+    {"id": "FP2003", "url": "https://arxiv.org/abs/gr-qc/0303106", "pin": "gr-qc/0303106v1", "location": "abstract", "use": "curved-spacetime QWEIs need stated geometrical and state assumptions"},
+    {"id": "FR2013", "url": "https://arxiv.org/abs/1302.2859", "pin": "1302.2859v1", "location": "abstract", "use": "accelerated-observer effects do not invalidate inertial-observer constraints"}
+  ]
+}

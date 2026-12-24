@@ -1,0 +1,312 @@
+{
+  "study": "VP00-VP02 interval mission and discrimination contract",
+  "protocol_sha256": "b3459a1e192ad9b2320ad0fb7cb859417b562065ec6775afd34d3c0b988383fb",
+  "records": [
+    {
+      "id": "M01_hypothetical_consistent",
+      "synthetic_specification_pass": true,
+      "rejection_reasons": [],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": true,
+      "expected_rejection": null,
+      "check_passed": true
+    },
+    {
+      "id": "M02_slow",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "no_strict_transport_margin",
+        "clock_mismatch_exceeds_target",
+        "absolute_earth_duration_exceeded"
+      ],
+      "metrics": {
+        "gain_lower": "0.9073569482288828337874659400544959128065395095367847411444141689373297",
+        "gain_upper": "0.9108280254777070063694267515923566878980891719745222929936305732484076",
+        "conservative_clock_mismatch_upper": "0.1856232939035486806187443130118289353958143767060964513193812556869882",
+        "gain_lower_exact": "333/367",
+        "gain_upper_exact": "143/157",
+        "conservative_clock_mismatch_upper_exact": "204/1099"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "no_strict_transport_margin",
+      "check_passed": true
+    },
+    {
+      "id": "M03_short_board_long_earth",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "no_strict_transport_margin",
+        "clock_mismatch_exceeds_target"
+      ],
+      "metrics": {
+        "gain_lower": "0.3984063745019920318725099601593625498007968127490039840637450199203187",
+        "gain_upper": "0.4056224899598393574297188755020080321285140562248995983935742971887550",
+        "conservative_clock_mismatch_upper": "0.9963855421686746987951807228915662650602409638554216867469879518072289",
+        "gain_lower_exact": "100/251",
+        "gain_upper_exact": "101/249",
+        "conservative_clock_mismatch_upper_exact": "827/830"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "clock_mismatch_exceeds_target",
+      "check_passed": true
+    },
+    {
+      "id": "M04_equal_but_long",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "absolute_earth_duration_exceeded"
+      ],
+      "metrics": {
+        "gain_lower": "9.999999989000000010999999989000000010999999989000000010999999989000000",
+        "gain_upper": "10.00000001100000001100000001100000001100000001100000001100000001100000",
+        "conservative_clock_mismatch_upper": "2.000000002000000002000000002000000002000000002000000002000000002000000E-9",
+        "gain_lower_exact": "909090909/90909091",
+        "gain_upper_exact": "10000000001/999999999",
+        "conservative_clock_mismatch_upper_exact": "2/999999999"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "absolute_earth_duration_exceeded",
+      "check_passed": true
+    },
+    {
+      "id": "M05_uncertainty_overlap",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "no_strict_transport_margin",
+        "clock_mismatch_exceeds_target"
+      ],
+      "metrics": {
+        "gain_lower": "0.9950199203187250996015936254980079681274900398406374501992031872509960",
+        "gain_upper": "1.007042253521126760563380281690140845070422535211267605633802816901408",
+        "conservative_clock_mismatch_upper": "0.01006036217303822937625754527162977867203219315895372233400402414486922",
+        "gain_lower_exact": "999/1004",
+        "gain_upper_exact": "143/142",
+        "conservative_clock_mismatch_upper_exact": "5/497"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "no_strict_transport_margin",
+      "check_passed": true
+    },
+    {
+      "id": "M06_pulse_peak",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "observable_not_operational_transport"
+      ],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "observable_not_operational_transport",
+      "check_passed": true
+    },
+    {
+      "id": "M07_postselected",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "postselection_or_unknown_key"
+      ],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "postselection_or_unknown_key",
+      "check_passed": true
+    },
+    {
+      "id": "M08_hidden_endpoint",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "prepositioned_endpoint_is_infrastructure"
+      ],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "prepositioned_endpoint_is_infrastructure",
+      "check_passed": true
+    },
+    {
+      "id": "M09_hidden_pump",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "hidden_or_unknown_resources"
+      ],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "hidden_or_unknown_resources",
+      "check_passed": true
+    },
+    {
+      "id": "M10_negative_arrival",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "invalid_or_unknown_time_interval"
+      ],
+      "metrics": {},
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "invalid_or_unknown_time_interval",
+      "check_passed": true
+    },
+    {
+      "id": "M11_wrong_medium",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "invalid_reference"
+      ],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "invalid_reference",
+      "check_passed": true
+    },
+    {
+      "id": "M12_unmatched_clocks",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "events_not_matched"
+      ],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "events_not_matched",
+      "check_passed": true
+    },
+    {
+      "id": "M13_causal_domain_unknown",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "causal_operating_domain_open"
+      ],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "causal_operating_domain_open",
+      "check_passed": true
+    },
+    {
+      "id": "M14_explicit_infrastructure",
+      "synthetic_specification_pass": true,
+      "rejection_reasons": [],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": true,
+      "expected_rejection": null,
+      "check_passed": true
+    },
+    {
+      "id": "M15_unknown_architecture",
+      "synthetic_specification_pass": false,
+      "rejection_reasons": [
+        "unknown_architecture"
+      ],
+      "metrics": {
+        "gain_lower": "1.108768035516093229744728079911209766925638179800221975582685904550499",
+        "gain_upper": "1.113459399332591768631813125695216907675194660734149054505005561735261",
+        "conservative_clock_mismatch_upper": "0.004449388209121245828698553948832035595105672969966629588431590656284761",
+        "gain_lower_exact": "999/901",
+        "gain_upper_exact": "1001/899",
+        "conservative_clock_mismatch_upper_exact": "4/899"
+      },
+      "evidence_class": "synthetic_fixture",
+      "physical_ftl_demonstrated": false,
+      "expected_specification_pass": false,
+      "expected_rejection": "unknown_architecture",
+      "check_passed": true
+    }
+  ],
+  "checks_passed": 15,
+  "checks_total": 15,
+  "all_checks_passed": true,
+  "physical_measurements": 0,
+  "physical_ftl_demonstrated": false,
+  "limitations": [
+    "Synthetic times and evidence labels only; no physical arrival measurement.",
+    "Intervals are assumed supplied validly; this code does not calibrate instruments.",
+    "Clock bound is conservative and does not model correlated errors.",
+    "A specification pass is not source, causal-theory or vehicle validation.",
+    "Decision arithmetic is exact rational on the supplied decimal endpoints; displayed quotients are rounded.",
+    "Exact arithmetic does not certify that supplied physical error bounds would be valid."
+  ]
+}

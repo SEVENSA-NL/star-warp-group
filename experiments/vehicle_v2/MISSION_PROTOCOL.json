@@ -1,0 +1,193 @@
+{
+  "protocol_id": "VP00-VP02-MISSION-v1",
+  "date": "2026-12-13",
+  "hypothesis": "A fixed interval mission contract distinguishes timing/reference/resource failures without promoting synthetic fixture success to physical FTL.",
+  "new_scope": "Operational interval acceptance and negative controls; not a replay of earlier prescribed-metric or twin-clock calculations.",
+  "common_fixture": {
+    "reference_seconds": [
+      "999",
+      "1001"
+    ],
+    "earth_seconds": [
+      "899",
+      "901"
+    ],
+    "vehicle_seconds": [
+      "897",
+      "899"
+    ],
+    "max_clock_mismatch": "0.01",
+    "max_earth_seconds": "1000",
+    "reference_kind": "matched_operational_vacuum",
+    "departure_reunion_matched": true,
+    "observable_kind": "chosen_information",
+    "postselection_key_required": false,
+    "resources_accounted": true,
+    "architecture": "self_contained",
+    "prepositioned_endpoint": false,
+    "causal_operations_reviewed": true
+  },
+  "fixtures": [
+    {
+      "id": "M01_hypothetical_consistent",
+      "overrides": {},
+      "expected_specification_pass": true,
+      "expected_rejection": null
+    },
+    {
+      "id": "M02_slow",
+      "overrides": {
+        "earth_seconds": [
+          "1099",
+          "1101"
+        ]
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "no_strict_transport_margin"
+    },
+    {
+      "id": "M03_short_board_long_earth",
+      "overrides": {
+        "reference_seconds": [
+          "100",
+          "101"
+        ],
+        "earth_seconds": [
+          "249",
+          "251"
+        ],
+        "vehicle_seconds": [
+          "2.9",
+          "3.1"
+        ]
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "clock_mismatch_exceeds_target"
+    },
+    {
+      "id": "M04_equal_but_long",
+      "overrides": {
+        "reference_seconds": [
+          "9999999999",
+          "10000000001"
+        ],
+        "earth_seconds": [
+          "999999999",
+          "1000000001"
+        ],
+        "vehicle_seconds": [
+          "999999999",
+          "1000000001"
+        ]
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "absolute_earth_duration_exceeded"
+    },
+    {
+      "id": "M05_uncertainty_overlap",
+      "overrides": {
+        "earth_seconds": [
+          "994",
+          "1004"
+        ],
+        "vehicle_seconds": [
+          "994",
+          "1004"
+        ],
+        "max_earth_seconds": "2000"
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "no_strict_transport_margin"
+    },
+    {
+      "id": "M06_pulse_peak",
+      "overrides": {
+        "observable_kind": "pulse_peak"
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "observable_not_operational_transport"
+    },
+    {
+      "id": "M07_postselected",
+      "overrides": {
+        "postselection_key_required": true
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "postselection_or_unknown_key"
+    },
+    {
+      "id": "M08_hidden_endpoint",
+      "overrides": {
+        "prepositioned_endpoint": true
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "prepositioned_endpoint_is_infrastructure"
+    },
+    {
+      "id": "M09_hidden_pump",
+      "overrides": {
+        "resources_accounted": false
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "hidden_or_unknown_resources"
+    },
+    {
+      "id": "M10_negative_arrival",
+      "overrides": {
+        "earth_seconds": [
+          "-2",
+          "-1"
+        ]
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "invalid_or_unknown_time_interval"
+    },
+    {
+      "id": "M11_wrong_medium",
+      "overrides": {
+        "reference_kind": "slow_medium"
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "invalid_reference"
+    },
+    {
+      "id": "M12_unmatched_clocks",
+      "overrides": {
+        "departure_reunion_matched": false
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "events_not_matched"
+    },
+    {
+      "id": "M13_causal_domain_unknown",
+      "overrides": {
+        "causal_operations_reviewed": null
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "causal_operating_domain_open"
+    },
+    {
+      "id": "M14_explicit_infrastructure",
+      "overrides": {
+        "architecture": "prepared_infrastructure",
+        "prepositioned_endpoint": true
+      },
+      "expected_specification_pass": true,
+      "expected_rejection": null
+    },
+    {
+      "id": "M15_unknown_architecture",
+      "overrides": {
+        "architecture": "unknown",
+        "prepositioned_endpoint": true
+      },
+      "expected_specification_pass": false,
+      "expected_rejection": "unknown_architecture"
+    }
+  ],
+  "units": "seconds; purely synthetic numbers, no measured data",
+  "control_rule": "Two logically consistent synthetic cases accepted as specifications; thirteen defective cases rejected for a named reason. Every result remains nonphysical. Decisions use exact rational arithmetic on supplied decimal intervals; decimal displays are diagnostic.",
+  "fail_rule": "Any mismatch with a declared decision or physical FTL flag true fails the suite.",
+  "max_seconds": 30,
+  "physical_ftl_demonstrated": false
+}

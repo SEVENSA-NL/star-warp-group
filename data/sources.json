@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "coverage": "Selected primary literature; reading depth disclosed per record; not an exhaustive field review.",
   "sources": [
     {
@@ -871,11 +871,101 @@
       "limitation": "Not a laboratory demonstration, construction procedure or claim that all speculative transport models permit time machines.",
       "accessed_date": "2026-12-12",
       "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "MOHSENVAND_FRONTS_2026",
+      "title": "Absorption of impulsive gravitational fronts by matter and by black holes",
+      "authors": [
+        "Mostafa Mohsenvand"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/html/2612.16383v1",
+      "doi": "10.48550/arXiv.2612.16383",
+      "claim": "Response moments distinguish specified test matter from effective black-hole and imposed-boundary responses.",
+      "claim_summary": "Response moments distinguish specified test matter from effective black-hole and imposed-boundary responses.",
+      "limitation": "No physical FTL or realizable warp material follows; full numerical error enclosure is incomplete.",
+      "locator": "Eq15/24,Table2,Sections2.1/2.4/3.5/4.1/5,AppendixB",
+      "read_depth": "Relevant definitions,moment formula,material assumptions and numerical methods read; archivedgrid audited",
+      "reading_depth": "Relevant definitions,moment formula,material assumptions and numerical methods read; archivedgrid audited",
+      "retrieved": "2026-12-13",
+      "accessed_date": "2026-12-13",
+      "version": "arXiv:2612.16383v1,2026-12-10; discovered2026-12-13",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "MOHSENVAND_ARCHIVE_2026",
+      "title": "Gravitational Camera archive v1.1.0",
+      "authors": [
+        "Mostafa Mohsenvand"
+      ],
+      "year": 2026,
+      "status": "dataset",
+      "publication_status": "dataset",
+      "url": "https://doi.org/10.5281/zenodo.24733200",
+      "doi": "10.5281/zenodo.24733200",
+      "claim": "Provides the actual letters/code/r22_gamma_grids.npz input.",
+      "claim_summary": "Provides the actual letters/code/r22_gamma_grids.npz input.",
+      "limitation": "Archiveddata reproduction is not independent scattering reproduction.",
+      "locator": "letters/code/r21_transmission_refined.py,r22_hole_refined.py,r22_output.txt,r22_gamma_grids.npz",
+      "read_depth": "ArchiveMD5/SHA256checked; relevantcodeandoutputread; NPZreadwithpickleoff",
+      "reading_depth": "ArchiveMD5/SHA256checked; relevantcodeandoutputread; NPZreadwithpickleoff",
+      "retrieved": "2026-12-13",
+      "accessed_date": "2026-12-13",
+      "version": "v1.1.0,Git93d4ad9a071281025037f6645ed99f527086312b",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "BOONSERM_VISSER_BOUNDS_2008",
+      "title": "Bounding the greybody factors for Schwarzschild black holes",
+      "authors": [
+        "Petarpa Boonserm",
+        "Matt Visser"
+      ],
+      "year": 2008,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/pdf/0806.2209",
+      "doi": "10.48550/arXiv.0806.2209",
+      "claim": "Provides rigorous transmission lower bounds used for retained-channel high-frequency integral bounds.",
+      "claim_summary": "Provides rigorous transmission lower bounds used for retained-channel high-frequency integral bounds.",
+      "limitation": "High-frequency lower bound does not bound the missing infinite-channel contribution from above.",
+      "locator": "Equations3,15,23,24",
+      "read_depth": "Full5-pageprimaryPDFread; applicability and integratedbound independentlychecked",
+      "reading_depth": "Full5-pageprimaryPDFread; applicability and integratedbound independentlychecked",
+      "retrieved": "2026-12-13",
+      "accessed_date": "2026-12-13",
+      "version": "arXiv:0806.2209v2",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "BEIG_SCHMIDT_ELASTICITY_2003",
+      "title": "Relativistic Elasticity",
+      "authors": [
+        "Robert Beig",
+        "Bernd G. Schmidt"
+      ],
+      "year": 2003,
+      "status": "peer_reviewed",
+      "publication_status": "peer_reviewed",
+      "url": "https://arxiv.org/abs/gr-qc/0211054v2",
+      "doi": "10.1088/0264-9381/20/5/308",
+      "claim": "Covariant hyperelastic matter can be formulated with a symmetric hyperbolic system under conditions.",
+      "claim_summary": "Covariant hyperelastic matter can be formulated with a symmetric hyperbolic system under conditions.",
+      "limitation": "Framework alone does not supply the actual pump,reservoir,support or measuredmateriallaw.",
+      "locator": "Covariantmatteraction and hyperbolic formulation",
+      "read_depth": "Abstractandformalismreviewed for subsequentmaterialtask; not a new elastic-sphere simulation",
+      "reading_depth": "Abstractandformalismreviewed for subsequentmaterialtask; not a new elastic-sphere simulation",
+      "retrieved": "2026-12-13",
+      "accessed_date": "2026-12-13",
+      "version": "arXiv:gr-qc/0211054v2;Class.QuantumGrav.20(2003)889-904",
+      "full_text_redistribution": "link_only_unless_license_verified"
     }
   ],
   "summary": {
-    "records": 48,
-    "unique_urls": 48,
+    "records": 52,
+    "unique_urls": 52,
     "full_paper_independent_proof_audit": false
   }
 }

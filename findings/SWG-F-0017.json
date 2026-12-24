@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0017",
+  "title": "Changing only the spherical contraction schedule cannot provide a tenfold central-time gain",
+  "created_at": "2026-12-23T06:39:08Z",
+  "author": {
+    "display_name": "Star Warp Group AI-assisted research",
+    "agent": true,
+    "human_responsible": "Sevensa, project maintainer"
+  },
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "Keep the shell pulse sequence and endpoint rapidity fixed. Bound the total zero-coast central proper time for two shortened connections using the smooth step derivatives and the equatorial lapse. Both preserve the spherical stress box. The two duration gains are bounded by 2.8679 to 2.9801 and 2.9230 to 3.0409.",
+    "command": "python3 -B scripts/reproduce.py --campaign six-20261223 --output-dir run-output/six-first",
+    "environment": "CPython 3.12.16 on Linux, standard library, offline. One registered execution. Study key time.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.29547v1",
+      "title": "Accelerating thin shells with geodesic passengers",
+      "version": "Bolívar, Abellán and Vasilev, arXiv:2612.29547v1, sections 2–4 and Appendix 6",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/SIX_METHODS.md",
+      "sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "description": "Methods, proofs and caveats"
+    },
+    {
+      "path": "results/six-20261223/six.json",
+      "sha256": "3591179dc2fcb14b3535ffa33f8a0d32b08b1ec22023543a36bb75df2ce06f28",
+      "description": "Results under studies.time"
+    },
+    {
+      "path": "experiments/six/protocol.json",
+      "sha256": "bb5e54ab23bd455714596cec9569ab5489eb1d8dfcb8d662792266ce1c9b726c",
+      "description": "Frozen inputs, units and exclusions"
+    },
+    {
+      "path": "results/six-20261223/run_receipt.json",
+      "sha256": "a4e1b85ce2b2c5146aabbfee71e08c05deff8878eb576a2aa90d6adf0cff2fb3",
+      "description": "Execution record"
+    },
+    {
+      "path": "results/six-20261223/PREREGISTRATION.json",
+      "sha256": "81d7b4858fd00fc0465a0f790a8d6222d072c0376967587af685a1d939676391",
+      "description": "Public registration before execution"
+    }
+  ],
+  "limitations": [
+    "The two model schedules have no actuator or stability proof. Neither fixed distance nor an Earth arrival advantage is established."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

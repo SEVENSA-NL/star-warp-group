@@ -1,0 +1,96 @@
+{
+  "attempt": 1,
+  "output_dir": "run-output/vehicle-v2-first",
+  "started_at": "2026-12-13T17:34:13Z",
+  "finished_at": "2026-12-13T17:34:14Z",
+  "status": "succeeded",
+  "exit_code": 0,
+  "code_digest": "9ba6c3eba437eee8996cae7ddd1837375c835c9219307839c1904ea15f522f55",
+  "code_files": [
+    {
+      "path": "experiments/vehicle_v2/MISSION_PROTOCOL.json",
+      "sha256": "b3459a1e192ad9b2320ad0fb7cb859417b562065ec6775afd34d3c0b988383fb"
+    },
+    {
+      "path": "experiments/vehicle_v2/QUANTUM_PROTOCOL.json",
+      "sha256": "c901e5c5706ee534b27a96b6e434ab3800a36f3815ef45f2fba43abe524ebaac"
+    },
+    {
+      "path": "experiments/vehicle_v2/TAIL_PROTOCOL.json",
+      "sha256": "ab5cfbcf70739ec9f99fca73daa78d1da170b6fc50698771ef0f288d3ba10dae"
+    },
+    {
+      "path": "experiments/vehicle_v2/TRACE_PROTOCOL.json",
+      "sha256": "3c352ef562df86ef88ea430deefb1de530585a63a1913dabb8fcff4a4226db05"
+    },
+    {
+      "path": "experiments/vehicle_v2/run_mission_contract.py",
+      "sha256": "da9980d62607dc52a604fb42d5d4b7924dcd7728aed82fc7d223e29b2bb4e9df"
+    },
+    {
+      "path": "experiments/vehicle_v2/run_quantum_candidate.py",
+      "sha256": "fd4c19ccf54ff8c6975c91f69a2c4cdafe7530aab5c53540aff27168ee8fea89"
+    },
+    {
+      "path": "experiments/vehicle_v2/run_tail_refinement.py",
+      "sha256": "9a354d2ac4dc6a227a96b4a55b8de2ef16bd69ef3286e48f7671b4902e3a331c"
+    },
+    {
+      "path": "experiments/vehicle_v2/run_trace_candidate.py",
+      "sha256": "62c511bfa27a150e00618079d332b3904c57dc049e9499339ca3dfbdfe120db5"
+    },
+    {
+      "path": "results/response-source-20261213/response_audit.json",
+      "sha256": "a30a9a481f46b9f7bd8d860c9aab8854c2d9b221a68d7d13e0160f4895630746"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "45336ec600673591c10794bd70e0ebdc3cabe2308f30459af16994d3cdeaf341"
+    }
+  ],
+  "repair_reason": null,
+  "campaign": "vehicle-v2-execution-20261213",
+  "per_suite_timeout_seconds": 120,
+  "suites": [
+    {
+      "name": "mission",
+      "script": "experiments/vehicle_v2/run_mission_contract.py",
+      "output": "run-output/vehicle-v2-first/mission_contract.json",
+      "status": "succeeded",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_sha256": "7e4febef80960af823c666a93b649ee505090eedaf8dd9185e7c03e1eb75582d",
+      "duration_seconds": 0.032515
+    },
+    {
+      "name": "quantum_source",
+      "script": "experiments/vehicle_v2/run_quantum_candidate.py",
+      "output": "run-output/vehicle-v2-first/quantum_candidate.json",
+      "status": "succeeded",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_sha256": "2011b92ea49e808467276564f8ac0c472946425783456ea6ce2db3c1d4d0bc7b",
+      "duration_seconds": 0.032035
+    },
+    {
+      "name": "trace_latency",
+      "script": "experiments/vehicle_v2/run_trace_candidate.py",
+      "output": "run-output/vehicle-v2-first/trace_candidate.json",
+      "status": "succeeded",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_sha256": "76761ed1360739c859ec4e7d49d5742fc4950d0b45d8c4c9827c4db43dbf85fc",
+      "duration_seconds": 0.031837
+    },
+    {
+      "name": "tail_refinement",
+      "script": "experiments/vehicle_v2/run_tail_refinement.py",
+      "output": "run-output/vehicle-v2-first/tail_refinement.json",
+      "status": "succeeded",
+      "exit_code": 0,
+      "timeout_seconds": 120,
+      "output_sha256": "0f4a97fd82c69c5305325a85bc9f713a68813c0cb07630fd3855df3aef104a54",
+      "duration_seconds": 0.716475
+    }
+  ]
+}
