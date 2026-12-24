@@ -18,7 +18,7 @@ Open, reproducible research on trace models, emergent spacetime, warp-drive prop
 
 ## Current priority · derive the motion from the matter
 
-**24 December 2026.** With damping and all heat kept in the shell, 32 of 40 model trajectories come to rest and eight still leave the 5% band. An ordinary heat reservoir leaves the shell slightly smaller. Only a limiting reservoir with sound speed c returns it to the starting radius. Whether angular disturbances grow is the next open question.
+**24 December 2026.** With damping and all heat kept in the shell, 32 of 40 model trajectories come to rest and eight still leave the 5% band. An ordinary heat reservoir leaves the shell slightly smaller. Only a limiting reservoir with sound speed c returns it to the starting radius. These shells were forced to stay spherical. [A follow-up derivation](docs/ANGULAR_STABILITY.md) shows that in weak gravity a thin fluid wall does not stay round and that friction cannot prevent it. Whether a thicker elastic wall can is the next open question.
 
 [Rapport in het Nederlands](docs/RESERVOIR_REPORT_NL.md) · [Equations and outcomes](docs/RESERVOIR_DYNAMICS.md) · [Data](results/reservoir-20261224/)
 
