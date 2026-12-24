@@ -12,6 +12,8 @@ Original delivery archive: LOCAL_PUMP_01D_COMPLEET.zip. Reported size: 149,715,8
 
 The [public release](https://github.com/SEVENSA-NL/star-warp-group/releases/tag/v0.1.0-research-20261212) contains the full sanitized copy (162,207,093 bytes; SHA-256 821a39863ce303b200507a108fecab082bb5365d1036f9ea328892e692832d9f). Its anonymous download matches the locally prepared bytes. See [the backfill report](../results/BACKFILL_REPORT.json) for the read-only inspection limits: the 31 included older baseline files are verified; a historical claim about a different complete 333-file baseline is not independently rechecked here.
 
+Recorded file digests (SHA-256): `results/BACKFILL_REPORT.json` 9766a8bb7251d73484d27411fc978c2a809027755a847ff92d3de6857e045ba4; `results/PUBLICATION_RECEIPT.json` dd680a4b30ae8a1aae127c5e2c254db7e512c03c2d2b0b1ffb927c77fd59ed88.
+
 ## Historical W1 integration programme
 
 The owning research issue remains open. Its source contribution was merged on 25 November 2026, but the historical issue text still describes some earlier PR states as draft. Merge status does not close the scientific gate: independent bounded error enclosures for face/volume integrals remain absent. Dependent global W2–W6 tests must not be presented as accepted.
