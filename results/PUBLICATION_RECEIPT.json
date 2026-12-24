@@ -1,0 +1,29 @@
+{
+  "as_of_utc": "2026-12-12T09:28:03.805753+00:00",
+  "initial_source_commit": "5098454acb059fa28ed7752b7dc608d0c95ed62c",
+  "initial_source_blob_checks": 46,
+  "source_blob_mismatches": 0,
+  "release_url": "https://github.com/SEVENSA-NL/star-warp-group/releases/tag/v0.1.0-research-20261212",
+  "release_id": 479336045,
+  "release_published": true,
+  "public_download": {
+    "url": "https://github.com/SEVENSA-NL/star-warp-group/releases/download/v0.1.0-research-20261212/LOCAL_PUMP_01D_PUBLIC_SANITIZED.zip",
+    "authenticated": false,
+    "http_status": 200,
+    "bytes": 162207093,
+    "sha256": "821a39863ce303b200507a108fecab082bb5365d1036f9ea328892e692832d9f",
+    "matches_local_and_second_computer": true
+  },
+  "historical_source_hash_verified": true,
+  "original_manifest_checks_passed": 137,
+  "public_manifest_checks_passed": 140,
+  "review_class": "separate_agents_same_session",
+  "historical_science_rerun": false,
+  "new_physical_ftl_evidence": false,
+  "remaining": [
+    "Historical W1 integral certification",
+    "Latest01Erawpackage recovery",
+    "External scientific replication",
+    "Future real scheduled public publication verification"
+  ]
+}

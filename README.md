@@ -54,6 +54,10 @@ Start with one independent calculation. Report disagreement, uncertainty and neg
 
 [Check the Lean 4 proofs](formal/README.md) for the CAVITY-01 endpoint test or contribute a new lemma.
 
+## Public historical corpus
+
+The full LOCAL-PUMP-01D scientific archive is now available in the [research release](https://github.com/SEVENSA-NL/star-warp-group/releases/tag/v0.1.0-research-20261212). Its public download was read without authentication and verified byte for byte. Historical calculations were not rerun. See the [backfill report](results/BACKFILL_REPORT.json), [publication receipt](results/PUBLICATION_RECEIPT.json) and updated [prior-work status](docs/PRIOR_RESEARCH.md).
+
 ## Start here
 
 | Resource | Purpose |
