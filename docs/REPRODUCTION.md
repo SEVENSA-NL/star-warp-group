@@ -56,7 +56,7 @@ Seven subsequent campaign identities are allowlisted. They are new substantive s
 | `collective-100k-20261222` | collective 30s | One successful attempt, closed |
 | `six-20261223` | six 30s | One successful attempt, closed |
 | `material-20261223` | material 30s | One successful attempt, closed. No parameter set passed the return test. |
-| `reservoir-20261224` | reservoir 60s | See its [record](../results/reservoir-20261224/) for the current state. |
+| `reservoir-20261224` | reservoir 60s | One successful attempt, closed. Eight of 40 trajectories left the band. |
 
 Each uses `run-output/campaign-<identity>/attempts.json` under the same checkout lock and stop rules. The vehicle source snapshot includes its four Python entrypoints, four protocols, its archived wrapper and the pinned prior response result. It does not rerun the prior source, scattering or baseline studies. The pre-run source and protocol are public at commit `3095dd5a254dfd4053855a18a63a243d767e1211`; actual outputs and the closed attempt record are retained in `results/vehicle-v2-execution-20261213`.
 

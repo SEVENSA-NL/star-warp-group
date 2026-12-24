@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "output_dir": "run-output/reservoir-first",
+      "started_at": "2026-12-24T22:05:50Z",
+      "finished_at": "2026-12-24T22:06:05Z",
+      "status": "succeeded",
+      "exit_code": 0,
+      "code_digest": "57be2309c7561820371098ee6f2ff3600e31ee0d2e809024280121b7702f15d1",
+      "code_files": [
+        {
+          "path": "experiments/reservoir/protocol.json",
+          "sha256": "50e3fa1854a28f053dc3c9a8411e4f885e881fd0ad63a7dcc2a39b1b23f9c82e"
+        },
+        {
+          "path": "experiments/reservoir/run.py",
+          "sha256": "8ef528e2d9599755bb263e554daca4f53eb9d88e5e4adfc10a7551f2f3e4b91d"
+        },
+        {
+          "path": "scripts/reproduce.py",
+          "sha256": "a8ba79e0da9e8f02db81548e697f051132ce2baa4770f06315fdec55c33b7da3"
+        }
+      ],
+      "repair_reason": null,
+      "campaign": "reservoir-20261224",
+      "per_suite_timeout_seconds": 60,
+      "suites": [
+        {
+          "name": "reservoir",
+          "script": "experiments/reservoir/run.py",
+          "output": "run-output/reservoir-first/reservoir.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "output_sha256": "19853ad4d719a8e8fec4ec5668819f977ed9e49457b09b8f6424032950e04607",
+          "duration_seconds": 15.828533
+        }
+      ]
+    }
+  ]
+}

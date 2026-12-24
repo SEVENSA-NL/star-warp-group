@@ -18,7 +18,11 @@ Open, reproducible research on trace models, emergent spacetime, warp-drive prop
 
 ## Current priority · derive the motion from the matter
 
-**23 December 2026.** A prepared internal scalar field initiates radial contraction in all eight tested fluid-shell models. Five stay within a 5% radius band under both velocity perturbations. None meets the endpoint return test. The next questions are where the energy goes during braking and whether angular disturbances grow. This model has a stationary center.
+**24 December 2026.** With damping and all heat kept in the shell, 32 of 40 model trajectories come to rest and eight still leave the 5% band. An ordinary heat reservoir leaves the shell slightly smaller. Only a limiting reservoir with sound speed c returns it to the starting radius. Whether angular disturbances grow is the next open question.
+
+[Rapport in het Nederlands](docs/RESERVOIR_REPORT_NL.md) · [Equations and outcomes](docs/RESERVOIR_DYNAMICS.md) · [Data](results/reservoir-20261224/)
+
+**23 December 2026.** A prepared internal scalar field initiates radial contraction in all eight tested fluid-shell models. Five stay within a 5% radius band under both velocity perturbations. None meets the endpoint return test. This model has a stationary center.
 
 [Rapport in het Nederlands](docs/MATERIAL_REPORT_NL.md) · [Equations and eight cases](docs/MATERIAL_DYNAMICS.md) · [Data](results/material-20261223/) · [Contribute](docs/JOIN_RESEARCH.md)
 
