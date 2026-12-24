@@ -66,6 +66,10 @@ Known materials are far away. With steel, E≈200 GPa and ρ≈7850 kg/m³, a wa
 - The next material model needs finite thickness and tangential elastic stress. [Le](https://arxiv.org/abs/2605.25417) derives such relativistic shells and shows that nonnegative isotropic pressure alone cannot support one with two free faces. That work leaves nonspherical stability open.
 - The open part of MAT-03 is therefore relativistic: do elastic shells of finite thickness have a growing angular mode, and at which compactness?
 
+## Related radial result
+
+[Idrissov](https://arxiv.org/abs/2610.17629) gives an exact radial threshold for the same Minkowski-Schwarzschild wall: a causal wall can be radially stable only above R≈2.3703931 GM/c². Our [earlier static screen](SIX_METHODS.md) found 2GM/(Rc²)≈0.843741892629, which is the same radius. That paper appeared in October 2026 and deserves the credit.
+
 ## Checks and limits
 
 Tests confirm the published determinant for ℓ up to 40, the free translation at ℓ=1, the radial threshold Γ=3/2, the damping argument and the classical buckling limit. The elastic extension was derived in this session and has had no separate review. The model is linear, Newtonian and nonrotating. It assumes uniform isotropic compression in the wall. No propulsion, FTL or material realization is shown.
