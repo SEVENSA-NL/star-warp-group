@@ -57,6 +57,7 @@ Seven subsequent campaign identities are allowlisted. They are new substantive s
 | `six-20261223` | six 30s | One successful attempt, closed |
 | `material-20261223` | material 30s | One successful attempt, closed. No parameter set passed the return test. |
 | `reservoir-20261224` | reservoir 60s | One successful attempt, closed. Eight of 40 trajectories left the band. |
+| `elastic-angular-20261224` | angular 60s | One successful attempt, closed. All four walls were rejected. |
 
 Each uses `run-output/campaign-<identity>/attempts.json` under the same checkout lock and stop rules. The vehicle source snapshot includes its four Python entrypoints, four protocols, its archived wrapper and the pinned prior response result. It does not rerun the prior source, scattering or baseline studies. The pre-run source and protocol are public at commit `3095dd5a254dfd4053855a18a63a243d767e1211`; actual outputs and the closed attempt record are retained in `results/vehicle-v2-execution-20261213`.
 
@@ -66,7 +67,7 @@ To inspect published evidence without rerunning science:
 python -B scripts/validate_program.py
 ```
 
-The validator verifies historical wrapper bytes against explicitly pinned archives and pins the active wrapper separately. The active wrapper adds the minimal child environment from #15 and the reservoir campaign. Its digest differs from the shell, collective, six and material registrations, so it refuses to start those four closed campaigns. The commands in their findings are records of the original runs. Every campaign result retains its exact original source identity. The separate post-run review includes in-memory corruptions of outputs, code and overclaimed scientific fields. Its stored receipt is evidence of the original review; it is not an external laboratory replication.
+The validator verifies historical wrapper bytes against explicitly pinned archives and pins the active wrapper separately. The active wrapper adds the minimal child environment from #15 and the reservoir and angular campaigns. Its digest differs from the shell, collective, six, material and reservoir registrations, so it refuses to start those five closed campaigns. The commands in their findings are records of the original runs. Every campaign result retains its exact original source identity. The separate post-run review includes in-memory corruptions of outputs, code and overclaimed scientific fields. Its stored receipt is evidence of the original review; it is not an external laboratory replication.
 
 Do not delete successful ledgers, change output names, launch child scripts directly or clone again to evade a closed autonomous attempt budget. A separate contributor's scientific replication is separately attributed evidence. Any genuinely new study must state its new question, inputs, controls and admission before execution.
 

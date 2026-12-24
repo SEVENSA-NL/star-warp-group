@@ -52,7 +52,7 @@ def check_receipt_sources(receipt):
         require(file['sha256'] == sha(path), 'Receipt source hash mismatch: ' + path)
 
 
-def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False, historical_shell=False, historical_collective=False, historical_six=False, historical_material=False, historical_reservoir=False):
+def verify_receipt(receipt, result_directory, historical_initial=False, historical_response=False, historical_vehicle=False, historical_shell=False, historical_collective=False, historical_six=False, historical_material=False, historical_reservoir=False, historical_angular=False):
     """Verify executed versions against explicitly pinned historical archives.
 
     Old results retain their original receipt and byte-identical wrapper.
@@ -61,7 +61,11 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
     """
     require(receipt['status'] == 'succeeded' and receipt['exit_code'] == 0,
             'Integration run did not succeed')
-    require(sum((historical_initial, historical_response, historical_vehicle, historical_shell, historical_collective, historical_six, historical_material, historical_reservoir)) <= 1, 'Ambiguous historical identity')
+    require(sum((historical_initial, historical_response, historical_vehicle, historical_shell, historical_collective, historical_six, historical_material, historical_reservoir, historical_angular)) <= 1, 'Ambiguous historical identity')
+    if historical_angular:
+        require(receipt.get('campaign') == 'elastic-angular-20261224', 'Wrong historical angular campaign')
+        require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
+                'Missing or duplicate historical angular wrapper')
     if historical_reservoir:
         require(receipt.get('campaign') == 'reservoir-20261224', 'Wrong historical reservoir campaign')
         require(sum(f['path'] == 'scripts/reproduce.py' for f in receipt['code_files']) == 1,
@@ -90,6 +94,10 @@ def verify_receipt(receipt, result_directory, historical_initial=False, historic
         require(receipt.get('campaign') == 'response-source-20261213', 'Wrong historical response campaign')
     for file in receipt['code_files']:
         path = file['path']
+        if historical_angular and path == 'scripts/reproduce.py':
+            require(file['sha256'] == '99a43bf82924a985d0318e2649a5b45e53695430b4197aa0158e447d030ec2ea',
+                    'Unexpected historical angular wrapper identity')
+            path = 'results/elastic-angular-20261224/reproduce.py.txt'
         if historical_reservoir and path == 'scripts/reproduce.py':
             require(file['sha256'] == 'a8ba79e0da9e8f02db81548e697f051132ce2baa4770f06315fdec55c33b7da3',
                     'Unexpected historical reservoir wrapper identity')
@@ -397,6 +405,66 @@ def verify_reservoir():
     return counts
 
 
+def verify_angular():
+    """Recompute the registered MAT-04 decisions from the saved determinants. No equation is integrated."""
+    folder = 'results/elastic-angular-20261224/'
+    reg, evidence = folder+'PREREGISTRATION.json', folder+'run_receipt.json'
+    require(sha(reg) == 'd0c95c8a6eb99b083545614c0b3065d1ca7b3079661a8ee6f64756c10f852d97'
+            and sha(evidence) == '74e7934def7c2340078ed273ce51ad6dcddc14b9b37f60c1a66e0a5ba1a46f48',
+            'Angular registration or receipt differs')
+    plan, receipt = load(reg), load(evidence)
+    require(plan['registered_at'] < '2026-12-24T23:12:19Z' < receipt['started_at'] <= receipt['finished_at']
+            and load(folder+'attempts.json') == {'schema_version': 1, 'attempts': [receipt]}
+            and receipt['attempt'] == 1 and receipt['repair_reason'] is None, 'Angular history')
+    entries = receipt['code_files']
+    digest = hashlib.sha256(json.dumps(entries, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    require(entries == plan['code_and_input_files'] and digest == receipt['code_digest'] == plan['scientific_code_digest'],
+            'Angular source changed')
+    verify_receipt(receipt, folder[:-1], historical_angular=True)
+    check_current_wrapper()
+    for key, target in plan['historical_ledgers'].items():
+        archive = ('results/response-source-20261213/initial_attempts_preserved.json'
+                   if key == 'run-output/attempts.json' else key.replace('run-output/campaign-', 'results/'))
+        require(sha(archive) == target, 'Earlier ledger changed')
+    output = folder+'angular.json'
+    data, p = load(output), load(plan['protocol'])
+    require(data['campaign'] == receipt['campaign'] == plan['campaign'] == p['campaign']
+            and data['physical_ftl_demonstrated'] is False, 'Invalid angular scope')
+    require(set(data['controls']) == set(p['control_rules']) and data['controls_pass'] is True
+            and all(c['passed'] is True for c in data['controls'].values()), 'Missing or failed angular controls')
+    walls = data['walls']
+    require([(w['relaxed_ratio'], w['poisson']) for w in walls] ==
+            [(a, b) for a in p['ratios'] for b in p['poisson']], 'Missing wall')
+    for wall in walls:
+        grids = wall['grids']
+        require([g['steps'] for g in grids] == p['steps'] and min(wall['start_energies'].values()) > 0
+                and wall['slowest_wave_speed2'] > 0, 'Incomplete wall')
+        for g in grids:
+            require([row['l'] for row in g['orders']] == p['orders'] and len(g['compactness']) == p['points']
+                    and abs(g['compactness'][-1]-p['end']) < 1e-4, 'Missing order or path')
+            for row in g['orders']:
+                D, C = row['determinant'], g['compactness']
+                changes = [i for i in range(len(D)-1) if D[i]*D[i+1] < 0]
+                require(len(D) == p['points'] and len(changes) == len(row['zeros']) and row['touches'] == []
+                        and all(C[i] <= z <= C[i+1] for i, z in zip(changes, row['zeros'])), 'Zero mode drift')
+        for rows in zip(*(g['orders'] for g in grids)):
+            require(len({len(row['zeros']) for row in rows}) == 1 and
+                    all(abs(a/b-1) < p['grid_tolerance'] for a, b in zip(rows[-2]['zeros'], rows[-1]['zeros'])),
+                    'Grids disagree')
+        first = [(row['zeros'][0], row['l']) for row in grids[-1]['orders'] if row['zeros']]
+        require(wall['valid'] is True and wall['disposition'] == ('rejected' if first else 'no_mode_found')
+                and (not first or (wall['first_zero']['compactness'], wall['first_zero']['l']) == min(first)),
+                'Angular decision drift')
+    require(all(w['disposition'] == 'rejected' for w in walls)
+            and data['verdicts'] == {'H1': 'supported', 'H2': 'rejected'}, 'Registered angular verdict drift')
+    finding = load('findings/SWG-F-0029.json')
+    links = {a['path']: a['sha256'] for a in finding['outputs']}
+    require(finding['result_status'] == 'negative' and finding['claim_level'] == 'toy_model'
+            and finding['method']['command'] == plan['command'] and links.get(output) == sha(output)
+            and links.get('docs/ELASTIC_ANGULAR.md') == sha('docs/ELASTIC_ANGULAR.md'), 'Angular claim drift')
+    return {'rejected': len(walls)}
+
+
 def main():
     register = load('data/experiments.json')
     entries = register['experiments']
@@ -522,6 +590,7 @@ def main():
         "simulated_pairs_verified": verify_collective(),
         "six_priority_controls": verify_six(),
         "material_models": verify_material(), "reservoir_models": verify_reservoir(),
+        "elastic_walls": verify_angular(),
         "shell_slice_controls": shell_counts, "agent_tasks": contributions,
         'status': 'PASS', 'experiments': len(entries), 'executed_model': len(executed),
         'proposed': len(entries)-len(executed), 'laboratory_experiments': 0,
