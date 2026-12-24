@@ -1,0 +1,46 @@
+{
+  "campaign": "reservoir-20261224",
+  "registered_at": "2026-12-24T22:05:20Z",
+  "status_at_registration": "NOT_RUN",
+  "base": "1d5b66625f648d22432cddf98d3a72772375bcd2",
+  "owner_issues": [
+    4,
+    7
+  ],
+  "protocol": "experiments/reservoir/protocol.json",
+  "scientific_code_digest": "57be2309c7561820371098ee6f2ff3600e31ee0d2e809024280121b7702f15d1",
+  "code_and_input_files": [
+    {
+      "path": "experiments/reservoir/protocol.json",
+      "sha256": "50e3fa1854a28f053dc3c9a8411e4f885e881fd0ad63a7dcc2a39b1b23f9c82e"
+    },
+    {
+      "path": "experiments/reservoir/run.py",
+      "sha256": "8ef528e2d9599755bb263e554daca4f53eb9d88e5e4adfc10a7551f2f3e4b91d"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "a8ba79e0da9e8f02db81548e697f051132ce2baa4770f06315fdec55c33b7da3"
+    }
+  ],
+  "admission": "MAT-02, approved by the programme lead on 24 December 2026. A separate AI agent reviewed the code before registration and evolved only unregistered parameters, as listed in the protocol. Its corrections are included. Seven archived closed ledgers were copied byte for byte. No earlier host state inferred.",
+  "historical_ledgers": {
+    "run-output/attempts.json": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2",
+    "run-output/campaign-collective-100k-20261222/attempts.json": "196b1e4fb39e99fbc0fb481334e00424082e234c998dfd70ed0503087dd33067",
+    "run-output/campaign-material-20261223/attempts.json": "f77166ee315c5c5ceeca54d68af3e5b104d1f07bf1eda4854e075b26b0668297",
+    "run-output/campaign-response-source-20261213/attempts.json": "a774697900cc8e33b7931e7dc1d0a1fba177d4449bb28dfc0dac55be9bd94f9f",
+    "run-output/campaign-shell-slice-20261222/attempts.json": "d8323a4534af71ad8e510d032d7fa7f6bd3d541ee2bcbe37509564e76e040841",
+    "run-output/campaign-six-20261223/attempts.json": "32113dcf507960dc264f65402294443d74565084ba8e4957948b5027721a7200",
+    "run-output/campaign-vehicle-v2-execution-20261213/attempts.json": "48604f53cc82f91db44eeb0c48b6c91e2534360d0b513631e4f830b52b690b6f"
+  },
+  "command": "python3 -B scripts/reproduce.py --campaign reservoir-20261224 --output-dir run-output/reservoir-first",
+  "suites": [
+    {
+      "name": "reservoir",
+      "script": "experiments/reservoir/run.py",
+      "output": "reservoir.json",
+      "maximum_seconds": 60
+    }
+  ],
+  "physical_ftl_demonstrated": false
+}

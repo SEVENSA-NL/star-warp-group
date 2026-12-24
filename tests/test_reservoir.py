@@ -2,8 +2,10 @@
 import importlib.util
 import json
 import math
+import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('reservoir_model', ROOT/'experiments/reservoir/run.py')
@@ -65,17 +67,45 @@ class ReservoirModel(unittest.TestCase):
 
     def test_decision_rules(self):
         def row(chi, status='finished', settled=True, returned=False, valid=True):
-            return dict(parameters=dict(chi=chi), status=status, settled=settled, returned=returned, valid=valid)
+            return dict(parameters=dict(chi=chi, eta=0.7, e=0.0005, w=1., kick=0.), status=status, settled=settled, returned=returned, valid=valid)
         good = [row(0.5), row(1., returned=True), row(0., 'radius_exit', False)]
         result = model.decide(good)
-        self.assertFalse(result['H1_rejected'] or result['H2_rejected'])
+        self.assertEqual((result['H1'], result['H2']), ('supported', 'supported'))
         self.assertEqual((result['exits'], result['unresolved']), (1, 0))
-        self.assertTrue(model.decide(good+[row(0.5, settled=False)])['H1_rejected'])
-        self.assertTrue(model.decide(good+[row(0.5, returned=True)])['H2_rejected'])
-        self.assertTrue(model.decide(good+[row(1.)])['H2_rejected'])
-        ignored = model.decide(good+[row(0.5, 'unresolved', False, False, False)])
-        self.assertFalse(ignored['H1_rejected'])
-        self.assertEqual(ignored['unresolved'], 1)
+        self.assertEqual(model.decide(good+[row(0.5, settled=False)])['H1'], 'rejected')
+        self.assertEqual(model.decide(good+[row(0.5, returned=True)])['H2'], 'rejected')
+        self.assertEqual(model.decide(good+[row(1.)])['H2'], 'rejected')
+        lost = row(0.5, 'unresolved', False, False, False)
+        gone = row(0.5, 'radius_exit', False)
+        for rows in ([], [lost]*3, [gone]*3, good+[lost]):
+            with self.subTest(rows=len(rows)):
+                empty = model.decide(rows)
+                self.assertEqual((empty['H1'], empty['H2']), ('inconclusive', 'inconclusive'))
+
+    def test_failures_are_kept_and_wrong_viscosity_is_invalid(self):
+        broken = model.trajectory(SHORT, *OTHER, M=0.6)
+        self.assertEqual((broken['status'], broken['settled']), ('unresolved', False))
+        self.assertEqual({g['status'] for g in broken['grids']}, {'numerical_failure'})
+        offset = model.trajectory(SHORT, *OTHER, M=model.exterior_mass(0.)+0.001)
+        self.assertFalse(offset['valid'])
+        original = model.matter
+        def without_viscous_pressure(*args):
+            S, P, H = original(*args)
+            return S, P+args[-1]['zeta']*2*args[1]/args[0], H
+        with patch.object(model, 'matter', without_viscous_pressure):
+            self.assertFalse(model.trajectory(dict(SHORT, end=5), 0.7, 0.02, 0.9, 0.25, 0.)['valid'])
+
+    def test_record_is_written_even_when_controls_fail(self):
+        sample = model.trajectory(SHORT, *OTHER)
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder)/'out.json'
+            with patch.object(model, 'trajectory', return_value=sample), \
+                    patch('sys.argv', ['run.py', '--output', str(target)]), self.assertRaises(ArithmeticError):
+                model.main()
+            data = json.loads(target.read_text())
+        self.assertEqual(len(data['models']), 40)
+        self.assertEqual(data['decision']['H1'], 'rejected')
+        self.assertFalse(data['checks']['static'])
 
 
 if __name__ == '__main__':

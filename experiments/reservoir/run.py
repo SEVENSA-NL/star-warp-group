@@ -60,6 +60,9 @@ def mass_residual(r, A, m, M):
 
 def static_radius(M, eta, e, chi):
     """Fully thermalised rest radius nearest R=1, or None between 0.8 and 1.01."""
+    if 2*M >= 0.8:
+        return None
+
     def balance(r):
         root = math.sqrt(1-2*M/r)
         m = r*(1-root)
@@ -82,7 +85,19 @@ def static_radius(M, eta, e, chi):
     return None
 
 
+def failed(n, reason):
+    """Keep a broken grid as evidence. It can never be valid."""
+    return dict(n=n, status='numerical_failure', time=None, reason=reason, samples={}, errors={}, final_state=None)
+
+
 def integrate(p, c, n):
+    try:
+        return evolve(p, c, n)
+    except (ArithmeticError, ValueError) as error:
+        return failed(n, str(error))
+
+
+def evolve(p, c, n):
     y = [1., c['kick'], 0., math.sqrt(2*c['e']), 0., 0., 0., 0.]
     errors = dict(mass=0., work=0., junction=0., ledger=0.)
     peak, dec, sec, heat_drop = 0., math.inf, math.inf, 0.
@@ -117,18 +132,19 @@ def trajectory(p, eta, e, w, chi, kick, **changes):
              gamma=p['gamma'], zeta=p['zeta'])
     c.update(changes)
     grids = [integrate(p, c, n) for n in p['steps_per_unit']]
-    middle, fine = grids[1:]
-    shared = middle['samples'].keys() & fine['samples'].keys()
-    delta = max(abs(a-b) for t in shared for a, b in zip(middle['samples'][t], fine['samples'][t]))
-    times = [g['time'] for g in grids]
-    valid = (len({g['status'] for g in grids}) == 1 and max(times)-min(times) < 0.1 and delta < 1e-6
-             and max(fine['errors'].values()) < LIMIT and fine['largest_heat_decrease'] <= 0)
+    fine, deltas, valid = grids[-1], None, False
+    if all(g['status'] != 'numerical_failure' for g in grids):
+        deltas = [max(abs(a-b) for t in x['samples'].keys() & y['samples'].keys()
+                      for a, b in zip(x['samples'][t], y['samples'][t])) for x, y in zip(grids, grids[1:])]
+        times = [g['time'] for g in grids]
+        valid = (len({g['status'] for g in grids}) == 1 and max(times)-min(times) < 0.1 and max(deltas) < 1e-6
+                 and max(fine['errors'].values()) < LIMIT and fine['largest_heat_decrease'] <= 0)
     target = static_radius(c['M'], eta, e, chi)
 
     def rests(radius, tolerance):
         return bool(valid and fine['status'] == 'finished' and radius is not None and all(
             abs(g['final_state'][0]-radius) < tolerance and abs(g['final_state'][1]) < tolerance for g in grids))
-    return dict(parameters=c, predicted_radius=target, valid=valid, grid_delta=delta,
+    return dict(parameters=c, predicted_radius=target, valid=valid, grid_deltas=deltas,
                 status=fine['status'] if valid else 'unresolved',
                 settled=rests(target, 1e-6), returned=rests(1., 1e-5), grids=grids)
 
@@ -137,13 +153,24 @@ def decide(rows):
     """Apply the registered rules. Unresolved trajectories cannot confirm or reject."""
     valid = [r for r in rows if r['valid']]
     finished = [r for r in valid if r['status'] == 'finished']
+    def state(rejected, supported):
+        return 'rejected' if rejected else 'supported' if supported and len(valid) == len(rows) else 'inconclusive'
+    def ends(chi_is_one, returned):
+        return any(r['settled'] and r['returned'] is returned
+                   and (r['parameters']['chi'] == 1) is chi_is_one for r in valid)
     return dict(
         trajectories=len(rows), valid=len(valid), finished=len(finished),
         settled=sum(r['settled'] for r in rows), returned=sum(r['returned'] for r in rows),
         exits=len(valid)-len(finished), unresolved=len(rows)-len(valid),
-        H1_rejected=any(not r['settled'] for r in finished),
-        H2_rejected=any((r['returned'] and r['parameters']['chi'] < 1) or
-                        (r['settled'] and not r['returned'] and r['parameters']['chi'] == 1) for r in valid))
+        H1=state(any(not r['settled'] for r in finished), finished),
+        H2=state(any((r['returned'] and r['parameters']['chi'] < 1) or
+                     (r['settled'] and not r['returned'] and r['parameters']['chi'] == 1) for r in valid),
+                 ends(False, False) and ends(True, True)),
+        former_exits=[dict(eta=r['parameters']['eta'], e=r['parameters']['e'], omega=r['parameters']['w'],
+                           chi=r['parameters']['chi'], kick=r['parameters']['kick'], status=r['status'],
+                           settled=r['settled'])
+                      for r in rows if r['parameters']['e'] == 0.001 and
+                      (r['parameters']['eta'] == 0.6 or r['parameters']['w'] < 1)])
 
 
 def frequency(eta, tag):
@@ -158,17 +185,19 @@ def main():
     p = json.loads(raw)
     controls = dict(static=trajectory(p, 0.6, 0., 1., 0.5, 0.),
                     lost_heat=trajectory(p, 0.8, 0.001, 1., 0.5, 0., discard=True),
-                    field_only=trajectory(p, 0.8, 0.001, 1., 0.5, 0., zeta=0.))
+                    field_only=trajectory(p, 0.8, 0.001, 1., 0.5, 0., zeta=0.),
+                    damped=trajectory(p, 0.7, 0.0005, 1., 0.5, 0.),
+                    excess_mass=trajectory(p, 0.7, 0.0005, 1., 0.5, 0., M=exterior_mass(0.)+0.001))
     rows = [trajectory(p, eta, e, frequency(eta, tag), chi, kick)
             for eta in p['eta'] for e in p['e'] for tag in p['frequencies']
             for chi in p['chi'] for kick in p['seeds'][str(chi)]]
     static, lost, field = controls['static'], controls['lost_heat'], controls['field_only']
     checks = dict(
         static=static['valid'] and static['grids'][-1]['max_abs_displacement'] < 1e-12,
-        lost_heat=not lost['valid'] and lost['grids'][-1]['errors']['work'] > LIMIT,
+        lost_heat=not lost['valid'] and lost['grids'][-1]['errors'].get('work', 0) > LIMIT,
         field_only=field['valid'] and field['status'] == 'finished' and not field['settled'],
-        ledger=all(r['grids'][-1]['errors']['ledger'] < LIMIT for r in rows if r['valid']),
-        excess_mass=mass_residual(1, 1, 0.5, exterior_mass(0.)+0.001) > LIMIT)
+        damped=controls['damped']['valid'] and controls['damped']['settled'] and not controls['damped']['returned'],
+        excess_mass=not controls['excess_mass']['valid'])
     record = dict(campaign=p['campaign'], python=platform.python_version(),
                   protocol_sha256=hashlib.sha256(raw).hexdigest(), checks=checks, decision=decide(rows),
                   controls=controls, models=rows, physical_ftl_demonstrated=False,
