@@ -1,0 +1,68 @@
+{
+  "campaign": "elastic-angular-20261224",
+  "registered_at": "2026-12-24T23:11:31Z",
+  "status_at_registration": "NOT_RUN",
+  "base": "39f898ba00af8708a97a06ca590896934c8ca3bd",
+  "owner_issues": [
+    4,
+    7
+  ],
+  "protocol": "experiments/elastic_angular/protocol.json",
+  "scientific_code_digest": "83e6d703697f3d90fa725c4ad20ac47b4f7e42b3a15a8339704b3ae1ae144fc9",
+  "code_and_input_files": [
+    {
+      "path": "experiments/angular/newtonian.py",
+      "sha256": "53fc25e5d66cf653f5fe8d2c8796f9366a60a0407721b383422fc359985d5b3f"
+    },
+    {
+      "path": "experiments/elastic/static.py",
+      "sha256": "70c52f4a4f3cab3b20381a52acd631086e5dbc4f704c9a7e3ae6c47b9cfc10be"
+    },
+    {
+      "path": "experiments/elastic_angular/energy.py",
+      "sha256": "c891237dc4cbe2c9014e66b3f5cc9530ef5a8d526313908ea55f661ac75f62dc"
+    },
+    {
+      "path": "experiments/elastic_angular/modes.py",
+      "sha256": "1df206428622c4e7d39c4ae3aa1e3655481ecbece80fdee61879d9f149367a7d"
+    },
+    {
+      "path": "experiments/elastic_angular/protocol.json",
+      "sha256": "3bb9eaa43701350411b2298806761e7aa96ba7fec36547f5e200de3447a306c3"
+    },
+    {
+      "path": "experiments/elastic_angular/run.py",
+      "sha256": "b939039d58d75f94a967b912e01f2b2b12143648f2afa1964e1a0174e26b6a7d"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "99a43bf82924a985d0318e2649a5b45e53695430b4197aa0158e447d030ec2ea"
+    }
+  ],
+  "admission": "MAT-04, approved by the programme lead on 24 December 2026, including one run after code review. A separate AI agent reviewed derivation and code before registration. Its corrections are included and were not reviewed again. The protocol lists every wall scanned beforehand. Eight closed ledgers are unchanged.",
+  "historical_ledgers": {
+    "run-output/attempts.json": "5bd08591ddde5c047edec172024eb4e57f9b80d22cc4d665e46b7884c7837bd2",
+    "run-output/campaign-collective-100k-20261222/attempts.json": "196b1e4fb39e99fbc0fb481334e00424082e234c998dfd70ed0503087dd33067",
+    "run-output/campaign-material-20261223/attempts.json": "f77166ee315c5c5ceeca54d68af3e5b104d1f07bf1eda4854e075b26b0668297",
+    "run-output/campaign-reservoir-20261224/attempts.json": "3b9611d8c15387700fe9e9cede05074c5a019c683a10245135e049f9c02782c3",
+    "run-output/campaign-response-source-20261213/attempts.json": "a774697900cc8e33b7931e7dc1d0a1fba177d4449bb28dfc0dac55be9bd94f9f",
+    "run-output/campaign-shell-slice-20261222/attempts.json": "d8323a4534af71ad8e510d032d7fa7f6bd3d541ee2bcbe37509564e76e040841",
+    "run-output/campaign-six-20261223/attempts.json": "32113dcf507960dc264f65402294443d74565084ba8e4957948b5027721a7200",
+    "run-output/campaign-vehicle-v2-execution-20261213/attempts.json": "48604f53cc82f91db44eeb0c48b6c91e2534360d0b513631e4f830b52b690b6f"
+  },
+  "command": "python3 -B scripts/reproduce.py --campaign elastic-angular-20261224 --output-dir run-output/elastic-angular-first",
+  "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "suites": [
+    {
+      "name": "angular",
+      "script": "experiments/elastic_angular/run.py",
+      "output": "angular.json",
+      "maximum_seconds": 60
+    }
+  ],
+  "physical_ftl_demonstrated": false
+}
