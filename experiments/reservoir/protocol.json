@@ -1,0 +1,93 @@
+{
+  "campaign": "reservoir-20261224",
+  "task": "MAT-02",
+  "question": "When every loss of an internally excited shell is kept as heat in the shell, does it come to rest, and at which radius?",
+  "base": "1d5b66625f648d22432cddf98d3a72772375bcd2",
+  "references": [
+    "docs/MATERIAL_DYNAMICS.md",
+    "findings/SWG-F-0024.json",
+    "experiments/material/protocol.json"
+  ],
+  "units": "G=c=R0=1. Time is wall proper time in R0/c. S and P include the common factor 4 pi R0. Total proper shell mass m=R^2 S, exterior M=m(sqrt(1+v^2)-m/(2R)).",
+  "model": "Geometry, affine fluid and homogeneous massive scalar as in material-20261223. New: scalar friction Gamma, wall viscosity zeta and one reservoir of density H=X R^(-2(1+chi)) with pressure chi H. theta=2v/R. u_dot=-theta u-omega^2 phi-Gamma u. P includes -zeta theta. X_dot=R^(2(1+chi))(Gamma u^2+zeta theta^2), X(0)=0. No flux leaves the shell. The scalar is one coherent mode without its own entropy. Reservoir entropy is proportional to X^(1/(1+chi)).",
+  "hypotheses": {
+    "H1": "Every valid trajectory that stays in the band is at rest at the predicted static radius R* at the end time.",
+    "H2": "R*=1 only for chi=1. For chi=0 and chi=1/2 the end radius is smaller than 1.",
+    "open": "Whether damping keeps the parameter sets in the band that left it in material-20261223."
+  },
+  "known_before_registration": "Algebra gives the thermalised force balance at R=1 as 2P+S-3/4=-2e(1-chi), so H2 is a consequence of the model if the shell settles. At fixed mass a shell at rest without field energy must sit at a static root, so H1 mainly tests whether damping completes in time and whether the shell stays in its basin. The open question is the informative one. R* does not depend on Gamma and zeta. For eta=0.6, e=0.001, chi=0 no static root was found between R=0.8 and 1.01, so those trajectories are predicted to leave the band. Before registration only unregistered main-grid parameters were evolved: unit tests at eta=0.7, e=0.0005 to time 5, and a separate AI code review at eta=0.7 with e from 0.0005 to 0.02 to time 200. That review found settling, return only at chi=1, and exits for larger e.",
+  "eta": [
+    0.6,
+    0.8
+  ],
+  "e": [
+    0.0001,
+    0.001
+  ],
+  "frequencies": [
+    "1",
+    "half_linear"
+  ],
+  "half_linear": "omega = 0.5 sqrt(2.5(eta-0.55)), relative to the zero-field undamped reference.",
+  "chi": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "gamma": 0.1,
+  "zeta": 0.05,
+  "seeds": {
+    "0.0": [
+      0.0
+    ],
+    "0.5": [
+      0.0,
+      -1e-05,
+      1e-05
+    ],
+    "1.0": [
+      0.0
+    ]
+  },
+  "end": 200,
+  "steps_per_unit": [
+    16,
+    32,
+    64
+  ],
+  "samples": [
+    0,
+    1,
+    5,
+    10,
+    25,
+    50,
+    100,
+    150,
+    200
+  ],
+  "band": 0.05,
+  "decision": {
+    "valid": "On the finest grid the mass, pressure-work, junction and reservoir-ledger errors stay below 1e-7 and X never decreases. The ledger error is |separately integrated heat minus reservoir pressure work minus R^2 H|. All grids agree on the disposition. Successive grids differ by less than 1e-6 in R and v at shared saved times. Exit times agree within less than 0.1. Otherwise the trajectory is unresolved. An arithmetic failure is kept as unresolved.",
+    "exit": "First step node with |R-1|>=0.05 or a negative DEC or SEC margin. The trajectory stops there and is kept.",
+    "settled": "|R-R*|<1e-6 and |v|<1e-6 at time 200 on all grids.",
+    "returned": "|R-1|<1e-5 and |v|<1e-5 at time 200 on all grids.",
+    "H1_rejected": "At least one valid trajectory finishes in the band without being settled.",
+    "H2_rejected": "A valid trajectory with chi<1 returns, or a valid trajectory with chi=1 settles without returning.",
+    "publication": "Keep every trajectory, including exits and unresolved cases. No parameter changes after registration.",
+    "verdict": "H1 is supported only if nothing is unresolved, at least one trajectory finishes and H1 is not rejected. H2 is supported only if nothing is unresolved, H2 is not rejected, at least one chi<1 trajectory settles without returning and at least one chi=1 trajectory settles and returns. Otherwise inconclusive.",
+    "open_question": "List the disposition of the parameter sets that left the band in material-20261223: eta=0.6, e=0.001 at both frequencies and eta=0.8, e=0.001 at half_linear."
+  },
+  "controls": {
+    "static": "e=0 at eta=0.6, chi=0.5 stays within 1e-12 of R=1.",
+    "lost_heat": "eta=0.8, e=0.001, omega=1, chi=0.5 with heat discarded must exceed the 1e-7 work-balance limit.",
+    "field_only": "The same case with zeta=0 must be valid, stay in the band and not be settled at time 200.",
+    "excess_mass": "The damped control with an exterior mass offset of 0.001 must be invalid.",
+    "damped": "eta=0.7, e=0.0005, omega=1, chi=0.5 must be valid, settle at R* and not return to R=1. Known positive control, outside the main grid."
+  },
+  "limits": "Dimensionless spherical toy model with a fixed centre. Constant first-order viscosity can be acausal or unstable outside pure radial motion. chi=1 is the limiting case with sound speed c, not an ordinary material. No radiation loss, angular modes, preparation of the initial state, translation, laboratory test or FTL.",
+  "physical_ftl_demonstrated": false,
+  "integrator": "Classical fixed-step RK4 on (R,v,phi,u,X,work,heat,reservoir work), without constraint projection.",
+  "static_radius": "Root of the fully thermalised force balance at fixed exterior mass, nearest R=1 between 0.8 and 1.01. Without a root, a trajectory that finishes in the band counts against H1.",
+  "seeds_meaning": "Initial wall velocity per chi. Exterior mass is recomputed from the initial state."
+}

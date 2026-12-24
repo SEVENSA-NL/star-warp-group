@@ -13,6 +13,7 @@ class ShellCampaign(unittest.TestCase):
     name = runner.SHELL_CAMPAIGN
     folder = 'shell_slice'
     registration = runner.SHELL_REGISTRATION
+    cap = 30
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -59,7 +60,7 @@ class ShellCampaign(unittest.TestCase):
         old.write_text('unchanged')
         result = self.invoke()
         self.assertEqual(result['status'],'succeeded')
-        self.assertEqual([x['timeout_seconds'] for x in result['suites']], [30]*len(runner.campaign_suites(self.name)))
+        self.assertEqual([x['timeout_seconds'] for x in result['suites']], [self.cap]*len(runner.campaign_suites(self.name)))
         with self.assertRaises(runner.Rejected):
             self.invoke('renamed')
         self.assertEqual(old.read_text(),'unchanged')
@@ -127,3 +128,10 @@ class MatterCampaign(ShellCampaign):
                 guard.verify_receipt(changed, path, historical_six=True)
         with self.assertRaises(ValueError):
             guard.verify_receipt(r, path)
+
+
+class ReservoirCampaign(ShellCampaign):
+    name = runner.RESERVOIR_CAMPAIGN
+    folder = 'reservoir'
+    registration = runner.RESERVOIR_REGISTRATION
+    cap = 60
