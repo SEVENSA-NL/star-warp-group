@@ -27,6 +27,10 @@ python -c "import hashlib,pathlib; p=pathlib.Path('results/result.json'); print(
 
 The validator reads referenced files and checks their actual digests. It neither executes the submitted `method.command` nor follows source URLs. Reviewers must check source availability, source interpretation and the scientific argument separately.
 
+## Success requires a Lean proof
+
+A result counts as successful only when its stated claim is proved in Lean and compiles. Add every new finding to [the register](formal/validation.json) and follow [the full rule](AGENTS.md#lean-validation-is-required-for-a-successful-result). Unproved, numerical and negative results remain welcome under their own label.
+
 ## Claim and review levels
 
 | Field | Meaning |

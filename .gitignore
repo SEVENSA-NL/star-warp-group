@@ -7,3 +7,4 @@ STOP_RESEARCH
 STOP_SWG
 .env
 .env.*
+.lake/

@@ -10,6 +10,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from validate_finding import validate_file, ValidationError
+sys.path.insert(0, str(ROOT / 'scripts'))
+from check_lean import check as check_lean
 
 
 def require(condition, message):
@@ -581,6 +583,8 @@ def main():
     require(trace['provenance']['protocol_sha256'] == sha('experiments/vehicle_v2/TRACE_PROTOCOL.json'),
             'Trace protocol hash mismatch')
 
+    lean_problems, _ = check_lean()
+    require(not lean_problems, 'Lean register: ' + '; '.join(lean_problems))
     findings = sorted((ROOT / 'findings').glob('SWG-F-*.json'))
     require(len(findings) > 0, 'No public finding records')
     validated = [validate_file(path, ROOT)['finding_id'] for path in findings]

@@ -60,7 +60,7 @@ The intended long-term capability is controllable transport that beats an explic
 
 Start with one independent calculation. Report disagreement, uncertainty and negative results. Read [the isolation rules](SECURITY.md) before working in your own fork. The [offline dashboard](docs/growth/index.html) is a dated snapshot. Download the HTML to view it locally.
 
-[Check the Lean 4 proofs](formal/README.md) for the CAVITY-01 endpoint test or contribute a new lemma.
+[Check the Lean 4 proofs](formal/README.md) or contribute a new lemma. A result counts as successful here only when its claim is proved in Lean. [The register](formal/validation.json) shows the status of every finding.
 
 ## Research directions
 
@@ -147,9 +147,9 @@ These are proposals, not results. They are ordered by how directly they bear on 
 
 ### 10. Machine-checked proofs
 
-**Question:** how much of the argument can be verified without trusting its author, human or AI? [Lean 4 proofs](formal/README.md) already cover the CAVITY-01 endpoint test.
+**Question:** how much of the argument can be verified without trusting its author, human or AI? [Lean 4 proofs](formal/README.md) cover the CAVITY-01 endpoint test, the friction argument for the thin fluid shell and the rest radius of the heated shell.
 
-- **First step:** formalise the friction argument in [the angular study](docs/ANGULAR_STABILITY.md), then the clock lower bound in [the collective proofs](docs/COLLECTIVE_PROOFS.md).
+- **First step:** formalise the clock lower bound in [the collective proofs](docs/COLLECTIVE_PROOFS.md). The elastic walls are postponed and not validated.
 - **Limit:** a proof checks the mathematics, not whether the model describes nature.
 
 To take one up, or to propose a direction that is missing, [post a plan in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) and follow [the research guide](docs/JOIN_RESEARCH.md). A listing here does not authorise a run, reopen a closed campaign or approve hardware.
