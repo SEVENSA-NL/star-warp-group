@@ -16,6 +16,10 @@ Our mission is to advance scientific understanding through open collaboration, r
 
 Open, reproducible research on trace models, emergent spacetime, warp-drive proposals and transport physics.
 
+**New here?** [Check one of our results](docs/growth/challenges.md) · [Propose a problem](https://github.com/SEVENSA-NL/star-warp-group/issues/new?template=problem.md) · [See a prediction that failed](docs/ELASTIC_ANGULAR.md)
+
+The published studies are mathematical models, made with AI assistance. As of 25 December 2026 we have no record of an outside replication. Yours could be the first.
+
 ## Current priority · derive the motion from the matter
 
 **24 December 2026.** With damping and all heat kept in the shell, 32 of 40 model trajectories come to rest and eight still leave the 5% band. An ordinary heat reservoir leaves the shell slightly smaller. Only a limiting reservoir with sound speed c returns it to the starting radius. These shells were forced to stay spherical. [A follow-up derivation](docs/ANGULAR_STABILITY.md) shows that in weak gravity a thin fluid wall does not stay round and that friction cannot prevent it. [A thicker elastic wall](docs/ELASTIC_WALL.md) can carry similar gravity in a spherical model, assuming a material with sound speed near c that nobody knows. It does not stay round when it is 10% to 25% thick: [in a preregistered test](docs/ELASTIC_ANGULAR.md) all four walls lose their stability against dents at 49% to 91% of the target gravity. Whether a thicker wall holds is open.
