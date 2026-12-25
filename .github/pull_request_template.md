@@ -5,6 +5,7 @@
 - Contributor identity and AI assistance:
 - Hypothesis, controls and rejection criterion:
 - Results, artifacts, tests and limitations:
+- Lean status of every claim, with theorem names and unproved steps:
 - Review / replication status:
 
 ## Publication and boundary checklist

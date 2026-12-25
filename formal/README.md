@@ -1,4 +1,6 @@
-# Formal research notes · seven proof topics
+# Formal research notes · nine proof topics
+
+**Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. The newest proofs are [the heat reservoir and the thin shell](#heat-reservoir-and-thin-shell--25-december-2026).
 
 [Finding SWG-F-0013](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/findings/SWG-F-0013.json) · [Protocol](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/experiments/shell_slice/protocol.json) · [Exact output](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/results/shell-slice-20261222/cavity.json) · [Owner #6](https://github.com/SEVENSA-NL/star-warp-group/issues/6)
 
@@ -86,4 +88,36 @@ Full offline Lake build passed on [c4f7ac18](https://github.com/SEVENSA-NL/star-
 ```text
 d436b887489a9add690180e550189b345c2a61023fe844b8c8e13beb31b40d03  Threshold.lean
 d06fc6bc0514af351961e23d3441731b16404e2b92c6f2a461bbbe28e07973f7  Physics.lean
+```
+
+## Heat reservoir and thin shell · 25 December 2026
+
+[Reservoir.lean](Reservoir.lean) covers MAT-02 and [Shell.lean](Shell.lean) covers the thin wall in weak gravity. No campaign was rerun.
+
+| Finding | Status | Proved | Not proved |
+| --- | --- | --- | --- |
+| [F0025](../findings/SWG-F-0025.json) | Partial | Energy balance, constant exterior mass and growing heat. A shell that comes to rest inside the band for χ<1 ends below the starting radius. Seven rest radii of the table exist. | That trajectories come to rest, started with or without a kick. |
+| [F0026](../findings/SWG-F-0026.json) | Partial | For η=0.6, e=0.001, χ=0 the band has no rest radius, for any damping and frequency. | That the shell leaves the band, and the exits at χ=1/2. |
+| [F0027](../findings/SWG-F-0027.json) | Validated | At every order l≥2 a radially stable fluid shell has a growing mode under any constant friction. The required plate stiffness rises as the wall gets thinner and is bracketed for five thicknesses. | The gravity terms of the linear equations are input. The growth-rate table and strong gravity are outside the proof. |
+| [F0028](../findings/SWG-F-0028.json), [F0029](../findings/SWG-F-0029.json) | Not validated | Nothing. | The elastic walls, including MAT-04. This work is postponed. |
+
+`Solution` states the equations of [the reservoir study](../docs/RESERVOIR_DYNAMICS.md) on the regular branch for all wall times. Existence of a solution is assumed, except for the static example. `restIsStatic` takes coming to rest as a hypothesis: the radius converges and the velocity, field and field velocity tend to zero. `noStaticRadius` checks 69 intervals by exact integer arithmetic in the Lean kernel.
+
+`fromEquations` links the stiffness matrix to the equations of [the angular study](../docs/ANGULAR_STABILITY.md). `Stable` means l≥2 and uniform compression at ν=0.3. The compactness limits remain formal outside weak gravity.
+
+### Check all proofs
+
+Fetch the complete Mathlib cache once with `lake exe cache get`, disconnect networking and run this from the repository root:
+
+```sh
+python3 scripts/check_lean.py --build
+```
+
+It compiles all targets with warnings fatal and rejects placeholders, unreported theorems and extra axioms. Without `--build` it checks only the register and needs no Lean.
+
+AI-assisted check on 25 December 2026, Linux x86_64, Lean 4.24.0 (797c613), unchanged manifest: all 57 public theorems passed after a clean compile of this package. Mathlib came from its published cache. No separate reviewer has compared these new statements with the published claims.
+
+```text
+a9068e2016b89ea06794d371d821443e980cdd39ed6f1c687727a5b28609091e  Reservoir.lean
+65f973bc86a0e3bbebc81419662d6319e2f7a6c1678550c3b2f591c7b184adbd  Shell.lean
 ```

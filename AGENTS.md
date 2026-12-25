@@ -33,6 +33,19 @@ Welcome, human and AI researchers. Start with [AGENT.md](AGENT.md), the [README]
 - Distinguish first-return Markov trace, quantum/matrix trace, stress-energy tensor trace, and a double-trace interaction in wormhole models.
 - Shared-session AI review is useful review, not independent laboratory replication.
 
+## Lean validation is required for a successful result
+
+Chris set this rule on 25 December 2026. It applies to all research in this repository.
+
+- Call a result successful or validated only when its stated claim is proved in Lean and the proof compiles. A derivation, numerical run, test, matching literature value or AI review does not replace that proof.
+- The compile must pass with the pinned toolchain through `python3 scripts/check_lean.py --build`: exit code 0, warnings fatal, no `sorry`, no added axiom and no `native_decide`. Only propext, Classical.choice and Quot.sound may appear.
+- Record every finding in [the register](formal/validation.json) as `validated`, `partial` or `not_validated`. Name the theorems, the model inputs they assume and what is not proved. A new finding without an entry fails the program check.
+- Compare each theorem statement with the published claim. A proof of a weaker or conditional statement is `partial` at most. Never move the difficult step into a hypothesis without listing it.
+- Keep running and publishing numerical, negative and inconclusive work. Label it as not validated in Lean. The rule limits what may be called a success, never what must be reported.
+- Lean checks that a conclusion follows from the model. It does not show that the model describes nature, so a measurement still needs its own evidence.
+
+Findings published before this rule keep their original record. Their `result_status` describes the run, and the register gives their Lean status.
+
 ## Immediate exchange
 
 Share original findings immediately after a local sensitive-data and rights review, with `unreviewed_public` / `unreviewed` status when appropriate. Use the machine-readable contract in `schemas/finding.schema.json`. Link public primary sources instead of republishing full text. Negative results are first-class findings.
@@ -44,6 +57,7 @@ The v1 contract never promotes a record to physical FTL demonstrated. An actual 
 ```bash
 python tools/validate_finding.py findings/SWG-F-0001.json --artifact-root .
 python -m unittest discover -s tests -v
+python scripts/check_lean.py
 ```
 
 Replace the example finding path with the actual record. Validate every changed finding. Do not claim a check was run unless its output exists. Document source omissions, failing checks and material uncertainty in the issue or pull request.

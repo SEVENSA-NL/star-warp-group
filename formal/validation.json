@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-25",
+  "rule": "AGENTS.md, Lean validation is required for a successful result",
+  "statuses": {
+    "validated": "The stated claim follows from the listed model inputs in Lean. Only this status may be called a successful result.",
+    "partial": "The stated claim is proved, but the finding as published also needs a listed step that is not.",
+    "not_validated": "The main claim is not proved in Lean. An entry without a claim has not been mapped to the existing proofs."
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "findings": {
+    "SWG-F-0001": {
+      "status": "not_validated"
+    },
+    "SWG-F-0002": {
+      "status": "not_validated"
+    },
+    "SWG-F-0003": {
+      "status": "not_validated"
+    },
+    "SWG-F-0004": {
+      "status": "not_validated"
+    },
+    "SWG-F-0005": {
+      "status": "not_validated"
+    },
+    "SWG-F-0006": {
+      "status": "not_validated"
+    },
+    "SWG-F-0007": {
+      "status": "not_validated"
+    },
+    "SWG-F-0008": {
+      "status": "not_validated"
+    },
+    "SWG-F-0009": {
+      "status": "not_validated"
+    },
+    "SWG-F-0010": {
+      "status": "not_validated"
+    },
+    "SWG-F-0011": {
+      "status": "not_validated"
+    },
+    "SWG-F-0012": {
+      "status": "not_validated"
+    },
+    "SWG-F-0013": {
+      "status": "partial",
+      "claim": "Endpoint test and threshold speed of the 10 m to 1 m cavity.",
+      "theorems": [
+        "Cavity.gridCutoff",
+        "Endpoint.floor_iff",
+        "Endpoint.nineTenths",
+        "Endpoint.minimumRadius",
+        "Threshold.crossing"
+      ],
+      "model_inputs": [
+        "Final radius R((1-β)/(1+β))³ for a rest-to-rest trip."
+      ],
+      "not_proved": [
+        "The final-radius law and the rest of the finding."
+      ]
+    },
+    "SWG-F-0014": {
+      "status": "not_validated"
+    },
+    "SWG-F-0015": {
+      "status": "not_validated"
+    },
+    "SWG-F-0016": {
+      "status": "not_validated"
+    },
+    "SWG-F-0017": {
+      "status": "not_validated"
+    },
+    "SWG-F-0018": {
+      "status": "not_validated"
+    },
+    "SWG-F-0019": {
+      "status": "not_validated"
+    },
+    "SWG-F-0020": {
+      "status": "not_validated"
+    },
+    "SWG-F-0021": {
+      "status": "not_validated"
+    },
+    "SWG-F-0022": {
+      "status": "not_validated"
+    },
+    "SWG-F-0023": {
+      "status": "not_validated"
+    },
+    "SWG-F-0024": {
+      "status": "not_validated"
+    },
+    "SWG-F-0025": {
+      "status": "partial",
+      "claim": "A shell that comes to rest inside the band ends below the starting radius unless χ=1.",
+      "theorems": [
+        "Reservoir.firstLaw",
+        "Reservoir.heatMonotone",
+        "Reservoir.massConstant",
+        "Reservoir.restIsStatic",
+        "Reservoir.forceAtStart",
+        "Reservoir.startIsRest",
+        "Reservoir.inwardOutside",
+        "Reservoir.restsInside",
+        "Reservoir.softSmallCold",
+        "Reservoir.softSmallHalf",
+        "Reservoir.softLargeHalf",
+        "Reservoir.stiffSmallCold",
+        "Reservoir.stiffSmallHalf",
+        "Reservoir.stiffLargeCold",
+        "Reservoir.stiffLargeHalf",
+        "Reservoir.staticExample"
+      ],
+      "model_inputs": [
+        "Equations of docs/RESERVOIR_DYNAMICS.md, with the junction relation written through the mass function.",
+        "Solution on the regular branch for all wall times, started at R=1 without a kick.",
+        "Coming to rest: R converges and v, φ and u tend to 0."
+      ],
+      "not_proved": [
+        "That any trajectory comes to rest. The 32 settled trajectories are numerical.",
+        "That a trajectory approaches the tabulated root rather than another one.",
+        "The 16 trajectories started with a kick.",
+        "Every tabulated peak value."
+      ]
+    },
+    "SWG-F-0026": {
+      "status": "partial",
+      "claim": "For η=0.6, e=0.001 and χ=0 no radius in the band is static, so the shell cannot come to rest there.",
+      "theorems": [
+        "Reservoir.noStaticRadius",
+        "Reservoir.neverRests",
+        "Reservoir.softLargeHalf",
+        "Reservoir.softLargeHalfInner"
+      ],
+      "model_inputs": [
+        "Equations of docs/RESERVOIR_DYNAMICS.md, with the junction relation written through the mass function.",
+        "Solution on the regular branch for all wall times, started at R=1 without a kick."
+      ],
+      "not_proved": [
+        "That the shell leaves the band, and when. A bounded motion that never rests is not excluded.",
+        "The six exits at χ=1/2, where a rest radius exists.",
+        "The settling of the stiffer shell."
+      ]
+    },
+    "SWG-F-0027": {
+      "status": "validated",
+      "claim": "In the linear Newtonian model a radially stable fluid shell has a growing mode at every order l≥2 under any constant friction matrix that leaves the stiffness unchanged. For ν=0.3 an elastic plate is stable only above a stiffness that rises as the wall gets thinner.",
+      "theorems": [
+        "Shell.fromEquations",
+        "Shell.fluidDet",
+        "Shell.radialThreshold",
+        "Shell.fluidUnstable",
+        "Shell.frictionCannotHelp",
+        "Shell.fluidShellNeverRound",
+        "Shell.oneGrowingMode",
+        "Shell.elasticStaysBounded",
+        "Shell.Stable.mono",
+        "Shell.Stable.thicker",
+        "Shell.fifth",
+        "Shell.tenth",
+        "Shell.threePercent",
+        "Shell.onePercent",
+        "Shell.tenthPercent",
+        "Shell.compactnessLimits"
+      ],
+      "model_inputs": [
+        "The linear equations of motion of docs/ANGULAR_STABILITY.md, including their gravity terms.",
+        "Thin-plate shear and bending stiffness."
+      ],
+      "not_proved": [
+        "The table of growth rates.",
+        "The Newtonian equations from the Poisson equation.",
+        "Anything at GM/(Rc²)=0.375, including the thickness estimate of 0.12 to 0.20."
+      ]
+    },
+    "SWG-F-0028": {
+      "status": "not_validated",
+      "claim": "Causal elastic walls reach GM/(Rc²)=0.375 on the radially stable branch.",
+      "not_proved": [
+        "The whole finding. Work on the elastic walls is postponed."
+      ]
+    },
+    "SWG-F-0029": {
+      "status": "not_validated",
+      "claim": "All four registered elastic walls reach a zero mode before GM/(Rc²)=0.375.",
+      "not_proved": [
+        "The whole finding, MAT-04. Work on the elastic walls is postponed."
+      ]
+    }
+  }
+}
