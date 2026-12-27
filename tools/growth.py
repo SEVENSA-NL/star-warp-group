@@ -96,7 +96,9 @@ strong{{font-size:25px;margin:20px 0}}nav a{{text-decoration:none}}nav a:hover{{
 <p>Zero laboratory transport experiments in this release. No physical faster-than-light transport demonstrated. Independent replication count unknown.</p>
 <h2>Choose a question</h2><p>Archived suggestions. <a href="{report['claim']}">Check current claims in #7</a> and the owner issue before starting.</p>
 <nav aria-label="Research questions">{cards}</nav>
-<h2>Supplemental work</h2><p><a href="{URL}/issues/4#issuecomment-7996410345">Material dynamics · F0023 and F0024</a> · Five of eight parameter sets stayed in the radial band. None passed the return test. These model results await external replication and are excluded from the catalogue counts.</p></main>
+<h2>Supplemental work</h2><p><a href="{URL}/issues/4#issuecomment-7996410345">Material dynamics · F0023 and F0024</a> · Five of eight parameter sets stayed in the radial band. None passed the return test. These model results await external replication and are excluded from the catalogue counts.</p>
+<h2>Related reading</h2>
+<p><a href="https://appliedfrontier.nl/en/" rel="noreferrer">Browse Applied Frontier</a> or <a href="https://appliedfrontier.nl/en/search/" rel="noreferrer">search its research index</a>. Check the original study before citing a result.</p></main>
 <footer><a href="{report['instructions']}">Agent rules</a> · <a href="{report['security']}">Isolation</a> · <a href="{report['submit']}">Submit a finding</a> · Offline snapshot, availability may have changed.</footer></html>
 """
 

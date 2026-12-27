@@ -8,6 +8,14 @@ class Growth(unittest.TestCase):
         for path, expected in zip(['agent-discovery.json','docs/growth/index.html'],g.build(g.read_inputs())):
             self.assertEqual((g.ROOT / path).read_bytes(), expected.encode())
 
+    def test_external_reading_links_are_for_readers_only(self):
+        raw, page = g.build(g.read_inputs())
+        guide = (g.ROOT / 'docs/JOIN_RESEARCH.md').read_text(encoding='utf-8')
+        self.assertNotIn('appliedfrontier.nl', raw)
+        for url in ('https://appliedfrontier.nl/en/', 'https://appliedfrontier.nl/en/search/'):
+            self.assertIn(f'href="{url}"', page)
+            self.assertIn(f']({url})', guide)
+
     def test_claims(self):
         for key,value in [('status','held'),('stage','lab')]:
             data=g.read_inputs()
