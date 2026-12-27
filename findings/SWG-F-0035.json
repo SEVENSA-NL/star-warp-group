@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0035",
+  "title": "Does the frozen torsion vertex couple the excluded sum?",
+  "created_at": "2026-12-27T11:12:36Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "In the four-axis Clifford blade model the exchanged transverse triple has normalized weights 16/3 for CCC and -8/3 for CAA. Opposite clock phases produce a static sum component. An explicit exponential response solves the assumed forced equation at rest. A separate projection vanishes despite a nonzero commutator.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Offline isolated Linux worker. Lean 4.24.0 (797c613), Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7. Proof revision a62830ee3f7153678ec234e0e18b21554169ae3b, unchanged dependency lock. Exit 0. Standalone axiom lists from lean -DwarningAsError=true Cross.lean on identical source.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Eric Weinstein, 1 April 2021, equations 9.3–15",
+      "publication_status": "working_paper"
+    },
+    {
+      "url": "https://arxiv.org/abs/0812.0210",
+      "title": "On determinism and well-posedness in multiple time dimensions",
+      "version": "Craig and Weinstein, public arXiv record consulted 27 December 2026",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/41",
+      "title": "Shifted torsion variation",
+      "version": "27 December 2026 before compilation",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/43",
+      "title": "Split signature mode mixing",
+      "version": "27 December 2026 before compilation",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/Cross.lean",
+      "description": "Blade slots, Fourier identity and forced equation",
+      "sha256": "9b74016c4c5046e7f1d0dd93ab53c7b18cada2370b49d87623fb1d95ae88c262"
+    },
+    {
+      "path": "docs/CROSS_CHANNEL.md",
+      "description": "Assumptions, failure controls and next tests",
+      "sha256": "83cc9b3c17aabdb3d76d0aab64655d1418ffa6ca6fab09cec7eef91bfc35c6c6"
+    },
+    {
+      "path": "results/bs-01-cross-20261227/build.json",
+      "description": "Offline build of the proof revision",
+      "sha256": "2ecd7a464f52d410daa3a0b48532ef6e61b9f46e48d89abb72d864a776ced068"
+    },
+    {
+      "path": "results/bs-01-cross-20261227/axioms.txt",
+      "description": "Axiom lists for 8 new declarations",
+      "sha256": "f70bee822d0c31c967bbd60f54a033e663325d648e5086d96bd8c38d10a937ef"
+    }
+  ],
+  "limitations": [
+    "The differential form reduction, trace and normalization are not derived in Lean.",
+    "There is no proof of admissible physical polarizations, a nonzero constrained projection or a wave propagator of this form in GU.",
+    "The split evolution is an additional model. No nonlinear instability or physical growth rate follows for the draft."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
