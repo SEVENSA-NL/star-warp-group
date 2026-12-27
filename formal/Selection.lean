@@ -460,6 +460,239 @@ theorem operatorSelection [Nontrivial A] {G : I → A} (g : Clifford G)
     rw [divergenceValue g sq cent p q t x h]
     exact sum_eq_zero fun k _ => by rw [all D h k, zero_smul]
 
+
+/-- Seven binary indices give a 128-component complex fibre. -/
+abbrev Bits := Fin 7 → Bool
+abbrev Fibre := Bits → ℂ
+abbrev Op := Module.End ℂ Fibre
+
+theorem dimension : Fintype.card Bits = 128 := by simp [Bits]
+
+def pos (a : I) : Fin 7 := ⟨a.val % 7, Nat.mod_lt _ (by decide)⟩
+def toggle (a : I) (z : Bits) : Bits := fun i => if i = pos a then !(z i) else z i
+def mask (a : I) (i : Fin 7) : Bool :=
+  decide (i < pos a ∨ (i = pos a ∧ 7 ≤ a.val))
+def coeff (a : I) (z : Bits) : ℂ :=
+  ∏ i : Fin 7, if mask a i && z i then (-1 : ℂ) else 1
+
+theorem flipSign (a b : I) (z : Bits) :
+    coeff b (toggle a z) = (if mask b (pos a) then -1 else 1) * coeff b z := by
+  let f := fun (i : Fin 7) => if i = pos a ∧ mask b i then (-1 : ℂ) else 1
+  have e : (∏ i, f i) = if mask b (pos a) then -1 else 1 := by
+    rw [prod_eq_single (pos a)]
+    · simp [f]
+    · intro i _ hi
+      simp [f, hi]
+    · simp
+  rw [← e]
+  unfold coeff
+  rw [← prod_mul_distrib]
+  refine prod_congr rfl fun i _ => ?_
+  by_cases eq : i = pos a
+  · subst i
+    cases hm : mask b (pos a) <;> cases hz : z (pos a) <;> simp [f, toggle, hm, hz]
+  · simp [f, toggle, eq]
+
+theorem coeffSq (a : I) (z : Bits) : coeff a z * coeff a z = 1 := by
+  unfold coeff
+  rw [← prod_mul_distrib]
+  exact prod_eq_one fun i _ => by split <;> simp
+
+def gamma (a : I) : Op where
+  toFun w z := coeff a z * w (toggle a z)
+  map_add' w v := by funext z; simp [mul_add]
+  map_smul' c w := by funext z; simp; ring
+
+theorem maskOrder : ∀ a b : I, a ≠ b → mask b (pos a) = !(mask a (pos b)) := by
+  decide +kernel
+
+theorem maskSelf : ∀ a : I, mask a (pos a) = decide (7 ≤ a.val) := by
+  decide +kernel
+
+theorem gammaRelations : Clifford gamma := by
+  intro a b
+  apply LinearMap.ext
+  intro w
+  funext z
+  change coeff a z * (coeff b (toggle a z) * w (toggle b (toggle a z))) +
+    coeff b z * (coeff a (toggle b z) * w (toggle a (toggle b z))) =
+      (2 * metric a b) • (w z)
+  rw [flipSign, flipSign]
+  by_cases eq : a = b
+  · subst b
+    have e : toggle a (toggle a z) = z := by
+      funext i
+      by_cases h : i = pos a <;> simp [toggle, h]
+    rw [e, maskSelf, Complex.real_smul]
+    have hs := coeffSq a z
+    by_cases h : a.val < 7
+    · simp [metric, eta, s, h, Nat.not_le.mpr h]
+      linear_combination 2 * w z * hs
+    · simp [metric, eta, s, h, Nat.le_of_not_gt h]
+      linear_combination -2 * w z * hs
+  · have e : toggle b (toggle a z) = toggle a (toggle b z) := by
+      funext i
+      unfold toggle; split_ifs <;> simp
+    rw [e, maskOrder a b eq]
+    cases hm : mask a (pos b) <;> simp [metric, eq] <;> ring
+
+def imaginary : Op := Complex.I • (1 : Op)
+
+theorem imaginaryLaws : imaginary * imaginary = -1 ∧ ∀ X : Op, imaginary * X = X * imaginary := by
+  constructor
+  · rw [imaginary, smul_mul_assoc, one_mul, ← mul_smul, Complex.I_mul_I, neg_one_smul]
+  · intro X
+    rw [imaginary, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
+
+/-- In the diagonal frame the Hodge square on a p-form is
+    (-1)^(p*(14-p)) times the product of the metric signs. -/
+def starParity (p : ℕ) : ℝ := (-1 : ℝ) ^ (p * (14 - p)) * ∏ i : I, s i
+
+theorem hodgeSigns : starParity 0 = -1 ∧ starParity 1 = 1 ∧ starParity 2 = -1 := by
+  norm_num [starParity, Fin.prod_univ_succ, s]
+
+/-- The extra minus on the inner contraction comes from star of the volume. -/
+theorem orderedFactors (x : ℝ) :
+    (1 / 2 : ℝ) / 2 = 1 / 4 ∧
+    starParity 0 * (x / 2) / 2 / 2 = -x / 8 ∧ starParity 1 / 2 = 1 / 2 := by
+  rw [hodgeSigns.1, hodgeSigns.2.1]
+  constructor
+  · norm_num
+  constructor <;> ring
+
+def opposite (z : Bits) : Bits := fun i => !(z i)
+def weight (z : Bits) : ℂ := ∏ i : Fin 7, if i.val % 2 = 0 && z i then (-1 : ℂ) else 1
+def parity (a : I) := ∏ i : Fin 7, if mask a i then (-1 : ℂ) else 1
+
+theorem oppCoeff (a : I) (z : Bits) : coeff a (opposite z) = parity a * coeff a z := by
+  unfold coeff parity
+  rw [← prod_mul_distrib]
+  refine prod_congr rfl fun i _ => ?_
+  cases hm : mask a i <;> cases hz : z i <;> simp [opposite, hz]
+
+theorem weightFlip (a : I) (z : Bits) :
+    weight (toggle a z) = (if (pos a).val % 2 = 0 then -1 else 1) * weight z := by
+  let f := fun (i : Fin 7) => if i = pos a ∧ i.val % 2 = 0 then (-1 : ℂ) else 1
+  have e : (∏ i, f i) = if (pos a).val % 2 = 0 then -1 else 1 := by
+    rw [prod_eq_single (pos a)]
+    · simp [f]
+    · intro i _ hi
+      simp [f, hi]
+    · simp
+  rw [← e]
+  unfold weight
+  rw [← prod_mul_distrib]
+  refine prod_congr rfl fun i _ => ?_
+  by_cases eq : i = pos a
+  · subst i
+    by_cases h : (pos a).val % 2 = 0 <;> cases hz : z (pos a) <;> simp [f, toggle, h, hz]
+  · simp [f, toggle, eq]
+
+set_option maxHeartbeats 900000 in
+theorem parityCheck (a : I) :
+    (if mask a (pos a) then (-1 : ℂ) else 1) *
+      (if (pos a).val % 2 = 0 then -1 else 1) = -parity a := by
+  have check : ∀ b : I, (if mask b (pos b) then (-1 : ℤ) else 1) *
+      (if (pos b).val % 2 = 0 then -1 else 1) =
+      -(∏ i : Fin 7, if mask b i then (-1 : ℤ) else 1) := by decide +kernel
+  have e := congrArg (Int.castRingHom ℂ) (check a)
+  simpa only [parity, map_mul, map_neg, map_one, map_prod, apply_ite] using e
+
+def form (v w : Fibre) : ℂ := ∑ z, star (v z) * weight z * w (opposite z)
+
+theorem skewGamma (a : I) (v w : Fibre) : form (gamma a v) w = -form v (gamma a w) := by
+  have inv : Function.Involutive (toggle a) := by
+    intro z
+    funext i
+    by_cases h : i = pos a <;> simp [toggle, h]
+  have commute (z : Bits) : opposite (toggle a z) = toggle a (opposite z) := by
+    funext i
+    by_cases h : i = pos a <;> simp [opposite, toggle, h]
+  have realC (z : Bits) : star (coeff a z) = coeff a z := by
+    unfold coeff
+    rw [star_prod]
+    exact prod_congr rfl fun i _ => by split <;> simp
+  unfold form
+  rw [← Equiv.sum_comp (inv.toPerm) (fun z => star ((gamma a v) z) * weight z * w (opposite z)),
+    ← sum_neg_distrib]
+  refine sum_congr rfl fun z _ => ?_
+  change star (coeff a (toggle a z) * v (toggle a (toggle a z))) *
+    weight (toggle a z) * w (opposite (toggle a z)) =
+    -(star (v z) * weight z * (coeff a (opposite z) * w (toggle a (opposite z))))
+  rw [star_mul, realC, inv z, commute, weightFlip, flipSign, oppCoeff]
+  linear_combination star (v z) * coeff a z * weight z * w (toggle a (opposite z)) * parityCheck a
+
+theorem weightOpp (z : Bits) : weight (opposite z) = weight z := by
+  let f := fun i : Fin 7 => if i.val % 2 = 0 then (-1 : ℂ) else 1
+  have e : (∏ i, f i) = 1 := by norm_num [f, Fin.prod_univ_succ]
+  calc
+    _ = (∏ i, f i) * weight z := by
+      unfold weight
+      rw [← prod_mul_distrib]
+      refine prod_congr rfl fun i _ => ?_
+      by_cases h : i.val % 2 = 0 <;> cases hz : z i <;> simp [opposite, f, h, hz]
+    _ = _ := by rw [e, one_mul]
+
+theorem hermitian (v w : Fibre) : star (form v w) = form w v := by
+  have inv : Function.Involutive opposite := by intro z; funext i; simp [opposite]
+  unfold form
+  rw [star_sum, ← Equiv.sum_comp inv.toPerm (fun z => star (w z) * weight z * v (opposite z))]
+  refine sum_congr rfl fun z _ => ?_
+  have e : star (weight z) = weight z := by
+    unfold weight
+    rw [star_prod]
+    exact prod_congr rfl fun i _ => by split <;> simp
+  change _ = star (w (opposite z)) * weight (opposite z) * v (opposite (opposite z))
+  rw [weightOpp, inv z, star_mul, star_mul, e, star_star]
+  ring
+
+theorem nondegenerate (w : Fibre) (h : ∀ v, form v w = 0) : w = 0 := by
+  funext z
+  have e := h (fun i => if i = opposite z then 1 else 0)
+  have hn : weight (opposite z) ≠ 0 := by
+    unfold weight
+    exact prod_ne_zero_iff.mpr fun i _ => by split <;> simp
+  have inv : opposite (opposite z) = z := by funext i; simp [opposite]
+  unfold form at e
+  rw [sum_eq_single (opposite z)] at e
+  · simpa [inv, hn] using e
+  · intro b _ hb
+    simp [hb]
+  · simp
+
+theorem instantiated (p q t : Bool) (x : ℝ) :
+    ((if p then (0 : ℝ) else 1) ≠ 0 ∧
+      ∀ D, Laws D → divergence gamma imaginary p q t x D = 0) ↔
+    p = false ∧ q = true ∧ t = true ∧ x = 1 :=
+  operatorSelection gammaRelations imaginaryLaws.1 imaginaryLaws.2 p q t x
+
+theorem zeroBranch (D : Jet) (h : Laws D) (x : ℝ) :
+    divergence gamma imaginary true false false x D = 0 := by
+  rw [divergenceValue gammaRelations imaginaryLaws.1 imaginaryLaws.2 _ _ _ _ h]
+  simp [residual]
+
+def broken : Jet := fun i a b c d => (if i = 2 then 1 else 0) * blade a b * blade c d
+
+theorem brokenControl : (∀ i, Curvature (broken i)) ∧ ¬Laws broken ∧
+    residual broken 2 1 1 = -1 := by
+  have e : grad broken 2 = 2 := by
+    rw [← probeGrad]
+    unfold grad
+    simp [broken, probe, u]
+  have z : divRic broken 2 = 0 := by
+    unfold divRic
+    simp [broken, blade, u, v]
+  refine ⟨?_, ?_, ?_⟩
+  · intro i
+    constructor <;> intros <;> unfold broken blade <;> ring
+  · intro h
+    linarith [contracted h 2]
+  · norm_num [residual, e, z]
+
+theorem variableScale (S dx : ℝ) (hs : S ≠ 0) (hd : dx ≠ 0) :
+    (1 : ℝ) * (S * dx) / 2 ≠ 0 := by
+  exact div_ne_zero (mul_ne_zero one_ne_zero (mul_ne_zero hs hd)) (by norm_num)
+
 #print axioms covariance
 #print axioms closure
 #print axioms signFreedom
@@ -494,6 +727,26 @@ theorem operatorSelection [Nontrivial A] {G : I → A} (g : Clifford G)
 #print axioms residualValue
 #print axioms divergenceValue
 #print axioms operatorSelection
+#print axioms dimension
+#print axioms flipSign
+#print axioms coeffSq
+#print axioms maskOrder
+#print axioms maskSelf
+#print axioms gammaRelations
+#print axioms imaginaryLaws
+#print axioms hodgeSigns
+#print axioms orderedFactors
+#print axioms oppCoeff
+#print axioms weightFlip
+#print axioms parityCheck
+#print axioms skewGamma
+#print axioms weightOpp
+#print axioms hermitian
+#print axioms nondegenerate
+#print axioms instantiated
+#print axioms zeroBranch
+#print axioms brokenControl
+#print axioms variableScale
 
 end
 end StarWarp.Selection
