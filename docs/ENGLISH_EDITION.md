@@ -10,7 +10,9 @@ The 100 experiment IDs, numeric criteria, result links and source URLs are retai
 
 Finding output hashes now refer to the English documents, including edits to navigation labels. [The edition map](../data/english-edition.json) records both the previous and translated document digests as of the translation. No measurements, calculation outputs, frozen protocols, ledgers or run receipts were translated or regenerated. Dated reviews, their checksums and the December 13 manifest describe the files they originally inspected. Use their source revisions when verifying those historical hashes.
 
-The [preregistration capture](../reviews/vehicle-v2-execution-20261213/EXTERNAL_PREREGISTRATION_EVIDENCE.json) distinguishes the English rendering from the original comment. The original captured bytes remain available at the commit and digest recorded there. Historical discussions and signed or dated evidence retain their original attribution.
+The [preregistration capture](../reviews/vehicle-v2-execution-20261213/EXTERNAL_PREREGISTRATION_EVIDENCE.json) distinguishes the English rendering from the original comment. The original captured bytes remain available at the commit and digest recorded there. The historical vehicle verifier needs its original captured bytes, code and live ledgers. A translated comment is unsuitable for that verifier. Use `python3 scripts/validate_program.py` for the portable checks. Historical discussions and signed or dated evidence retain their original attribution.
+
+The [six-study assignments](../data/six-replication.json) retain the original snapshot ID and now pin the English methods and their associated findings. The [agent tasks](../data/agent-tasks.json) pin the same English revision. The collective challenge keeps its original calculation snapshot and output digest.
 
 ## Reading guide
 

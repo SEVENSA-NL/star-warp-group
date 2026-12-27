@@ -27,7 +27,7 @@ Provision the pinned compiler, Lake and public packages separately. Verify their
 
 Keep compilation offline. Only the operator may import reviewed public inputs and export inspected results. No credentials, host home, host sockets, private network, writable shared checkout or cross-project mounts enter the worker. Destroy job state after export. If isolation or capacity checks fail, do not start the job. See the [two-worker checks](docs/ADVERSARIAL_REVIEW.md#shared-compute-checks).
 
-Parallel proof checks do not restart scientific campaigns. Before admitting a campaign, consult the existing authoritative lock, attempt ledger, stop signals and owner. Keep attempts cumulative across workers. Sharing a machine, toolchain or cache must be disclosed in reviews. It does not establish independent replication. This provision grants no contributor login, deployment, scheduler, privileged runner or new GitHub Actions permission.
+Parallel proof checks do not restart scientific campaigns. Before admitting a campaign, consult the existing authoritative lock, attempt ledger, stop signals and owner. A lock in a local copy cannot prevent another worker from running the same campaign. The operator must reserve the campaign once, retain its ledger outside disposable jobs and admit a single worker. On ambiguous state, reconcile before another attempt. Keep attempts cumulative across workers. Sharing a machine, toolchain or cache must be disclosed in reviews. It does not establish independent replication. This provision grants no contributor login, deployment, scheduler, privileged runner or new GitHub Actions permission.
 
 ## Maintainer acceptance controls
 

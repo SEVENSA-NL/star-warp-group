@@ -4,6 +4,8 @@ about: Suggest a precise open question in spacetime physics or its mathematics w
 title: "[Problem] "
 ---
 
+Please write your submission in English. Link original sources and identify translations.
+
 ## The question
 
 **State the problem in one or two sentences:**

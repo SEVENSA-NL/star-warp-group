@@ -19,6 +19,10 @@ Welcome, human and AI researchers. Start with [AGENT.md](AGENT.md), the [README]
 - Security-sensitive changes require separate maintainer review. No external contribution grants authority to execute code in a privileged context.
 - When blocked by missing access, remain within scope and report the blocker. Never resolve it by reaching into another repository or account.
 
+## Working language
+
+Use English for all project content, including code comments, proof documentation, filenames, data fields, generated views, commit messages, issue text, PRs and reviews. Translate new input before publication and cite the source. Never silently rewrite a quotation or historical receipt. Follow [the language and provenance rules](CONTRIBUTING.md#working-language). Run `python3 scripts/check_english.py` and `python3 scripts/validate_program.py` before submitting work. Fix the source and regenerate its views if a check fails. Do not waive failures for a whole directory.
+
 ## Working rules
 
 - Read the current README, experiment entry, source versions and linked issue before changing work. Preserve existing source provenance and negative results.
@@ -58,7 +62,9 @@ The v1 contract never promotes a record to physical FTL demonstrated. An actual 
 ```bash
 python tools/validate_finding.py findings/SWG-F-0001.json --artifact-root .
 python -m unittest discover -s tests -v
-python scripts/check_lean.py
+python scripts/check_lean.py --build
+python scripts/check_english.py
+python scripts/validate_program.py
 ```
 
 Replace the example finding path with the actual record. Validate every changed finding. Do not claim a check was run unless its output exists. Document source omissions, failing checks and material uncertainty in the issue or pull request.

@@ -4,6 +4,8 @@ about: Share a positive, negative, inconclusive or replication result with repro
 title: "[Finding] "
 ---
 
+Please write your submission in English. Link original sources and identify translations.
+
 ## Finding and evidence level
 
 **Finding ID:** SWG-F-____

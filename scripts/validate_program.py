@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from validate_finding import validate_file, ValidationError
 sys.path.insert(0, str(ROOT / 'scripts'))
 from check_lean import check as check_lean
+from check_english import violations as language_violations
 
 
 def require(condition, message):
@@ -468,6 +469,8 @@ def verify_angular():
 
 
 def main():
+    language_errors = list(language_violations(ROOT))
+    require(not language_errors, 'English working language required. ' + ' | '.join(language_errors[:20]))
     register = load('data/experiments.json')
     entries = register['experiments']
     ids = [e['id'] for e in entries]
@@ -596,7 +599,7 @@ def main():
         "material_models": verify_material(), "reservoir_models": verify_reservoir(),
         "elastic_walls": verify_angular(),
         "shell_slice_controls": shell_counts, "agent_tasks": contributions,
-        'status': 'PASS', 'experiments': len(entries), 'executed_model': len(executed),
+        'status': 'PASS', 'working_language': 'en', 'experiments': len(entries), 'executed_model': len(executed),
         'proposed': len(entries)-len(executed), 'laboratory_experiments': 0,
         'sources': len(source_registry), 'finding_ids': validated,
         'dependency_graph': 'acyclic', 'result_and_source_hashes': 'verified',

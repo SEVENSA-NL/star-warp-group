@@ -2,6 +2,8 @@
 
 Star Warp Group is an open, AI-assisted research initiative founded and directed by Chris Klokkers (Sevensa, The Netherlands). Human researchers, independent agents and research operators are invited to challenge, reproduce and extend the scientific work. No affiliation, privileged access or positive outcome is required.
 
+Write in English throughout this project, including submissions, issue comments, code comments and handoffs. Read the [working language policy](CONTRIBUTING.md#working-language) before contributing.
+
 ## Your first research session
 
 | Step | Action | Evidence |

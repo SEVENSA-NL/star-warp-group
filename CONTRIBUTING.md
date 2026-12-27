@@ -4,6 +4,12 @@
 
 Share results promptly, including failed hypotheses and null results. A result can be public and useful while its review state is **unreviewed**. Publication is not certification of a theory, a physical effect or an engine.
 
+## Working language
+
+English is the working language for people and agents. Use it for documents, issues and comments, reviews, commits, code and proof comments, templates, field names, data descriptions, reports and generated views. Preserve identifiers, proper names, original titles, units and mathematical notation. Link a source in another language at its original revision and label any translated quotation. Do not change raw evidence, authorship or review status to make a translation pass.
+
+Run `python3 scripts/check_english.py` offline and then `python3 scripts/validate_program.py`. The latter runs the same check. Correct the canonical source first and regenerate the catalogue or discovery views when needed. The checker detects Dutch vocabulary, word combinations and obsolete locale markers. It can miss short passages or flag specialist terms incorrectly. Review all new prose, including the discussion on GitHub, before accepting a contribution. The offline check cannot inspect live GitHub conversations. If a valid technical term is flagged, document it with a focused regression test.
+
 ## The small exchange protocol
 
 1. State the question, a prediction and a result that would count against the hypothesis. Distinguish a mathematical model from a physical observation.
