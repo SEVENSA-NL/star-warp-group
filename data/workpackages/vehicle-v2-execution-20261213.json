@@ -34,7 +34,7 @@
   "workpackages": [
     {
       "id": "VP00",
-      "title": "Missiecontract",
+      "title": "Mission contract",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/1",
       "status": "model_contract_verified_physical_parameters_open",
       "completed_this_round": "15/15 synthetic decisions; exact rational timing and architecture discrimination.",
@@ -50,7 +50,7 @@
     },
     {
       "id": "VP01",
-      "title": "Kandidaatselectie A/B",
+      "title": "Candidate selection A/B",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
       "status": "selection_round_complete_no_transport_candidate",
       "completed_this_round": "Two candidate cards completed and executed: Q1 known quantum control; T1 known causal comparator. Neither is promoted to a new anomaly or vehicle.",
@@ -66,14 +66,14 @@
     },
     {
       "id": "VP02",
-      "title": "Metrologie en discriminatie",
+      "title": "Metrology and discrimination",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
       "status": "model_discrimination_complete_physical_metrology_open",
       "completed_this_round": "Timing/reference/resource/pulse/postselection controls and two candidate measurement obligations specified.",
       "remaining_obligation": "Real instrument transfer functions, calibration uncertainties, blind data and a new-effect threshold.",
       "evidence": [
         "experiments/vehicle_v2/MISSION_PROTOCOL.json",
-        "docs/Q1_SOURCE_SCREEN_NL.md",
+        "docs/Q1_SOURCE_SCREEN.md",
         "docs/TRACE_LATENCY_MODEL.md"
       ],
       "next_task_ids": [
@@ -83,7 +83,7 @@
     },
     {
       "id": "VP03",
-      "title": "Volledig integraalbewijs",
+      "title": "Complete integral proof",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
       "status": "partial_analytic_certificate_improved_full_certificate_open",
       "completed_this_round": "32-term rational majorant integral with two remainders;12 controls and432 channel/cutoff witnesses. Current tail widths narrower but all exceed allocation.",
@@ -100,7 +100,7 @@
     },
     {
       "id": "VP04",
-      "title": "Trace-meetbrug",
+      "title": "From trace to measurement",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/2",
       "status": "latency_benchmark_complete_physical_bridge_open",
       "completed_this_round": "Explicit local release/hold and continuous waiting-time law;14 controls and30 fixed records.",
@@ -117,7 +117,7 @@
     },
     {
       "id": "VP05",
-      "title": "Alternatief en infrastructuur",
+      "title": "Alternative and infrastructure",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/5",
       "status": "bounded_alternative_audit_complete_implementation_open",
       "completed_this_round": "GJW source scope, two-endpoint preparation, coupling and independent vehicle distinction audited.",
@@ -133,7 +133,7 @@
     },
     {
       "id": "VP06",
-      "title": "Begrensde besturingsreferentie",
+      "title": "Bounded control reference",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
       "status": "conditional_deferred_no_admitted_candidate_need",
       "completed_this_round": "Need assessed against Q1/T1. No new actuator-reference calculation triggered; old source suite not replayed.",
@@ -149,7 +149,7 @@
     },
     {
       "id": "VP07",
-      "title": "Gesloten transportmodel",
+      "title": "Closed transport model",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/4",
       "status": "blocked_no_predictive_transport_source",
       "completed_this_round": "Complete missing-source register and B-admission decisions recorded.",
@@ -165,7 +165,7 @@
     },
     {
       "id": "VP08",
-      "title": "Fysiek effect en onafhankelijke replicatie",
+      "title": "Physical effect and independent replication",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
       "status": "blocked_no_distinguishing_physical_protocol_or_apparatus",
       "completed_this_round": "Physical admission and independent replication obligations retained; no measurement claimed.",
@@ -180,7 +180,7 @@
     },
     {
       "id": "VP09",
-      "title": "Niet-levende payload",
+      "title": "Nonliving payload",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
       "status": "blocked_no_physical_payload_coupling",
       "completed_this_round": "Payload acceptance depends on source model and relevant physical effect.",
@@ -195,7 +195,7 @@
     },
     {
       "id": "VP10",
-      "title": "Voertuigintegratie",
+      "title": "Vehicle integration",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
       "status": "eleven_interface_test_bindings_complete_dimensioning_open",
       "completed_this_round": "Eleven interfaces mapped to tests, evidence, workpackages and issue6; all unknown physical values remain null.",
@@ -210,7 +210,7 @@
     },
     {
       "id": "VP11",
-      "title": "Herhaalbare missie en hereniging",
+      "title": "Repeatable mission and reunion",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/6",
       "status": "blocked_by_vehicle_and_reunion_evidence",
       "completed_this_round": "Clock-mismatch, absolute-duration and mission/reset criteria are available.",
@@ -226,7 +226,7 @@
     },
     {
       "id": "VP12",
-      "title": "Open uitwisseling en review",
+      "title": "Open exchange and review",
       "owner_issue": "https://github.com/SEVENSA-NL/star-warp-group/issues/7",
       "status": "results_publication_complete_normal_source_acceptance_separate",
       "completed_this_round": "Public preregistration before run, immediate outcomes and four new findings with hashes and reviews.",
@@ -325,5 +325,5 @@
     }
   ],
   "unchanged": "Initial100-experiment catalogue and both historical successful attempt ledgers remain unchanged.",
-  "report": "docs/VEHICLE_EXECUTION_REPORT_NL.md"
+  "report": "docs/VEHICLE_EXECUTION_REPORT.md"
 }

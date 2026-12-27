@@ -77,4 +77,4 @@ The [registration](../results/shell-slice-20261222/PREREGISTRATION.json) is boun
 
 ## Security boundary
 
-Run in the isolated environment described by [SECURITY.md](../SECURITY.md). The main wrapper supplies a minimal child environment instead of forwarding arbitrary operator variables. This does not isolate a malicious process from the filesystem or network, prevent parent interpreter startup from accessing resources, or substitute for an unprivileged disposable runtime.
+[Shared hardware](../SECURITY.md#shared-compute) may host separate offline proof jobs. A fresh worker never grants a new scientific attempt. Preserve the campaign lock, ledger and stop signals across all workers. Run in the isolated environment described by [SECURITY.md](../SECURITY.md). The main wrapper supplies a minimal child environment instead of forwarding arbitrary operator variables. This does not isolate a malicious process from the filesystem or network, prevent parent interpreter startup from accessing resources, or substitute for an unprivileged disposable runtime.

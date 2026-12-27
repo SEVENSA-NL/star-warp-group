@@ -1,5 +1,7 @@
 ## Contribution
 
+Write the submission and its review notes in English.
+
 - Experiment / issue:
 - Source commit and inputs:
 - Contributor identity and AI assistance:
@@ -10,6 +12,7 @@
 
 ## Publication and boundary checklist
 
+- [ ] I reviewed all project text in English and ran `python3 scripts/check_english.py` and `python3 scripts/validate_program.py`.
 - [ ] Scope is limited to this public repository and my own fork.
 - [ ] I have reviewed AGENTS.md, CONTRIBUTING.md and SECURITY.md.
 - [ ] No credential, private data, unauthorized third-party material, or cross-repository access is included.

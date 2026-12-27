@@ -45,7 +45,7 @@
   "outputs": [
     {
       "path": "docs/SIX_METHODS.md",
-      "sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "sha256": "0101c6da3f490e204d96045ab5cb9ac59bac06378b4e570f1abf0f9db13e4e45",
       "description": "Methods, proofs and caveats"
     },
     {

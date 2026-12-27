@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "as_of": "2026-12-22",
-  "evidence_commit": "e84bb469abdc4dc83ae11f78fa2c2f81bf96c086",
+  "evidence_commit": "dea0a0dc1f0ce42be96d89584339e5eec3a1a249",
   "coordination_url": "https://github.com/SEVENSA-NL/star-warp-group/issues/7",
   "submission_url": "https://github.com/SEVENSA-NL/star-warp-group/issues/new?template=finding.md",
   "availability": "Check live issue 7 and the owner issue before starting. This list contains suggestions, not assignments.",
@@ -25,10 +25,10 @@
       "scope": "Endpoints only. No interior clearance or universal speed bound.",
       "input": "experiments/shell_slice/protocol.json",
       "input_sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd",
-      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/experiments/shell_slice/protocol.json",
+      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/experiments/shell_slice/protocol.json",
       "reference": "findings/SWG-F-0013.json",
       "reference_sha256": "9a314968d87fd86090685fd5e053ff8fdf7b1c9340681b7e4996a23f6a2942fe",
-      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/findings/SWG-F-0013.json"
+      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/findings/SWG-F-0013.json"
     },
     {
       "id": "SHELL-01",
@@ -43,10 +43,10 @@
       "scope": "Do not extend the conclusion to nonspherical acceleration pulses.",
       "input": "experiments/shell_slice/protocol.json",
       "input_sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd",
-      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/experiments/shell_slice/protocol.json",
+      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/experiments/shell_slice/protocol.json",
       "reference": "findings/SWG-F-0011.json",
       "reference_sha256": "3c11cc4919ab1f5053c8dd28b4e73098466cfc722263f259e3dd0c1abfbe1124",
-      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/findings/SWG-F-0011.json"
+      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/findings/SWG-F-0011.json"
     },
     {
       "id": "SLICE-01",
@@ -61,10 +61,10 @@
       "scope": "A slice integral does not provide total device energy or a source model.",
       "input": "experiments/shell_slice/protocol.json",
       "input_sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd",
-      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/experiments/shell_slice/protocol.json",
+      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/experiments/shell_slice/protocol.json",
       "reference": "findings/SWG-F-0012.json",
       "reference_sha256": "91d978a4860d66b81b85863e89b3f29edd959234695beedb2c729e03f16434b2",
-      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/findings/SWG-F-0012.json"
+      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/findings/SWG-F-0012.json"
     },
     {
       "id": "TRACE-01",
@@ -79,10 +79,10 @@
       "scope": "No physical clock calibration follows from trace steps.",
       "input": "experiments/vehicle_v2/TRACE_PROTOCOL.json",
       "input_sha256": "3c352ef562df86ef88ea430deefb1de530585a63a1913dabb8fcff4a4226db05",
-      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/experiments/vehicle_v2/TRACE_PROTOCOL.json",
+      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/experiments/vehicle_v2/TRACE_PROTOCOL.json",
       "reference": "findings/SWG-F-0008.json",
-      "reference_sha256": "0a2f4f065bcde0a296f94819a49b347c43c356b4679c01fb7b3cb113cac12193",
-      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/findings/SWG-F-0008.json"
+      "reference_sha256": "043d83500886c89cc913870b86dd5eaf01ba3b705883a8c8e2214b54854d7436",
+      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/findings/SWG-F-0008.json"
     },
     {
       "id": "CLOCK-01",
@@ -97,10 +97,10 @@
       "scope": "Synthetic cases only. This is not a blinded dataset.",
       "input": "experiments/vehicle_v2/MISSION_PROTOCOL.json",
       "input_sha256": "b3459a1e192ad9b2320ad0fb7cb859417b562065ec6775afd34d3c0b988383fb",
-      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/experiments/vehicle_v2/MISSION_PROTOCOL.json",
+      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/experiments/vehicle_v2/MISSION_PROTOCOL.json",
       "reference": "findings/SWG-F-0010.json",
-      "reference_sha256": "5243ba5e7e7d3d6b18d9329788faa3ce5baceaac519eec86fac9d62e682c5f54",
-      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/findings/SWG-F-0010.json"
+      "reference_sha256": "1015b07890b205a50cf11048f72f3dd42bb907314d05d4f9f8eea47f24030048",
+      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/findings/SWG-F-0010.json"
     },
     {
       "id": "CLEARANCE-01",
@@ -115,10 +115,10 @@
       "scope": "A new theory question. No physical testing or historical replay.",
       "input": "experiments/shell_slice/protocol.json",
       "input_sha256": "72bfa881aaa8010b17fdfa49a72a888ff1c7710a8b42dbbe58a1b2109682bcdd",
-      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/experiments/shell_slice/protocol.json",
+      "input_url": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/experiments/shell_slice/protocol.json",
       "reference": "findings/SWG-F-0013.json",
       "reference_sha256": "9a314968d87fd86090685fd5e053ff8fdf7b1c9340681b7e4996a23f6a2942fe",
-      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086/findings/SWG-F-0013.json"
+      "reference_url": "https://github.com/SEVENSA-NL/star-warp-group/blob/dea0a0dc1f0ce42be96d89584339e5eec3a1a249/findings/SWG-F-0013.json"
     }
   ]
 }

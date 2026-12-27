@@ -1,6 +1,6 @@
-# Formal research notes · nine proof topics
+# Formal research notes · ten proof topics
 
-**Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. The newest proofs are [the heat reservoir and the thin shell](#heat-reservoir-and-thin-shell--25-december-2026).
+**Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. The latest addition covers the [central clock](#central-clock--27-december-2026).
 
 [Finding SWG-F-0013](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/findings/SWG-F-0013.json) · [Protocol](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/experiments/shell_slice/protocol.json) · [Exact output](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/results/shell-slice-20261222/cavity.json) · [Owner #6](https://github.com/SEVENSA-NL/star-warp-group/issues/6)
 
@@ -17,7 +17,7 @@ The grid lower endpoint equals the archived 51505976414337/140737488355328 after
 
 ## Repeat the proof check
 
-Read [security](../SECURITY.md) and review all files and pins first. Use an isolated environment with Lean 4.24.0, no secrets, host mounts or privileged services. From this directory the core check needs only Lean.
+Read [security](../SECURITY.md) and review all files and pins first. Use Lean 4.24.0 in an isolated offline worker without secrets, private mounts or privileged services. [Shared compute](../SECURITY.md#shared-compute) is welcome. Mount a verified compiler and locked packages read-only, with a private writable build directory for each job. From this directory the core check needs only Lean.
 
 ```sh
 lean -DwarningAsError=true Cavity.lean
@@ -121,3 +121,19 @@ AI-assisted check on 25 December 2026, Linux x86_64, Lean 4.24.0 (797c613), unch
 a9068e2016b89ea06794d371d821443e980cdd39ed6f1c687727a5b28609091e  Reservoir.lean
 65f973bc86a0e3bbebc81419662d6319e2f7a6c1678550c3b2f591c7b184adbd  Shell.lean
 ```
+
+## Central clock · 27 December 2026
+
+[CenterTime.lean](CenterTime.lean) · [SWG-F-0016](../findings/SWG-F-0016.json) · [Derivation, §4](../docs/COLLECTIVE_PROOFS.md#the-specified-sequence-is-prohibitively-long) · [Test plan](https://github.com/SEVENSA-NL/star-warp-group/issues/6#issuecomment-8116390416)
+
+In the prescribed model at peak exterior speed 0.9c and final radius at least 1 m, **the spherical contractions alone take more than 3.27 × 10¹²⁷ seconds** on the centre clock. This is the earlier negative result. No campaign was replayed.
+
+1. `capValue` checks the constants of Eq. 61 in [Bolívar, Abellán and Vasilev, v1](https://arxiv.org/html/2612.29547v1). The assumed per-step cap is b = 1/(2³² · 10¹²⁰).
+2. `clockStep` applies the mean value theorem to a continuous clock with derivative √(1+v²) on the interior of a wall proper-time interval. For a starting radius r the interval has length 1000 r. The central increment is at least that large in length units.
+3. `lossStep` uses the tangent bound on the exponential to obtain r − r exp(−3κ) ≤ 3br. `controls` checks zero radial speed and zero boost.
+4. `totalLoss` cancels intermediate radii in a single finite sequence spanning acceleration and braking. The cruise preserves radius. `endpointLoss` uses the prescribed endpoint law to bound total shrinkage below by 6858 m. There is no extra factor of two.
+5. `secondsFloor` converts the length bound to seconds once, using 0 < c ≤ 300,000,000 m/s. `contractionBound` combines all steps.
+
+The model identifies distinct, non-overlapping intervals of one clock and supplies the radius update, cap and endpoint law. The proof does not construct a global spacetime, establish existence of the model, measure travel time or constrain another schedule. A valuable independent check is to map each index to the joining cuts in §§3.2 and 4.1 and look for an omitted interval or overlap.
+
+OpenAI Codex assisted Chris Klokkers with the proof and an internal agent reviewed the mathematics in the same session. No external replication is claimed. Lean 4.24.0 (797c613), unchanged Mathlib lock, offline `python3 scripts/check_lean.py --build`, exit 0. All 65 public theorems passed with warnings fatal. Each of the eight new theorems reported only propext, Classical.choice and Quot.sound. The SHA-256 of CenterTime.lean is `f11a989c064e3f882bb11a909f462d2716042d1d5e138efea83dfbb2f1b033c0`.

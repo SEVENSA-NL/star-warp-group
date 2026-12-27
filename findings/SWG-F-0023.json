@@ -51,7 +51,7 @@
   "outputs": [
     {
       "path": "docs/MATERIAL_DYNAMICS.md",
-      "sha256": "8c76fdae8e64c0a5b287e888327f80ee7df17d7f5afadf2b1b5d438ee872ee36",
+      "sha256": "df2664816839e73f608cedd3c7d6f2f2e1abf3235193ab6d62d03ae02ad46797",
       "description": "Derivation, outcomes and limits"
     },
     {

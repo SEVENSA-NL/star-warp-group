@@ -10,6 +10,8 @@ A versioned collection of 100 falsifiable research questions, methods, controls,
 
 Keywords include reproducible research, general relativity, Markov processes and quantum information. Original catalogue and notes under CC BY 4.0. Code at the source repository under MIT. Linked third-party material retains its licenses. Exclude source papers, private data and supplemental PRs. Verify third-party rights, prior deposits and version relationships, independently download and check the approved archive before publication. DOI unassigned. No upload or account authorized.
 
+The current working catalogue is an [English edition](../../data/experiments.json). Its digest is in [agent-discovery.json](../../agent-discovery.json). Keep the original deposit checksums tied to the original revision.
+
 ## Rebuild and verify
 
 From the repository root run `python3 tools/growth.py` and `python3 -m unittest discover -s tests -p test_growth.py -v`. The generator accepts only reviewed catalogue bytes. For a new release, review the revisions, source counts, HTML claims and hashes together. Recheck every input and reference in the pinned index. Reject any changed digest. No issue body or submitted command is rendered. The current task index is linked directly to preserve its IDs, owners and exact controls.

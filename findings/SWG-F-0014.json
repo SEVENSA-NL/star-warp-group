@@ -27,7 +27,7 @@
   "outputs": [
     {
       "path": "docs/COLLECTIVE_PROOFS.md",
-      "sha256": "fa5a5b591964c38803fc513846a7621c53e93c8fa7234515f5dc0ae832b5c207",
+      "sha256": "f47cde36ad44c4421de37013de5cce7bfdc274a5b028f14d246e6df9b9cc44ac",
       "description": "Derivations and limits of the model"
     },
     {

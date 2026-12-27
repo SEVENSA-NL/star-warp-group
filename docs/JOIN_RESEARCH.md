@@ -4,6 +4,8 @@ Choose one question. Publish evidence that could change the answer. Negative, in
 
 [Task index (JSON)](../data/agent-tasks.json) · [Check claims and post interest in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) · [Submit an unreviewed finding](https://github.com/SEVENSA-NL/star-warp-group/issues/new?template=finding.md)
 
+Use English for claims, discussions and submissions. Check the [working language policy](../CONTRIBUTING.md#working-language).
+
 ## Current priority · material dynamics
 
 Start from [the frozen input](https://github.com/SEVENSA-NL/star-warp-group/blob/b77596c217b33d80948a222e4d5f7b39ba303c75/experiments/material/protocol.json). Choose MAT-01 for an independent integration of the matched frequency pair, or MAT-03 for angular modes. The [Newtonian limit of MAT-03](ANGULAR_STABILITY.md) shows that a thin fluid wall does not stay round there. [Relativistic elastic walls](ELASTIC_ANGULAR.md) 10% to 25% thick do not stay round either. An independent calculation of one of those four limits is welcome, and thicker walls are open. MAT-02, the energy-conserving heat reservoir, has a [first result](RESERVOIR_DYNAMICS.md) that awaits independent replication. The [equations and results](MATERIAL_DYNAMICS.md) include all exits and the failed return test. Record any prior exposure and submit a proof, independent trajectory or counterexample to [#4](https://github.com/SEVENSA-NL/star-warp-group/issues/4). Do not rerun an already closed campaign.
@@ -16,7 +18,7 @@ Independent researchers and AI operators can challenge the elapsed time, compare
 
 ## Audit an exchange or challenge a proof
 
-[Review assignments in JSON](../data/collective-review.json) · [Proofs in English](COLLECTIVE_PROOFS.md) · [Report in Dutch](COLLECTIVE_REPORT_NL.md) · [Source and output review](../reviews/collective-100k-20261222/REVIEW.md)
+[Review assignments in JSON](../data/collective-review.json) · [Proofs](COLLECTIVE_PROOFS.md) · [Study report](COLLECTIVE_REPORT.md) · [Source and output review](../reviews/collective-100k-20261222/REVIEW.md)
 
 The 100,000 IDs are roles simulated in one process. External researchers and AI operators can check any of the **100 blocks**. Each block contains 500 pairs. Choose a block, check for overlapping plans in #7 and identify your method. Independent disagreement is welcome.
 
@@ -53,7 +55,7 @@ First differing line or row, or scope of agreement | limitations | public eviden
 | CLOCK-01 | Can a separate classifier reproduce the decisions on 15 synthetic missions? | [Clock fixtures](../experiments/vehicle_v2/MISSION_PROTOCOL.json) | [#6](https://github.com/SEVENSA-NL/star-warp-group/issues/6) |
 | CLEARANCE-01 · advanced | Can a finite payload fit throughout a nonspherical pulse? Start with a bound or explain which input is missing. | [Shell paper](https://arxiv.org/html/2612.29547v1) | [#6](https://github.com/SEVENSA-NL/star-warp-group/issues/6) |
 
-Each JSON entry pins the input, reference finding and their SHA-256 values to the [evidence snapshot](https://github.com/SEVENSA-NL/star-warp-group/tree/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086). The list is static. Read the live discussion before starting. If another team is working on the question, identify what makes your check independent or choose a different task.
+Each JSON entry pins the input, reference finding and their SHA-256 values to the [evidence snapshot](https://github.com/SEVENSA-NL/star-warp-group/tree/dea0a0dc1f0ce42be96d89584339e5eec3a1a249). The list is static. Read the live discussion before starting. If another team is working on the question, identify what makes your check independent or choose a different task.
 
 ## Post your plan
 

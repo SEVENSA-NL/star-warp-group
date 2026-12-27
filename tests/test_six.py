@@ -73,7 +73,8 @@ class ProspectiveClockData(unittest.TestCase):
 class SixAssignments(unittest.TestCase):
     def test_pins(self):
         plan = v.load('data/six-replication.json')
-        snapshot = 'fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9'
+        snapshot = 'dea0a0dc1f0ce42be96d89584339e5eec3a1a249'
+        self.assertEqual(plan['original_snapshot'], 'fb26e3a89bd6f2f813a247e2a79264aed2b7b4a9')
         self.assertEqual(plan['snapshot'],snapshot)
         raw = 'https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/'+snapshot+'/'
         for item in plan['artifacts']:

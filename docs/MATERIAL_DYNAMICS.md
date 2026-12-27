@@ -1,6 +1,6 @@
 # Matter first · can an internally excited shell start and settle?
 
-[Registration](https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-7996292530) · [Frozen protocol](../experiments/material/protocol.json) · [Raw output](../results/material-20261223/material.json) · [Receipt](../results/material-20261223/run_receipt.json) · [Rapport in het Nederlands](MATERIAL_REPORT_NL.md)
+[Registration](https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-7996292530) · [Frozen protocol](../experiments/material/protocol.json) · [Raw output](../results/material-20261223/material.json) · [Receipt](../results/material-20261223/run_receipt.json) · [Study report](MATERIAL_REPORT.md)
 
 ## Priority and scope
 
