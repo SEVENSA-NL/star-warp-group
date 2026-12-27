@@ -1,6 +1,6 @@
-# Formal research notes · eleven proof topics
+# Formal research notes · twelve proof topics
 
-**Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026) and [Geometric Unity](../docs/GEOMETRIC_UNITY.md).
+**Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026), [Geometric Unity](../docs/GEOMETRIC_UNITY.md) and the [Einstein coefficient](../docs/EINSTEIN_COEFFICIENT.md).
 
 [Finding SWG-F-0013](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/findings/SWG-F-0013.json) · [Protocol](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/experiments/shell_slice/protocol.json) · [Exact output](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/results/shell-slice-20261222/cavity.json) · [Owner #6](https://github.com/SEVENSA-NL/star-warp-group/issues/6)
 
@@ -26,7 +26,7 @@ lean -DwarningAsError=true Cavity.lean
 For the extended check, provision only the reviewed [locked packages](lake-manifest.json) and matching compiled dependencies in a separate disposable acquisition environment. Lake configuration and caches are trusted build inputs. The following cache command assumes a standard full Lean toolchain and git tags, including ProofWidgets v0.0.74.
 
 ```sh
-lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.NormNum Mathlib.Tactic.Ring Mathlib.Topology.Algebra.Ring.Real Mathlib.Topology.Order.IntermediateValue Mathlib.Analysis.Calculus.Deriv.Add Mathlib.Analysis.Calculus.Deriv.Mul Mathlib.Tactic.Linarith Mathlib.LinearAlgebra.Matrix.Trace
+lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.NormNum Mathlib.Tactic.Ring Mathlib.Topology.Algebra.Ring.Real Mathlib.Topology.Order.IntermediateValue Mathlib.Analysis.Calculus.Deriv.Add Mathlib.Analysis.Calculus.Deriv.Mul Mathlib.Tactic.Linarith Mathlib.LinearAlgebra.Matrix.Trace Mathlib.Tactic
 ```
 
 Disconnect networking before checking the local proofs. Keep the lock unchanged.
@@ -145,3 +145,11 @@ OpenAI Codex assisted Chris Klokkers with the proof and an internal agent review
 27 December 2026. Partial coverage. A pair-symmetric curvature array cancels in the ordinary inner commutator when both factors use the same generator map and signs. The control with distinct maps shows why an extra condition is needed. The identification with the fields of the 2021 draft and the full Einstein coefficient remain open.
 
 The [proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/703660dfc86c20a1ccf56e13765fd6e5e7a9884c) passed the offline build with warnings fatal, exit 0, Lean 4.24.0 and Mathlib f897ebcf. [Build output](../results/bs-01-20261227/build.json) covers all 79 public theorems. [Axiom output](../results/bs-01-20261227/axioms.txt) comes from a separate warning-fatal compile of the byte-identical new module. The 14 new theorems report only propext, Classical.choice and Quot.sound. Both checks used the same installation. No external replication is claimed.
+
+## The Einstein coefficient · BS-01
+
+[Einstein.lean](Einstein.lean) · [Derivation, controls and source equation](../docs/EINSTEIN_COEFFICIENT.md) · [SWG-F-0031](../findings/SWG-F-0031.json) · [Open review](https://github.com/SEVENSA-NL/star-warp-group/issues/29)
+
+27 December 2026. In the fixed four-dimensional model, `slot_iff` singles out the first commutator and two successive imaginary anticommutators with $x=1$. The proof derives the coefficients from ordered products and tests them on a single spatial curvature plane. `realized` gives complex matrices satisfying the algebraic assumptions. `source_iff` proves the trace-reversed equation for an externally supplied source. The translation from the full geometry of equation 9.3 is still partial.
+
+The [proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/6a572b9b97eecef8af7db67069aa76b32615a643) passed [all 111 public theorems](../results/bs-01-einstein-20261227/build.json), exit 0, offline Lean 4.24.0 and Mathlib f897ebcf with warnings fatal. The [32 new axiom lists](../results/bs-01-einstein-20261227/axioms.txt) report only propext, Classical.choice and Quot.sound. Both checks shared one installation. Chris Klokkers / Sevensa with OpenAI Codex assistance. External replication remains open.
