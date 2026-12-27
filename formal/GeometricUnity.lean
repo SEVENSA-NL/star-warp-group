@@ -131,6 +131,31 @@ theorem brokenSign :
     (contract ![1, -1] probe (raised ![1, 1] !![0, 1; 1, 0] probe)) 0 0 = 2 := by
   norm_num [contract, raised, probe, Fin.sum_univ_succ, Matrix.mul_apply]
 
+/-- Symmetric coefficients alone are insufficient for unrelated maps.
+    Use different matrix units on the left and right of a single channel. -/
+theorem unrelatedMaps :
+    (contract (fun _ : Fin 1 => 1) (fun _ => probe 0)
+      (raised (fun _ => 1) (fun _ _ => 1) (fun _ => probe 1))) 0 0 = 1 := by
+  norm_num [contract, raised, probe, Fin.sum_univ_succ, Matrix.mul_apply]
+
+/-- Concrete matrices witnessing only the six square identities.
+    These are not asserted to represent the spin algebra. -/
+def squareProbe (i : Fin 6) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![0, 1/2; -(signs i)/2, 0]
+
+theorem probeSquares (i : Fin 6) :
+    squareProbe i * squareProbe i = (-(signs i) / 4) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
+  ext j k
+  fin_cases j <;> fin_cases k <;>
+    simp [squareProbe, Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
+
+/-- An explicit nonzero entry for the symmetric sum before the complex phase. -/
+theorem symmetricEntry :
+    (∑ i, signs i • (squareProbe i * raised signs unitR squareProbe i +
+                      raised signs unitR squareProbe i * squareProbe i)) 0 0 = -3 := by
+  rw [symmetricControl squareProbe probeSquares]
+  norm_num
+
 #print axioms expand
 #print axioms exchange
 #print axioms matched
@@ -142,6 +167,9 @@ theorem brokenSign :
 #print axioms mixedControl
 #print axioms brokenPair
 #print axioms brokenSign
+#print axioms unrelatedMaps
+#print axioms probeSquares
+#print axioms symmetricEntry
 
 end
 end StarWarp.GeometricUnity
