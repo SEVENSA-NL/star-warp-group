@@ -45,10 +45,10 @@ for e in data['experiments']:
         ref = e['result_ref']; locator = ref.get('record_id', ref.get('json_pointer'))
         lines += ['', f'**Output:** [{ref["path"]}](../{ref["path"]}), record `{locator}`.']
     lines += ['', '**Primary sources:** ' + ' · '.join(f'[source {j}]({u})' for j,u in enumerate(e['source_urls'],1)), '']
-(ROOT / 'docs/EXPERIMENTS_100.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
+(ROOT / 'docs/EXPERIMENTS_100.md').write_text('\n'.join(lines)+'\n', encoding='utf-8', newline='\n')
 with (ROOT / 'data/experiments.csv').open('w', newline='', encoding='utf-8') as h:
     fields = ['id','track','title_en','status','priority','resource_class','question','method','control','acceptance','stop_rule','dependencies','source_urls']
-    w = csv.DictWriter(h,fieldnames=fields);w.writeheader()
+    w = csv.DictWriter(h,fieldnames=fields,lineterminator='\n');w.writeheader()
     for e in data['experiments']:
         w.writerow({k:'; '.join(e[k]) if isinstance(e[k],list) else e[k] for k in fields})
 
