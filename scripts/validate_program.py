@@ -493,7 +493,7 @@ def main():
         visit(identifier)
     executed = []
     for e in entries:
-        for field in ('title_nl', 'question', 'method', 'control', 'acceptance', 'stop_rule', 'kind', 'resource_class', 'priority'):
+        for field in ('title_en', 'question', 'method', 'control', 'acceptance', 'stop_rule', 'kind', 'resource_class', 'priority'):
             require(isinstance(e[field], str) and bool(e[field].strip()), f'{e["id"]}: absent protocol field')
         require(e['track'] == (int(e['id'][1:]) - 1) // 10 + 1, 'Wrong track')
         require(e['status'] in {'executed_model', 'proposed'}, 'Unsupported v1 execution state')

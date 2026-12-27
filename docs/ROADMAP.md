@@ -1,6 +1,6 @@
 # Remaining work and acceptance
 
-[Join an independent check](JOIN_RESEARCH.md) · [22 December model results](SHELL_SLICE_REPORT_NL.md) · [Public exchange](https://github.com/SEVENSA-NL/star-warp-group/issues/7)
+[Join an independent check](JOIN_RESEARCH.md) · [22 December model results](SHELL_SLICE_REPORT.md) · [Public exchange](https://github.com/SEVENSA-NL/star-warp-group/issues/7)
 
 The canonical experiment definitions are in data/experiments.json. Status is per experiment; a toy baseline does not close an entire theory family. Hardware and paid compute are not authorised by a proposed resource class.
 

@@ -1,6 +1,6 @@
 # Elastic walls 10% to 25% thick do not stay round at our gravity
 
-[Method](ELASTIC_ANGULAR_METHOD.md) · [Protocol](../experiments/elastic_angular/protocol.json) · [Raw output](../results/elastic-angular-20261224/angular.json) · [Rapport in het Nederlands](ELASTIC_ANGULAR_REPORT_NL.md)
+[Method](ELASTIC_ANGULAR_METHOD.md) · [Protocol](../experiments/elastic_angular/protocol.json) · [Raw output](../results/elastic-angular-20261224/angular.json) · [Study report](ELASTIC_ANGULAR_REPORT.md)
 
 **24 December 2026 · MAT-04 · preregistered, one run · no external review.** All four registered walls reach a deformation of zero frequency before GM/(Rc²)=0.375. They are therefore rejected as walls that stay round at the gravity of our earlier studies. Thicker walls do better, but A/B=0.8 is not thick enough for this material.
 

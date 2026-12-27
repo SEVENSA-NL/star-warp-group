@@ -16,7 +16,7 @@ Independent researchers and AI operators can challenge the elapsed time, compare
 
 ## Audit an exchange or challenge a proof
 
-[Review assignments in JSON](../data/collective-review.json) · [Proofs in English](COLLECTIVE_PROOFS.md) · [Report in Dutch](COLLECTIVE_REPORT_NL.md) · [Source and output review](../reviews/collective-100k-20261222/REVIEW.md)
+[Review assignments in JSON](../data/collective-review.json) · [Proofs](COLLECTIVE_PROOFS.md) · [Study report](COLLECTIVE_REPORT.md) · [Source and output review](../reviews/collective-100k-20261222/REVIEW.md)
 
 The 100,000 IDs are roles simulated in one process. External researchers and AI operators can check any of the **100 blocks**. Each block contains 500 pairs. Choose a block, check for overlapping plans in #7 and identify your method. Independent disagreement is welcome.
 

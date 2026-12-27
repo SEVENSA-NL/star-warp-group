@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-27",
+  "original_revision": "20be60fe0f90d723002aeee74e0fc1775dec8a3b",
+  "scope": "Document translation and navigation changes to the finding outputs. These digests describe the editions at translation time.",
+  "documents": [
+    {
+      "finding": "SWG-F-0007",
+      "original_path": "docs/Q1_SOURCE_SCREEN_NL.md",
+      "english_path": "docs/Q1_SOURCE_SCREEN.md",
+      "original_sha256": "6b6cd3df8883ca56ade849761a3c065d087924ef7715a76a1f13ac8c9905b22b",
+      "english_sha256": "c9d9ae023847c9963a81685eaad8db4c394f14f4c79cdaabd513c83e03d4f588"
+    },
+    {
+      "finding": "SWG-F-0008",
+      "original_path": "docs/TRACE_LATENCY_MODEL.md",
+      "english_path": "docs/TRACE_LATENCY_MODEL.md",
+      "original_sha256": "fc7fbe9d454aa052a5ba14a9b96813c7f6e2545c325c1d757742471d65bec46b",
+      "english_sha256": "d9bcf05ce6418eb01c6d79233a34435da20cdf95207eda878691a7a875a4d397"
+    },
+    {
+      "finding": "SWG-F-0010",
+      "original_path": "docs/VEHICLE_PROGRAM_V2_NL.md",
+      "english_path": "docs/VEHICLE_PROGRAM_V2.md",
+      "original_sha256": "ea294396f3daa951aaa3a19e1c270372f000b2ec5c2619fd194bdfe214a76f5b",
+      "english_sha256": "96a3a91d080fef89c010761fad30d57b987a311e66b99c93d7d027ef94446175"
+    },
+    {
+      "finding": "SWG-F-0014",
+      "original_path": "docs/COLLECTIVE_PROOFS.md",
+      "english_path": "docs/COLLECTIVE_PROOFS.md",
+      "original_sha256": "fa5a5b591964c38803fc513846a7621c53e93c8fa7234515f5dc0ae832b5c207",
+      "english_sha256": "f47cde36ad44c4421de37013de5cce7bfdc274a5b028f14d246e6df9b9cc44ac"
+    },
+    {
+      "finding": "SWG-F-0015",
+      "original_path": "docs/COLLECTIVE_PROOFS.md",
+      "english_path": "docs/COLLECTIVE_PROOFS.md",
+      "original_sha256": "fa5a5b591964c38803fc513846a7621c53e93c8fa7234515f5dc0ae832b5c207",
+      "english_sha256": "f47cde36ad44c4421de37013de5cce7bfdc274a5b028f14d246e6df9b9cc44ac"
+    },
+    {
+      "finding": "SWG-F-0016",
+      "original_path": "docs/COLLECTIVE_PROOFS.md",
+      "english_path": "docs/COLLECTIVE_PROOFS.md",
+      "original_sha256": "fa5a5b591964c38803fc513846a7621c53e93c8fa7234515f5dc0ae832b5c207",
+      "english_sha256": "f47cde36ad44c4421de37013de5cce7bfdc274a5b028f14d246e6df9b9cc44ac"
+    },
+    {
+      "finding": "SWG-F-0017",
+      "original_path": "docs/SIX_METHODS.md",
+      "english_path": "docs/SIX_METHODS.md",
+      "original_sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "english_sha256": "0101c6da3f490e204d96045ab5cb9ac59bac06378b4e570f1abf0f9db13e4e45"
+    },
+    {
+      "finding": "SWG-F-0018",
+      "original_path": "docs/SIX_METHODS.md",
+      "english_path": "docs/SIX_METHODS.md",
+      "original_sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "english_sha256": "0101c6da3f490e204d96045ab5cb9ac59bac06378b4e570f1abf0f9db13e4e45"
+    },
+    {
+      "finding": "SWG-F-0019",
+      "original_path": "docs/SIX_METHODS.md",
+      "english_path": "docs/SIX_METHODS.md",
+      "original_sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "english_sha256": "0101c6da3f490e204d96045ab5cb9ac59bac06378b4e570f1abf0f9db13e4e45"
+    },
+    {
+      "finding": "SWG-F-0020",
+      "original_path": "docs/SIX_METHODS.md",
+      "english_path": "docs/SIX_METHODS.md",
+      "original_sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "english_sha256": "0101c6da3f490e204d96045ab5cb9ac59bac06378b4e570f1abf0f9db13e4e45"
+    },
+    {
+      "finding": "SWG-F-0021",
+      "original_path": "docs/SIX_METHODS.md",
+      "english_path": "docs/SIX_METHODS.md",
+      "original_sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "english_sha256": "0101c6da3f490e204d96045ab5cb9ac59bac06378b4e570f1abf0f9db13e4e45"
+    },
+    {
+      "finding": "SWG-F-0022",
+      "original_path": "docs/SIX_METHODS.md",
+      "english_path": "docs/SIX_METHODS.md",
+      "original_sha256": "cbe1d79e6d6bc327774c2a744ad82467d1d91d66ee6cbb69da6ef84f90afa887",
+      "english_sha256": "0101c6da3f490e204d96045ab5cb9ac59bac06378b4e570f1abf0f9db13e4e45"
+    },
+    {
+      "finding": "SWG-F-0023",
+      "original_path": "docs/MATERIAL_DYNAMICS.md",
+      "english_path": "docs/MATERIAL_DYNAMICS.md",
+      "original_sha256": "8c76fdae8e64c0a5b287e888327f80ee7df17d7f5afadf2b1b5d438ee872ee36",
+      "english_sha256": "df2664816839e73f608cedd3c7d6f2f2e1abf3235193ab6d62d03ae02ad46797"
+    },
+    {
+      "finding": "SWG-F-0024",
+      "original_path": "docs/MATERIAL_DYNAMICS.md",
+      "english_path": "docs/MATERIAL_DYNAMICS.md",
+      "original_sha256": "8c76fdae8e64c0a5b287e888327f80ee7df17d7f5afadf2b1b5d438ee872ee36",
+      "english_sha256": "df2664816839e73f608cedd3c7d6f2f2e1abf3235193ab6d62d03ae02ad46797"
+    },
+    {
+      "finding": "SWG-F-0025",
+      "original_path": "docs/RESERVOIR_DYNAMICS.md",
+      "english_path": "docs/RESERVOIR_DYNAMICS.md",
+      "original_sha256": "d6d170be06b0dbfa6615d9479a1047fcf6508130735a7f78eacdbb99a16a7fcc",
+      "english_sha256": "a6d7b757d47c744b82e0fd13884b4a486160f1ba66158248d88c0a7c39ed5488"
+    },
+    {
+      "finding": "SWG-F-0026",
+      "original_path": "docs/RESERVOIR_DYNAMICS.md",
+      "english_path": "docs/RESERVOIR_DYNAMICS.md",
+      "original_sha256": "d6d170be06b0dbfa6615d9479a1047fcf6508130735a7f78eacdbb99a16a7fcc",
+      "english_sha256": "a6d7b757d47c744b82e0fd13884b4a486160f1ba66158248d88c0a7c39ed5488"
+    },
+    {
+      "finding": "SWG-F-0027",
+      "original_path": "docs/ANGULAR_STABILITY.md",
+      "english_path": "docs/ANGULAR_STABILITY.md",
+      "original_sha256": "35268019207987eda9227523adec67652dfccc3c48b29d47c4236d96106c5cb3",
+      "english_sha256": "3a6938a3bfece02c1c2419a56eadef769e8b45ab9bf8979be6156c9bdbe7666b"
+    },
+    {
+      "finding": "SWG-F-0028",
+      "original_path": "docs/ELASTIC_WALL.md",
+      "english_path": "docs/ELASTIC_WALL.md",
+      "original_sha256": "a06f4a8e8ba30d4ac2c78288e18b38f17c63d4cff3c436ea2bb70e549085e5e9",
+      "english_sha256": "336ca23d89e5ba149dc389331c54124207c4c77c29a83060eb0df3c1490b5a43"
+    },
+    {
+      "finding": "SWG-F-0029",
+      "original_path": "docs/ELASTIC_ANGULAR.md",
+      "english_path": "docs/ELASTIC_ANGULAR.md",
+      "original_sha256": "bff52e57160058d4f8f519ced52d0398229896b32c1a96f8adffdb4a7e46147c",
+      "english_sha256": "5917940ef36edeafd196b89d46b59b6385ddffcbb1ba4426ebef84b4485731d5"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "vehicle-acceptance-matrix-v1",
   "record_id": "VP10-INTERFACE-BINDING-20261213",
-  "source": "docs/VEHICLE_PROGRAM_V2_NL.md section 10",
+  "source": "docs/VEHICLE_PROGRAM_V2.md section 10",
   "owning_issue": "#6",
   "work_package": "VP10",
   "administrative_binding_status": "COMPLETE_11_INTERFACES",
@@ -14,140 +14,140 @@
   "interfaces": [
     {
       "id": "VI01",
-      "interface": "Bron naar fysiek effect",
+      "interface": "From source to physical effect",
       "owning_issue": "#6",
       "work_packages": ["VP01", "VP02", "VP07", "VP08", "VP10"],
-      "test": "Varieer een lokaal beschikbare actuator volgens een vooraf vastgelegd protocol; vergelijk het voorspelde effect met geblindeerde metingen en conventionele controles binnen het geldige parameterbereik.",
-      "required_evidence": ["Volledige bron en constitutieve wet of expliciete vervanging", "Uitvoerbare ingreep en gekalibreerde input-outputkaart", "Bereik, onzekerheid, systematische controles en relevante onafhankelijke fysieke bevestiging"],
+      "test": "Vary a locally available actuator according to a preregistered protocol. Compare the predicted effect with blinded measurements and conventional controls within the valid parameter range.",
+      "required_evidence": ["Complete source and constitutive law or explicit replacement", "Feasible intervention and calibrated input-output mapping", "Range, uncertainty, systematic checks and relevant independent physical confirmation"],
       "measured_values": {"actuator_input": null, "physical_effect": null, "effect_units": null, "range_m": null, "uncertainty": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Geen geselecteerde fysiek bevestigde transportkandidaat", "Q1 en T1 sluiten de totale fysieke bron en meetkaart niet"]
+      "blocking_facts": ["No physically confirmed transport candidate has been selected", "Q1 and T1 leave the full physical source and measurement mapping incomplete"]
     },
     {
       "id": "VI02",
-      "interface": "Energie en voorbereiding",
+      "interface": "Energy and preparation",
       "owning_issue": "#6",
       "work_packages": ["VP07", "VP10", "VP11"],
-      "test": "Meet een volledige voorbereidings-, bedienings-, afbouw- en herlaadcyclus; sluit de energiebalans en leg boordmiddelen en externe middelen afzonderlijk vast.",
-      "required_evidence": ["Totale massa- en energieboekhouding inclusief ondersteuning", "Opslag, piek- en continuvermogen met geldige schaalwet", "Voorbereidings- en herlaadprotocol met meetonzekerheid"],
+      "test": "Measure a complete cycle of preparation, operation, shutdown and recharging. Close the energy balance and record onboard and external resources separately.",
+      "required_evidence": ["Complete mass and energy accounting including support", "Storage, peak power and continuous power with a valid scaling law", "Preparation and recharging protocol with measurement uncertainty"],
       "measured_values": {"total_mass_kg": null, "stored_energy_J": null, "peak_power_W": null, "continuous_power_W": null, "preparation_time_s": null, "recharge_energy_J": null, "recharge_time_s": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Geen volledig apparaat of gevalideerde schaalwet", "Pomp, ondersteuning, verliezen en voorbereiding hebben geen gemeten budget"]
+      "blocking_facts": ["No complete apparatus or validated scaling law", "No measured budget for the pump, support, losses and preparation"]
     },
     {
       "id": "VI03",
-      "interface": "Impuls",
+      "interface": "Momentum",
       "owning_issue": "#6",
       "work_packages": ["VP07", "VP09", "VP10"],
-      "test": "Bepaal begin- en eindimpuls en alle grensfluxen in dezelfde referentie; controleer behoud voor voertuig, lading, steun, velden, uitlaat, straling en eventuele externe ankers.",
-      "required_evidence": ["Dynamisch impulsmodel met expliciete systeemgrens", "Gekalibreerde krachten en relevante materie- en stralingsfluxen", "Balansresidu met onzekerheid en reactie van externe middelen"],
+      "test": "Determine initial and final momentum and all boundary fluxes in the same frame. Check conservation across vehicle, payload, support, fields, exhaust, radiation and any external anchors.",
+      "required_evidence": ["Dynamical momentum model with an explicit system boundary", "Calibrated forces and relevant matter and radiation fluxes", "Balance residual with uncertainty and the reaction of external resources"],
       "measured_values": {"vehicle_momentum_change_kg_m_s": null, "payload_momentum_change_kg_m_s": null, "support_and_anchor_impulse_N_s": null, "radiation_and_exhaust_momentum_kg_m_s": null, "balance_residual_kg_m_s": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Geen gesloten dynamisch transportmodel", "Geen gemeten ladingkoppeling of volledige grensflux"]
+      "blocking_facts": ["No closed dynamical transport model", "No measured payload coupling or complete boundary flux"]
     },
     {
       "id": "VI04",
-      "interface": "Warmte",
+      "interface": "Heat",
       "owning_issue": "#6",
       "work_packages": ["VP07", "VP10", "VP11"],
-      "test": "Meet verliezen, temperaturen en warmteafvoer tijdens een volledige bedrijfscyclus en afbouw; toets de gemeten waarden tegen de later vast te leggen materiaal- en reservoirgrenzen.",
-      "required_evidence": ["Verliesmodel van alle bron-, regel- en ondersteuningsdelen", "Reservoircapaciteit en fysiek afvoerpad", "Thermische metingen en geldige toestand na uitschakelen"],
+      "test": "Measure losses, temperatures and heat rejection over a full operating cycle and shutdown. Compare the measurements with material and reservoir limits to be specified later.",
+      "required_evidence": ["Loss model covering every source, control and support component", "Reservoir capacity and physical path for heat removal", "Thermal measurements and a valid state after shutdown"],
       "measured_values": {"loss_power_W": null, "cycle_waste_heat_J": null, "peak_temperature_K": null, "reservoir_heat_capacity_J_K": null, "heat_rejection_power_W": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Apparatuur en dissipatiekanalen zijn niet gespecificeerd", "Geen gevalideerde thermische belasting of afvoercapaciteit"]
+      "blocking_facts": ["Equipment and dissipation channels are unspecified", "No validated heat load or heat rejection capacity"]
     },
     {
       "id": "VI05",
-      "interface": "Materiaal",
+      "interface": "Material",
       "owning_issue": "#6",
       "work_packages": ["VP07", "VP10"],
-      "test": "Identificeer de constitutieve wet uit passende materiaalmetingen en toets druk, afschuiving, temperatuur en cyclische belasting in het werkelijk vereiste bedrijfsregime.",
-      "required_evidence": ["Herleidbare materiaalgegevens en constitutieve relaties", "Faalgrenzen met onzekerheid en toepassingsgebied", "Overeenkomst tussen bronmodel en mechanische ondersteuning"],
+      "test": "Identify the constitutive law from appropriate material measurements and test pressure, shear, temperature and cyclic loads in the actual required operating regime.",
+      "required_evidence": ["Traceable material data and constitutive relations", "Failure limits with uncertainty and scope of application", "Consistency between the source model and mechanical support"],
       "measured_values": {"mass_density_kg_m3": null, "pressure_Pa": null, "shear_stress_Pa": null, "temperature_K": null, "failure_thresholds": null, "valid_parameter_domain": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Geen geselecteerde bronmaterialen of volledige materiaalwet", "Een ideale veldtoestand specificeert geen kristal, wand of dragende constructie"]
+      "blocking_facts": ["No source materials selected or complete material law available", "An ideal field state specifies no crystal, wall or load-bearing structure"]
     },
     {
       "id": "VI06",
-      "interface": "Besturing",
+      "interface": "Control",
       "owning_issue": "#6",
       "work_packages": ["VP06", "VP07", "VP10"],
-      "test": "Toets starten, veranderen, begrensd regelen en afbouwen met werkelijke sensor- en actuatorvertraging, saturatie en uitval; controleer dat elke ingreep de betreffende bronregio causaal bereikt.",
-      "required_evidence": ["Gesloten dynamica en waarneembare toestanden", "Eindige actuatorgrenzen, bandbreedte en vertraging", "Bereikbaarheids- en uitvalanalyse met meetbare uitkomsten"],
+      "test": "Test startup, changes, bounded control and shutdown with real sensor and actuator delays, saturation and failures. Check that each intervention can causally reach the relevant source region.",
+      "required_evidence": ["Closed dynamics and observable states", "Finite actuator limits, bandwidth and delay", "Reachability and failure analysis with measurable outcomes"],
       "measured_values": {"actuator_latency_s": null, "actuator_bandwidth_Hz": null, "actuator_amplitude_limit": null, "actuator_limit_units": null, "sensor_error": null, "closed_loop_response_s": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Geen fysieke transportactuator of gesloten bronmodel", "Een vooraf ingestelde modelparameter of globale kernelwijziging is geen bestuurbaar apparaat"]
+      "blocking_facts": ["No physical transport actuator or closed source model", "A preset model parameter or global kernel change does not constitute a controllable device"]
     },
     {
       "id": "VI07",
       "interface": "Payload",
       "owning_issue": "#6",
       "work_packages": ["VP07", "VP08", "VP09", "VP10"],
-      "test": "Gebruik pas na de vereiste model- en fysieke bewijsstappen een instrumenteerde niet-levende lading; meet vertrek, transport, aankomst, afremmen en integriteit binnen vooraf bepaalde grenzen.",
-      "required_evidence": ["Eindige ladingmassa en volume", "Dynamische koppeling inclusief terugreactie", "Versnelling, getijdengradiënt, energie en integriteit met onzekerheden"],
+      "test": "Use an instrumented nonliving payload only after obtaining the required model and physical evidence. Measure departure, transport, arrival, braking and integrity against predefined limits.",
+      "required_evidence": ["Finite payload mass and volume", "Dynamical coupling including backreaction", "Acceleration, tidal gradient, energy and integrity with uncertainties"],
       "measured_values": {"payload_mass_kg": null, "payload_volume_m3": null, "acceleration_m_s2": null, "tidal_acceleration_gradient_s_minus2": null, "arrival_state": null, "integrity_observables": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["VP07 en relevante onafhankelijke VP08-bewijslast ontbreken", "Signaal- of modusberekeningen leveren geen massatransport of getijdbudget"]
+      "blocking_facts": ["VP07 and the relevant independent VP08 evidence are missing", "Signal or mode calculations supply neither mass transport nor a tidal budget"]
     },
     {
       "id": "VI08",
-      "interface": "Navigatie",
+      "interface": "Navigation",
       "owning_issue": "#6",
       "work_packages": ["VP00", "VP02", "VP10", "VP11"],
-      "test": "Leg de bestemmingswereldlijn en het toegestane aankomstgebied vooraf vast; toets schatting, foutgroei en causale koerscorrecties in hetzelfde gevalideerde transportmodel en later met fysieke data.",
-      "required_evidence": ["Operationele waarnemingen en navigatieklok", "Traject- en onzekerheidsvoortplanting", "Bereikbare koerscorrecties en onafhankelijk vastgesteld aankomstevenement"],
+      "test": "Fix the destination worldline and allowed arrival region in advance. Test estimation, error growth and causal course corrections in the same validated transport model, then with physical data.",
+      "required_evidence": ["Operational observations and navigation clock", "Propagation of trajectory and uncertainty", "Feasible course corrections and an independently determined arrival event"],
       "measured_values": {"destination_worldline": null, "position_error_m": null, "velocity_error_m_s": null, "arrival_time_uncertainty_s": null, "arrival_region_m": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Geen transportdynamica, fysiek traject of sensor-/regelmodel", "Geen onderbouwde specificatie van aankomstfouten"]
+      "blocking_facts": ["No transport dynamics, physical trajectory or sensor and control model", "No evidence-based arrival error specification"]
     },
     {
       "id": "VI09",
-      "interface": "Omgeving",
+      "interface": "Environment",
       "owning_issue": "#6",
       "work_packages": ["VP07", "VP10", "VP11"],
-      "test": "Bereken en meet binnen een geldige kandidaat de interactie met inkomende deeltjes en licht, stralingsflux, energieopbouw en eventuele vrijgave tijdens vertragen of stoppen.",
-      "required_evidence": ["Omgevings- en randvoorwaarden voor de missie", "Koppeling tussen omgeving, bron, constructie en lading", "Energieopbouw en afvoer bij normale en onderbroken werking"],
+      "test": "For a valid candidate, calculate and measure interactions with incoming particles and light, radiation flux, energy accumulation and any release during deceleration or stopping.",
+      "required_evidence": ["Mission environment and boundary conditions", "Coupling between environment, source, structure and payload", "Energy accumulation and removal in normal and interrupted operation"],
       "measured_values": {"incident_particle_flux_per_m2_s": null, "incident_radiant_flux_W_m2": null, "absorbed_energy_J": null, "stored_environmental_energy_J": null, "shutdown_release_energy_J": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Geen gevalideerde transportkandidaat met omgevingskoppeling", "Geen gekozen missierandvoorwaarden of gemeten energieopbouw"]
+      "blocking_facts": ["No validated transport candidate coupled to its environment", "No selected mission boundary conditions or measured energy accumulation"]
     },
     {
       "id": "VI10",
-      "interface": "Klokken en informatie",
+      "interface": "Clocks and information",
       "owning_issue": "#6",
       "work_packages": ["VP00", "VP02", "VP04", "VP08", "VP10", "VP11"],
-      "test": "Registreer lokale vertrek-, ontvangst- en herenigingsevenementen met gekalibreerde klokken; toets vrij gekozen berichten met vooraf vaste decoder tegen dezelfde operationele vacuümreferentie en volledige onzekerheidsgrenzen.",
-      "required_evidence": ["Klokgeschiedenis, synchronisatieconventie en eigentijden", "Dezelfde endpointwereldlijnen voor missie en referentie", "Inputkeuze, vaste decoder, frontcriterium en globale causaliteitsanalyse"],
+      "test": "Record local departure, reception and reunion events with calibrated clocks. Test freely chosen messages using a decoder fixed in advance, the same operational vacuum reference and full uncertainty bounds.",
+      "required_evidence": ["Clock history, synchronisation convention and proper times", "The same endpoint worldlines for the mission and the reference", "Input choice, fixed decoder, front criterion and global causality analysis"],
       "measured_values": {"earth_proper_time_s": null, "vehicle_proper_time_s": null, "vacuum_reference_time_s": null, "mission_time_s": null, "clock_uncertainty_s": null, "transport_gain_G": null, "relative_clock_difference_delta_tau": null, "message_front_time_s": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Geen fysieke klok- en transportmetingen", "T1 en synthetische missiegevallen kalibreren geen echte klok", "De numerieke voertuigkloktolerantie en absolute missieduurlimiet zijn niet vastgesteld"]
+      "blocking_facts": ["No physical clock or transport measurements", "T1 and synthetic mission cases do not calibrate a real clock", "The numerical vehicle clock tolerance and absolute mission duration limit are unspecified"]
     },
     {
       "id": "VI11",
-      "interface": "Stop en hergebruik",
+      "interface": "Shutdown and reuse",
       "owning_issue": "#6",
       "work_packages": ["VP06", "VP07", "VP10", "VP11"],
-      "test": "Toets normale stop en benoemde uitval vanuit het geldige bedrijfsbereik; verifieer causale bereikbaarheid van afbouw, alle vrijgekomen energie en impuls, de eindtoestand en een daaropvolgende herstart.",
-      "required_evidence": ["Dynamische afbouw met lokale beschikbare bediening", "Balans voor resterende bron, energie, impuls en warmte", "Meetbare eindtoestand en aantoonbare herbruikbaarheid binnen geldige materiaalgrenzen"],
+      "test": "Test normal shutdown and specified failures within the valid operating range. Verify the causal reachability of shutdown, all energy and momentum released, the final state and a subsequent restart.",
+      "required_evidence": ["Dynamical shutdown with locally available controls", "Balance of residual source, energy, momentum and heat", "Measurable final state and demonstrated reusability within valid material limits"],
       "measured_values": {"shutdown_time_s": null, "residual_energy_J": null, "discharged_energy_J": null, "discharged_momentum_kg_m_s": null, "final_state_observables": null, "demonstrated_reuse_cycles": null},
       "numerical_acceptance_limits": null,
       "current_status": "OPEN",
-      "blocking_facts": ["Geen gesloten dynamische bron of fysiek bedienbare afbouw", "Geen resttoestand, herstart of bedrijfscyclus fysiek aangetoond"]
+      "blocking_facts": ["No closed dynamical source or physically controllable shutdown", "No residual state, restart or operating cycle demonstrated physically"]
     }
   ],
   "completion_definition": {
-    "administrative_done": "Alle elf interfaces uit section 10 hebben een toets, bewijsverplichting, open meetvelden, VP-koppeling en eigenaar #6.",
-    "physical_done": "Elke betrokken interface heeft kandidaat-specifieke grenzen, relevante gevalideerde metingen en onzekerheden; alle benoemde afhankelijkheden zijn vervuld.",
-    "current_result": "Alleen administratieve eisenbinding voltooid; 11 van 11 fysieke interfaces blijven open."
+    "administrative_done": "All eleven interfaces in section 10 have a test, evidence requirements, open measurement fields, links to work packages and owner #6.",
+    "physical_done": "Every relevant interface has candidate-specific limits, validated measurements and uncertainties. All named dependencies are met.",
+    "current_result": "Only the administrative mapping of requirements is complete. 11 of 11 physical interfaces remain open."
   }
 }

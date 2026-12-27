@@ -1,6 +1,6 @@
 # Keeping the heat · does a damped shell come back to rest?
 
-[Registration](https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8047694135) · [Frozen protocol](../experiments/reservoir/protocol.json) · [Raw output](../results/reservoir-20261224/reservoir.json) · [Receipt](../results/reservoir-20261224/run_receipt.json) · [Rapport in het Nederlands](RESERVOIR_REPORT_NL.md)
+[Registration](https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8047694135) · [Frozen protocol](../experiments/reservoir/protocol.json) · [Raw output](../results/reservoir-20261224/reservoir.json) · [Receipt](../results/reservoir-20261224/run_receipt.json) · [Study report](RESERVOIR_REPORT.md)
 
 **24 December 2026 · MAT-02 · one registered attempt · no external replication.** With damping and all heat kept in the shell, 32 of 40 trajectories come to rest and eight leave the 5% band. An ordinary reservoir leaves the shell at a smaller radius. Only the limiting reservoir with sound speed c returns it to the starting radius.
 

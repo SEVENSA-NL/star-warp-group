@@ -6,86 +6,86 @@
   "workpackages": [
     {
       "id": "I01",
-      "title": "Bron en data vastpinnen",
+      "title": "Pin the source and data",
       "status": "done",
       "dependencies": [],
-      "acceptance": "DOI-archief, Git-tag, originele grid en licentie zijn bytevast gecontroleerd.",
-      "next_action": "Geen herhaling op ongewijzigde invoer nodig."
+      "acceptance": "Verified the exact bytes of the DOI archive, Git tag, original grid and licence.",
+      "next_action": "No rerun is needed for unchanged inputs."
     },
     {
       "id": "I02",
-      "title": "Normalisatie en analytische controles",
+      "title": "Normalisation and analytical checks",
       "status": "done",
       "dependencies": [
         "I01"
       ],
-      "acceptance": "Acht exacte controles; onder meer de homogene bol met R2=6/7 en correcte frequentie-eenheden.",
-      "next_action": "Behoud de onafhankelijk geschreven controlecode."
+      "acceptance": "Eight exact checks, including the homogeneous sphere with R2=6/7 and the correct frequency units.",
+      "next_action": "Retain the independently written verification code."
     },
     {
       "id": "I03",
-      "title": "Opgeslagen respons onafhankelijk integreren",
+      "title": "Integrate the archived response independently",
       "status": "done",
       "dependencies": [
         "I02"
       ],
-      "acceptance": "Drie momentschattingen met 49 modi en 10.061 punten; kern en staarten afzonderlijk gerapporteerd.",
-      "next_action": "Gebruik dit als gegevensreproductie, zonder claim van een nieuwe golfoplossing."
+      "acceptance": "Three moment estimates from 49 modes and 10,061 points, with the core and tails reported separately.",
+      "next_action": "Use this as a reproduction of the data analysis. No new wave solution is claimed."
     },
     {
       "id": "I04",
-      "title": "Interpolatiemodel exact integreren",
+      "title": "Integrate the interpolation model exactly",
       "status": "done",
       "dependencies": [
         "I03"
       ],
-      "acceptance": "Naar buiten afgeronde rationale grenzen voor alle segmenten van de gespecificeerde interpolant.",
-      "next_action": "Koppel pas aan de fysieke integraal na een bewezen interpolatiefout."
+      "acceptance": "Outward-rounded rational bounds for every segment of the specified interpolant.",
+      "next_action": "Relate the result to the physical integral only after proving an interpolation error bound."
     },
     {
       "id": "I05",
-      "title": "Hoge-frequentierest begrenzen",
+      "title": "Bound the high-frequency remainder",
       "status": "partial",
       "dependencies": [
         "I02"
       ],
-      "acceptance": "Analytische intervallen geleverd; breedten 0,6704%, 1,3393% en 1,7573% overschrijden het toegewezen budget van 0,1%.",
-      "next_action": "Bewijs een scherpere reflectiegrens of valideer een extra frequentieband; sluit pas bij een relatieve restgrens <=0,001 per moment."
+      "acceptance": "Analytical intervals obtained. Their widths of 0.6704%, 1.3393% and 1.7573% exceed the allocated budget of 0.1%.",
+      "next_action": "Prove a tighter reflection bound or validate an additional frequency band. Close only when the relative remainder bound is <=0.001 per moment."
     },
     {
       "id": "I06",
-      "title": "Gevalideerde golfoplossing",
+      "title": "Validated wave solution",
       "status": "open",
       "dependencies": [
         "I01",
         "I02"
       ],
-      "acceptance": "Horizon- en verre-randreeksen, ODE-buizen met afronding, matching en fluxbalans voor iedere frequentiecel.",
-      "next_action": "Ontwikkel een interval-Taylor- of Volterra-oplossing met bewezen randresttermen; doel: ODE <=0,002 en rand <=0,001 per moment."
+      "acceptance": "Series at the horizon and far boundary, ODE enclosures with rounding, matching and flux balance for every frequency cell.",
+      "next_action": "Develop an interval Taylor or Volterra solution with proven boundary remainders. Target ODE error <=0.002 and boundary error <=0.001 per moment."
     },
     {
       "id": "I07",
-      "title": "Echte functie en lage frequenties insluiten",
+      "title": "Enclose the true function and the low-frequency contribution",
       "status": "open",
       "dependencies": [
         "I06"
       ],
-      "acceptance": "Integraalinsluiting van de echte transmissie, inclusief het hele interval 0..xmin voor alle modi.",
-      "next_action": "Bewijs een uniforme lage-frequentierest en intervalinterpolatie; budget: quadratuur 0,002 en lage frequenties 0,001."
+      "acceptance": "Enclose the integral of the true transmission, including the full interval 0..xmin for all modes.",
+      "next_action": "Prove a uniform low-frequency remainder and establish interval interpolation. Allocate 0.002 to quadrature and 0.001 to low frequencies."
     },
     {
       "id": "I08",
-      "title": "Oneindige modisom begrenzen",
+      "title": "Bound the infinite mode sum",
       "status": "open",
       "dependencies": [
         "I06"
       ],
-      "acceptance": "Uniforme boven- en ondergrens voor alle modi boven 50 en gekoppelde frequentiegebieden; fout <=0,003 per moment.",
-      "next_action": "Combineer een transmissiebovengrens onder de barrière met de hoge-frequentiegrens, zodat de gewogen staart sommeerbaar is."
+      "acceptance": "Uniform upper and lower bounds for every mode above 50 and the associated frequency ranges, with error <=0.003 per moment.",
+      "next_action": "Combine an upper bound on transmission below the barrier with the high-frequency bound to make the weighted tail summable."
     },
     {
       "id": "I09",
-      "title": "Volledige R2-claim beslissen",
+      "title": "Decide the full R2 claim",
       "status": "blocked",
       "dependencies": [
         "I05",
@@ -93,77 +93,77 @@
         "I07",
         "I08"
       ],
-      "acceptance": "Volledige positieve momentintervallen en N2_onder^2/(N1_boven*N3_boven)>1; iedere foutpost heeft bewijs.",
-      "next_action": "Publiceer ook een inconclusieve uitkomst of tegenbewijs. Een interval dat 1 bevat certificeert geen overschrijding."
+      "acceptance": "Complete positive moment intervals and N2_lower^2/(N1_upper*N3_upper)>1, with proof for every error term.",
+      "next_action": "Publish inconclusive outcomes and counterevidence too. An interval containing 1 cannot certify a strict exceedance."
     },
     {
       "id": "M01",
-      "title": "Dynamische eindige bron definiëren",
+      "title": "Define a finite dynamical source",
       "status": "done",
       "dependencies": [],
-      "acceptance": "Materiaalmassa, bewegende steun en pomp, twee veren en twee eindige golfkanalen met bevroren initialisatie.",
-      "next_action": "Uitbreiding buiten de transversale modelklasse vereist een volledige materiaalwet."
+      "acceptance": "Material mass, moving support and pump, two springs and two finite wave channels with fixed initial conditions.",
+      "next_action": "Extending the model beyond the transverse class requires a complete material law."
     },
     {
       "id": "M02",
-      "title": "Behoud en causale respons toetsen",
+      "title": "Test conservation and causal response",
       "status": "done",
       "dependencies": [
         "M01"
       ],
-      "acceptance": "18/18 controles binnen scope: behoud, vertraagd signaal, pomp-uit, tekenomkering, twee kanalen en negatieve controle.",
-      "next_action": "Verwar rang 6 niet met begrensde fysieke besturing of een voltooide stilzetprocedure."
+      "acceptance": "18/18 checks within scope cover conservation, a delayed signal, pump off, sign reversal, two channels and a negative control.",
+      "next_action": "Rank 6 alone establishes neither bounded physical control nor a completed shutdown procedure."
     },
     {
       "id": "M03",
-      "title": "Covariante bronklasse exact toetsen",
+      "title": "Test a covariant source class exactly",
       "status": "done",
       "dependencies": [],
-      "acceptance": "4/4 symbolische controles; de volledige tensor van vier klassieke canonieke velden sluit en T(k,k)>=0.",
-      "next_action": "Sluit deze klasse uit voor een doel dat puntgewijze negatieve nullenergie vereist, binnen dezelfde zwaartekrachtaannames."
+      "acceptance": "4/4 symbolic checks. The full tensor of four canonical classical fields is closed and T(k,k)>=0.",
+      "next_action": "Exclude this class for a target requiring pointwise negative null energy under the same gravitational assumptions."
     },
     {
       "id": "M04",
-      "title": "Materiaalwet vastleggen",
+      "title": "Specify the material law",
       "status": "open",
       "dependencies": [],
-      "acceptance": "Dichtheid, opslagenergie, constitutieve wet, druk, afschuiving, temperatuur en verliezen hebben een bereik en onzekerheden.",
-      "next_action": "Kies een expliciete isotrope hyperelastische benchmark; gebruik materiaalmetingen voordat een fysiek ontwerp wordt geclaimd."
+      "acceptance": "Specify ranges and uncertainties for density, stored energy, constitutive law, pressure, shear, temperature and losses.",
+      "next_action": "Choose an explicit isotropic hyperelastic benchmark. Use material measurements before claiming a physical design."
     },
     {
       "id": "M05",
-      "title": "Eindige actuator en stilzetten",
+      "title": "Finite actuator and shutdown",
       "status": "open",
       "dependencies": [
         "M04"
       ],
-      "acceptance": "Ruimtelijke pomp, vermogensgrenzen, latentie, verzadiging, impulsafvoer, meetbaarheid en eindtoestand zijn gespecificeerd.",
-      "next_action": "Bewijs begrensde bereikbaarheid en shutdown. Het huidige model houdt na 60 s nog 39,29% van zijn energie lokaal."
+      "acceptance": "Specify the spatial pump, power limits, latency, saturation, momentum disposal, measurability and final state.",
+      "next_action": "Prove reachability with bounded controls and shutdown. After 60 s the current model still retains 39.29% of its energy locally."
     },
     {
       "id": "M06",
-      "title": "Volledige apparaatbron in 3+1 dimensies",
+      "title": "Complete apparatus source in 3+1 dimensions",
       "status": "blocked",
       "dependencies": [
         "M04",
         "M05"
       ],
-      "acceptance": "Een gezamenlijke actie levert alle componenten van de totale tensor, covariant behoud en causaal goedgestelde dynamica.",
-      "next_action": "Vervang voorgeschreven koppelingen en verborgen steunspanningen door dynamische componenten."
+      "acceptance": "A single action yields all components of the total tensor, covariant conservation and well-posed causal dynamics.",
+      "next_action": "Replace prescribed couplings and hidden support stresses with dynamical components."
     },
     {
       "id": "M07",
-      "title": "Gravitationele koppeling en brontoets",
+      "title": "Gravitational coupling and source test",
       "status": "blocked",
       "dependencies": [
         "M06"
       ],
-      "acceptance": "Vertraagde koppeling, elastische bolmodi en bewezen staarten; energievoorwaarden met aantoonbare toepasbaarheid.",
-      "next_action": "Koppel vereiste geometrie en materie gezamenlijk. Historische W1/W2-W6-blokkades blijven afzonderlijk gelden."
+      "acceptance": "Retarded coupling, elastic sphere modes and proven tail bounds. Demonstrate where energy conditions apply.",
+      "next_action": "Couple the required geometry and matter in one model. Historical W1/W2-W6 restrictions still apply separately."
     },
     {
       "id": "X01",
-      "title": "Open publicatie en inhoudelijke controle",
+      "title": "Open publication and scientific review",
       "status": "done",
       "dependencies": [
         "I03",
@@ -172,18 +172,18 @@
         "M02",
         "M03"
       ],
-      "acceptance": "Bevindingen, schema/hashvalidatie en aparte AI-review; ruwe uitvoer en negatieve resultaten blijven behouden.",
-      "next_action": "Externe wetenschappelijke replicatie blijft een aparte open verplichting."
+      "acceptance": "Findings, schema and hash validation, and separate AI review. Retain raw output and negative results.",
+      "next_action": "Independent external scientific replication remains a separate open requirement."
     },
     {
       "id": "X02",
-      "title": "Bronmerge en externe replicatie",
+      "title": "Source merge and external replication",
       "status": "open",
       "dependencies": [
         "X01"
       ],
-      "acceptance": "Vereiste interne CI en onafhankelijke bronreview op de exacte commit; externe replicatie apart aantonen.",
-      "next_action": "Publiceer de reviewbare PR; claim geen merge of externe replicatie zolang bewijs ontbreekt."
+      "acceptance": "Required internal CI and independent source review on the exact commit. Demonstrate external replication separately.",
+      "next_action": "Publish the PR for review. Claim a merge or external replication only when supported by evidence."
     }
   ],
   "status_definitions": {

@@ -1,6 +1,6 @@
 # Can the shell stay round? · MAT-03, Newtonian limit
 
-[Code](../experiments/angular/newtonian.py) · [Computed values](../results/angular-20261224/newtonian.json) · [Rapport in het Nederlands](ANGULAR_REPORT_NL.md)
+[Code](../experiments/angular/newtonian.py) · [Computed values](../results/angular-20261224/newtonian.json) · [Study report](ANGULAR_REPORT.md)
 
 **24 December 2026 · exploratory algebra, not preregistered · no external review.** In the Newtonian limit a thin fluid shell does not stay round, and friction cannot prevent that. An elastic wall can in this linear model, if it is stiff enough for its thickness. Formally extrapolated to the gravity of our radial studies, the wall must be about 12% to 20% of the radius thick, made of a material whose sound speed equals c.
 

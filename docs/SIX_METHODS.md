@@ -1,6 +1,6 @@
 # Six research priorities · derivations and limits
 
-[Pre-registration](https://github.com/SEVENSA-NL/star-warp-group/issues/6#issuecomment-7982413189) · [Inputs and rules](../experiments/six/protocol.json) · [Code](../experiments/six/run.py) · [All results](../results/six-20261223/six.json) · [Replication and lab protocol](SIX_REPLICATION.md) · [Nederlands](SIX_REPORT_NL.md)
+[Pre-registration](https://github.com/SEVENSA-NL/star-warp-group/issues/6#issuecomment-7982413189) · [Inputs and rules](../experiments/six/protocol.json) · [Code](../experiments/six/run.py) · [All results](../results/six-20261223/six.json) · [Replication and lab protocol](SIX_REPLICATION.md) · [Study report](SIX_REPORT.md)
 
 On 23 December 2026 one bounded offline calculation evaluated six questions. Analytic expectations and published observations were known in advance. The comparison uses **two distinct model families**. The first is a massive radiating shell. The second prescribes an interior shift in a spacetime with flat spatial slices. Neither result transfers directly to the other. We used $G=c=1$ in the derivations. Exact rational outputs take precedence over rounded displays.
 

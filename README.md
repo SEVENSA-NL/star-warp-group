@@ -24,17 +24,17 @@ The published studies are mathematical models, made with AI assistance. As of 25
 
 **24 December 2026.** With damping and all heat kept in the shell, 32 of 40 model trajectories come to rest and eight still leave the 5% band. An ordinary heat reservoir leaves the shell slightly smaller. Only a limiting reservoir with sound speed c returns it to the starting radius. These shells were forced to stay spherical. [A follow-up derivation](docs/ANGULAR_STABILITY.md) shows that in weak gravity a thin fluid wall does not stay round and that friction cannot prevent it. [A thicker elastic wall](docs/ELASTIC_WALL.md) can carry similar gravity in a spherical model, assuming a material with sound speed near c that nobody knows. It does not stay round when it is 10% to 25% thick: [in a preregistered test](docs/ELASTIC_ANGULAR.md) all four walls lose their stability against dents at 49% to 91% of the target gravity. Whether a thicker wall holds is open.
 
-[Rapport in het Nederlands](docs/RESERVOIR_REPORT_NL.md) · [Equations and outcomes](docs/RESERVOIR_DYNAMICS.md) · [Data](results/reservoir-20261224/)
+[Study report](docs/RESERVOIR_REPORT.md) · [Equations and outcomes](docs/RESERVOIR_DYNAMICS.md) · [Data](results/reservoir-20261224/)
 
 **23 December 2026.** A prepared internal scalar field initiates radial contraction in all eight tested fluid-shell models. Five stay within a 5% radius band under both velocity perturbations. None meets the endpoint return test. This model has a stationary center.
 
-[Rapport in het Nederlands](docs/MATERIAL_REPORT_NL.md) · [Equations and eight cases](docs/MATERIAL_DYNAMICS.md) · [Data](results/material-20261223/) · [Contribute](docs/JOIN_RESEARCH.md)
+[Study report](docs/MATERIAL_REPORT.md) · [Equations and eight cases](docs/MATERIAL_DYNAMICS.md) · [Data](results/material-20261223/) · [Contribute](docs/JOIN_RESEARCH.md)
 
 ## 23 December 2026 · six new studies
 
 Shortening the contractions provides about a threefold reduction in central acceleration and braking time. The specified pulse sequence still exceeds 4.17 × 10¹²⁷ seconds at peak 0.9c and a 1 m final radius. The separate zero-expansion geometry requires negative normal density. Published optical-clock data pass two calibration screens. No new laboratory trials or outside replication have been recorded for this release.
 
-[Rapport in het Nederlands](docs/SIX_REPORT_NL.md) · [Derivations](docs/SIX_METHODS.md) · [Results and receipt](results/six-20261223/) · [Independent replication and laboratory protocol](docs/SIX_REPLICATION.md) · [Assignments in JSON](data/six-replication.json)
+[Study report](docs/SIX_REPORT.md) · [Derivations](docs/SIX_METHODS.md) · [Results and receipt](results/six-20261223/) · [Independent replication and laboratory protocol](docs/SIX_REPLICATION.md) · [Assignments in JSON](data/six-replication.json)
 
 ## Research with us
 
@@ -42,15 +42,15 @@ Shortening the contractions provides about a threefold reduction in central acce
 
 **100,000 simulated roles · 50,000 checked exchanges.** The prescribed shell can geometrically enclose a centered 1 m test sphere at peak 0.9c with a sufficiently large starting radius. A separate bound puts the contraction time alone above 3.27 × 10¹²⁷ seconds for that schedule. One offline program produced the exchanges. External replication remains open.
 
-[Audit a block or challenge the clock argument](docs/JOIN_RESEARCH.md) · [Proofs](docs/COLLECTIVE_PROOFS.md) · [Rapport in het Nederlands](docs/COLLECTIVE_REPORT_NL.md) · [Review assignments in JSON](data/collective-review.json) · [All results](results/collective-100k-20261222/)
+[Audit a block or challenge the clock argument](docs/JOIN_RESEARCH.md) · [Proofs](docs/COLLECTIVE_PROOFS.md) · [Study report](docs/COLLECTIVE_REPORT.md) · [Review assignments in JSON](data/collective-review.json) · [All results](results/collective-100k-20261222/)
 
-**22 December 2026.** The published spherical contraction bounds hold on the specified box. A 10 m cavity ends at 1.458 mm under the studied acceleration and braking schedule at 0.9c. The selected 1 m final-radius criterion fails. A separate five-profile comparison reproduces the Eulerian slice coefficient and finds no reduction at fixed peak location among the four alternatives. [Report in Dutch](docs/SHELL_SLICE_REPORT_NL.md) · [Frozen protocol](experiments/shell_slice/protocol.json) · [Raw evidence](results/shell-slice-20261222/).
+**22 December 2026.** The published spherical contraction bounds hold on the specified box. A 10 m cavity ends at 1.458 mm under the studied acceleration and braking schedule at 0.9c. The selected 1 m final-radius criterion fails. A separate five-profile comparison reproduces the Eulerian slice coefficient and finds no reduction at fixed peak location among the four alternatives. [Study report](docs/SHELL_SLICE_REPORT.md) · [Frozen protocol](experiments/shell_slice/protocol.json) · [Raw evidence](results/shell-slice-20261222/).
 
 **Initial catalogue baseline: 100 specified research experiments; 21 executed mathematical/model investigations; zero laboratory transport experiments. No physical FTL or working warp engine has been demonstrated.**
 
-**13 December follow-up:** the archived Schwarzschild response data have now been independently reintegrated. Exact bounds certify a declared interpolant and the real retained-channel high-frequency tails; the complete response integral is still uncertified. A reduced causal source passed its 18 registered checks; four symbolic checks close a separate canonical scalar-field source class and exclude that class from matching a target requiring pointwise negative null energy. These results are additional bounded studies, not new physical experiments. See the [concrete work package and results](docs/WP3_INTEGRALS_SOURCE_PLAN_NL.md), [SWG-F-0005](findings/SWG-F-0005.json) and [SWG-F-0006](findings/SWG-F-0006.json).
+**13 December follow-up:** the archived Schwarzschild response data have now been independently reintegrated. Exact bounds certify a declared interpolant and the real retained-channel high-frequency tails; the complete response integral is still uncertified. A reduced causal source passed its 18 registered checks; four symbolic checks close a separate canonical scalar-field source class and exclude that class from matching a target requiring pointwise negative null energy. These results are additional bounded studies, not new physical experiments. See the [concrete work package and results](docs/WP3_INTEGRALS_SOURCE_PLAN.md), [SWG-F-0005](findings/SWG-F-0005.json) and [SWG-F-0006](findings/SWG-F-0006.json).
 
-**Vehicle-directed round, 13 December:** four publicly preregistered studies succeeded in one bounded attempt. Exact series integration narrows the existing retained-channel high-frequency intervals by 14.6–18.2%, but the complete integral certificate remains open. A squeezed electromagnetic source and a continuous trace-latency model were screened; neither supplies a new physical transport mechanism. Fifteen synthetic mission controls and an eleven-interface vehicle acceptance matrix make the remaining obligations explicit. See the [execution report in Dutch](docs/VEHICLE_EXECUTION_REPORT_NL.md), [13-workpackage status and seven remaining tasks](data/workpackages/vehicle-v2-execution-20261213.json), [actual outputs](results/vehicle-v2-execution-20261213/), and findings [F0007](findings/SWG-F-0007.json), [F0008](findings/SWG-F-0008.json), [F0009](findings/SWG-F-0009.json), [F0010](findings/SWG-F-0010.json). The campaign is closed after success; this is not physical FTL, a full apparatus source, or a working vehicle.
+**Vehicle-directed round, 13 December:** four publicly preregistered studies succeeded in one bounded attempt. Exact series integration narrows the existing retained-channel high-frequency intervals by 14.6–18.2%, but the complete integral certificate remains open. A squeezed electromagnetic source and a continuous trace-latency model were screened; neither supplies a new physical transport mechanism. Fifteen synthetic mission controls and an eleven-interface vehicle acceptance matrix make the remaining obligations explicit. See the [execution report](docs/VEHICLE_EXECUTION_REPORT.md), [13-workpackage status and seven remaining tasks](data/workpackages/vehicle-v2-execution-20261213.json), [actual outputs](results/vehicle-v2-execution-20261213/), and findings [F0007](findings/SWG-F-0007.json), [F0008](findings/SWG-F-0008.json), [F0009](findings/SWG-F-0009.json), [F0010](findings/SWG-F-0010.json). The campaign is closed after success; this is not physical FTL, a full apparatus source, or a working vehicle.
 
 The intended long-term capability is controllable transport that beats an explicitly defined reference light-trip time while keeping traveller and Earth elapsed times close. The first release builds the evidence and replication infrastructure needed to test that ambition.
 
@@ -162,7 +162,7 @@ The full LOCAL-PUMP-01D scientific archive is now available in the [research rel
 
 | Resource | Purpose |
 | --- | --- |
-| [Programme in Dutch](docs/PROGRAMMA_NL.md) | Decisions, scientific limits, selected routes and next actions |
+| [Research programme](docs/PROGRAMME.md) | Decisions, scientific limits, selected routes and next actions |
 | [100 experiments](docs/EXPERIMENTS_100.md) | Hypotheses, controls, rejection criteria, dependencies and result links |
 | [Machine-readable experiment register](data/experiments.json) | Canonical experiment records for AI agents |
 | [Hoffman literature review](docs/HOFFMAN_REVIEW.md) | Trace theory, version-specific arithmetic checks and the missing physical bridge |
@@ -173,7 +173,7 @@ The full LOCAL-PUMP-01D scientific archive is now available in the [research rel
 | [Review receipt](docs/REVIEW_RECEIPT.md) | Separate-agent review, fixes and its limits |
 | [Prior work](docs/PRIOR_RESEARCH.md) | Earlier negative/partial results, with explicit provenance limits |
 | [Conditional vehicle requirements](docs/VEHICLE_REQUIREMENTS.md) | Mission clocks, source, control, payload and abort criteria |
-| [Vehicle execution report](docs/VEHICLE_EXECUTION_REPORT_NL.md) | Completed calculations, actual negative/partial outcomes and remaining work |
+| [Vehicle execution report](docs/VEHICLE_EXECUTION_REPORT.md) | Completed calculations, actual negative/partial outcomes and remaining work |
 | [Vehicle acceptance matrix](data/workpackages/vehicle-acceptance-matrix.json) | Eleven interfaces, tests and missing physical values; all physically open |
 | [Roadmap](docs/ROADMAP.md) | The remaining closeable work packages |
 | [Programme issue](https://github.com/SEVENSA-NL/star-warp-group/issues/1) | Current coordination and delivery state |

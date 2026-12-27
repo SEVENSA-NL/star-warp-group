@@ -1,6 +1,6 @@
 # What the 100,000 roles checked
 
-[Registration](https://github.com/SEVENSA-NL/star-warp-group/issues/6#issuecomment-7962148117) · [Protocol](../experiments/collective/protocol.json) · [Transcript](../results/collective-100k-20261222/collective.json) · [Audit a block](JOIN_RESEARCH.md) · [Nederlands](COLLECTIVE_REPORT_NL.md)
+[Registration](https://github.com/SEVENSA-NL/star-warp-group/issues/6#issuecomment-7962148117) · [Protocol](../experiments/collective/protocol.json) · [Transcript](../results/collective-100k-20261222/collective.json) · [Audit a block](JOIN_RESEARCH.md) · [Study report](COLLECTIVE_REPORT.md)
 
 The source is Bolívar, Abellán and Vasilev, [Accelerating thin shells with geodesic passengers, v1](https://arxiv.org/html/2612.29547v1). We assume its embedding and analytic estimates. This work has no external replication. The geometry concerns distances in a flat cavity around a fixed central inertial worldline. The peak speed $\beta$ refers to the exterior boost, distinct from the radial rate $v$, with $G=c=1$ unless units are shown.
 

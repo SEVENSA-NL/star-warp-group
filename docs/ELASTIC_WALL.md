@@ -1,6 +1,6 @@
 # Can an elastic wall carry the gravity we assumed?
 
-[Code](../experiments/elastic/static.py) · [Computed values](../results/elastic-20261224/static.json) · [Rapport in het Nederlands](ELASTIC_REPORT_NL.md)
+[Code](../experiments/elastic/static.py) · [Computed values](../results/elastic-20261224/static.json) · [Study report](ELASTIC_REPORT.md)
 
 **24 December 2026 · exploratory calculation, not preregistered · no external review.** Yes, in a spherical model with an extremely stiff material. Relativistic elastic walls 5% to 30% thick reach GM/(Rc²)=0.375 at their mean radius, stay causal and are radially stable there. With the outer radius instead, seven of the twelve walls reach 0.375. We assumed a material with relaxed sound speed c, shortened by 17% to 28% along the wall. Angular stability has not been tested.
 

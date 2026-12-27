@@ -1,1904 +1,1904 @@
-# 100 experimenten — Star Warp Group
+# 100 experiments — Star Warp Group
 
-Stand: 12 december 2026. **21 uitgevoerde modelproeven; 79 voorstellen; 0 laboratoriumproeven.**
+As of 12 December 2026, **21 model studies have been run, 79 experiments remain proposals and 0 laboratory experiments have been conducted.**
 
-Dit zijn afgebakende berekeningen, protocolvoorstellen en latere meetproeven. Een geslaagde assertion kan juist een tegenvoorbeeld aantonen. Modelproeven bevestigen geen fysieke FTL. Brondata staan in [experiments.json](../data/experiments.json).
+The catalogue covers calculations with a defined scope, proposed protocols and future measurement studies. A check can pass by reproducing a counterexample. Model studies do not establish physical faster-than-light (FTL) transport. The source data are in [experiments.json](../data/experiments.json).
 
-Iedere proef heeft een vraag, methode, controle, acceptatie- en stopcriterium. De uitvoerstatus geldt alleen voor de omschreven fixture. Open theorieafhankelijkheden blijven open wanneer een standaard quantumcontrole al uitgevoerd is. Voorgestelde apparatuur of betaalde rekenkracht is geen aanschaf- of uitvoeringsopdracht.
+Each entry specifies a question, method, control, acceptance criterion and stopping rule. Execution status applies only to the stated test case. Running a standard quantum control leaves any unresolved theoretical dependencies open. Listing equipment or paid computing resources does not authorise purchases or execution.
 
-## Overzicht
+## Overview
 
-| Reeks | Onderzoekslijn | Modelproeven uitgevoerd |
+| Range | Research track | Model studies run |
 | --- | --- | ---: |
-| E001–E010 | Tracewiskunde en reproduceerbaarheid | 10/10 |
-| E011–E020 | Operationele tijd en bestuurbaarheid | 2/10 |
-| E021–E030 | Brug naar quantumtheorie | 5/10 |
-| E031–E040 | Positieve geometrie en verstrooiingsamplitudes | 0/10 |
-| E041–E050 | Alternatieven buiten een klassieke ruimtetijdbeschrijving | 0/10 |
-| E051–E060 | Warpgeometrie en energievoorwaarden | 1/10 |
-| E061–E070 | Fysieke bronnen en quantumenergielimieten | 0/10 |
-| E071–E080 | Dynamica, stabiliteit en besturing | 0/10 |
-| E081–E090 | Meetkunde, kalibratie en falsificatie | 0/10 |
-| E091–E100 | Missie, twee klokken en voertuig | 3/10 |
+| E001–E010 | Trace mathematics and reproducibility | 10/10 |
+| E011–E020 | Operational time and controllability | 2/10 |
+| E021–E030 | Connections to quantum theory | 5/10 |
+| E031–E040 | Positive geometry and scattering amplitudes | 0/10 |
+| E041–E050 | Alternatives to a classical spacetime description | 0/10 |
+| E051–E060 | Warp geometry and energy conditions | 1/10 |
+| E061–E070 | Physical sources and quantum energy bounds | 0/10 |
+| E071–E080 | Dynamics, stability and control | 0/10 |
+| E081–E090 | Metrology, calibration and falsification | 0/10 |
+| E091–E100 | Mission design, two clocks and the vehicle | 3/10 |
 
-## Onderzoekslijn 1 — Tracewiskunde en reproduceerbaarheid
+## Research track 1 — Trace mathematics and reproducibility
 
-### E001 — Kleurenvoorbeeld exact narekenen
+### E001 — Exact recalculation of the colour example
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Volgt de afgedrukte tweestatenmatrix uit de gegeven driestatenmatrix?
+**Question:** Does the given three-state matrix yield the printed two-state matrix?
 
-**Methode:** Gebruik rationale getallen voor vergelijking 8 en de eerste-terugkeerformule; vergelijk met vergelijking 9.
+**Method:** Apply the first-return formula to equation 8 using rational arithmetic. Compare the result with equation 9.
 
-**Controle:** Bereken iedere verborgen geometrische reeks apart.
+**Control:** Sum each geometric series for the hidden paths separately.
 
-**Acceptatie:** Beide rekenroutes stemmen exact overeen; rapporteer iedere afwijking van de afdruk.
+**Acceptance criterion:** The two calculations agree exactly. Report any discrepancy with the printed matrix.
 
-**Stopcriterium:** Stop bij versie- of conventieonzekerheid; geen globale theorieclaim.
+**Stopping rule:** Stop if the version or conventions are unclear. Draw no conclusions about the theory as a whole.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H01`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H01`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E002 — Nieuw werkdocument reproduceren
+### E002 — Replication of the new working paper’s example
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Is het afzonderlijke kleurenvoorbeeld uit het werkdocument intern consistent?
+**Question:** Is the separate colour example in the working paper internally consistent?
 
-**Methode:** Bereken Example 2.1 en de zichtbare matrix op rood/groen exact.
+**Method:** Use exact arithmetic to reproduce Example 2.1 and compute the visible transition matrix for red and green.
 
-**Controle:** Som van alle uitgaande kansen blijft één.
+**Control:** The outgoing probabilities from each state still sum to one.
 
-**Acceptatie:** Verkrijg exact [[7/12,5/12],[1/4,3/4]].
+**Acceptance criterion:** Obtain exactly [[7/12,5/12],[1/4,3/4]].
 
-**Stopcriterium:** Een andere matrix is een replicatiefout die eerst moet worden verklaard.
+**Stopping rule:** A different matrix constitutes a replication failure. Explain it before proceeding.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H02`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H02`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E003 — Geneste traces vergelijken
+### E003 — Comparison of nested traces
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Levert eerst drie en daarna twee zichtbare toestanden hetzelfde als direct twee?
+**Question:** Does reducing the chain to three visible states and then to two give the same result as reducing it directly to two?
 
-**Methode:** Reduceer één bevroren vierstatenkernel langs beide routes.
+**Method:** Apply both reductions to the same fixed four-state kernel.
 
-**Controle:** Directe eerste-terugkeeroplossing uit het oorspronkelijke model.
+**Control:** Solve the first-return problem directly from the original model.
 
-**Acceptatie:** Exacte gelijkheid voor de vooraf gekozen fixture.
+**Acceptance criterion:** The results agree exactly for the preselected test case.
 
-**Stopcriterium:** Bij afwijking geen compositieclaims; één causale reparatie.
+**Stopping rule:** If they differ, make no claim about composition. Allow one correction that addresses the cause.
 
-**Afhankelijkheden:** E002
+**Dependencies:** E002
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H03`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H03`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E004 — Stationaire kansen en terugkeertijd
+### E004 — Stationary probabilities and return times
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Blijven stationaire kansen en gemiddelde wachttijden consistent?
+**Question:** Are the stationary probabilities and mean waiting times consistent?
 
-**Methode:** Los stationaire lineaire vergelijkingen en hitting-timevergelijkingen afzonderlijk op.
+**Method:** Solve the linear equations for stationarity and the hitting-time equations separately.
 
-**Controle:** Genormaliseerde beperking van de oorspronkelijke stationaire verdeling.
+**Control:** Restrict the original stationary distribution to the visible states and normalise it.
 
-**Acceptatie:** Traceverdeling is exact de beperking; gemiddelde terugkeertijd is 1/pi(A).
+**Acceptance criterion:** The stationary distribution of the trace equals the normalised restriction exactly. The mean return time is 1/pi(A).
 
-**Stopcriterium:** Niet-ergodische modellen krijgen geen ongekwalificeerde Kac-toepassing.
+**Stopping rule:** For non-ergodic models, state the conditions under which Kac’s formula applies before using it.
 
-**Afhankelijkheden:** E002
+**Dependencies:** E002
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H04`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H04`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E005 — Bekend entropietegenvoorbeeld
+### E005 — A known counterexample to entropy monotonicity
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Reproduceert het werkdocument zijn correctie van entropiemonotoniciteit?
+**Question:** Does the working paper’s example reproduce its correction to the entropy monotonicity claim?
 
-**Methode:** Bereken Example 6.7 met stationaire verdelingen en afzonderlijke tijdseenheden.
+**Method:** Recalculate Example 6.7 using stationary distributions and separate time units.
 
-**Controle:** Rapporteer tevens bits per oorspronkelijke stap.
+**Control:** Also report bits per original step.
 
-**Acceptatie:** Oorspronkelijk 2/5 en trace 2/3 bits per eigen stap, fout <1e-12.
+**Acceptance criterion:** Obtain 2/5 bits per original step for the original chain and 2/3 bits per trace step for the trace, with error <1e-12.
 
-**Stopcriterium:** Een verschil tussen tijdseenheden mag niet als informatiecreatie gelden.
+**Stopping rule:** Do not interpret a difference in time units as the creation of information.
 
-**Afhankelijkheden:** E004
+**Dependencies:** E004
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H05`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H05`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E006 — Aperiodieke entropiecontrole
+### E006 — Entropy control with an aperiodic chain
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Blijft het klokonderscheid bestaan zonder periodieke keten?
+**Question:** Does the distinction between the two clocks persist for an aperiodic chain?
 
-**Methode:** Gebruik verborgen zelflus 0,9 en twee terugkeerkansen 0,05; bereken entropie en wachttijd.
+**Method:** Set the hidden self-loop probability to 0.9 and each of the two return probabilities to 0.05. Calculate entropy and waiting time.
 
-**Controle:** Stationaire verdeling (1/22,1/22,10/11) exact.
+**Control:** The stationary distribution is exactly (1/22,1/22,10/11).
 
-**Acceptatie:** 1 bit per trace-stap, 11 oorspronkelijke stappen per terugkeer; beide rates gerapporteerd.
+**Acceptance criterion:** Obtain 1 bit per trace step and an average of 11 original steps per return. Report both rates.
 
-**Stopcriterium:** Geen nieuwtheoreemclaim: dit is een extra voorbeeld van een bekende correctie.
+**Stopping rule:** Present this as an additional example of a known correction. Make no claim to a new theorem.
 
-**Afhankelijkheden:** E005
+**Dependencies:** E005
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H06`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H06`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E007 — Verborgen vertraging toevoegen
+### E007 — Adding hidden delays
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Kunnen gelijke traces verschillende onderliggende looptijden hebben?
+**Question:** Can identical traces have different underlying traversal times?
 
-**Methode:** Voeg deterministische verborgen ketens toe met totale staplengtes 1,2,4,8.
+**Method:** Insert deterministic chains of hidden states so that the total path lengths are 1, 2, 4 and 8 steps.
 
-**Controle:** Ongewijzigde tweestatenuitgangskansen.
+**Control:** Keep the two-state transition probabilities unchanged.
 
-**Acceptatie:** Exact gelijke traces en exact verschillende gemiddelde looptijden.
+**Acceptance criterion:** Exact calculations give identical traces and distinct mean traversal times.
 
-**Stopcriterium:** Concludeer uitsluitend niet-identificeerbare klok; geen fysische onmogelijkheid.
+**Stopping rule:** Conclude only that the trace does not identify the clock. Draw no conclusion about physical impossibility.
 
-**Afhankelijkheden:** E004
+**Dependencies:** E004
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H07`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H07`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E008 — Niet-terugkerende toestanden bewaken
+### E008 — Detection of non-returning states
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Wordt verloren kansmassa ten onrechte wegge-normaliseerd?
+**Question:** Does normalisation inadvertently conceal lost probability mass?
 
-**Methode:** Bied een verborgen absorberende val aan de beperkte solver aan.
+**Method:** Give the restricted solver a model containing a hidden absorbing trap.
 
-**Controle:** Volledig terugkerende controlekernel.
+**Control:** Use a kernel in which return is certain.
 
-**Acceptatie:** Weiger het onondersteunde geval expliciet.
+**Acceptance criterion:** The solver explicitly rejects the unsupported case.
 
-**Stopcriterium:** Geen stochasticiteitsclaim na conditioneren op alleen succesvolle terugkeer.
+**Stopping rule:** Conditioning on successful returns alone cannot establish that the original return kernel is stochastic.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H09`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H09`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E009 — Commute-timeformule toetsen
+### E009 — Test of the commute-time formula
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Klopt de afgedrukte vergelijking 54 voor een eenvoudige tweestatenketen?
+**Question:** Does the printed equation 54 hold for a simple two-state chain?
 
-**Methode:** Vergelijk x=1/5,y=7/10 met geometrische wachttijden en onafhankelijke lineaire hitting times.
+**Method:** For x=1/5 and y=7/10, compare geometric waiting times with an independent solution of the linear hitting-time equations.
 
-**Controle:** Rechtstreeks 1/x+1/y.
+**Control:** Calculate 1/x+1/y directly.
 
-**Acceptatie:** Beide directe routes geven 45/7; ieder verschil met de afdruk blijft zichtbaar.
+**Acceptance criterion:** Both direct methods give 45/7. Report any discrepancy with the printed equation.
 
-**Stopcriterium:** Bij afwijkende definitie van reistijd eerst auteursinterpretatie vastleggen.
+**Stopping rule:** If the definition of travel time differs, first document the authors’ interpretation.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H11`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H11`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E010 — Toestanden versus causale gebeurtenissen
+### E010 — States and causal events
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Is bereikbaarheid op een cyclische keten al een causale partiële orde?
+**Question:** Does reachability in a cyclic chain already define a causal partial order?
 
-**Methode:** Vergelijk transitieve bereikbaarheid op drie cyclische toestanden met tien tijdgelabelde gebeurtenissen.
+**Method:** Compare transitive reachability on a cycle of three states with reachability among ten time-labelled events.
 
-**Controle:** Controleer antisymmetrie op het ontrolde gebeurtenisdiagram.
+**Control:** Check antisymmetry on the event diagram unfolded in time.
 
-**Acceptatie:** Laat zien waar antisymmetrie faalt en welke extra tijdstructuur nodig is.
+**Acceptance criterion:** Identify where antisymmetry fails and specify the extra temporal structure required.
 
-**Stopcriterium:** Een terugkeer naar dezelfde toestand is geen tijdreis.
+**Stopping rule:** A return to the same state does not establish time travel.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H12`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H12`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
 
-## Onderzoekslijn 2 — Operationele tijd en bestuurbaarheid
+## Research track 2 — Operational time and controllability
 
-### E011 — Verborgen lokale route met echte stappenteller
+### E011 — Counting every step on a hidden local path
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Verdwijnt schijnbare versnelling als alle lokale tussenstappen meetellen?
+**Question:** Does the apparent speedup disappear when every intermediate local step counts?
 
-**Methode:** Volg een gerichte ring met acht knopen en zichtbare knopen 0 en 4.
+**Method:** Follow a directed ring of eight nodes with visible nodes 0 and 4.
 
-**Controle:** Eén rand per oorspronkelijke stap.
+**Control:** Traverse one edge per original step.
 
-**Acceptatie:** Iedere zichtbare sprong over vier randen vereist vier stappen.
+**Acceptance criterion:** Each visible jump across four edges takes four steps.
 
-**Stopcriterium:** Geen identificatie van grafiekranden met meters zonder kalibratiemodel.
+**Stopping rule:** Do not equate graph edges with metres without a calibration model.
 
-**Afhankelijkheden:** E007
+**Dependencies:** E007
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H08`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H08`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E012 — Trace aanvullen met een klok
+### E012 — Adding a clock to the trace
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Kan een genererende matrix terugkeertijden behouden?
+**Question:** Can a generating matrix preserve return times?
 
-**Methode:** Bereken K(z)=z*A+z²*B*(I-z*C)^-1*D en K-prime(1) exact.
+**Method:** Compute K(z)=z\*A+z²\*B\*(I-z\*C)^-1\*D and K-prime(1) exactly.
 
-**Controle:** Onafhankelijke hitting times; ring bij z=1/2.
+**Control:** Calculate hitting times independently and evaluate the ring at z=1/2.
 
-**Acceptatie:** K(1)=trace; rijsommen van K-prime(1) zijn gemiddelde stappen; ringwaarde 1/16.
+**Acceptance criterion:** K(1)=trace. The row sums of K-prime(1) give the mean step counts. The ring value is 1/16.
 
-**Stopcriterium:** Dit is kansrekening, nog geen fysieke tijdswet.
+**Stopping rule:** Limit the interpretation to probability theory. A physical law of time remains to be established.
 
-**Afhankelijkheden:** E004, E011
+**Dependencies:** E004, E011
 
-**Uitvoer:** [results/trace_results.json](../results/trace_results.json), record `H10`.
+**Output:** [results/trace_results.json](../results/trace_results.json), record `H10`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E013 — Continue wachttijden
+### E013 — Continuous waiting times
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Blijft de conclusie overeind bij exponentiële in plaats van discrete wachttijden?
+**Question:** Does the conclusion still hold when exponential waiting times replace discrete waiting times?
 
-**Methode:** Bouw een kleine continuous-time Markovketen met twee verschillende verborgen overgangsrates.
+**Method:** Construct a small continuous-time Markov chain with two different hidden transition rates.
 
-**Controle:** Gelijke embedded trace maar analytisch bekende wachttijdverdelingen.
+**Control:** Use the same embedded trace with analytically known waiting-time distributions.
 
-**Acceptatie:** Laplace-getransformeerde terugkeerwetten en simulatie stemmen binnen vooraf vastgelegde Monte-Carlo-intervallen overeen.
+**Acceptance criterion:** The Laplace transforms of the return-time distributions agree with the simulation within prespecified Monte Carlo intervals.
 
-**Stopcriterium:** Geen tijdwinst rapporteren als alleen de observatiecadans verandert.
+**Stopping rule:** Report no time gain if only the observation frequency changes.
 
-**Afhankelijkheden:** E012
+**Dependencies:** E012
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E014 — Verborgen modellen uit interventies onderscheiden
+### E014 — Distinguishing hidden models through interventions
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Kunnen twee observationally gelijke modellen door toegestane ingrepen worden onderscheiden?
+**Question:** Can permitted interventions distinguish two observationally equivalent models?
 
-**Methode:** Construeer gelijke traces; verander een expliciete lokale invoerparameter; voorspel output en duur op ongeziene invoeren.
+**Method:** Construct identical traces, vary one explicit local input parameter and predict outputs and durations for unseen inputs.
 
-**Controle:** Nulinterventie en geblindeerde modelidentiteit.
+**Control:** Include a no-intervention control and conceal the model identities.
 
-**Acceptatie:** Vooraf vastgelegde voorspellingen onderscheiden modellen met dezelfde ongestuurde trace.
+**Acceptance criterion:** Prespecified predictions distinguish models whose traces are identical without intervention.
 
-**Stopcriterium:** Geen verborgen ingreep als uitvoerbaar presenteren zonder fysieke actuator.
+**Stopping rule:** Do not present a hidden intervention as feasible without a physical actuator.
 
-**Afhankelijkheden:** E007, E012
+**Dependencies:** E007, E012
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E015 — Meetkaart naar seconden en meters
+### E015 — Mapping measurements to seconds and metres
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Is een hypothese volledig genoeg om een klok of detector te voorspellen?
+**Question:** Is the hypothesis sufficiently specified to predict clock readings or detector counts?
 
-**Methode:** Specificeer één expliciete map van agenttoestanden naar klokrecords, detectorcounts en interventies.
+**Method:** Define one explicit mapping from agent states to clock records, detector counts and interventions.
 
-**Controle:** Standaard Markov-detectormodel op dezelfde dataset.
+**Control:** Apply a standard Markov detector model to the same dataset.
 
-**Acceptatie:** Alle grootheden hebben eenheden; voorspelling voor ongeziene metingen zonder nieuwe vrije parameters.
+**Acceptance criterion:** Assign units to all quantities and predict unseen measurements without additional free parameters.
 
-**Stopcriterium:** Zonder map blijft de richting formeel; geen hardwareontwerp op baseren.
+**Stopping rule:** Without a mapping, the research remains purely formal. Do not use it as the basis for hardware design.
 
-**Afhankelijkheden:** E012, E014
+**Dependencies:** E012, E014
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E016 — Lokale sturing versus globale herschrijving
+### E016 — Local control and global updates
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Komt vermeende niet-lokaliteit uit een verborgen globale programmeeractie?
+**Question:** Does a hidden global programming operation account for the apparent nonlocality?
 
-**Methode:** Beperk de invoer tot één subblok; vergelijk globale-kernelupdates met lokale updates.
+**Method:** Restrict the input to one subblock and compare updates to the entire kernel with local updates.
 
-**Controle:** Log per tijdstap alle gewijzigde matrixelementen.
+**Control:** Log every matrix element that changes at each time step.
 
-**Acceptatie:** Effecten buiten het gekozen bereik blijven afwezig totdat toegestane invloed arriveert.
+**Acceptance criterion:** No effect appears outside the chosen region until a permitted influence can reach it.
 
-**Stopcriterium:** Een globale rewrite wordt als simulatieaanname gemarkeerd.
+**Stopping rule:** Identify any global rewrite as a simulation assumption.
 
-**Afhankelijkheden:** E014, E015
+**Dependencies:** E014, E015
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E017 — Conditioneren op succesvolle uitkomsten
+### E017 — Conditioning on successful outcomes
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Kan selectie achteraf een FTL-achtig signaal fabriceren?
+**Question:** Can postselection create an apparent faster-than-light signal?
 
-**Methode:** Vergelijk volledige records met traces geselecteerd op toekomstige detectorhits.
+**Method:** Compare complete records with traces selected on the basis of future detector hits.
 
-**Controle:** Bevroren onafhankelijke zendbits en alle mislukte trials.
+**Control:** Use a fixed sequence of independent transmitted bits and retain all failed trials.
 
-**Acceptatie:** Rapporteer verschil tussen conditionele en onvoorwaardelijke voorspellende informatie.
+**Acceptance criterion:** Report the difference between conditional and unconditional predictive information.
 
-**Stopcriterium:** Een alleen achteraf geselecteerd effect telt niet als communicatie.
+**Stopping rule:** An effect that appears only after postselection does not count as communication.
 
-**Afhankelijkheden:** E015
+**Dependencies:** E015
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E018 — Geheugen na beperkte observatie
+### E018 — Memory under partial observation
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Wanneer is een zichtbare beschrijving niet meer Markov?
+**Question:** When does the visible process lose the Markov property?
 
-**Methode:** Vergelijk eerste-terugkeerobservatie met vaste-tijdsampling en aggregatie van meerdere verborgen toestanden.
+**Method:** Compare first-return observation with fixed-interval sampling and with aggregation of multiple hidden states.
 
-**Controle:** Een aantoonbaar lumpable kernel.
+**Control:** Use a provably lumpable kernel.
 
-**Acceptatie:** Conditionele kansen worden met één en twee eerdere observaties vergeleken op een vast holdout.
+**Acceptance criterion:** Compare conditional probabilities given one and two previous observations on a fixed holdout set.
 
-**Stopcriterium:** Bij aantoonbaar geheugen een passend hidden-state-, hogere-orde- of semi-Markovmodel kiezen; niet ieder geheugenproces is semi-Markov.
+**Stopping rule:** If memory is evident, choose an appropriate hidden-state, higher-order or semi-Markov model. Some processes with memory fall outside the semi-Markov class.
 
-**Afhankelijkheden:** E013
+**Dependencies:** E013
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E019 — Parametergevoeligheid van de verborgen duur
+### E019 — Sensitivity of hidden durations to model parameters
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Worden voorspelde tijden instabiel nabij bijna-absorberende toestanden?
+**Question:** Do predicted times become unstable near almost-absorbing states?
 
-**Methode:** Varieer terugkeerkans op een vooraf vastgelegd logaritmisch rooster; vergelijk exact en double-precision.
+**Method:** Vary the return probability on a prespecified logarithmic grid and compare exact arithmetic with double precision.
 
-**Controle:** Rationale inversie op kleine kernels.
+**Control:** Invert small kernels using rational arithmetic.
 
-**Acceptatie:** Relatieve fout, conditiegetal en divergentie worden gezamenlijk gerapporteerd.
+**Acceptance criterion:** Report relative error, condition number and divergence together.
 
-**Stopcriterium:** Stop bij numerieke onbetrouwbaarheid; geen extreme snelheden uit bijna-singuliere inverses.
+**Stopping rule:** Stop when the numerical results become unreliable. Do not infer extreme speeds from nearly singular matrix inversions.
 
-**Afhankelijkheden:** E012, E013
+**Dependencies:** E012, E013
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
-### E020 — Nieuwe voorspelling tegenover bekende kansrekening
+### E020 — New predictions beyond standard probability theory
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Voegt de tracehypothese testbare informatie toe aan een gewoon verborgen-toestandsmodel?
+**Question:** Does the trace hypothesis add testable information to an ordinary hidden-state model?
 
-**Methode:** Leg beide modellen en complexiteitskosten vast; voorspel een bevroren onafhankelijke dataset.
+**Method:** Specify both models and their complexity penalties in advance. Generate predictions for a fixed independent dataset.
 
-**Controle:** Hidden Markov- of semi-Markovbaseline met gelijk aantal parameters.
+**Control:** Use a hidden Markov or semi-Markov baseline with the same number of parameters.
 
-**Acceptatie:** Vooraf gekozen likelihood- of predictiefoutcriterium en alle negatieve uitkomsten.
+**Acceptance criterion:** Apply the prespecified likelihood or prediction-error criterion and report all negative outcomes.
 
-**Stopcriterium:** Bij gelijke voorspellingen claimen we representatie-equivalentie, geen nieuwe natuurwet.
+**Stopping rule:** If the predictions agree, claim only that the representations are equivalent. Make no claim to a new law of nature.
 
-**Afhankelijkheden:** E015, E018
+**Dependencies:** E015, E018
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf); [bron 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf) · [source 2](https://traceinstitute.org/papers/working/trace-logic-and-computation.pdf)
 
 
-## Onderzoekslijn 3 — Brug naar quantumtheorie
+## Research track 3 — Connections to quantum theory
 
-### E021 — Born-kansen expliciet reconstrueren
+### E021 — Explicit reconstruction of Born probabilities
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Volgen quantummeetkansen uit het model of worden ze ingevoerd?
+**Question:** Does the model derive quantum measurement probabilities or assume them as inputs?
 
-**Methode:** Schrijf de keten van axioma naar tweedimensionale meetkans uit en markeer iedere externe quantumaanname.
+**Method:** Write out every step from the axioms to a measurement probability in two dimensions. Flag each external quantum assumption.
 
-**Controle:** Klassieke kansvector en gewone qubit.
+**Control:** Use a classical probability vector and a standard qubit.
 
-**Acceptatie:** Eén kwantitatieve voorspelling zonder verborgen gebruik van de te verklaren regel.
+**Acceptance criterion:** Produce one quantitative prediction without implicitly invoking the rule under investigation.
 
-**Stopcriterium:** Een ingevoerde Born-regel heet een modelaanname, geen afleiding.
+**Stopping rule:** Classify an imported Born rule as a model assumption.
 
-**Afhankelijkheden:** E015
+**Dependencies:** E015
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
-### E022 — Dubbele-spleetfase als modeltest
+### E022 — Double-slit phase dependence as a model test
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Levert het model interferentie in plaats van alleen klassieke menging?
+**Question:** Can the model produce interference beyond classical mixing?
 
-**Methode:** Voorspel faseafhankelijke tweepadkansen met één vaste parameterisatie.
+**Method:** Predict phase-dependent two-path probabilities with one fixed set of parameters.
 
-**Controle:** Volledig gedephaseerde controledataset.
+**Control:** Use a fully dephased control dataset.
 
-**Acceptatie:** Correcte faseverschuiving en zichtbaarheid op ongeziene fases binnen vastgelegde foutmarge.
+**Acceptance criterion:** Predict the phase shift and fringe visibility at unseen phases within the specified error margin.
 
-**Stopcriterium:** Geen bewijs voor bewustzijn of FTL uit gewone interferentie.
+**Stopping rule:** Do not infer evidence of consciousness or faster-than-light transport from ordinary interference.
 
-**Afhankelijkheden:** E021
+**Dependencies:** E021
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
-### E023 — CHSH-grenzen vergelijken
+### E023 — Comparison of CHSH bounds
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Welke lokaliteits- en onafhankelijkheidsaannames gebruikt het model?
+**Question:** Which locality and independence assumptions does the model use?
 
-**Methode:** Enumeratie van lokale deterministische strategieën en vergelijking met een expliciet quantumkanaal.
+**Method:** Enumerate local deterministic strategies and compare them with an explicit quantum channel.
 
-**Controle:** Lokale CHSH-grens 2 en quantumreferentie 2*sqrt(2).
+**Control:** Use the local CHSH bound of 2 and the quantum reference value 2\*sqrt(2).
 
-**Acceptatie:** Afwijkingen zijn herleid tot expliciete modelaannames; geen verborgen setting leakage.
+**Acceptance criterion:** Trace deviations to explicit model assumptions and rule out hidden leakage of measurement settings.
 
-**Stopcriterium:** Een geprogrammeerde PR-box is geen fysieke detector.
+**Stopping rule:** A programmed PR box does not constitute a physical detector.
 
-**Afhankelijkheden:** E021
+**Dependencies:** E021
 
-**Beperking:** Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN.
+**Scope limitation:** Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN.
 
-**Uitvoer:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E023`.
+**Output:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E023`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
-### E024 — Geen-signaaltest voor lokale operaties
+### E024 — No-signalling test for local operations
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Kan een lokale quantumoperatie de onvoorwaardelijke statistiek elders wijzigen?
+**Question:** Can a local quantum operation change unconditional statistics elsewhere?
 
-**Methode:** Pas lokale unitary-, meet- en verlieskanalen toe op een verstrengelde tweequbittoestand.
+**Method:** Apply local unitary, measurement and loss channels to an entangled two-qubit state.
 
-**Controle:** Partiële trace vóór de operatie; alle uitkomsten behouden.
+**Control:** Take the partial trace before the operation and retain all outcomes.
 
-**Acceptatie:** Andere lokale instellingen veranderen de remote marginale verdeling maximaal 1e-12.
+**Acceptance criterion:** Changing the local settings alters the remote marginal distribution by at most 1e-12.
 
-**Stopcriterium:** Bij afwijking eerst CPTP, normalisatie en conditionering controleren.
+**Stopping rule:** If the bound fails, first check complete positivity and trace preservation (CPTP), normalisation and conditioning.
 
-**Afhankelijkheden:** E021
+**Dependencies:** E021
 
-**Beperking:** Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN.
+**Scope limitation:** Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN.
 
-**Uitvoer:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E024`.
+**Output:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E024`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
-### E025 — Quantum-instrumenten op geldigheid toetsen
+### E025 — Validity of quantum instruments
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Zijn de gebruikte meetkaarten volledig positief en spoorbehoudend in totaal?
+**Question:** Are the measurement maps completely positive and is their sum trace-preserving?
 
-**Methode:** Bereken Choi-eigenwaarden en som van Kraus-adjoints voor een kleine voorgestelde interface.
+**Method:** For a small proposed interface, calculate the Choi eigenvalues. Multiply each Kraus operator on the left by its adjoint and sum the products.
 
-**Controle:** Geldige depolarisatie en een opzettelijk ongeldige transpose-map.
+**Control:** Use a valid depolarising channel and a deliberately invalid transpose map.
 
-**Acceptatie:** Geldige en ongeldige kaarten worden correct gescheiden met vastgelegde toleranties.
+**Acceptance criterion:** Distinguish valid from invalid maps correctly within the specified tolerances.
 
-**Stopcriterium:** Geen voorspellingen op basis van een onfysieke kaart.
+**Stopping rule:** Do not base predictions on an unphysical map.
 
-**Afhankelijkheden:** E021
+**Dependencies:** E021
 
-**Beperking:** Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN.
+**Scope limitation:** Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN.
 
-**Uitvoer:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E025`.
+**Output:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E025`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
-### E026 — Energie van zelfmeting
+### E026 — Energy conservation in self-measurement
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Wanneer behoudt een quantum-instrument de gemiddelde energie?
+**Question:** When does a quantum instrument preserve mean energy?
 
-**Methode:** Toets dual-channel(H)=H met een gegeven Hamiltoniaan en ook een niet-commuterende tegenproef.
+**Method:** Test dual-channel(H)=H for a given Hamiltonian. Include a noncommuting counterexample.
 
-**Controle:** Energiebehoudend dephasingkanaal in de energiebasis.
+**Control:** Use an energy-preserving dephasing channel in the energy basis.
 
-**Acceptatie:** Toets Phi*(H)=H voor dephasing; toon dat damping bij gamma=0,37 Phi*(H)=0,63H en subsysteemenergie 0,63E0 geeft. Totale energie inclusief omgeving is niet geëvalueerd en blijft OPEN.
+**Acceptance criterion:** Test Phi\*(H)=H for dephasing. Show that damping with gamma=0.37 gives Phi\*(H)=0.63H and subsystem energy 0.63E0. The total energy balance including the environment has not been evaluated and remains OPEN.
 
-**Stopcriterium:** Unitair betekent zonder verdere voorwaarden niet automatisch energiebehoud.
+**Stopping rule:** Unitarity alone does not guarantee energy conservation.
 
-**Afhankelijkheden:** E025
+**Dependencies:** E025
 
-**Beperking:** Uitgevoerde standaard quantumcontrole van de subsysteemenergie. De totale energiebalans inclusief omgeving en een afleiding uit Hoffmans theorie zijn niet aangetoond.
+**Scope limitation:** This standard quantum control tested subsystem energy only. The total energy balance including the environment and a derivation from Hoffman’s theory remain unestablished.
 
-**Uitvoer:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E026`.
+**Output:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E026`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
-### E027 — Unitair totaalmodel versus open subsysteem
+### E027 — Unitary evolution of the full system and an open subsystem
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Kan de interface als unitair systeem plus omgeving worden gerealiseerd?
+**Question:** Can the interface be realised through unitary evolution of a system and its environment?
 
-**Methode:** Construeer een kleine Stinespring-dilatatie en traceer de omgeving uit.
+**Method:** Construct a small Stinespring dilation and trace out the environment.
 
-**Controle:** Rechtstreekse Kraus-evolutie.
+**Control:** Apply the Kraus operators directly.
 
-**Acceptatie:** Beide toestanden stemmen overeen binnen 1e-12, met het omgevingsresource expliciet.
+**Acceptance criterion:** The two states agree within 1e-12 and the resources supplied by the environment are explicit.
 
-**Stopcriterium:** Een verborgen omgeving mag niet kosteloos worden verondersteld.
+**Stopping rule:** Do not assume that a hidden environment comes at zero cost.
 
-**Afhankelijkheden:** E025, E026
+**Dependencies:** E025, E026
 
-**Beperking:** Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN.
+**Scope limitation:** Executed only as a standard quantum-model control; E021 and the Hoffman-to-physics map remain OPEN.
 
-**Uitvoer:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E027`.
+**Output:** [results/quantum_baselines.json](../results/quantum_baselines.json), record `E027`.
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
-### E028 — Compositie van quantuminterfaces
+### E028 — Composition of quantum interfaces
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Blijven geldigheid en geen-signaalgedrag bestaan na compositie?
+**Question:** Does composition preserve validity and the no-signalling property?
 
-**Methode:** Combineer drie geldige instrumenten met geheugenregisters en vergelijk volgordevarianten.
+**Method:** Combine three valid instruments with memory registers and compare different orderings.
 
-**Controle:** Identity-kanaal en afzonderlijk gevalideerde bouwblokken.
+**Control:** Use the identity channel and individually validated components.
 
-**Acceptatie:** CPTP-contracten en onvoorwaardelijke marginalen blijven correct.
+**Acceptance criterion:** The composite maps remain completely positive and trace-preserving (CPTP), and the unconditional marginals remain correct.
 
-**Stopcriterium:** Bij fout wordt alleen de betreffende compositieregel verworpen.
+**Stopping rule:** On failure, reject only the composition rule involved.
 
-**Afhankelijkheden:** E024, E025, E027
+**Dependencies:** E024, E025, E027
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
-### E029 — Thermodynamische boekhouding van de controller
+### E029 — Thermodynamic accounting for the controller
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Verbruikt de vermeende winst geheugenreset, werk of een niet-evenwichtsreservoir?
+**Question:** Does the apparent gain require memory resets, work or a non-equilibrium reservoir?
 
-**Methode:** Voeg controller, geheugen en warmtebad toe aan een kleine trace-interventie.
+**Method:** Include a controller, memory and a heat bath in a small intervention on a trace model.
 
-**Controle:** Gesloten cyclus en uitgezette actuator.
+**Control:** Use a closed cycle and a control with the actuator switched off.
 
-**Acceptatie:** Volledige cyclusbalans met dezelfde begin- en eindtoestand van hulpbronnen.
+**Acceptance criterion:** Account for the entire cycle, with all auxiliary resources in the same initial and final states.
 
-**Stopcriterium:** Achterblijvende controllerenergie geldt als verbruik, niet als gratis voortstuwing.
+**Stopping rule:** Count any residual energy in the controller as a cost. Do not treat it as free propulsion.
 
-**Afhankelijkheden:** E016, E026
+**Dependencies:** E016, E026
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
-### E030 — Quantum-interfacevoorspelling op holdout
+### E030 — Testing a quantum interface prediction on held-out data
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Onderscheidt het interfacevoorstel zich van standaard open-quantumsysteemdynamica?
+**Question:** Does the proposed interface make predictions distinct from standard open quantum system dynamics?
 
-**Methode:** Kies vooraf één afwijkende voorspelling en evalueer op gesimuleerde nulls plus onafhankelijke meetdata indien beschikbaar.
+**Method:** Choose one distinguishing prediction in advance. Evaluate it on simulated null data and on independent measurements if available.
 
-**Controle:** Standaard quantum-instrumentmodel met dezelfde complexiteit.
+**Control:** Use a standard quantum instrument model of equal complexity.
 
-**Acceptatie:** Vooraf geregistreerde effectgrootte en onzekerheid; geen achteraf gekozen subgroep.
+**Acceptance criterion:** Preregister the effect size and uncertainty. Exclude subgroups chosen after the analysis.
 
-**Stopcriterium:** Zonder onderscheidende voorspelling blijft het een interpretatief kader.
+**Stopping rule:** Without a distinguishing prediction, the proposal remains an interpretive framework.
 
-**Afhankelijkheden:** E024, E026, E028
+**Dependencies:** E024, E026, E028
 
-**Primaire bronnen:** [bron 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
+**Primary sources:** [source 1](https://traceinstitute.org/papers/foundational/2026-prentner-quantum-interface.pdf)
 
 
-## Onderzoekslijn 4 — Positieve geometrie en verstrooiingsamplitudes
+## Research track 4 — Positive geometry and scattering amplitudes
 
-### E031 — Markovcellen naar gedecoreerde permutaties
+### E031 — Mapping Markov cells to decorated permutations
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Is de voorgestelde combinatorische koppeling reproduceerbaar en volledig?
+**Question:** Is the proposed combinatorial mapping reproducible and complete?
 
-**Methode:** Enumereer kleine Markovpolytoopvertices en publiceer de exacte afbeeldingsregel.
+**Method:** Enumerate the vertices of small Markov polytopes and publish the exact mapping rule.
 
-**Controle:** Handmatig gecontroleerde 2- en 3-toestandsgevallen.
+**Control:** Check the 2-state and 3-state cases by hand.
 
-**Acceptatie:** Iedere input heeft een reproduceerbare output; ontbrekende en veel-op-één gevallen expliciet.
+**Acceptance criterion:** Each input yields a reproducible output. Document any missing or many-to-one mappings explicitly.
 
-**Stopcriterium:** Een diagramovereenkomst is nog geen amplitudevoorspelling.
+**Stopping rule:** A correspondence between diagrams alone does not predict an amplitude.
 
-**Afhankelijkheden:** E003
+**Dependencies:** E003
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
-### E032 — Positieve geometrie en grenzen
+### E032 — Positive geometry and its boundaries
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Respecteert de afbeelding de juiste grenzen van de positieve Grassmanniaan?
+**Question:** Does the mapping respect the correct boundaries of the positive Grassmannian?
 
-**Methode:** Bereken minors en grensovergangen voor lage dimensie.
+**Method:** Compute minors and transitions between boundary strata in low dimensions.
 
-**Controle:** Bekende positieve matrices en bewust negatieve minor.
+**Control:** Use known positive matrices and a deliberately negative minor.
 
-**Acceptatie:** Positiviteit, rank en grenscodimensie zijn consistent.
+**Acceptance criterion:** Positivity, rank and boundary codimension are consistent.
 
-**Stopcriterium:** Een negatieve of ontbrekende minor wordt niet weggefit.
+**Stopping rule:** Do not use fitting to conceal negative or missing minors.
 
-**Afhankelijkheden:** E031
+**Dependencies:** E031
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
-### E033 — Vierpuntsamplitude berekenen
+### E033 — Calculation of a four-point amplitude
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Levert de agent-afbeelding een volledige amplitude inclusief gewichten?
+**Question:** Does the agent mapping yield a complete amplitude, including its weights?
 
-**Methode:** Voer één gekozen vierpuntsproces uit, inclusief kinematica en canonical form.
+**Method:** Calculate one selected four-point process, including the kinematics and canonical form.
 
-**Controle:** Bestaande onafhankelijke amplitude in dezelfde theoretische sector.
+**Control:** Use an existing independent amplitude from the same theoretical sector.
 
-**Acceptatie:** Exacte symbolische gelijkheid of vooraf vastgelegde numerieke tolerantie.
+**Acceptance criterion:** Obtain exact symbolic agreement or agreement within a prespecified numerical tolerance.
 
-**Stopcriterium:** Ontbrekende normalisatie, spin of momentum blokkeert een fysische claim.
+**Stopping rule:** Make no physical claim if normalisation, spin or momentum is missing.
 
-**Afhankelijkheden:** E031, E032
+**Dependencies:** E031, E032
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
-### E034 — Vijfpuntsvoorspelling zonder opnieuw fitten
+### E034 — Five-point prediction without refitting
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Generaliseert de vierpuntsconstructie?
+**Question:** Does the four-point construction generalise?
 
-**Methode:** Bevries de parameters uit E033 en bereken een vijfpuntsgeval.
+**Method:** Fix the parameters from E033 and calculate a five-point case.
 
-**Controle:** Onafhankelijke standaardberekening.
+**Control:** Perform an independent standard calculation.
 
-**Acceptatie:** Overeenstemming op ongeziene kinematische punten zonder extra fitparameters.
+**Acceptance criterion:** Obtain agreement at unseen kinematic points without additional fit parameters.
 
-**Stopcriterium:** Bij extra vrijheid eerst modelcomplexiteit rapporteren.
+**Stopping rule:** If the model needs extra degrees of freedom, report its complexity first.
 
-**Afhankelijkheden:** E033
+**Dependencies:** E033
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
-### E035 — Factorisatie en unitariteit
+### E035 — Factorisation and unitarity
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Heeft de kandidaatamplitude de juiste residuen op fysieke polen?
+**Question:** Does the candidate amplitude have the correct residues at physical poles?
 
-**Methode:** Neem lage-dimensie factorisatielimieten en vergelijk met producten van lagere amplitudes.
+**Method:** Take factorisation limits in low dimensions and compare the residues with products of lower-point amplitudes.
 
-**Controle:** Bekende pool en gecontroleerde vervormde foutamplitude.
+**Control:** Use a known pole and an incorrect amplitude with a controlled deformation.
 
-**Acceptatie:** Alle vooraf gekozen residuen kloppen; onfysieke polen ontbreken.
+**Acceptance criterion:** All preselected residues agree and no unphysical poles appear.
 
-**Stopcriterium:** Een mooie geometrie met verkeerde polen wordt afgewezen.
+**Stopping rule:** Reject a geometry that yields incorrect poles regardless of its mathematical appeal.
 
-**Afhankelijkheden:** E033, E034
+**Dependencies:** E033, E034
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
-### E036 — Lorentzsymmetrie van de projectie
+### E036 — Lorentz symmetry of the projection
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Zijn voorspellingen onafhankelijk van een gekozen inertiaalframe?
+**Question:** Are the predictions independent of the choice of inertial frame?
 
-**Methode:** Transformeer dezelfde kinematische configuraties en vergelijk invarianten.
+**Method:** Transform the same kinematic configurations and compare invariants.
 
-**Controle:** Bekende Lorentz-invariante amplitude.
+**Control:** Use a known Lorentz-invariant amplitude.
 
-**Acceptatie:** Verschillen onder vooraf gespecificeerde precisie voor een vast boostrooster.
+**Acceptance criterion:** Differences remain below the prespecified precision threshold across a fixed grid of boosts.
 
-**Stopcriterium:** Een voorkeursframe is een extra toetsbare aanname, niet stilzwijgend toegestaan.
+**Stopping rule:** Identify any preferred frame as an additional testable assumption.
 
-**Afhankelijkheden:** E033
+**Dependencies:** E033
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
-### E037 — Lokaliteit van observeerbare commutatoren
+### E037 — Locality of commutators of observables
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Herstelt de nieuwe beschrijving gewone microcausaliteit waar die getest is?
+**Question:** Does the new description recover standard microcausality where it has been tested?
 
-**Methode:** Construeer observeerbaren uit de projectie en bereken spacelike commutatoren in een beperkte sector.
+**Method:** Construct observables from the projection and compute their commutators at spacelike separation in a restricted sector.
 
-**Controle:** Lokale vrije-veldreferentie.
+**Control:** Use a local free field as the reference.
 
-**Acceptatie:** Correcte nulstructuur en expliciete domeinbeperking.
+**Acceptance criterion:** The commutators vanish where required and the domain of validity is explicit.
 
-**Stopcriterium:** Geen algemene causaliteitsclaim uit alleen gelijke verstrooiingskansen.
+**Stopping rule:** Do not infer general causality from agreement in scattering probabilities alone.
 
-**Afhankelijkheden:** E035, E036
+**Dependencies:** E035, E036
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
-### E038 — Afstand reconstrueren uit relaties
+### E038 — Reconstructing distances from relationships
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Levert het model een robuuste meetbare afstand in plaats van willekeurige layout?
+**Question:** Does the model yield robust, measurable distances independent of an arbitrary layout?
 
-**Methode:** Reconstrueer lage-dimensie afstandsmatrices uit vooraf gedefinieerde correlaties of commute times.
+**Method:** Reconstruct low-dimensional distance matrices from predefined correlations or commute times.
 
-**Controle:** Bekend rooster, permutaties van labels en ruisnulls.
+**Control:** Use a known lattice, label permutations and noise-based null models.
 
-**Acceptatie:** Geometrische fouten op holdout en invariantie onder herlabeling gekwantificeerd.
+**Acceptance criterion:** Quantify geometric errors on held-out data and invariance under relabelling.
 
-**Stopcriterium:** Een grafiekafstand wordt pas meter na E015-kalibratie.
+**Stopping rule:** Express graph distances in metres only after calibration under E015.
 
-**Afhankelijkheden:** E009, E015, E031
+**Dependencies:** E009, E015, E031
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
-### E039 — Verborgen verbinding bestuurbaar maken
+### E039 — Control of a hidden connection
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Kan één lokale toegestane interventie een nieuwe effectieve verbinding creëren?
+**Question:** Can one permitted local intervention create a new effective connection?
 
-**Methode:** Definieer een energiekost en bereikbare controller; vergelijk bestaande en gewijzigde grafiek.
+**Method:** Specify the energy cost and a controller that can be implemented. Compare the original and modified graphs.
 
-**Controle:** Globale rewrite uitgesloten; alle ouderklokstappen worden geteld.
+**Control:** Exclude global rewrites and count every step of the underlying clock.
 
-**Acceptatie:** Nieuwe verbinding heeft expliciete ontstaansdynamica, resourcekosten en voorspelbare output.
+**Acceptance criterion:** Describe the dynamics that create the connection, quantify the resource costs and predict the output.
 
-**Stopcriterium:** Zonder actuator of lokaal ontstaan blijft dit een grafiekbewerking.
+**Stopping rule:** Without an actuator or a local formation process, the change remains a graph operation.
 
-**Afhankelijkheden:** E016, E029, E037, E038
+**Dependencies:** E016, E029, E037, E038
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
-### E040 — Identificeerbaarheid en nieuwe natuurkunde
+### E040 — Identifiability and new physics
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Zijn verschillende ontologieën experimenteel onderscheidbaar?
+**Question:** Can experiments distinguish between different ontologies?
 
-**Methode:** Zoek parameterdegeneraties en pas likelihoodprofielen toe op bevroren scatteringdata.
+**Method:** Search for parameter degeneracies and apply likelihood profiling to a fixed scattering dataset.
 
-**Controle:** Standaardtheorie en gepermuteerde dataset.
+**Control:** Use the standard theory and a permuted dataset.
 
-**Acceptatie:** Eén vooraf gedefinieerd onderscheidend effect overleeft complexiteit en onzekerheid.
+**Acceptance criterion:** One predefined distinguishing effect survives adjustment for complexity and uncertainty.
 
-**Stopcriterium:** Volledig gelijke waarneembare voorspellingen leveren geen nieuwe voortstuwingsroute.
+**Stopping rule:** Identical observable predictions provide no new route to propulsion.
 
-**Afhankelijkheden:** E034, E036, E037
+**Dependencies:** E034, E036, E037
 
-**Primaire bronnen:** [bron 1](https://www.mdpi.com/1099-4300/25/1/129); [bron 2](https://arxiv.org/abs/1312.2007)
+**Primary sources:** [source 1](https://www.mdpi.com/1099-4300/25/1/129) · [source 2](https://arxiv.org/abs/1312.2007)
 
 
-## Onderzoekslijn 5 — Alternatieven buiten een klassieke ruimtetijdbeschrijving
+## Research track 5 — Alternatives to a classical spacetime description
 
-### E041 — Tensor-netwerkgeometrie onder lokale sturing
+### E041 — Local control of tensor network geometry
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Verandert een bestuurbare grensinteractie de gereconstrueerde bulkafstand?
+**Question:** Does a controllable boundary interaction change the reconstructed bulk distance?
 
-**Methode:** Gebruik een klein tensor-netwerk met expliciete Hamiltoniaan en klok; varieer alleen lokale koppelingen.
+**Method:** Use a small tensor network with an explicit Hamiltonian and clock. Vary only local couplings.
 
-**Controle:** Ongewijzigd netwerk en gewone lokale excitatiepropagatie.
+**Control:** Use the unchanged network and ordinary local propagation of excitations.
 
-**Acceptatie:** Afstandseffect en werk/kanaalkosten worden apart gemeten.
+**Acceptance criterion:** Measure the distance effect separately from the work and channel costs.
 
-**Stopcriterium:** Gereconstrueerde bulkafstand is geen bewezen ruimtevaartafstand.
+**Stopping rule:** A reconstructed bulk distance has no established interpretation as a distance for space travel.
 
-**Afhankelijkheden:** E015, E024, E029
+**Dependencies:** E015, E024, E029
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/1005.3035)
+**Primary sources:** [source 1](https://arxiv.org/abs/1005.3035)
 
-### E042 — Causale verzamelingen en voortplanting
+### E042 — Causal sets and propagation
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Blijft een emergent rooster lokaal bij verfijning?
+**Question:** Does an emergent lattice preserve locality under refinement?
 
-**Methode:** Simuleer een kleine causale verzameling; bepaal retarded propagator en dimensieschatting.
+**Method:** Simulate a small causal set, calculate the retarded propagator and estimate the dimension.
 
-**Controle:** Bekend Minkowski-sprinkling en expliciet acausale rand.
+**Control:** Use a known sprinkling in Minkowski spacetime and an explicitly acausal edge.
 
-**Acceptatie:** Lichtkegelstructuur en schaalgedrag binnen vooraf vastgelegde grenzen.
+**Acceptance criterion:** The light-cone structure and scaling behaviour fall within prespecified bounds.
 
-**Stopcriterium:** Discretisatiefouten worden geen FTL-signalen.
+**Stopping rule:** Do not interpret discretisation errors as faster-than-light signals.
 
-**Afhankelijkheden:** E010, E015
+**Dependencies:** E010, E015
 
-**Primaire bronnen:** [bron 1](https://doi.org/10.1103/PhysRevLett.59.521)
+**Primary sources:** [source 1](https://doi.org/10.1103/PhysRevLett.59.521)
 
-### E043 — Emergente geometrie en dispersie
+### E043 — Emergent geometry and dispersion
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Voorspelt een gekozen discrete dynamica waarneembare energieafhankelijke snelheid?
+**Question:** Does the chosen discrete model predict an observable dependence of speed on energy?
 
-**Methode:** Leg één dynamisch model vast; bereken dispersierelatie en vergelijk continuümlimiet.
+**Method:** Fix one dynamical model, derive the dispersion relation and compare it with the continuum limit.
 
-**Controle:** Roosterartefacten op drie resoluties.
+**Control:** Check lattice artefacts at three resolutions.
 
-**Acceptatie:** Afwijking heeft eenheden, limiet en vergelijking met bestaande observatiegrenzen.
+**Acceptance criterion:** State the units and limiting behaviour of the deviation and compare it with existing observational bounds.
 
-**Stopcriterium:** Geen universele conclusie uit één discretisatie.
+**Stopping rule:** Avoid universal conclusions from a single discretisation.
 
-**Afhankelijkheden:** E015, E042
+**Dependencies:** E015, E042
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/hep-th/0105267)
+**Primary sources:** [source 1](https://arxiv.org/abs/hep-th/0105267)
 
-### E044 — Analoge horizon versus lichtfront
+### E044 — Analogue horizons and the light front
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Is een analoge superluminale groepssnelheid echte informatieoverdracht?
+**Question:** Does an apparently superluminal group velocity in an analogue system transmit new information?
 
-**Methode:** Simuleer een causaal gefilterde puls met eindige stijgtijd en vooraf gerandomiseerde nieuwe informatie; geen gelijktijdige aanname van strikte bandbegrenzing en een scherpe nieuwe front.
+**Method:** Simulate a causally filtered pulse with a finite rise time and new information randomised in advance. Do not assume both a strict bandwidth limit and a sharp new wavefront.
 
-**Controle:** Piekverschuiving zonder nieuwe informatie; causale responskernel.
+**Control:** Use a peak shift carrying no new information and a causal response kernel.
 
-**Acceptatie:** Frontaankomst, piek en detectorlatentie apart geregistreerd.
+**Acceptance criterion:** Record wavefront arrival, peak time and detector latency separately.
 
-**Stopcriterium:** Een vervroegde pulsmaximumpositie telt niet als FTL.
+**Stopping rule:** An earlier pulse peak does not establish faster-than-light transmission.
 
-**Afhankelijkheden:** E017, E024
+**Dependencies:** E017, E024
 
-**Primaire bronnen:** [bron 1](https://www.nature.com/articles/nature02016)
+**Primary sources:** [source 1](https://www.nature.com/articles/nature02016)
 
-### E045 — GJW-kanaal inclusief grensinteractie
+### E045 — The GJW channel including its boundary interaction
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Komt traversabiliteit uit een expliciete koppeling die zelf een resource is?
+**Question:** Does traversability depend on an explicit coupling that itself counts as a resource?
 
-**Methode:** Reproduceer een minimaal double-trace-model met aan/uitvergelijking en complete communicatieboekhouding.
+**Method:** Reproduce a minimal double-trace model. Compare the coupling switched on and off, accounting for all communication resources.
 
-**Controle:** Ontkoppelde grenzen en expliciete tijdslatentie van de koppeling.
+**Control:** Use uncoupled boundaries and explicitly account for the latency of the coupling.
 
-**Acceptatie:** Rapporteer overdracht en totale benodigde causale infrastructuur.
+**Acceptance criterion:** Report the transfer and all causal infrastructure required.
 
-**Stopcriterium:** Geen claim dat verstrengeling alleen een FTL-poort opent.
+**Stopping rule:** Do not claim that entanglement alone opens a faster-than-light channel.
 
-**Afhankelijkheden:** E024, E029
+**Dependencies:** E024, E029
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/1608.05687)
+**Primary sources:** [source 1](https://arxiv.org/abs/1608.05687)
 
-### E046 — Wormgat en terugwerking van het signaal
+### E046 — Wormhole backreaction from the signal
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Hoeveel informatie kan een ideaal traversabel model dragen voor de eigen bron het sluit?
+**Question:** How much information can an idealised traversable wormhole carry before the signal’s own gravitational effect closes it?
 
-**Methode:** Varieer signaalenergie in een gespecificeerd semiklassiek model en bereken backreaction.
+**Method:** Vary the signal energy in a specified semiclassical model and calculate the backreaction.
 
-**Controle:** Testdeeltjeslimiet.
+**Control:** Use the test-particle limit.
 
-**Acceptatie:** Capaciteit en stabiliteitsgrens met onzekerheid en geldigheidsdomein.
+**Acceptance criterion:** Report the capacity and stability threshold with uncertainties and the domain of validity.
 
-**Stopcriterium:** Stop buiten semiklassieke geldigheid; geen macroscopische extrapolatie.
+**Stopping rule:** Stop at the limits of the semiclassical approximation. Do not extrapolate to macroscopic scales.
 
-**Afhankelijkheden:** E045
+**Dependencies:** E045
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/1608.05687)
+**Primary sources:** [source 1](https://arxiv.org/abs/1608.05687)
 
-### E047 — Tijdsverschil tussen wormgatmonden
+### E047 — Time offset between wormhole mouths
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Kan een route klokgelijkheid behouden zonder gesloten causale lus?
+**Question:** Can a route keep the clocks in agreement without forming a closed causal loop?
 
-**Methode:** Integreer de eigentijden van twee mondtrajecten en zoek retourlussen.
+**Method:** Integrate proper time along both mouth trajectories and search for return loops.
 
-**Controle:** Gesynchroniseerde statische monden.
+**Control:** Use synchronised, stationary mouths.
 
-**Acceptatie:** Kleine klokafwijking en afwezigheid van de vooraf gedefinieerde causale lus in het model.
+**Acceptance criterion:** The clocks differ only slightly and the predefined causal loop is absent from the model.
 
-**Stopcriterium:** Een vereiste vooraf geplaatste mond blijft een missiebeperking.
+**Stopping rule:** Any requirement to position a mouth in advance remains a mission constraint.
 
-**Afhankelijkheden:** E045
+**Dependencies:** E045
 
-**Primaire bronnen:** [bron 1](https://doi.org/10.1103/PhysRevLett.61.1446)
+**Primary sources:** [source 1](https://doi.org/10.1103/PhysRevLett.61.1446)
 
-### E048 — Van AdS-model naar ons heelal
+### E048 — From an AdS model to our universe
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Welke aannames breken wanneer de bekende grensconstructie wordt veranderd?
+**Question:** Which assumptions fail when the known boundary construction changes?
 
-**Methode:** Inventariseer randvoorwaarden, externe koppeling en materie; probeer één concrete asymptotisch vlakke variant.
+**Method:** List the boundary conditions, external coupling and matter content. Test one specific asymptotically flat variant.
 
-**Controle:** Gereproduceerd oorspronkelijke AdS-geval.
+**Control:** Reproduce the original AdS case.
 
-**Acceptatie:** Expliciete nieuwe oplossing of een gedocumenteerde blokkade.
+**Acceptance criterion:** Provide either an explicit new solution or a documented obstruction.
 
-**Stopcriterium:** Geen extrapolatie van een AdS-dualiteit naar een bouwbaar schip.
+**Stopping rule:** Do not extrapolate an AdS duality to a buildable spacecraft.
 
-**Afhankelijkheden:** E045, E046
+**Dependencies:** E045, E046
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/1608.05687)
+**Primary sources:** [source 1](https://arxiv.org/abs/1608.05687)
 
-### E049 — Extra dimensie als kortere route
+### E049 — An extra dimension as a shorter route
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Levert een exact gedefinieerde bulkgeometrie een waarneembare causale shortcut?
+**Question:** Does a precisely defined bulk geometry yield an observable causal shortcut?
 
-**Methode:** Bereken bulk- en branegeodeten, bronvoorwaarden en klokvergelijking voor één model.
+**Method:** For one model, compute the bulk and brane geodesics, determine the source conditions and compare the clocks.
 
-**Controle:** Dezelfde geometrie zonder extra-dimensionale vervorming.
+**Control:** Use the same geometry without the extra-dimensional deformation.
 
-**Acceptatie:** Aankomsttijd inclusief instap/uitstap en materiaaleisen; bestaande grenzen verwerkt.
+**Acceptance criterion:** Report arrival time including entry and exit, specify material requirements and account for existing constraints.
 
-**Stopcriterium:** Niet-detecteerbare of onbestuurbare bulk blijft een theoretisch scenario.
+**Stopping rule:** A bulk that cannot be detected or controlled remains a theoretical scenario.
 
-**Afhankelijkheden:** E015, E036
+**Dependencies:** E015, E036
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/hep-ph/9910235)
+**Primary sources:** [source 1](https://arxiv.org/abs/hep-ph/9910235)
 
-### E050 — Gewijzigde zwaartekracht zonder verborgen instabiliteit
+### E050 — Modified gravity and hidden instabilities
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Verschuift negatieve energie alleen naar een ongezond extra veld?
+**Question:** Does the model merely shift negative energy into a pathological extra field?
 
-**Methode:** Kies één expliciete actie; bereken kinetische tekens, karakteristieken en lineaire perturbaties.
+**Method:** Choose one explicit action. Determine the signs of the kinetic terms, the characteristics and the linear perturbations.
 
-**Controle:** Gezonde GR-limiet en bekende ghost-variant.
+**Control:** Use a well-behaved general relativity limit and a variant with a known ghost.
 
-**Acceptatie:** Geen ghost/gradient-instabiliteit binnen cutoff; constraints en waarnemingen respecteren.
+**Acceptance criterion:** Rule out ghost and gradient instabilities below the cutoff and satisfy the constraints and observational bounds.
 
-**Stopcriterium:** Een effectieve negatieve bron zonder gezonde dynamica wordt afgewezen.
+**Stopping rule:** Reject an effective negative source if its dynamics are pathological.
 
-**Afhankelijkheden:** E036
+**Dependencies:** E036
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/2105.03079)
+**Primary sources:** [source 1](https://arxiv.org/abs/2105.03079)
 
 
-## Onderzoekslijn 6 — Warpgeometrie en energievoorwaarden
+## Research track 6 — Warp geometry and energy conditions
 
-### E051 — Alcubierre-metriek tegenover vlakke ruimte
+### E051 — The Alcubierre metric and flat spacetime
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Reproduceert een onafhankelijke berekening de kromming en stress van de gekozen bubbel?
+**Question:** Does an independent calculation reproduce the curvature and stress of the selected bubble?
 
-**Methode:** Bereken Einstein-tensor en vlakke limiet voor dezelfde genormaliseerde vormfunctie.
+**Method:** Calculate the Einstein tensor and the flat limit for the same normalised shape function.
 
-**Controle:** Nulsnelheid en ruimtelijk constante shift moeten vlakke ruimte opleveren.
+**Control:** Zero velocity and a spatially constant shift must each yield flat spacetime.
 
-**Acceptatie:** Analytische componenten, dimensies en numerieke limieten stemmen binnen vooraf vastgelegde fout overeen.
+**Acceptance criterion:** The analytical components, dimensions and numerical limits agree within the prespecified error margin.
 
-**Stopcriterium:** Stop bij teken-, eenheden- of vlakke-limietfout; geen energiescan tot herstel.
+**Stopping rule:** Stop if there is an error in a sign, a unit or the flat limit. Correct it before scanning energy values.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/0009013); [bron 2](https://arxiv.org/html/2105.03079v2)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/0009013) · [source 2](https://arxiv.org/html/2105.03079v2)
 
-### E052 — Natário zonder volume-expansie
+### E052 — Natário geometry without volume expansion
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Blijft het voorgestelde transport bestaan als de expansiescalar nul is?
+**Question:** Does the proposed transport persist when the expansion scalar vanishes?
 
-**Methode:** Reproduceer een divergentievrije shift en vergelijk kromming, nullijnen en stress met Alcubierre.
+**Method:** Reproduce a divergence-free shift and compare the curvature, null curves and stress with those of the Alcubierre geometry.
 
-**Controle:** Vlakke shift en identieke buitengrens; vergelijk dezelfde fysieke trajectcondities.
+**Control:** Use a shift that gives flat spacetime and an identical outer boundary. Match the physical trajectory conditions.
 
-**Acceptatie:** Expansie nul en overige geometrische diagnostiek afzonderlijk bevestigd; energietekort expliciet gerapporteerd.
+**Acceptance criterion:** Verify zero expansion and the other geometric diagnostics separately. Report the energy deficit explicitly.
 
-**Stopcriterium:** Stop als alleen coördinatensnelheid of een onjuiste expansieformule het verschil verklaart.
+**Stopping rule:** Stop if coordinate speed alone or an incorrect expansion formula explains the difference.
 
-**Afhankelijkheden:** E051
+**Dependencies:** E051
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/0110086); [bron 2](https://arxiv.org/html/2105.03079v2)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/0110086) · [source 2](https://arxiv.org/html/2105.03079v2)
 
-### E053 — W1-integratie onafhankelijk narekenen
+### E053 — Independent recalculation of the W1 integral
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Kan de bestaande W1-uitkomst worden gereproduceerd met onafhankelijk opgebouwde quadratuur?
+**Question:** Can an independently constructed quadrature reproduce the existing W1 result?
 
-**Methode:** Bevries eerst bronparameters, integrand en eenheden; vergelijk adaptieve quadratuur met een tweede methode.
+**Method:** First fix the source parameters, integrand and units. Compare adaptive quadrature with a second method.
 
-**Controle:** Analytische eenvoudige limiet en toenemend integratiedomein.
+**Control:** Use a simple analytical limit and progressively enlarge the integration domain.
 
-**Acceptatie:** Zelfde integraal met convergentiegrens en controleerbare herkomst van alle parameters.
+**Acceptance criterion:** Obtain the same integral with a convergence bound and verifiable provenance for every parameter.
 
-**Stopcriterium:** HOLD zolang bronparameters, protocol of eerder W1-resultaat niet exact zijn vastgesteld.
+**Stopping rule:** Keep this study on HOLD until the exact source parameters, protocol and previous W1 result are established.
 
-**Afhankelijkheden:** E051
+**Dependencies:** E051
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/0009013); [bron 2](https://arxiv.org/html/2602.18023v6)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/0009013) · [source 2](https://arxiv.org/html/2602.18023v6)
 
-### E054 — Positieve energie voor één waarnemer toetsen
+### E054 — Positive energy for a single observer
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Is positieve T00 voldoende om de zwakke energievoorwaarde te bewijzen?
+**Question:** Does a positive T00 suffice to establish the weak energy condition?
 
-**Methode:** Bereken T(u,u) voor diag(1,-2,0,0), een boost van 0,8c en een nullvector.
+**Method:** Evaluate T(u,u) for diag(1,-2,0,0), a boost of 0.8c and a null vector.
 
-**Controle:** De rustwaarnemer meet positieve energie; dezelfde tensor wordt voor alle vergelijkingen gebruikt.
+**Control:** The observer at rest measures positive energy. Use the same tensor for every comparison.
 
-**Acceptatie:** Model toont rustenergie 1, boostenergie -0,7777778 en nullcontractie -1; geen claim over een gebouwd materiaal.
+**Acceptance criterion:** The model gives a rest-frame energy of 1, a boosted energy of -0.7777778 and a null contraction of -1. Make no claim about a fabricated material.
 
-**Stopcriterium:** Stop iedere fysieke energieclaim die alleen op één gunstige waarnemer berust.
+**Stopping rule:** Reject any physical energy claim based solely on a single favourable observer.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Uitvoer:** [results/physics_baseline_results.json](../results/physics_baseline_results.json), record `/energy_condition_counterexample`.
+**Output:** [results/physics_baseline_results.json](../results/physics_baseline_results.json), record `/energy_condition_counterexample`.
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2105.03079v2); [bron 2](https://arxiv.org/html/2602.18023v6)
+**Primary sources:** [source 1](https://arxiv.org/html/2105.03079v2) · [source 2](https://arxiv.org/html/2602.18023v6)
 
-### E055 — Snelheidsschaal van de energiebehoefte
+### E055 — Scaling of energy requirements with speed
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Hoe verandert negatieve energie wanneer alleen de snelheid van een vast profiel wijzigt?
+**Question:** How does negative energy change when only the speed of a fixed profile varies?
 
-**Methode:** Scan snelheid bij vaste vorm, wanddikte, eenheden en integratiegrens.
+**Method:** Vary the speed while keeping the shape, wall thickness, units and integration boundary fixed.
 
-**Controle:** Nulsnelheid en twee onafhankelijk berekende snelheidsparen.
+**Control:** Use zero speed and two independently calculated pairs of speeds.
 
-**Acceptatie:** Verwachte schaalwet wordt bevestigd of een reproduceerbare afwijking met oorzaak gerapporteerd.
+**Acceptance criterion:** Confirm the expected scaling law or report a reproducible deviation and its cause.
 
-**Stopcriterium:** Stop vergelijking bij ongemerkte profiel-, volume- of klokwijziging.
+**Stopping rule:** Stop the comparison if the profile, volume or clock changes without being accounted for.
 
-**Afhankelijkheden:** E051, E053
+**Dependencies:** E051, E053
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.18023v6)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.18023v6)
 
-### E056 — Betwiste Fuchs-schil en TOV-vergelijking
+### E056 — The disputed Fuchs shell and the TOV equation
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Voldoet de gepubliceerde schilconstructie aan alle opgegeven Einstein- en materievergelijkingen?
+**Question:** Does the published shell construction satisfy all the stated Einstein and matter equations?
 
-**Methode:** Implementeer Fuchs en de kritiek van Barzegar/Buchert/Vigneron onafhankelijk; vergelijk tensorresiduen.
+**Method:** Independently implement the Fuchs construction and the critique by Barzegar, Buchert and Vigneron. Compare tensor residuals.
 
-**Controle:** Bekende sferische oplossing met dezelfde conventies en randvoorwaarden.
+**Control:** Use a known spherical solution with the same conventions and boundary conditions.
 
-**Acceptatie:** Residualen en verfijning beslissen welk deel reproduceert; een preprintkritiek telt niet vooraf als weerlegging.
+**Acceptance criterion:** Use residuals and numerical refinement to determine which parts can be reproduced. A preprint critique alone does not establish a refutation.
 
-**Stopcriterium:** Stop positief-energie- of bouwbaarheidsclaim bij onverklaarde residualen of verschillende aannames.
+**Stopping rule:** Suspend claims of positive energy or practical feasibility if residuals remain unexplained or assumptions differ.
 
-**Afhankelijkheden:** E051, E054
+**Dependencies:** E051, E054
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2405.02709v1); [bron 2](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/html/2405.02709v1) · [source 2](https://arxiv.org/html/2602.16495v1)
 
-### E057 — Coördinatenwissel zonder schijnversnelling
+### E057 — Separating coordinate effects from physical acceleration
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Verdwijnt een vermeende ruimtetijdshortcut na een coördinatenonafhankelijke vergelijking?
+**Question:** Does a proposed spacetime shortcut disappear in a coordinate-independent comparison?
 
-**Methode:** Transformeer dezelfde geometrie en bereken krommingsinvarianten plus eigentijd van dezelfde eindpuntgebeurtenissen.
+**Method:** Transform the same geometry and calculate curvature invariants and elapsed proper time between the same endpoint events.
 
-**Controle:** Vlakke ruimte in afwijkende coördinaten.
+**Control:** Represent flat spacetime in nonstandard coordinates.
 
-**Acceptatie:** Alle invarianten blijven gelijk; alleen een echte meetbare aankomstverbetering kan de shortcutclaim dragen.
+**Acceptance criterion:** All invariants remain unchanged. A shortcut claim requires a measurable improvement in arrival time.
 
-**Stopcriterium:** Stop als de claim alleen uit een coördinatensnelheid volgt.
+**Stopping rule:** Stop if the claim rests solely on a coordinate speed.
 
-**Afhankelijkheden:** E051
+**Dependencies:** E051
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9805003); [bron 2](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9805003) · [source 2](https://arxiv.org/html/2602.16495v1)
 
-### E058 — Causale mogelijkheid van bubbelvorming
+### E058 — Causal feasibility of bubble formation
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Kunnen de vereiste begin- en randgegevens zonder toekomstige beïnvloeding worden vastgelegd?
+**Question:** Can the required initial and boundary data be set without influence from the future?
 
-**Methode:** Construeer het causale diagram en toets of de voorbereidingsregio het hele benodigde brongebied kan bereiken.
+**Method:** Construct the causal diagram and test whether the preparation region can reach the entire required source region.
 
-**Controle:** Vooraf aanwezige bubbel onderscheiden van een vanuit vlakke ruimte opgebouwde bubbel.
+**Control:** Distinguish a pre-existing bubble from one formed in initially flat spacetime.
 
-**Acceptatie:** Iedere noodzakelijke ingreep heeft een toegestane causale voorgeschiedenis.
+**Acceptance criterion:** Every necessary intervention has a permissible causal history.
 
-**Stopcriterium:** Stop onboard-vormingsclaim als de oplossing reeds buiten bereik vooraf geplaatst moet zijn.
+**Stopping rule:** Drop the claim of onboard formation if part of the solution must already be in place beyond the vehicle’s reach.
 
-**Afhankelijkheden:** E057
+**Dependencies:** E057
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9702049); [bron 2](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9702049) · [source 2](https://arxiv.org/html/2602.16495v1)
 
-### E059 — Bereikbaarheid van de voorste wand
+### E059 — Reachability of the front wall
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Blijft de bubbelwand bestuurbaar vanuit het passagiersgebied?
+**Question:** Can the passenger compartment retain control of the bubble wall?
 
-**Methode:** Integreer lichtsignalen vanuit het centrum bij overgang van subluminale naar superluminale beweging.
+**Method:** Integrate the paths of light signals from the centre during the transition from subluminal to superluminal motion.
 
-**Controle:** Subluminaal profiel met dezelfde wandvorm.
+**Control:** Use a subluminal profile with the same wall shape.
 
-**Acceptatie:** Bereikbaarheidskaart met horizonlocatie en volledige definitie van externe infrastructuur.
+**Acceptance criterion:** Provide a reachability map showing the horizon location and specify all external infrastructure.
 
-**Stopcriterium:** Stop volledig autonome besturingsclaim bij een onbereikbare actuatorregio.
+**Stopping rule:** Withdraw the claim of fully autonomous control if any actuator region is unreachable.
 
-**Afhankelijkheden:** E051, E058
+**Dependencies:** E051, E058
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9702049); [bron 2](https://arxiv.org/abs/0904.0141)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9702049) · [source 2](https://arxiv.org/abs/0904.0141)
 
-### E060 — Extra stress bij versnellen
+### E060 — Additional stress during acceleration
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Welke extra stress ontstaat wanneer een constante-snelheidsoplossing versnelt?
+**Question:** What additional stress arises when a constant-velocity solution undergoes acceleration?
 
-**Methode:** Bereken alle tijdafgeleiden voor een glad versnellingstraject en vergelijk met de constante-snelheidsbron.
+**Method:** Calculate all time derivatives for a smooth acceleration trajectory and compare the source with the constant-velocity source.
 
-**Controle:** Identieke oplossing bij nulversnelling.
+**Control:** Recover the identical solution at zero acceleration.
 
-**Acceptatie:** Volledige tensor en energiestroom blijven expliciet; extra termen worden niet weggecoördineerd.
+**Acceptance criterion:** Show the complete tensor and energy flux. Retain all extra terms through coordinate changes.
 
-**Stopcriterium:** Stop als constante-snelheidsresultaten zonder nieuwe bronanalyse worden hergebruikt.
+**Stopping rule:** Stop if constant-velocity results are reused without a fresh source analysis.
 
-**Afhankelijkheden:** E051, E056
+**Dependencies:** E051, E056
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2405.02709v1); [bron 2](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/html/2405.02709v1) · [source 2](https://arxiv.org/html/2602.16495v1)
 
 
-## Onderzoekslijn 7 — Fysieke bronnen en quantumenergielimieten
+## Research track 7 — Physical sources and quantum energy bounds
 
-### E061 — Casimir-opstelling inclusief draagconstructie
+### E061 — Casimir apparatus including the support structure
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** expert_lab.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** expert_lab.
 
-**Vraag:** Wat is de volledige gravitatiebron van een Casimir-opstelling?
+**Question:** What is the total gravitational source of a Casimir apparatus?
 
-**Methode:** Modelleer platen, steunspanningen, elektromagnetisch veld en voorbereidingswerk samen.
+**Method:** Model the plates, support stresses, electromagnetic field and preparation work together.
 
-**Controle:** Dezelfde lege mechanische opstelling en gewijzigde plaatafstand.
+**Control:** Use the same empty mechanical assembly and vary the plate separation.
 
-**Acceptatie:** Volledige stress-energiebalans en voorspelde meetgrootheid met onzekerheid; lokale negatieve bijdrage apart zichtbaar.
+**Acceptance criterion:** Provide a complete stress-energy balance and a predicted observable with uncertainty. Identify the local negative contribution separately.
 
-**Stopcriterium:** Stop extrapolatie naar warp als platen, steun of benodigde arbeid ontbreken.
+**Stopping rule:** Do not extrapolate to warp geometries if the plates, supports or required work are missing.
 
-**Afhankelijkheden:** E054, E065
+**Dependencies:** E054, E065
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9702026); [bron 2](https://arxiv.org/abs/1807.04726)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9702026) · [source 2](https://arxiv.org/abs/1807.04726)
 
-### E062 — Geknepen kwantumtoestand met pompcontrole
+### E062 — A squeezed quantum state with pump controls
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P2. **Middel:** expert_lab.
+**Status:** PROPOSED — not yet run. **Priority:** P2. **Resource class:** expert_lab.
 
-**Vraag:** Kan een voorbereide toestand de voorspelde negatieve lokale energiebijdrage reproduceerbaar geven?
+**Question:** Can a prepared state reproducibly yield the predicted local contribution of negative energy?
 
-**Methode:** Ontwerp fasegevoelige meting met identieke pomp-uit- en klassieke-veldcontrole.
+**Method:** Design a phase-sensitive measurement with otherwise identical pump-off and classical-field controls.
 
-**Controle:** Pomp uit, willekeurige fase en hetzelfde gemiddeld klassieke vermogen.
+**Control:** Switch off the pump, randomise the phase and match the mean classical power in the respective controls.
 
-**Acceptatie:** Veldstatistiek en totale pomparbeid reproduceerbaar; geen gravitatie- of FTL-claim uit alleen optische squeezing.
+**Acceptance criterion:** Reproduce the field statistics and total pump work. Draw no gravitational or faster-than-light conclusions from optical squeezing alone.
 
-**Stopcriterium:** Stop bij postselectie of detectorartefact dat het effect verklaart.
+**Stopping rule:** Stop if postselection or a detector artefact accounts for the effect.
 
-**Afhankelijkheden:** E065
+**Dependencies:** E065
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9702026); [bron 2](https://arxiv.org/abs/gr-qc/0209036)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9702026) · [source 2](https://arxiv.org/abs/gr-qc/0209036)
 
-### E063 — Maxwell-bron versus Natário-tensor
+### E063 — A Maxwell source for the Natário tensor
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Kan het vereiste tensorpatroon uit uitsluitend klassieke elektromagnetische velden ontstaan?
+**Question:** Can classical electromagnetic fields alone generate the required tensor structure?
 
-**Methode:** Vergelijk trace, eigenwaarden en Maxwell-voorwaarden met de doelgeometrie; voeg plasma alleen expliciet toe.
+**Method:** Compare the tensor trace, eigenvalues and Maxwell constraints with the target geometry. Include plasma only as an explicit model component.
 
-**Controle:** Bekende elektromagnetische stress-tensor in vlakke ruimte.
+**Control:** Use a known electromagnetic stress tensor in flat spacetime.
 
-**Acceptatie:** Alle componenten en materievergelijkingen kloppen; tracevrije Maxwell-eigenschap wordt correct toegepast.
+**Acceptance criterion:** Match all components and satisfy the matter equations. Apply the tracelessness of the Maxwell tensor correctly.
 
-**Stopcriterium:** Stop puur-elektromagnetische claim bij onverenigbare trace of ontbrekende materiedynamica.
+**Stopping rule:** Withdraw the purely electromagnetic claim if the trace is incompatible or matter dynamics are missing.
 
-**Afhankelijkheden:** E051, E054
+**Dependencies:** E051, E054
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/2006.07125); [bron 2](https://arxiv.org/html/2105.03079v2)
+**Primary sources:** [source 1](https://arxiv.org/abs/2006.07125) · [source 2](https://arxiv.org/html/2105.03079v2)
 
-### E064 — Kwantumstressfluctuaties tegenover gemiddelde
+### E064 — Quantum stress fluctuations and mean stress
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Is een metriek gebaseerd op alleen gemiddelde stress een geldige benadering?
+**Question:** Is a metric based only on mean stress a valid approximation?
 
-**Methode:** Bereken variantie en correlatiefuncties in de kandidaatveldtoestand over de gebruikte bemonstering.
+**Method:** Calculate the variance and correlation functions for the candidate field state using the specified sampling procedure.
 
-**Controle:** Vacuumreferentie en gelijke smeerfunctie.
+**Control:** Use a vacuum reference and the same smearing function.
 
-**Acceptatie:** Bereik waarin fluctuaties beheersbaar zijn wordt gekwantificeerd; erbuiten status onbeslist.
+**Acceptance criterion:** Quantify the range in which fluctuations remain manageable. Leave the outcome unresolved outside that range.
 
-**Stopcriterium:** Stop semiclassische zekerheid als fluctuatietermen van dezelfde orde zijn en onbehandeld blijven.
+**Stopping rule:** Do not claim semiclassical certainty if unaccounted fluctuation terms are of comparable magnitude.
 
-**Afhankelijkheden:** E065
+**Dependencies:** E065
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/0904.0141); [bron 2](https://arxiv.org/abs/gr-qc/0209036)
+**Primary sources:** [source 1](https://arxiv.org/abs/0904.0141) · [source 2](https://arxiv.org/abs/gr-qc/0209036)
 
-### E065 — Toepassingsgebied van kwantumenergielimieten
+### E065 — Domain of validity of quantum energy bounds
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Past de gebruikte kwantumongelijkheid werkelijk op veld, baan en bemonstering?
+**Question:** Does the chosen quantum inequality apply to the field, trajectory and sampling procedure?
 
-**Methode:** Leg dimensie, massa, koppeling, toestand, randvoorwaarden en lokale krommingsschaal vast per kandidaat.
+**Method:** Specify the dimension, mass, coupling, state, boundary conditions and local curvature scale for each candidate.
 
-**Controle:** Gepubliceerde vlakke-ruimtevoorbeelden waarvoor de grens bekend is.
+**Control:** Use published flat-spacetime examples with known bounds.
 
-**Acceptatie:** Elke gebruikte grens heeft passende aannames; afwijkend geval blijft expliciet onbewezen.
+**Acceptance criterion:** Check that each bound’s assumptions hold. Explicitly label cases outside those assumptions as unproved.
 
-**Stopcriterium:** Stop afwijzing of vrijstelling op grond van een ongelijkheid buiten haar domein.
+**Stopping rule:** Do not use an inequality outside its domain to rule out or exempt a case.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9702026); [bron 2](https://arxiv.org/abs/gr-qc/0209036)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9702026) · [source 2](https://arxiv.org/abs/gr-qc/0209036)
 
-### E066 — Compensatie van negatieve energiepulsen
+### E066 — Compensation for negative energy pulses
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Welke positieve energiecompensatie vraagt de gekozen negatieve puls?
+**Question:** How much positive energy must compensate for the selected negative pulse?
 
-**Methode:** Reproduceer quantum-interest-model met variërende pulsafstand en amplitude.
+**Method:** Reproduce the quantum interest model while varying pulse separation and amplitude.
 
-**Controle:** Positieve puls en energie-neutrale referentie met dezelfde sampling.
+**Control:** Use a positive pulse and an energy-neutral reference with identical sampling.
 
-**Acceptatie:** Compensatie en voorbereidingskosten blijven in volledige pulsreeks opgenomen.
+**Acceptance criterion:** Include compensation and preparation costs in the accounting for the full pulse sequence.
 
-**Stopcriterium:** Stop vrije-energie- of geïsoleerde-pulsclaim als compensatie wordt weggelaten.
+**Stopping rule:** Withdraw claims of free energy or an isolated pulse if the calculation omits compensation.
 
-**Afhankelijkheden:** E065
+**Dependencies:** E065
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9901074)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9901074)
 
-### E067 — Materiebron onder Lorentztransformatie
+### E067 — Lorentz transformations of a matter source
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Beschrijft de kandidaatbron in andere lokale ruststelsels dezelfde fysieke materie?
+**Question:** Does the candidate source describe the same physical matter in other local rest frames?
 
-**Methode:** Transformeer volledige veld- en materietensor, stroom en toestandsvergelijking gezamenlijk.
+**Method:** Transform the full field and matter tensors, current and equation of state together.
 
-**Controle:** Bekende perfecte vloeistof en elektromagnetisch veld.
+**Control:** Use a known perfect fluid and an electromagnetic field.
 
-**Acceptatie:** Conservering en waarnemersuitspraken blijven onder consistente transformatie geldig.
+**Acceptance criterion:** Conservation laws and statements about observer measurements remain valid under a consistent transformation.
 
-**Stopcriterium:** Stop bij mix van covariante, contravariante of orthonormale componenten.
+**Stopping rule:** Stop if the calculation mixes covariant, contravariant or orthonormal components.
 
-**Afhankelijkheden:** E054, E063
+**Dependencies:** E054, E063
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2105.03079v2); [bron 2](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/html/2105.03079v2) · [source 2](https://arxiv.org/html/2602.16495v1)
 
-### E068 — Nullbemonstering versus tijdachtige bemonstering
+### E068 — Null and timelike sampling
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Wordt een grens op de verkeerde waarnemersbaan toegepast?
+**Question:** Is a bound being applied to the wrong observer trajectory?
 
-**Methode:** Bereken dezelfde stress met lichtachtige en tijdachtige smeerprocedures in het gespecificeerde scalarveld.
+**Method:** In the specified scalar field, evaluate the same stress using null and timelike smearing procedures.
 
-**Controle:** De expliciete gepubliceerde contrasterende voorbeelden.
+**Control:** Use the explicitly contrasting examples in the published work.
 
-**Acceptatie:** Verschil volgt uit de correcte baan en sampling; conclusie beperkt tot dat veldmodel.
+**Acceptance criterion:** Account for the difference through the correct trajectory and sampling. Limit the conclusion to this field model.
 
-**Stopcriterium:** Stop universele negativiteitsgrens als alleen één specifiek samplinggeval is bewezen.
+**Stopping rule:** Do not claim a universal bound on negativity if the proof covers only one sampling case.
 
-**Afhankelijkheden:** E065
+**Dependencies:** E065
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/0209036)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/0209036)
 
-### E069 — Retardeerde bronrespons
+### E069 — Retarded response to the source
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Reageert de voorspelde geometrie pas nadat de echte bron fysiek kan veranderen?
+**Question:** Does the predicted geometry respond only once the physical source can change?
 
-**Methode:** Modelleer bron, veld en detector met causale retardeerde randvoorwaarden.
+**Method:** Model the source, field and detector with causal, retarded boundary conditions.
 
-**Controle:** Bron-uit en vertraagde bronmodulatie.
+**Control:** Switch off the source and introduce a delay in the source modulation in separate controls.
 
-**Acceptatie:** Geen voorspelde meetbare reactie vóór het causale bronfront zonder expliciete nieuwe theorie.
+**Acceptance criterion:** In the absence of an explicit new theory, the model predicts no measurable response before the causal front from the source arrives.
 
-**Stopcriterium:** Stop als geavanceerde randvoorwaarden of toekomstige brongegevens verborgen zijn.
+**Stopping rule:** Stop if the calculation implicitly uses advanced boundary conditions or future source data.
 
-**Afhankelijkheden:** E063, E067
+**Dependencies:** E063, E067
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.16495v1); [bron 2](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.16495v1) · [source 2](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895)
 
-### E070 — Inverse zoektocht naar maakbare materie
+### E070 — Inverse search for physically realisable matter
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Bestaat een expliciete materietoestand die alle vereiste stresscomponenten tegelijk levert?
+**Question:** Can one explicit matter state supply all required stress components simultaneously?
 
-**Methode:** Los bronvergelijkingen op met fysieke constitutieve beperkingen en gezamenlijke Einstein-residuen.
+**Method:** Solve the source equations under physical constitutive constraints while jointly evaluating the Einstein equation residuals.
 
-**Controle:** Bekende haalbare materieoplossing plus willekeurig onhaalbaar doeltensorpatroon.
+**Control:** Use a known feasible matter solution and an arbitrary infeasible target tensor.
 
-**Acceptatie:** Een complete bronoplossing of reproduceerbaar onhaalbaarheidscertificaat; een vrij ingevulde tensor telt niet.
+**Acceptance criterion:** Provide a complete source solution or a reproducible certificate of infeasibility. A freely assigned tensor is insufficient.
 
-**Stopcriterium:** Stop optimalisatie zonder materiaalequaties of met onbegrensde bronparameters.
+**Stopping rule:** Stop optimisation if matter equations are missing or source parameters are unbounded.
 
-**Afhankelijkheden:** E063, E065, E067
+**Dependencies:** E063, E065, E067
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/2006.07125); [bron 2](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/abs/2006.07125) · [source 2](https://arxiv.org/html/2602.16495v1)
 
 
-## Onderzoekslijn 8 — Dynamica, stabiliteit en besturing
+## Research track 8 — Dynamics, stability and control
 
-### E071 — Constraintbehoud tijdens dynamica
+### E071 — Constraint preservation during evolution
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Blijven de Einstein-constraints behouden wanneer de kandidaat beweegt?
+**Question:** Do the Einstein constraints remain satisfied as the candidate moves?
 
-**Methode:** Evolueer constraint-consistente data en volg Hamilton- en momentumresiduen over roosterverfijning.
+**Method:** Evolve data that satisfy the constraints and track Hamiltonian and momentum constraint residuals as the grid is refined.
 
-**Controle:** Bekende stabiele GR-testoplossing op dezelfde solver.
+**Control:** Run a known stable general relativity test case on the same solver.
 
-**Acceptatie:** Residualen vertonen verwacht convergentiegedrag en blijven binnen vooraf bepaalde fout.
+**Acceptance criterion:** The residuals converge as expected and stay within the prespecified error bound.
 
-**Stopcriterium:** Stop interpretatie van fysieke effecten zodra constraintfouten de signaalgrootte benaderen.
+**Stopping rule:** Suspend physical interpretation as soon as constraint errors approach the magnitude of the signal.
 
-**Afhankelijkheden:** E051, E070
+**Dependencies:** E051, E070
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.16495v1); [bron 2](https://arxiv.org/abs/2406.02466)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.16495v1) · [source 2](https://arxiv.org/abs/2406.02466)
 
-### E072 — Vorming uit concrete beginvelden
+### E072 — Formation from specified initial fields
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Vormt een kandidaat daadwerkelijk uit opgegeven beginvelden en eindige bediening?
+**Question:** Does the candidate actually form from the stated initial fields under finite control inputs?
 
-**Methode:** Los het gezamenlijke materiaalkrommingsprobleem voorwaarts op vanuit geregistreerde begintoestand.
+**Method:** Solve the coupled matter and curvature equations forward in time from the registered initial state.
 
-**Controle:** Identieke begintoestand zonder bediening en met omgekeerde bediening.
+**Control:** Use the same initial state with no control input and with the control input reversed.
 
-**Acceptatie:** Doelgeometrie ontstaat als uitkomst, met convergente bron- en veldbalans.
+**Acceptance criterion:** The target geometry emerges from the evolution, and the source and field balances converge.
 
-**Stopcriterium:** Stop als de doelmetriek op elk toekomstig tijdstip wordt voorgeschreven in plaats van voorspeld.
+**Stopping rule:** Stop if the target metric is prescribed at every future time instead of being predicted by the model.
 
-**Afhankelijkheden:** E058, E069, E070, E071
+**Dependencies:** E058, E069, E070, E071
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.16495v1); [bron 2](https://arxiv.org/abs/2406.02466)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.16495v1) · [source 2](https://arxiv.org/abs/2406.02466)
 
-### E073 — Respons van een fysieke actuator
+### E073 — Response to a physical actuator
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** expert_lab.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** expert_lab.
 
-**Vraag:** Verandert een uitvoerbare ingreep de beoogde meetbare geometrische grootheid?
+**Question:** Does a feasible intervention change the intended measurable geometric quantity?
 
-**Methode:** Bereken responsfunctie van broninstelling naar lokale klok, lensing of geodesische afwijking.
+**Method:** Calculate the response of a local clock, gravitational lensing or geodesic deviation to a change in source setting.
 
-**Controle:** Schijningreep met dezelfde dissipatie en willekeurige ingreeptijden.
+**Control:** Use a sham intervention with matched dissipation and randomise intervention times.
 
-**Acceptatie:** Vooraf gespecificeerde respons is onderscheidbaar van elektromagnetische en thermische verstoring.
+**Acceptance criterion:** The prespecified response can be distinguished from electromagnetic and thermal disturbances.
 
-**Stopcriterium:** Stop indien alleen een abstracte parameter zonder uitvoerbare bediening verandert.
+**Stopping rule:** Stop if only an abstract parameter changes and no feasible control action exists.
 
-**Afhankelijkheden:** E069, E070, E072
+**Dependencies:** E069, E070, E072
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.16495v1)
 
-### E074 — Sturen met impulsbalans
+### E074 — Steering and momentum balance
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Kan een complete kandidaat van richting veranderen zonder verborgen impulsbron?
+**Question:** Can a complete candidate system change direction without a hidden momentum source?
 
-**Methode:** Bereken banen, stress en uitgaande flux bij een eindige stuurbeweging.
+**Method:** Calculate trajectories, stress and outgoing flux during a finite steering manoeuvre.
 
-**Controle:** Rechte baan met dezelfde energie en symmetrische emissie.
+**Control:** Use a straight trajectory with the same energy and symmetric emission.
 
-**Acceptatie:** Alle impulsverandering sluit met materie- en stralingsflux of expliciet aangetoond nieuw mechanisme.
+**Acceptance criterion:** Account for every change in momentum through matter and radiation fluxes or an explicitly demonstrated new mechanism.
 
-**Stopcriterium:** Stop reactieloze-stuurclaim bij ontbrekende impulsboekhouding.
+**Stopping rule:** Withdraw any claim of reactionless steering if the momentum accounting is incomplete.
 
-**Afhankelijkheden:** E060, E071
+**Dependencies:** E060, E071
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/2606.22531v4); [bron 2](https://arxiv.org/abs/2102.06824)
+**Primary sources:** [source 1](https://arxiv.org/abs/2606.22531v4) · [source 2](https://arxiv.org/abs/2102.06824)
 
-### E075 — Klassieke stabiliteit van bron en wand
+### E075 — Classical stability of the source and wall
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Groeit een kleine toegestane verstoring gedurende het hele traject?
+**Question:** Does a small permitted disturbance grow throughout the trajectory?
 
-**Methode:** Bereken modes en daarna niet-lineaire evolutie voor meerdere perturbaties en wandmodellen.
+**Method:** Calculate the modes, then simulate nonlinear evolution for several perturbations and wall models.
 
-**Controle:** Onverstoorde referentie en bekende stabiele/instabiele testgevallen.
+**Control:** Use an unperturbed reference and known stable and unstable test cases.
 
-**Acceptatie:** Stabiliteitsgebied inclusief tijdschaal, norm en materiaalmodel is expliciet begrensd.
+**Acceptance criterion:** Explicitly bound the stability region and specify the timescale, norm and material model.
 
-**Stopcriterium:** Stop claim van stabiliteit gebaseerd op slechts een onveranderende grafiek of één radiale mode.
+**Stopping rule:** Do not claim stability from a single unchanging plot or a single radial mode.
 
-**Afhankelijkheden:** E070, E071
+**Dependencies:** E070, E071
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/2606.22531v4); [bron 2](https://arxiv.org/abs/2406.02466)
+**Primary sources:** [source 1](https://arxiv.org/abs/2606.22531v4) · [source 2](https://arxiv.org/abs/2406.02466)
 
-### E076 — Terugwerking van de bemanning en bron
+### E076 — Backreaction of the crew and source
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Blijft de gevonden geometrie bestaan wanneer payload en eindige bronrespons meetellen?
+**Question:** Does the geometry persist when the payload and finite source response are included?
 
-**Methode:** Voeg payload-stress en materiaalreactie zelfconsistent toe en vergelijk met testdeeltjesbenadering.
+**Method:** Include payload stress and material response self-consistently. Compare the result with the test-particle approximation.
 
-**Controle:** Nulmassa-payload en gecontroleerde kleine-payloadlimiet.
+**Control:** Use a zero-mass payload and a controlled small-payload limit.
 
-**Acceptatie:** Bereik van geldige benadering en afwijkingen van ideale passagiersholte gerapporteerd.
+**Acceptance criterion:** Report the range of validity of the approximation and any deviations from the ideal passenger cavity.
 
-**Stopcriterium:** Stop schaalvergroting als terugwerking niet kleiner is dan de toegestane ontwerpfout.
+**Stopping rule:** Stop scaling up if backreaction is at least as large as the permitted design error.
 
-**Afhankelijkheden:** E070, E071, E075
+**Dependencies:** E070, E071, E075
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2405.02709v1); [bron 2](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/html/2405.02709v1) · [source 2](https://arxiv.org/html/2602.16495v1)
 
-### E077 — Kwantuminstabiliteit bij de horizon
+### E077 — Quantum instability at the horizon
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Reproduceert de dynamische bubbel de voorspelde groei van kwantumstress?
+**Question:** Does the dynamic bubble reproduce the predicted growth in quantum stress?
 
-**Methode:** Herhaal de gepubliceerde vereenvoudigde RSET-berekening met dezelfde toestand en vormingsgeschiedenis.
+**Method:** Repeat the published simplified calculation of the renormalised stress-energy tensor (RSET) using the same state and formation history.
 
-**Controle:** Subluminale geometrie en statische/geen-horizonreferentie.
+**Control:** Use a subluminal geometry and a static or horizon-free reference.
 
-**Acceptatie:** Bekende groei gereproduceerd; elke vermeende ontwijking benoemt gewijzigde aannames en nieuwe berekening.
+**Acceptance criterion:** Reproduce the known growth. Any proposed way to avoid it must specify the changed assumptions and provide a new calculation.
 
-**Stopcriterium:** Stop extrapolatie buiten semiclassisch geldig bereik.
+**Stopping rule:** Do not extrapolate beyond the range of validity of the semiclassical approximation.
 
-**Afhankelijkheden:** E059, E064, E071
+**Dependencies:** E059, E064, E071
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/0904.0141)
+**Primary sources:** [source 1](https://arxiv.org/abs/0904.0141)
 
-### E078 — Gecontroleerd uitschakelen van de geometrie
+### E078 — Controlled shutdown of the geometry
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Kan de kandidaat eindigen zonder singuliere bron- of stralingspiek?
+**Question:** Can the candidate shut down without a singular spike in the source or radiation?
 
-**Methode:** Evolueer meerdere gladde eindprofielen met dezelfde begin- en eindtoestanden.
+**Method:** Evolve several smooth shutdown profiles with identical initial and final states.
 
-**Controle:** Plots uitschakelen als ongewenste referentie en niet-ingrijpen.
+**Control:** Use abrupt shutdown as an undesirable reference and include a no-intervention control.
 
-**Acceptatie:** Kromming, stress en energieflux blijven begrensd binnen vooraf vastgestelde voorwaarden.
+**Acceptance criterion:** Curvature, stress and energy flux remain bounded under prespecified conditions.
 
-**Stopcriterium:** Stop indien de berekening eindigt vóór energie of geaccumuleerde straling is afgevoerd.
+**Stopping rule:** Stop if the calculation ends before the system has discharged its energy or accumulated radiation.
 
-**Afhankelijkheden:** E071, E075, E077
+**Dependencies:** E071, E075, E077
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/2406.02466); [bron 2](https://arxiv.org/abs/0904.0141)
+**Primary sources:** [source 1](https://arxiv.org/abs/2406.02466) · [source 2](https://arxiv.org/abs/0904.0141)
 
-### E079 — Volledige stralingsenergiebegroting
+### E079 — Complete radiation energy budget
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Klopt het energiebudget inclusief alle in- en uitgaande straling?
+**Question:** Does the energy budget balance when all incoming and outgoing radiation is included?
 
-**Methode:** Integreer materie-, veld- en stralingsflux door de volledige rand gedurende één cyclus.
+**Method:** Integrate matter, field and radiation fluxes across the entire boundary over one cycle.
 
-**Controle:** Bekende conservatieve referentie en twee onafhankelijk gekozen omhullende grenzen.
+**Control:** Use a known conservative reference and two independently chosen enclosing boundaries.
 
-**Acceptatie:** Balans sluit binnen numerieke onzekerheid; slicingintegraal en ADM/Bondi-energie apart behandeld.
+**Acceptance criterion:** The balance closes within numerical uncertainty. Treat the integral over a spatial slice separately from ADM and Bondi energies.
 
-**Stopcriterium:** Stop rendementscijfers met ontbrekende randtermen of dubbel getelde energie.
+**Stopping rule:** Withhold efficiency figures if boundary terms are missing or energy is counted twice.
 
-**Afhankelijkheden:** E071, E074, E078
+**Dependencies:** E071, E074, E078
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.16495v1); [bron 2](https://arxiv.org/abs/2606.22531v4)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.16495v1) · [source 2](https://arxiv.org/abs/2606.22531v4)
 
-### E080 — Fotonaandrijving als causale vergelijkingsbasis
+### E080 — Photon propulsion as a causal baseline
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Welk brandstof- en klokresultaat geeft de expliciete subluminale recoil-schil?
+**Question:** What fuel requirements and clock readings follow from the explicit subluminal recoil shell model?
 
-**Methode:** Reproduceer huidige v4-massaverhouding en een begrensde stuurmanoeuvre.
+**Method:** Reproduce the current v4 mass ratio and a bounded steering manoeuvre.
 
-**Controle:** Nulversnelling en gelijke begin-/eindsnelheid.
+**Control:** Use zero acceleration and matching initial and final velocities.
 
-**Acceptatie:** Brandstofwet en open stabiliteitsbeperking correct gerapporteerd; geen FTL-etiket.
+**Acceptance criterion:** Report the fuel law and the unresolved stability limitation accurately. Retain the subluminal classification.
 
-**Stopcriterium:** Stop als oudere manuscriptclaims worden gemengd met de herziene v4.
+**Stopping rule:** Stop if claims from older manuscripts are mixed with the revised v4.
 
-**Afhankelijkheden:** E074, E079
+**Dependencies:** E074, E079
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/2606.22531v4)
+**Primary sources:** [source 1](https://arxiv.org/abs/2606.22531v4)
 
 
-## Onderzoekslijn 9 — Meetkunde, kalibratie en falsificatie
+## Research track 9 — Metrology, calibration and falsification
 
-### E081 — Kalibratie van onafhankelijke klokken
+### E081 — Calibration of independent clocks
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** expert_lab.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** expert_lab.
 
-**Vraag:** Kan het meetprotocol echte looptijd onderscheiden van synchronisatie- en driftfouten?
+**Question:** Can the measurement protocol distinguish actual travel time from synchronisation errors and drift?
 
-**Methode:** Ontwerp gesloten heen-terugmeting met onafhankelijke klokken en ingespoten timingfouten.
+**Method:** Design a closed round-trip measurement with independent clocks and injected timing errors.
 
-**Controle:** Bekende vertragingen, kanaalomkering en blind aangebrachte klokdrift.
+**Control:** Use known delays, channel reversal and clock drift introduced under blinded conditions.
 
-**Acceptatie:** Vooraf bepaalde foutgrens omvat alle herleidbare timing- en vertragingsbijdragen.
+**Acceptance criterion:** The prespecified error bound accounts for every traceable contribution to timing and delay.
 
-**Stopcriterium:** Stop FTL-interpretatie bij ontbrekende tijdreferentie of ongeschatte apparaatvertraging.
+**Stopping rule:** Rule out any faster-than-light interpretation if a time reference is missing or a device delay has not been estimated.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9805003); [bron 2](https://arxiv.org/abs/gr-qc/0009013)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9805003) · [source 2](https://arxiv.org/abs/gr-qc/0009013)
 
-### E082 — Onvoorspelbare bits en niet-signaleren
+### E082 — Unpredictable bits and no-signalling
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** expert_lab.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** expert_lab.
 
-**Vraag:** Kan de ontvanger een pas gekozen afstandsbit reconstrueren vóór een klassiek signaal?
+**Question:** Can the receiver recover a newly chosen remote bit before a classical signal arrives?
 
-**Methode:** Ontwerp geblindeerde bitproef zonder postselectie met vooraf vastgelegd decoder- en analyseprotocol.
+**Method:** Design a blinded bit test without postselection. Fix the decoder and analysis protocol in advance.
 
-**Controle:** Losgekoppelde bron, uitgestelde klassieke boodschap en gewisselde instellingen.
+**Control:** Use a disconnected source, a delayed classical message and swapped settings.
 
-**Acceptatie:** Nullresultaat of onafhankelijk gerepliceerde anomalie met gesloten lekkanalen; anomalie is nog geen voertuigbewijs.
+**Acceptance criterion:** Report a null result or an independently replicated anomaly with leakage channels closed. An anomaly alone does not establish vehicle feasibility.
 
-**Stopcriterium:** Stop bij selectie op achteraf ontvangen uitkomsten, gedeelde random seed of verborgen communicatie.
+**Stopping rule:** Stop if the analysis selects outcomes received later, shares a random seed across sites or relies on hidden communication.
 
-**Afhankelijkheden:** E069, E081
+**Dependencies:** E069, E081
 
-**Primaire bronnen:** [bron 1](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895)
+**Primary sources:** [source 1](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895)
 
-### E083 — Interferometer met thermische schijnbron
+### E083 — Interferometer with a thermal sham source
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** expert_lab.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** expert_lab.
 
-**Vraag:** Is een faseverschuiving te onderscheiden van warmte, trilling en elektromagnetische koppeling?
+**Question:** Can a phase shift be distinguished from heat, vibration and electromagnetic coupling?
 
-**Methode:** Ontwerp bronmodulatie en thermisch/elektrisch gelijke schijnbron met blinde volgorde.
+**Method:** Design a source modulation scheme and a thermally and electrically matched sham source. Blind the order of presentation.
 
-**Controle:** Bronrotatie, vermogensmatching, vacuüm-/drukvariatie en armwisseling.
+**Control:** Rotate the source, match power, vary vacuum or pressure conditions and swap interferometer arms.
 
-**Acceptatie:** Voorspelde gravitatie-signatuur overleeft vooraf gekozen nuisance-modellen en onafhankelijke meting.
+**Acceptance criterion:** The predicted gravitational signature survives the prespecified nuisance models and an independent measurement.
 
-**Stopcriterium:** Stop geometrische interpretatie als klassieke verstoringen de volledige respons verklaren.
+**Stopping rule:** Abandon the geometric interpretation if conventional disturbances explain the entire response.
 
-**Afhankelijkheden:** E073, E081
+**Dependencies:** E073, E081
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.16495v1)
 
-### E084 — Meetbaarheid van de voorspelde zwaartekrachtsignatuur
+### E084 — Detectability of the predicted gravitational signature
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** expert_lab.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** expert_lab.
 
-**Vraag:** Ligt het kandidaat-effect boven een realistische complete meetonzekerheid?
+**Question:** Does the candidate effect exceed a realistic estimate of total measurement uncertainty?
 
-**Methode:** Vertaal de bronoplossing naar meetbare klok-, kracht- of faseverandering en stel foutbegroting op.
+**Method:** Translate the source solution into a measurable change in clock readings, force or phase and prepare an uncertainty budget.
 
-**Controle:** Bekende gravitationele kalibratiebron en nulbron.
+**Control:** Use a known gravitational calibration source and a null source.
 
-**Acceptatie:** Vereiste sensitiviteit en onderscheid van alternatieven staan vast vóór hardwarekeuze.
+**Acceptance criterion:** Specify the required sensitivity and how to distinguish alternative explanations before selecting hardware.
 
-**Stopcriterium:** Stop apparaatbouw als het verwachte effect ongespecificeerd of onder de volledige foutbegroting ligt.
+**Stopping rule:** Stop construction if the expected effect is unspecified or smaller than the total uncertainty.
 
-**Afhankelijkheden:** E070, E073, E081
+**Dependencies:** E070, E073, E081
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.16495v1); [bron 2](https://arxiv.org/abs/gr-qc/0009013)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.16495v1) · [source 2](https://arxiv.org/abs/gr-qc/0009013)
 
-### E085 — Omgevingsinvloeden als blinde veto-test
+### E085 — Blinded veto test for environmental effects
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Kunnen omgeving en meetketen een vermeend effect produceren?
+**Question:** Can environmental conditions and the measurement chain produce the apparent effect?
 
-**Methode:** Injecteer gecontroleerd temperatuur-, trilling-, druk- en timingvariatie in een gesimuleerde meetketen.
+**Method:** Inject controlled variations in temperature, vibration, pressure and timing into a simulated measurement chain.
 
-**Controle:** Geheime injectielabels en onafhankelijke analysegroep.
+**Control:** Conceal the injection labels and use an independent analysis team.
 
-**Acceptatie:** Vooraf opgegeven artefacten worden gedetecteerd zonder echte kalibratiesignalen systematisch te verwijderen.
+**Acceptance criterion:** Detect the prespecified artefacts without systematically removing genuine calibration signals.
 
-**Stopcriterium:** Stop interpretatie van data zonder geregistreerde omgevingskanalen.
+**Stopping rule:** Do not interpret data without recorded environmental monitoring channels.
 
-**Afhankelijkheden:** E081, E084
+**Dependencies:** E081, E084
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.16495v1)
 
-### E086 — Correlatie tegenover bestuurbare overdracht
+### E086 — Correlation and controllable transmission
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Is een statistische correlatie werkelijk een kanaal voor een vrij gekozen bericht?
+**Question:** Can a statistical correlation actually carry a freely chosen message?
 
-**Methode:** Vergelijk gezamenlijke correlaties met ontvangersmarges en geblindeerde berichtdecodering.
+**Method:** Compare joint correlations with the receiver’s marginal distributions and blinded message decoding.
 
-**Controle:** Gemeenschappelijke oorzaak zonder directe koppeling en echte klassieke koppeling.
+**Control:** Use a common cause without direct coupling and a genuine classical link.
 
-**Acceptatie:** Rapporteer kanaalcapaciteit afzonderlijk van correlatiesterkte; entanglement alleen geeft geen berichtclaim.
+**Acceptance criterion:** Report channel capacity separately from correlation strength. Entanglement alone does not establish message transmission.
 
-**Stopcriterium:** Stop FTL-claim die afhankelijk is van achteraf samengevoegde datasets.
+**Stopping rule:** Withdraw any faster-than-light claim that depends on merging datasets after the event.
 
-**Afhankelijkheden:** E082
+**Dependencies:** E082
 
-**Primaire bronnen:** [bron 1](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895)
+**Primary sources:** [source 1](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895)
 
-### E087 — Pulsfront tegenover verschoven piek
+### E087 — Pulse fronts and shifted peaks
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Verschuift alleen de pulsmaximumpositie of arriveert ook nieuwe informatie eerder?
+**Question:** Does only the pulse peak shift, or does new information also arrive earlier?
 
-**Methode:** Simuleer een causaal dispersief kanaal met onverwachte frontmodulatie en piekdetectie.
+**Method:** Simulate a causal dispersive channel with unexpected modulation of the wavefront and detection of the peak.
 
-**Controle:** Vacuumreferentie, bandbreedte-matching en identieke drempelregels.
+**Control:** Use a vacuum reference, matched bandwidths and identical threshold rules.
 
-**Acceptatie:** Front, piek en decoderprestatie afzonderlijk gerapporteerd; causaliteit van de responskern expliciet.
+**Acceptance criterion:** Report wavefront arrival, peak time and decoder performance separately. Make the causality of the response kernel explicit.
 
-**Stopcriterium:** Stop FTL-interpretatie op grond van uitsluitend groeps- of pieksnelheid.
+**Stopping rule:** Do not infer faster-than-light transmission from group or peak velocity alone.
 
-**Afhankelijkheden:** E081, E086
+**Dependencies:** E081, E086
 
-**Primaire bronnen:** [bron 1](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895); [bron 2](https://arxiv.org/abs/gr-qc/9805003)
+**Primary sources:** [source 1](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.70.1895) · [source 2](https://arxiv.org/abs/gr-qc/9805003)
 
-### E088 — Tensoren onafhankelijk uit twee rekenroutes
+### E088 — Independent tensor calculations by two methods
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Zijn gevonden effecten onafhankelijk van implementatie en conventiefouten?
+**Question:** Are the observed effects independent of implementation and convention errors?
 
-**Methode:** Vergelijk analytische/cartesiaanse en onafhankelijke automatische-afgeleidenberekening op vaste testpunten.
+**Method:** Compare an analytical calculation in Cartesian coordinates with an independent automatic differentiation calculation at fixed test points.
 
-**Controle:** Minkowski, Schwarzschild en een bekende niet-nulstressoplossing.
+**Control:** Use Minkowski spacetime, Schwarzschild spacetime and a known solution with nonzero stress.
 
-**Acceptatie:** Tensortransformaties en residualen stemmen overeen met expliciete numerieke foutmarges.
+**Acceptance criterion:** Tensor transformations and residuals agree within explicit numerical error bounds.
 
-**Stopcriterium:** Stop fysieke conclusie wanneer beide routes dezelfde ongetoetste helper of bronbug delen.
+**Stopping rule:** Withhold physical conclusions if both methods share the same untested helper routine or source error.
 
-**Afhankelijkheden:** E051, E054
+**Dependencies:** E051, E054
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.18023v6); [bron 2](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.18023v6) · [source 2](https://arxiv.org/html/2602.16495v1)
 
-### E089 — Gecertificeerde grenzen in plaats van roosterindruk
+### E089 — Certified bounds between grid points
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Blijft de conclusie geldig tussen de gekozen roosterpunten en nabij nul?
+**Question:** Does the conclusion remain valid between the selected grid points and near zero?
 
-**Methode:** Pas intervalrekenen en gedocumenteerde convergentieanalyse toe op een begrensd kandidaatdomein.
+**Method:** Use interval arithmetic and documented convergence analysis on a bounded candidate domain.
 
-**Controle:** Analytisch bekende tekenwissel en bijna-nulvoorbeeld.
+**Control:** Use an analytically known sign change and a near-zero example.
 
-**Acceptatie:** Bewijsgrens of status onbeslist; een positief steekproefminimum geldt niet als universeel bewijs.
+**Acceptance criterion:** Provide a proven bound or report an unresolved outcome. A positive sample minimum alone cannot establish a universal result.
 
-**Stopcriterium:** Stop als tolerantie of truncatie groter is dan de geclaimde veiligheidsmarge.
+**Stopping rule:** Stop if the tolerance or truncation error exceeds the claimed safety margin.
 
-**Afhankelijkheden:** E088
+**Dependencies:** E088
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.18023v6)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.18023v6)
 
-### E090 — Heranalyse na gewijzigde paper-versie
+### E090 — Reanalysis after a manuscript revision
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Welke wetenschappelijke conclusies veranderen door een nieuwe manuscriptversie?
+**Question:** Which scientific conclusions change in a new manuscript version?
 
-**Methode:** Bevries actuele en oudere formules/parameters; herbereken uitsluitend de gewijzigde claims.
+**Method:** Fix the current and earlier formulas and parameters. Recalculate only the changed claims.
 
-**Controle:** Ongewijzigde referentieclaims en versievaste data.
+**Control:** Use unchanged reference claims and data tied to specific versions.
 
-**Acceptatie:** Claimniveau, cijfers en beperkingen worden gekoppeld aan exacte versie; verschil is reproduceerbaar.
+**Acceptance criterion:** Link the level of each claim, its figures and its limitations to the exact version. Make the differences reproducible.
 
-**Stopcriterium:** Stop publicatie met verouderde abstractclaims zonder controle van de actuele versie.
+**Stopping rule:** Do not publish claims from an outdated abstract without checking the current version.
 
-**Afhankelijkheden:** E088
+**Dependencies:** E088
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/html/2602.18023v6); [bron 2](https://arxiv.org/abs/2606.22531v4); [bron 3](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/html/2602.18023v6) · [source 2](https://arxiv.org/abs/2606.22531v4) · [source 3](https://arxiv.org/html/2602.16495v1)
 
 
-## Onderzoekslijn 10 — Missie, twee klokken en voertuig
+## Research track 10 — Mission design, two clocks and the vehicle
 
-### E091 — Gewone relativistische reis met twee klokken
+### E091 — Two clocks on an ordinary relativistic journey
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Hoe groot is het leeftijdsverschil voor een gewone snelle retourreis?
+**Question:** How large is the age difference on an ordinary high-speed round trip?
 
-**Methode:** Bereken 4 lichtjaar enkele reis bij 0,1c, 0,5c en 0,99c; instantane omkeer expliciet geïdealiseerd.
+**Method:** Calculate a trip of 4 light-years each way at 0.1c, 0.5c and 0.99c. Treat instantaneous turnaround as an explicit idealisation.
 
-**Controle:** Lage-snelheidslimiet en gammaformule.
+**Control:** Use the low-speed limit and the formula for gamma.
 
-**Acceptatie:** Bij 0,99c: aarde 8,080808 jaar, bemanning 1,139938 jaar; geen warpmodel of versnellingsfase inbegrepen.
+**Acceptance criterion:** At 0.99c, 8.080808 years elapse on Earth and 1.139938 years for the crew. The calculation excludes warp geometry and acceleration phases.
 
-**Stopcriterium:** Stop vergelijking met een warpmodel wanneer de SR-formule op een andere metriek wordt toegepast.
+**Stopping rule:** Stop the comparison with a warp model if the special relativity formula is applied to a different metric.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Uitvoer:** [results/physics_baseline_results.json](../results/physics_baseline_results.json), record `/special_relativity_baselines`.
+**Output:** [results/physics_baseline_results.json](../results/physics_baseline_results.json), record `/special_relativity_baselines`.
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/0009013)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/0009013)
 
-### E092 — Klokken in een voorgeschreven warpbubbel
+### E092 — Clocks in a prescribed warp bubble
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Kan het ideale metriekmodel gelijke passagiers- en verre kloktijd hebben?
+**Question:** Can passenger and distant clocks record equal elapsed times in the ideal metric model?
 
-**Methode:** Substitueer f=1 en dx=v_s dt in Alcubierres lijnselement voor 0,5c, c, 2c en 10c.
+**Method:** Substitute f=1 and dx=v_s dt into the Alcubierre line element at 0.5c, c, 2c and 10c.
 
-**Controle:** Vlakke buitenklok en f-afhankelijke algemene formule.
+**Control:** Use a distant clock in flat spacetime and the general formula that depends on f.
 
-**Acceptatie:** dτ/dt=1 aan het ideale centrum voor alle testwaarden; bron, vorming en eindtransit blijven open.
+**Acceptance criterion:** At the ideal centre, dτ/dt=1 for all test values. The source, formation and final transition remain open questions.
 
-**Stopcriterium:** Stop claim van een werkende motor op grond van deze metriekidentiteit.
+**Stopping rule:** This metric identity cannot establish that an engine works.
 
-**Afhankelijkheden:** E091
+**Dependencies:** E091
 
-**Uitvoer:** [results/physics_baseline_results.json](../results/physics_baseline_results.json), record `/prescribed_warp_clock_identity`.
+**Output:** [results/physics_baseline_results.json](../results/physics_baseline_results.json), record `/prescribed_warp_clock_identity`.
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/0009013)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/0009013)
 
-### E093 — Conditionele FTL-terugkoppellus
+### E093 — Conditional faster-than-light feedback loop
 
-**Status:** UITGEVOERD — uitsluitend model. **Prioriteit:** P0. **Middel:** laptop.
+**Status:** EXECUTED — model only. **Priority:** P0. **Resource class:** laptop.
 
-**Vraag:** Leidt tweerichtings-FTL onder Lorentzsymmetrische kanaalaannames tot antwoord vóór verzending?
+**Question:** Under Lorentz-symmetric channel assumptions, can a two-way faster-than-light exchange deliver a reply before the original transmission?
 
-**Methode:** Bereken twee zenderstelsels met u=2c, relatieve snelheid 0,9c en initiële afstand 1 lichtjaar.
+**Method:** Calculate the exchange in the two senders’ frames with u=2c, a relative speed of 0.9c and an initial separation of 1 light-year.
 
-**Controle:** Grenssnelheid beta=0,8 en toekomstgerichte retourleg in het eigen zenderstelsel.
+**Control:** Use the threshold speed beta=0.8 and a return leg directed towards the future in its sender’s own frame.
 
-**Acceptatie:** Retour op t=-0,413223 jaar; de expliciete kanaalaannames staan bij de conclusie.
+**Acceptance criterion:** The reply arrives at t=-0.413223 years. State the explicit channel assumptions alongside the conclusion.
 
-**Stopcriterium:** Stop als dit wordt gepresenteerd als bewijs tegen iedere denkbare theorie met andere causale beperkingen.
+**Stopping rule:** Do not generalise this conclusion to every conceivable theory with different causal constraints.
 
-**Afhankelijkheden:** Geen eerdere proef vereist.
+**Dependencies:** No prior experiment required.
 
-**Uitvoer:** [results/physics_baseline_results.json](../results/physics_baseline_results.json), record `/conditional_anti_telephone`.
+**Output:** [results/physics_baseline_results.json](../results/physics_baseline_results.json), record `/conditional_anti_telephone`.
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9702049)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9702049)
 
-### E094 — Getijdenbelasting van een eindig voertuig
+### E094 — Tidal loads on a vehicle of finite size
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Welke verschilkrachten ondervinden verschillende delen van het voertuig?
+**Question:** What differential forces act on different parts of the vehicle?
 
-**Methode:** Bereken geodesische afwijking in een meebewegend orthonormaal frame over de volledige voertuiglengte.
+**Method:** Compute geodesic deviation in a comoving orthonormal frame over the full length of the vehicle.
 
-**Controle:** Puntdeeltjeslimiet en uniforme zwakke-krommingsreferentie.
+**Control:** Use the point-particle limit and a reference with uniform weak curvature.
 
-**Acceptatie:** Piek, duur en richtingen van belasting vergeleken met expliciete materiaal- en passagiersgrenzen.
+**Acceptance criterion:** Compare the peak load, duration and directions with explicit limits for materials and passengers.
 
-**Stopcriterium:** Stop schaalclaim die alleen de exacte centrale wereldlijn test.
+**Stopping rule:** Reject scaling claims based on the exact central worldline alone.
 
-**Afhankelijkheden:** E076, E092
+**Dependencies:** E076, E092
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/0009013)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/0009013)
 
-### E095 — Stralingsblootstelling van schip en bestemming
+### E095 — Radiation exposure of the spacecraft and destination
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Welke straling bereikt bemanning, wand en bestemming tijdens de hele missie?
+**Question:** What radiation reaches the crew, wall and destination over the full mission?
 
-**Methode:** Voer transportberekening uit voor achtergrondstraling en bronemissie inclusief start en stop.
+**Method:** Calculate the transport of background radiation and source emissions, including startup and shutdown.
 
-**Controle:** Zelfde missie zonder geometrische ingreep en met afgeschermde bron.
+**Control:** Repeat the mission without the geometric intervention and with a shielded source.
 
-**Acceptatie:** Volledige blootstellingsbegroting met onzekerheden en geen weggelaten eindpuls.
+**Acceptance criterion:** Provide a complete exposure budget with uncertainties and include any final pulse.
 
-**Stopcriterium:** Stop missieclaim bij onbegrensde blueshift of onvolledig afvoerpad.
+**Stopping rule:** Suspend mission claims if the blueshift is unbounded or the dissipation path is incomplete.
 
-**Afhankelijkheden:** E077, E078, E079
+**Dependencies:** E077, E078, E079
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/0904.0141); [bron 2](https://arxiv.org/abs/2406.02466)
+**Primary sources:** [source 1](https://arxiv.org/abs/0904.0141) · [source 2](https://arxiv.org/abs/2406.02466)
 
-### E096 — Massa en energie van het complete voertuig
+### E096 — Mass and energy of the complete vehicle
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** laptop.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** laptop.
 
-**Vraag:** Past het complete systeem binnen een expliciet massabudget en energiebudget?
+**Question:** Does the full system fit within explicit mass and energy budgets?
 
-**Methode:** Tel bron, wand, voeding, warmteafvoer, ondersteuning, payload en missiebrandstof op met consistente eenheden.
+**Method:** Add up the source, wall, power supply, heat rejection system, supports, payload and mission fuel using consistent units.
 
-**Controle:** Causale fotonaandrijving als vergelijking en nul-payloadlimiet.
+**Control:** Compare with causal photon propulsion and use the zero-payload limit.
 
-**Acceptatie:** Herleidbare begroting zonder positieve/negatieve canceling die bouwkosten verbergt.
+**Acceptance criterion:** Provide a traceable budget. Do not let cancellation between positive and negative terms conceal construction costs.
 
-**Stopcriterium:** Stop rendement- of schaalclaim wanneer een benodigd subsysteem ontbreekt.
+**Stopping rule:** Withhold efficiency and scaling claims if a required subsystem is missing.
 
-**Afhankelijkheden:** E061, E079, E080, E094
+**Dependencies:** E061, E079, E080, E094
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/2102.06824); [bron 2](https://arxiv.org/html/2602.16495v1); [bron 3](https://arxiv.org/abs/2606.22531v4)
+**Primary sources:** [source 1](https://arxiv.org/abs/2102.06824) · [source 2](https://arxiv.org/html/2602.16495v1) · [source 3](https://arxiv.org/abs/2606.22531v4)
 
-### E097 — Navigatie en communicatie in de gekozen geometrie
+### E097 — Navigation and communication in the selected geometry
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Kan het voertuig zijn positie bepalen en noodzakelijke berichten tijdig ontvangen?
+**Question:** Can the vehicle determine its position and receive essential messages in time?
 
-**Methode:** Traceer navigatie- en commsignalen langs de volledige missie met eindige sensoren en verwerkingsvertraging.
+**Method:** Trace navigation and communication signals throughout the mission, allowing for finite sensor capabilities and processing delays.
 
-**Controle:** Identieke externe bakens in de ongewijzigde achtergrond.
+**Control:** Use identical external beacons in the unchanged background.
 
-**Acceptatie:** Observability en latency voldoen aan expliciete besturingsbehoefte of externe infrastructuur is benoemd.
+**Acceptance criterion:** Observability and latency meet explicit control requirements, or the required external infrastructure is specified.
 
-**Stopcriterium:** Stop autonome-missieclaim wanneer de noodzakelijke informatie buiten het causale bereik valt.
+**Stopping rule:** Withdraw the autonomous mission claim if essential information lies beyond causal reach.
 
-**Afhankelijkheden:** E059, E081, E093
+**Dependencies:** E059, E081, E093
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9702049)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9702049)
 
-### E098 — Afbreken bij foutieve bron of besturing
+### E098 — Mission abort after source or control failure
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Bestaat een fysiek bereikbare uitweg bij de belangrijkste storingen?
+**Question:** Is there a physically reachable recovery option for the main failure modes?
 
-**Methode:** Voer gesimuleerde sensor-, bron- en voedingsfouten in op ieder missieonderdeel.
+**Method:** Inject simulated sensor, source and power supply failures at each mission stage.
 
-**Controle:** Nominale missie en veilige subluminale referentie.
+**Control:** Use the nominal mission and a safe subluminal reference.
 
-**Acceptatie:** Voor elke fout een begrensd eindtoestandstraject of expliciet onopgeloste blokkade.
+**Acceptance criterion:** For each failure, provide a bounded trajectory to an end state or identify an unresolved obstacle.
 
-**Stopcriterium:** Stop voertuigontwikkeling als de abort uitsluitend uit een onbereikbare wandingreep bestaat.
+**Stopping rule:** Stop vehicle development if the only abort option requires action at an unreachable part of the wall.
 
-**Afhankelijkheden:** E073, E078, E095, E097
+**Dependencies:** E073, E078, E095, E097
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9702049); [bron 2](https://arxiv.org/abs/2406.02466)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9702049) · [source 2](https://arxiv.org/abs/2406.02466)
 
-### E099 — Van bronmonster naar voertuigformaat
+### E099 — Scaling a source sample to vehicle size
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P1. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P1. **Resource class:** workstation.
 
-**Vraag:** Welke schaalwetten veranderen wanneer een kandidaatbron wordt vergroot?
+**Question:** Which scaling laws change as the candidate source grows?
 
-**Methode:** Schaal geometrie, materiaaleigenschappen, correlatielengte, wanddikte en energie onafhankelijk en gezamenlijk.
+**Method:** Scale geometry, material properties, correlation length, wall thickness and energy both separately and together.
 
-**Controle:** Bekende kleine-bronlimiet en vaste dimensieloze geometrie.
+**Control:** Use the known small-source limit and keep the dimensionless geometry fixed.
 
-**Acceptatie:** Volledige schaalwet en geldigheidsgrens; een klein analogie-experiment wordt niet rechtstreeks een voertuig.
+**Acceptance criterion:** Specify the complete scaling law and its range of validity. A small analogue experiment alone cannot establish vehicle feasibility.
 
-**Stopcriterium:** Stop opschaling buiten materiaallimiet, QEI-domein of geteste stabiliteitsregime.
+**Stopping rule:** Stop scaling up beyond material limits, the domain of the quantum energy inequality (QEI) or the tested stability regime.
 
-**Afhankelijkheden:** E055, E064, E065, E075, E096
+**Dependencies:** E055, E064, E065, E075, E096
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/9702026); [bron 2](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/9702026) · [source 2](https://arxiv.org/html/2602.16495v1)
 
-### E100 — Volledig transportprotocol met besliscriteria
+### E100 — Complete transport protocol and decision criteria
 
-**Status:** VOORGESTELD — niet uitgevoerd. **Prioriteit:** P0. **Middel:** workstation.
+**Status:** PROPOSED — not yet run. **Priority:** P0. **Resource class:** workstation.
 
-**Vraag:** Voldoet één kandidaat tegelijk aan echte aankomstwinst, beperkte klokafwijking en fysische uitvoerbaarheid?
+**Question:** Can one candidate achieve a genuine arrival-time advantage, limited clock divergence and physical feasibility simultaneously?
 
-**Methode:** Integreer beste bron-, dynamica- en voertuigmodel voor één gedeeld vertrek- en terugkeerevent.
+**Method:** Combine the best source, dynamics and vehicle models using a common departure event and a common return event.
 
-**Controle:** Referentielichtpad en gewone subluminale missie met dezelfde eindpunten.
+**Control:** Use a reference light path and an ordinary subluminal mission with the same endpoints.
 
-**Acceptatie:** Alle vooraf geregistreerde gates slagen: bron, causale vorming, onafhankelijke reproductie, stabiliteit, clocks, budget en einde missie.
+**Acceptance criterion:** Meet all preregistered criteria for the source, causal formation, independent reproduction, stability, clocks, budget and mission completion.
 
-**Stopcriterium:** Geen doorbraak- of werkende-warpclaim zolang één gate onbekend, mislukt of alleen aangenomen is.
+**Stopping rule:** Make no claim of a breakthrough or working warp drive while any criterion remains unknown, fails or is satisfied only by assumption.
 
-**Afhankelijkheden:** E056, E070, E072, E077, E089, E092, E093, E094, E095, E096, E097, E098, E099
+**Dependencies:** E056, E070, E072, E077, E089, E092, E093, E094, E095, E096, E097, E098, E099
 
-**Primaire bronnen:** [bron 1](https://arxiv.org/abs/gr-qc/0009013); [bron 2](https://arxiv.org/abs/gr-qc/9805003); [bron 3](https://arxiv.org/html/2602.16495v1)
+**Primary sources:** [source 1](https://arxiv.org/abs/gr-qc/0009013) · [source 2](https://arxiv.org/abs/gr-qc/9805003) · [source 3](https://arxiv.org/html/2602.16495v1)
 

@@ -10,7 +10,7 @@ URL = 'https://github.com/' + REPO
 BASE = '3ea566e6af2d847782fbb5fd02b8161a322ca4e6'
 SNAP = '858fe159468519cf27aa35962e8fcf2d98bcda54'
 INDEX = 'b816508182448e6741ecadefc63315ad23f48fe96dd3cdaf2a3f527266ee3f09'
-PINS = {'experiments':'62d336cf6969ac98319a83f9ee6d7aa3d8c44d5a3f6f6faab31f0ed11390a769',
+PINS = {'experiments':'ccab2dab35244c66dec3083e9439648cb49ffb7f41f93f0e30cb02becdd0425f',
         'sources':'6b7ace73bd6773c80e999d362d9f7b43647ad5f42e7dbb984b7e128bab08dbe1'}
 
 
@@ -55,12 +55,13 @@ def build(data):
     refs = len(data['sources']['sources'])
     if not refs:
         raise ValueError('Missing source records')
-    source = URL + '/blob/' + BASE + '/'
+    source = URL + '/blob/main/'
     report = dict(version='1.0', repository=URL, scope='public project and own fork only',
                   execution=False, managed_onboarding=False, campaign=False,
                   security_gate=URL+'/issues/16', instructions=source+'AGENTS.md',
                   security=source+'SECURITY.md', contribution=source+'CONTRIBUTING.md',
-                  catalogue=source+'data/experiments.json', sources=URL+'/blob/'+SNAP+'/data/sources.json',
+                  catalogue=source+'data/experiments.json', catalogue_sha256=PINS['experiments'],
+                  original_catalogue=URL+'/blob/'+BASE+'/data/experiments.json', sources=URL+'/blob/'+SNAP+'/data/sources.json',
                   index=URL+'/blob/'+SNAP+'/data/agent-tasks.json',
                   raw_index='https://raw.githubusercontent.com/'+REPO+'/'+SNAP+'/data/agent-tasks.json',
                   index_sha256=INDEX, claim=URL+'/issues/7',
@@ -90,7 +91,7 @@ strong{{font-size:25px;margin:20px 0}}nav a{{text-decoration:none}}nav a:hover{{
 </style>
 <header>STAR WARP GROUP &nbsp; / &nbsp; 23 DEC 2026</header>
 <main><h1>What can an independent calculation tell us?</h1>
-<p>Initial catalogue · {escape(catalogue['as_of'])} · <a href="{report['catalogue']}">Source {BASE[:10]}</a></p>
+<p>Initial catalogue · {escape(catalogue['as_of'])} · <a href="{report['catalogue']}">English catalogue</a> · <a href="{report['original_catalogue']}">Original {BASE[:10]}</a></p>
 <section aria-label="Initial catalogue">{stats}</section>
 <p>Zero laboratory transport experiments in this release. No physical faster-than-light transport demonstrated. Independent replication count unknown.</p>
 <h2>Choose a question</h2><p>Archived suggestions. <a href="{report['claim']}">Check current claims in #7</a> and the owner issue before starting.</p>
