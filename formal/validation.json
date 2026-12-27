@@ -360,6 +360,43 @@
         "The universal conservation requirement, nonzero Ricci coefficient and admissible first derivative space are additional inputs. No proof identifies these with the gauge action, its field equations or the missing historical argument.",
         "No global geometric realization, four-dimensional reduction, source law or transport claim. External replication remains open."
       ]
+    },
+    "SWG-F-0033": {
+      "status": "partial",
+      "claim": "The specified metric-bundle count admits three split base signatures. The zero-torsion ray derivative extracts its linear term. Scalar response and metric shifts are degenerate. An explicit evolving coupling and cosmological term obey the normalized flat dust equations and separate matter conservation.",
+      "theorems": [
+        "Dynamics.squareRule",
+        "Dynamics.allSplits",
+        "Dynamics.examples",
+        "Dynamics.extraDirections",
+        "Dynamics.variation",
+        "Dynamics.zeroValue",
+        "Dynamics.contracted",
+        "Dynamics.pathLaw",
+        "Dynamics.exchange",
+        "Dynamics.degeneracy",
+        "Dynamics.varyingExample",
+        "Dynamics.rigidAtZero",
+        "Dynamics.reconstruct",
+        "Dynamics.vacuumFreedom",
+        "Dynamics.derivatives",
+        "Dynamics.evolvingDust",
+        "Dynamics.exchangeRequired",
+        "Dynamics.signedTrace",
+        "Dynamics.traceException",
+        "Dynamics.pureTraceBranch",
+        "Dynamics.rayStationary"
+      ],
+      "model_inputs": [
+        "Metric-fibre counting rule with integer base counts 1 ≤ p ≤ q and two Boolean sign choices.",
+        "Fixed-background polynomial in the torsion amplitude. Algebraic derivative identities on finite frames and real differentiable paths.",
+        "Separately, a normalized four-dimensional flat dust background with positive time, H = 1/t and density 1/t³."
+      ],
+      "not_proved": [
+        "No derivation of the signature formula from a global metric bundle, spectrum, admissible time directions or initial-value problem.",
+        "The restricted ray polynomial is an input. A complete gauge variation and identification of a physical source are open.",
+        "The dust model prescribes the expansion history. No dynamics for the coupling, observational evidence or identification with GU is established."
+      ]
     }
   }
 }
