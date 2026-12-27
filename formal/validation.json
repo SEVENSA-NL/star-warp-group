@@ -216,6 +216,34 @@
       "not_proved": [
         "The whole finding, MAT-04. Work on the elastic walls is postponed."
       ]
+    },
+    "SWG-F-0030": {
+      "status": "partial",
+      "claim": "In the finite common-frame model of the inner commutator in equation 9.3, a symmetric curvature array with matched signs and matched generators gives zero. The same holds for a compatible linear intertwiner. A unit-curvature example has signed double trace 12 and zero contraction.",
+      "theorems": [
+        "GeometricUnity.expand",
+        "GeometricUnity.exchange",
+        "GeometricUnity.matched",
+        "GeometricUnity.intertwined",
+        "GeometricUnity.unitTrace",
+        "GeometricUnity.unitContract",
+        "GeometricUnity.unitRaised",
+        "GeometricUnity.symmetricControl",
+        "GeometricUnity.mixedControl",
+        "GeometricUnity.brokenPair",
+        "GeometricUnity.brokenSign",
+        "GeometricUnity.unrelatedMaps",
+        "GeometricUnity.probeSquares",
+        "GeometricUnity.symmetricEntry"
+      ],
+      "model_inputs": [
+        "One common diagonal bivector frame. The curvature coefficients with both pair indices down are symmetric. The ordinary commutator is used and raising and contraction use the same signs.",
+        "The generator maps coincide or obey the stated compatibility. The four-dimensional control uses the six (+++-) bivector signs. The symmetric-sum comparison assumes prescribed generator squares and removes the imaginary factor."
+      ],
+      "not_proved": [
+        "Identification of the actual invariant fields, gauge, curvature, Hodge pairing and normalization in the Geometric Unity bundle construction with this finite model.",
+        "The full outer bracket, Ricci contribution, Einstein coefficient, alternative operator choices, field equations, dynamics and any physical application."
+      ]
     }
   }
 }
