@@ -1,0 +1,8 @@
+'StarWarp.Cross.aligned' depends on axioms: [propext]
+'StarWarp.Cross.exchanged' depends on axioms: [propext]
+'StarWarp.Cross.blind' depends on axioms: [propext]
+'StarWarp.Cross.evenInputs' depends on axioms: [propext]
+'StarWarp.Cross.commonChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarWarp.Cross.mixedDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarWarp.Cross.sidebands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarWarp.Cross.forced' depends on axioms: [propext, Classical.choice, Quot.sound]

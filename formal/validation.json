@@ -439,6 +439,30 @@
         "No physical second channel or control over changes in curvature, x and the metric term has been established.",
         "The flat symbol sign and mode support do not give a nonlinear existence or stability theorem. The observed directions and coupling amplitudes remain unknown."
       ]
+    },
+    "SWG-F-0035": {
+      "status": "partial",
+      "claim": "In the four-axis Clifford blade model the exchanged transverse triple has normalized weights 16/3 for CCC and -8/3 for CAA. Opposite clock phases produce a static sum component. An explicit exponential response solves the assumed forced equation at rest.",
+      "theorems": [
+        "Cross.aligned",
+        "Cross.exchanged",
+        "Cross.blind",
+        "Cross.evenInputs",
+        "Cross.commonChannel",
+        "Cross.mixedDerivative",
+        "Cross.sidebands",
+        "Cross.forced"
+      ],
+      "model_inputs": [
+        "Frozen background, three distinct positive transverse axes and explicit Clifford blade sign rule with normalized scalar projection.",
+        "Unit relative weight and common overall sign removed. CCC or CAA with all three variation slots.",
+        "Opposite clock phases and a separate forced equation with squared frequency -4, unit transfer and zero initial data."
+      ],
+      "not_proved": [
+        "The differential form reduction, trace and normalization are not derived in Lean.",
+        "There is no proof of admissible physical polarizations, a nonzero constrained projection or a wave propagator of this form in GU.",
+        "The split evolution is an additional model. No nonlinear instability or physical growth rate follows for the draft."
+      ]
     }
   }
 }

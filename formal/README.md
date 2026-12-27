@@ -1,4 +1,4 @@
-# Formal research notes · fifteen proof topics
+# Formal research notes · sixteen proof topics
 
 **Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026), [Geometric Unity](../docs/GEOMETRIC_UNITY.md) and the [Einstein coefficient](../docs/EINSTEIN_COEFFICIENT.md).
 
@@ -177,3 +177,11 @@ The [proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/6a572b
 27 December 2026. See `shortcut_iff` for the first variation at nonzero torsion, `identifiable` for a second measurement and `graphForm`, `isotropy` and `restrictedBlind` for the hidden-time model. The link to the full equations remains partial.
 
 [Proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/e1b965f99905ed7842e07c1d27bd547ccb11adbb) · [212 compiled theorems](../results/bs-01-probes-20261227/build.json) · [26 new axiom lists](../results/bs-01-probes-20261227/axioms.txt). Lean 4.24.0 and Mathlib f897ebcf, offline, exit 0. Both checks shared one installation. Chris Klokkers / Sevensa with OpenAI Codex assistance. External replication remains open.
+
+## Transverse cubic coupling · BS-01
+
+[Cross.lean](Cross.lean) · [Derivation and controls](../docs/CROSS_CHANNEL.md) · [SWG-F-0035](../findings/SWG-F-0035.json)
+
+27 December 2026. See `commonChannel` and `blind` for the nonzero and zero projections. The `forced` response assumes a separate wave equation. Physical mode selection remains open.
+
+[Proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/a62830ee3f7153678ec234e0e18b21554169ae3b) · [220 compiled theorems](../results/bs-01-cross-20261227/build.json) · [8 new axiom lists](../results/bs-01-cross-20261227/axioms.txt). Lean 4.24.0 and Mathlib f897ebcf, offline, exit 0. Both checks shared one installation. Chris Klokkers / Sevensa with OpenAI Codex assistance. External replication remains open.
