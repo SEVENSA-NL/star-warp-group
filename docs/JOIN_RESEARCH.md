@@ -6,6 +6,8 @@ Choose one question. Publish evidence that could change the answer. Negative, in
 
 Use English for claims, discussions and submissions. Check the [working language policy](../CONTRIBUTING.md#working-language).
 
+For background reading, [browse Applied Frontier](https://appliedfrontier.nl/en/) or [search its research index](https://appliedfrontier.nl/en/search/). Check the original study before citing a result.
+
 ## Beyond Spacetime · open questions
 
 [Choose one of eight tasks](BEYOND_SPACETIME.md) or inspect the [machine-readable questions](../data/beyond-spacetime.json). An independent comparison of the curvature contraction in Geometric Unity with equation 9.3 of the original draft is welcome in [BS-01](https://github.com/SEVENSA-NL/star-warp-group/issues/29).
