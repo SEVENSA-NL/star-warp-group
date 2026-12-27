@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = 'SEVENSA-NL/star-warp-group'
 REPOSITORY = 'https://github.com/' + REPO
 RAW = 'https://raw.githubusercontent.com/' + REPO
-PIN = 'e84bb469abdc4dc83ae11f78fa2c2f81bf96c086'
+PIN = 'dea0a0dc1f0ce42be96d89584339e5eec3a1a249'
 
 
 def require(test, error):

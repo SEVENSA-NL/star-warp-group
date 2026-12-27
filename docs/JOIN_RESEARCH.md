@@ -53,7 +53,7 @@ First differing line or row, or scope of agreement | limitations | public eviden
 | CLOCK-01 | Can a separate classifier reproduce the decisions on 15 synthetic missions? | [Clock fixtures](../experiments/vehicle_v2/MISSION_PROTOCOL.json) | [#6](https://github.com/SEVENSA-NL/star-warp-group/issues/6) |
 | CLEARANCE-01 · advanced | Can a finite payload fit throughout a nonspherical pulse? Start with a bound or explain which input is missing. | [Shell paper](https://arxiv.org/html/2612.29547v1) | [#6](https://github.com/SEVENSA-NL/star-warp-group/issues/6) |
 
-Each JSON entry pins the input, reference finding and their SHA-256 values to the [evidence snapshot](https://github.com/SEVENSA-NL/star-warp-group/tree/e84bb469abdc4dc83ae11f78fa2c2f81bf96c086). The list is static. Read the live discussion before starting. If another team is working on the question, identify what makes your check independent or choose a different task.
+Each JSON entry pins the input, reference finding and their SHA-256 values to the [evidence snapshot](https://github.com/SEVENSA-NL/star-warp-group/tree/dea0a0dc1f0ce42be96d89584339e5eec3a1a249). The list is static. Read the live discussion before starting. If another team is working on the question, identify what makes your check independent or choose a different task.
 
 ## Post your plan
 
