@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0030",
+  "title": "A conditional cancellation in the inner commutator of Geometric Unity equation 9.3",
+  "created_at": "2026-12-27T09:39:36Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "replication",
+  "method": {
+    "summary": "Independent implementation with prior exposure to the B02 result. For the proposed scalar-like term assume Levi-Civita pair symmetry, equal raising and contraction signs and matched generators. In exact dimensionless algebra, exchange the two bivector indices. The inner commutator is zero, including the unit-curvature example with signed trace 12. Broken symmetry, a missing sign and unrelated generators give probe entries -1, 2 and 1. The symmetric sum before the complex factor gives -3 on a square-relation control. The translation from the full proposed operator is incomplete.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Isolated offline Linux worker. Lean 4.24.0 (797c613), Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7. Reviewed revision 703660dfc86c20a1ccf56e13765fd6e5e7a9884c, no changes to dependency pins. Build exit 0. Standalone axiom report from lean -DwarningAsError=true GeometricUnity.lean on identical source.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Eric Weinstein, author's working draft v1.0, 1 April 2021, equations 8.1, 9.3, 12.25–27",
+      "publication_status": "working_paper"
+    },
+    {
+      "url": "https://github.com/xCatG/geometric-unity-steelman/blob/main/experiments/B02/README.md",
+      "title": "B02 direct check of the Shiab operator",
+      "version": "15 October 2026, transcription revision 2, reported result source d66cd8f, consulted 27 December 2026 for comparison only",
+      "publication_status": "documentation"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29",
+      "title": "BS-01 test plan",
+      "version": "27 December 2026, before compilation",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/GeometricUnity.lean",
+      "description": "Pointwise Lean proof and algebraic controls",
+      "sha256": "9b3ea680b81c1a1aa3beca25902888530223e086167ee39b2c2425f98f21168d"
+    },
+    {
+      "path": "docs/GEOMETRIC_UNITY.md",
+      "description": "Source interpretation, prior exposure and limitations",
+      "sha256": "c0e7bf72bbefd1eb81e147f8a9da07a104a1e495fc24d64fb30c88ebc9d34d12"
+    },
+    {
+      "path": "results/bs-01-20261227/build.json",
+      "description": "Full proof build output for the cited revision",
+      "sha256": "dfa42476cf02a3d9bb98a1575f818b7e489c584ef565006c7f6e12c97d065df4"
+    },
+    {
+      "path": "results/bs-01-20261227/axioms.txt",
+      "description": "Axiom declarations for the new proof file",
+      "sha256": "d6b35103cdfb174674f14267e9b2c75445f539253987494d17d66d14776b8578"
+    }
+  ],
+  "limitations": [
+    "The inner-commutator model is narrower than the full second term. A gauge and bundle derivation and coefficient comparison remain open.",
+    "Normalized matrices test identities only. No spin realization, transport result or physical measurement is claimed.",
+    "The team knew the earlier answer. Same-session reviews and shared verification infrastructure do not establish external replication."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

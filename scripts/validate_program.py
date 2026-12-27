@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from validate_finding import validate_file, ValidationError
+from validate_finding import _url as check_source_url
 sys.path.insert(0, str(ROOT / 'scripts'))
 from check_lean import check as check_lean
 from check_english import violations as language_violations
@@ -468,6 +469,42 @@ def verify_angular():
     return {'rejected': len(walls)}
 
 
+def verify_beyond_spacetime(plan, experiment_ids):
+    """Check the daily allocation and public task references offline."""
+    require(isinstance(plan, dict) and plan.get('schema_version') == '1.0'
+            and plan.get('programme') == 'Beyond Spacetime', 'Unknown Beyond Spacetime plan')
+    for field, expected in (('owner_issue', 5), ('daily_share_percent', 30),
+                            ('existing_programme_share_percent', 70), ('daily_planning_units', 10)):
+        require(type(plan.get(field)) is int and plan[field] == expected,
+                f'Beyond Spacetime requires {field} = {expected}')
+
+    issues = {f'BS-{i:02}': issue for i, issue in enumerate(range(29, 37), 1)}
+    known_experiments = set(experiment_ids)
+    tasks = plan.get('tasks')
+    require(isinstance(tasks, list) and len(tasks) == len(issues), 'Expected eight Beyond Spacetime tasks')
+    for task in tasks:
+        require(isinstance(task, dict), 'Beyond Spacetime task must be an object')
+        name = task.get('id')
+        require(isinstance(name, str) and name in issues, 'Unknown or duplicate Beyond Spacetime task')
+        require(type(task.get('issue')) is int and task['issue'] == issues.pop(name),
+                f'{name}: wrong GitHub issue')
+        require(task.get('priority') in ('P0', 'P1', 'P2'), f'{name}: invalid priority')
+        for field in ('title', 'status', 'question', 'method', 'control', 'rejection', 'lean_target', 'limits'):
+            require(isinstance(task.get(field), str) and task[field].strip(), f'{name}: missing {field}')
+        for field in ('related_experiments', 'sources'):
+            refs = task.get(field)
+            require(isinstance(refs, list) and refs and all(isinstance(r, str) for r in refs)
+                    and len(refs) == len(set(refs)), f'{name}: invalid or duplicate {field}')
+        require(set(task['related_experiments']) <= known_experiments, f'{name}: unknown experiment')
+        for source in task['sources']:
+            check_source_url(source, f'{name} source')
+
+    units = plan['daily_planning_units']
+    return {'tasks': len(tasks), 'daily_planning_units': units,
+            'beyond_spacetime_units': units * plan['daily_share_percent'] // 100,
+            'existing_programme_units': units * plan['existing_programme_share_percent'] // 100}
+
+
 def main():
     language_errors = list(language_violations(ROOT))
     require(not language_errors, 'English working language required. ' + ' | '.join(language_errors[:20]))
@@ -475,6 +512,7 @@ def main():
     entries = register['experiments']
     ids = [e['id'] for e in entries]
     require(ids == [f'E{i:03}' for i in range(1, 101)], 'Exactly E001..E100, ordered and unique, are required')
+    beyond = verify_beyond_spacetime(load('data/beyond-spacetime.json'), ids)
     source_registry = load('data/sources.json')['sources']
     source_ids = {s['id'] for s in source_registry}
     require(len(source_ids) == len(source_registry), 'Duplicate source ID')
@@ -599,6 +637,7 @@ def main():
         "material_models": verify_material(), "reservoir_models": verify_reservoir(),
         "elastic_walls": verify_angular(),
         "shell_slice_controls": shell_counts, "agent_tasks": contributions,
+        "beyond_spacetime": beyond,
         'status': 'PASS', 'working_language': 'en', 'experiments': len(entries), 'executed_model': len(executed),
         'proposed': len(entries)-len(executed), 'laboratory_experiments': 0,
         'sources': len(source_registry), 'finding_ids': validated,

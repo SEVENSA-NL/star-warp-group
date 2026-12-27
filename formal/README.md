@@ -1,6 +1,6 @@
-# Formal research notes · ten proof topics
+# Formal research notes · eleven proof topics
 
-**Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. The latest addition covers the [central clock](#central-clock--27-december-2026).
+**Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026) and [Geometric Unity](../docs/GEOMETRIC_UNITY.md).
 
 [Finding SWG-F-0013](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/findings/SWG-F-0013.json) · [Protocol](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/experiments/shell_slice/protocol.json) · [Exact output](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/results/shell-slice-20261222/cavity.json) · [Owner #6](https://github.com/SEVENSA-NL/star-warp-group/issues/6)
 
@@ -137,3 +137,11 @@ In the prescribed model at peak exterior speed 0.9c and final radius at least 1 
 The model identifies distinct, non-overlapping intervals of one clock and supplies the radius update, cap and endpoint law. The proof does not construct a global spacetime, establish existence of the model, measure travel time or constrain another schedule. A valuable independent check is to map each index to the joining cuts in §§3.2 and 4.1 and look for an omitted interval or overlap.
 
 OpenAI Codex assisted Chris Klokkers with the proof and an internal agent reviewed the mathematics in the same session. No external replication is claimed. Lean 4.24.0 (797c613), unchanged Mathlib lock, offline `python3 scripts/check_lean.py --build`, exit 0. All 65 public theorems passed with warnings fatal. Each of the eight new theorems reported only propext, Classical.choice and Quot.sound. The SHA-256 of CenterTime.lean is `f11a989c064e3f882bb11a909f462d2716042d1d5e138efea83dfbb2f1b033c0`.
+
+## Beyond Spacetime · BS-01
+
+[GeometricUnity.lean](GeometricUnity.lean) · [Derivation and controls](../docs/GEOMETRIC_UNITY.md) · [SWG-F-0030](../findings/SWG-F-0030.json) · [Review question](https://github.com/SEVENSA-NL/star-warp-group/issues/29)
+
+27 December 2026. Partial coverage. A pair-symmetric curvature array cancels in the ordinary inner commutator when both factors use the same generator map and signs. The control with distinct maps shows why an extra condition is needed. The identification with the fields of the 2021 draft and the full Einstein coefficient remain open.
+
+The [proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/703660dfc86c20a1ccf56e13765fd6e5e7a9884c) passed the offline build with warnings fatal, exit 0, Lean 4.24.0 and Mathlib f897ebcf. [Build output](../results/bs-01-20261227/build.json) covers all 79 public theorems. [Axiom output](../results/bs-01-20261227/axioms.txt) comes from a separate warning-fatal compile of the byte-identical new module. The 14 new theorems report only propext, Classical.choice and Quot.sound. Both checks used the same installation. No external replication is claimed.
