@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0033",
+  "title": "How far do signature counting and conservation determine the geometry and coefficients?",
+  "created_at": "2026-12-27T10:41:11Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "The specified metric-bundle count admits three split base signatures. The zero-torsion ray derivative extracts its linear term. Scalar response and metric shifts are degenerate. An explicit evolving coupling and cosmological term obey the normalized flat dust equations and separate matter conservation. The results concern separate conditional models. They do not determine the physical dimension or the dynamics of the GU gauge fields.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Offline isolated Linux worker. Lean 4.24.0 (797c613), Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7. Proof revision 90b5a5704592a20c1abec81bd421c6c7c9915959, unchanged dependency lock. Exit 0. Standalone axiom lists from lean -DwarningAsError=true Einstein.lean on byte-identical Dynamics.lean under a temporary development filename.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Eric Weinstein, 1 April 2021, equations 3.8–9, section 3.5 and equations 9.4–10",
+      "publication_status": "working_paper"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8118220138",
+      "title": "Signature and conservation test",
+      "version": "27 December 2026, before the respective check",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8118250066",
+      "title": "Dust control",
+      "version": "27 December 2026, before the respective check",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://arxiv.org/abs/1001.0259",
+      "title": "Cosmic perturbations with running G and Lambda",
+      "version": "Public arXiv record consulted 27 December 2026 for context",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0405141",
+      "title": "Decaying Lambda cosmology, varying G and holography",
+      "version": "Public arXiv record consulted 27 December 2026 for context",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/Dynamics.lean",
+      "description": "Signature classification, first variations, trace and exact dust controls",
+      "sha256": "9837090bd04c30495fc4d888b466f00c5665e25de3dbfe48cb71941e37a9e1fe"
+    },
+    {
+      "path": "docs/DIMENSIONS_AND_DYNAMICS.md",
+      "description": "Assumptions, competing models and possible discriminating tests",
+      "sha256": "e151dc7d11f52ff397d6a2d514321d80e03c7797203ac66dce554716351ddef3"
+    },
+    {
+      "path": "results/bs-01-dynamics-20261227/build.json",
+      "description": "Offline build of the proof revision",
+      "sha256": "0d15c732421e64f8c459225018e142aa641b5ab5ba447db00fa53216eee9d35f"
+    },
+    {
+      "path": "results/bs-01-dynamics-20261227/axioms.txt",
+      "description": "Axiom lists for 21 new declarations",
+      "sha256": "252e833dae20d9f4da74bebfe8eee5f2897f797aea587440bd67e20500f05ba0"
+    }
+  ],
+  "limitations": [
+    "No derivation of the signature formula from a global metric bundle, spectrum, admissible time directions or initial-value problem.",
+    "The restricted ray polynomial is an input. A complete gauge variation and identification of a physical source are open.",
+    "The dust model prescribes the expansion history. No dynamics for the coupling, observational evidence or identification with GU is established."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
