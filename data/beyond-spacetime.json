@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "programme": "Beyond Spacetime",
+  "owner_issue": 5,
+  "daily_share_percent": 30,
+  "existing_programme_share_percent": 70,
+  "daily_planning_units": 10,
+  "tasks": [
+    {
+      "id": "BS-01",
+      "issue": 29,
+      "title": "Independently check Geometric Unity in Lean",
+      "priority": "P0",
+      "status": "in_progress",
+      "related_experiments": ["E049", "E050", "E088"],
+      "sources": [
+        "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf"
+      ],
+      "question": "Can the scalar part of the Einstein tensor come from the second term of equation 9.3 under an ordinary inner commutator?",
+      "method": "Derive the contraction from the April 2021 draft. Specify the index conventions, pair symmetry of Levi-Civita curvature and weights under exchange of the two pairs. Record prior exposure to the published audit and compare derivations.",
+      "control": "Use a four-dimensional example with nonzero scalar curvature. Check the effect of removing exchange symmetry separately.",
+      "rejection": "A nonzero inner contraction with symmetric weights and pair symmetry refutes cancellation. If the draft requires different conventions, the result cannot settle that reading.",
+      "lean_target": "Prove the weighted cancellation under pair exchange and check the four-dimensional control with exact arithmetic.",
+      "limits": "This tests one reading of a curvature term. The remaining operator, the field equations and physical transport require separate arguments."
+    },
+    {
+      "id": "BS-02",
+      "issue": 30,
+      "title": "Identify when matrix dynamics can support a time direction",
+      "priority": "P0",
+      "status": "proposed",
+      "related_experiments": ["E036", "E038", "E050"],
+      "sources": [
+        "https://arxiv.org/abs/2609.40183"
+      ],
+      "question": "Which simple Lie bracket examples in the IKKT matrix model admit a nondegenerate form with one negative direction?",
+      "method": "Reduce the double commutator equation to structure constants for the three-dimensional Heisenberg algebra and su(2). Solve for real symmetric forms and record their signatures.",
+      "control": "Check the abelian limit and change the basis while preserving the brackets. Singular forms do not qualify.",
+      "rejection": "Reject a proposed form if any equation has a nonzero residual or its signature fails the stated test.",
+      "lean_target": "Prove that central commutators kill the double bracket and solve the reduced linear constraints for the chosen su(2) basis.",
+      "limits": "An algebraic solution still needs a suitable representation, dynamics and an operational clock. These examples cannot establish a four-dimensional universe."
+    },
+    {
+      "id": "BS-03",
+      "issue": 31,
+      "title": "Reconstruct a light cone with a learning agent",
+      "priority": "P0",
+      "status": "proposed",
+      "related_experiments": ["E030", "E037", "E038", "E040"],
+      "sources": [
+        "https://arxiv.org/abs/2611.03596"
+      ],
+      "question": "Can an agent infer the causal boundary from probe correlations when evaluated at unseen separations?",
+      "method": "Fix a simulator, probe widths, training split and error tolerance in advance. Withhold the metric and causal labels. Compare the inferred light cone with a direct fit on identical data.",
+      "control": "Shuffle the probe correlations and repeat the evaluation after changing units. Measure boundary error on withheld points in units where c equals one.",
+      "rejection": "Reject reconstruction if held-out error exceeds tolerance or shuffled data perform equally well. Report any tie with the direct fit.",
+      "lean_target": "Prove the null-boundary criterion for the reference metric and certify the scoring rule on finite rational test cases.",
+      "limits": "The simulator supplies the geometry. A proof about the scoring rule alone cannot validate a trained model or establish how spacetime originates."
+    },
+    {
+      "id": "BS-04",
+      "issue": 32,
+      "title": "Connect Hoffman trace models to emergent distances",
+      "priority": "P1",
+      "status": "proposed",
+      "related_experiments": ["E009", "E012", "E014", "E038", "E040"],
+      "sources": [
+        "https://traceinstitute.org/papers/foundational/2025-hoffman-et-al-traces-of-consciousness.pdf"
+      ],
+      "question": "Can a first-return trace determine distance measured by round-trip time in the underlying process?",
+      "method": "Construct two finite Markov chains with the same visible return probabilities and different hidden delays. Compare visible transition counts with expected round-trip times in parent steps.",
+      "control": "Relabel hidden states and compare with a chain that has no hidden waits. Require finite expected return times.",
+      "rejection": "A pair with identical visible traces and unequal parent durations disproves unique recovery from those traces alone.",
+      "lean_target": "Certify the return probabilities and distinct round-trip expectations for an exact finite witness, including the recurrence assumptions.",
+      "limits": "A physical distance in metres requires an independently calibrated clock and a propagation law."
+    },
+    {
+      "id": "BS-05",
+      "issue": 33,
+      "title": "Test whether a local intervention can shorten an effective distance",
+      "priority": "P1",
+      "status": "proposed",
+      "related_experiments": ["E016", "E039", "E041", "E086"],
+      "sources": [
+        "https://arxiv.org/abs/1005.3035v2",
+        "https://arxiv.org/abs/2612.28767"
+      ],
+      "question": "Does changing one allowed local interaction shorten both a reconstructed distance and the first arrival time of a new signal?",
+      "method": "Fix a finite network, allowed gates, a distance estimator and a clock in update steps. Change one coupling, then compare the estimator with the earliest step at which the receiver can distinguish two sender inputs.",
+      "control": "Use an identity gate, a relabelling and a direct channel with the same interaction budget. Include the time to distribute control instructions.",
+      "rejection": "Reject a signal advantage if only the estimator changes or the control path accounts for the apparent gain.",
+      "lean_target": "Prove by induction that an input cannot affect a node outside its reachable set after a given number of local updates.",
+      "limits": "The interaction rules define a toy network. A shorter graph path needs an independent physical implementation."
+    },
+    {
+      "id": "BS-06",
+      "issue": 34,
+      "title": "Test holographic connections for controllable information transfer",
+      "priority": "P0",
+      "status": "proposed",
+      "related_experiments": ["E045", "E046", "E048", "E082", "E087"],
+      "sources": [
+        "https://arxiv.org/abs/2612.28767",
+        "https://arxiv.org/abs/1608.05687"
+      ],
+      "question": "Can a receiver decode a fresh bit sooner through a proposed holographic route than through its supporting boundary channel?",
+      "method": "Separate the bilocal reconstruction from the dynamical coupling. Choose the bit after preparation. Compare receiver distributions at every time on a common clock, including setup, coupling and decoding.",
+      "control": "Switch the coupling off, then use it directly under the same resource and error limits. Count failures and retain all outcomes.",
+      "rejection": "Reject an advantage if decoding requires postselection, the direct channel is at least as fast or a timing cost is missing.",
+      "lean_target": "For a specified finite channel prove equality of receiver marginals before causal contact and bound the earliest distinguishable output.",
+      "limits": "A reconstructed bridge alone defines no communication protocol. Boundary times require a separate mapping to laboratory clocks."
+    },
+    {
+      "id": "BS-07",
+      "issue": 35,
+      "title": "Derive a distinguishable prediction for physical clocks",
+      "priority": "P1",
+      "status": "proposed",
+      "related_experiments": ["E015", "E040", "E081", "E091"],
+      "sources": [
+        "https://arxiv.org/abs/2612.16548",
+        "https://doi.org/10.1038/s41467-023-40629-8"
+      ],
+      "question": "Does a proposed coupling between clocks predict a measurable frequency ratio beyond ordinary gravitational redshift?",
+      "method": "Fix the physical coupling, clock species, geometry and uncertainty budget before comparing predictions. Use published redshift measurements for calibration and reserve independent data for a test.",
+      "control": "Apply the same positive scale factor to both frequencies, then inject a known differential shift. Account for correlations between measurements.",
+      "rejection": "If the proposed shift cancels in the ratio or falls below resolution, classify this setup as unable to discriminate. Record missing couplings explicitly.",
+      "lean_target": "Prove common-scale invariance of the ratio and bound the differential residual under stated calibration errors.",
+      "limits": "Calibration data alone cannot test a new interaction. No new measurement or hardware use is implied."
+    },
+    {
+      "id": "BS-08",
+      "issue": 36,
+      "title": "Audit energy, stability and causality for every candidate",
+      "priority": "P1",
+      "status": "proposed",
+      "related_experiments": ["E050", "E058", "E075", "E077", "E093", "E096", "E100"],
+      "sources": [
+        "https://arxiv.org/abs/0904.0141",
+        "https://arxiv.org/abs/1608.05687",
+        "https://arxiv.org/abs/2612.13442"
+      ],
+      "question": "Which proposals survive a joint check of complete energy accounting, perturbation growth and causal order?",
+      "method": "For each candidate record its domain, energy sources and sinks, perturbation equations, signal paths and clock convention. Mark any quantity without a physical mapping as unresolved.",
+      "control": "Use a passive causal reference. Separately inject an unbalanced energy term, a growing mode and a return link that closes a causal loop to test the checks.",
+      "rejection": "Reject the stated operating point if it violates conservation, permits a growing mode beyond tolerance or closes a causal loop. Missing inputs block clearance.",
+      "lean_target": "For each explicit model prove its energy balance, the stated stability bounds and monotonicity of an event time along every allowed signal edge, or provide a counterexample.",
+      "limits": "Each proof applies to its model and declared perturbations. A finite check cannot establish general nonlinear stability or physical feasibility."
+    }
+  ]
+}

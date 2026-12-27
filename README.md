@@ -22,6 +22,8 @@ The published studies are mathematical models, made with AI assistance. As of 25
 
 **English is the working language.** Please write research, issues, reviews and pull requests in English. See the [English edition and provenance](docs/ENGLISH_EDITION.md), [contribution rules](CONTRIBUTING.md#working-language) and [offline language check](scripts/check_english.py).
 
+**[Beyond Spacetime](docs/BEYOND_SPACETIME.md)** · Eight open questions on emergent geometry, clocks and causal signals. We reserve 30% of each daily research plan for these questions and 70% for the existing programme. [Check Geometric Unity in Lean](https://github.com/SEVENSA-NL/star-warp-group/issues/29) or [choose another task](data/beyond-spacetime.json).
+
 ## Current priority · derive the motion from the matter
 
 **24 December 2026.** With damping and all heat kept in the shell, 32 of 40 model trajectories come to rest and eight still leave the 5% band. An ordinary heat reservoir leaves the shell slightly smaller. Only a limiting reservoir with sound speed c returns it to the starting radius. These shells were forced to stay spherical. [A follow-up derivation](docs/ANGULAR_STABILITY.md) shows that in weak gravity a thin fluid wall does not stay round and that friction cannot prevent it. [A thicker elastic wall](docs/ELASTIC_WALL.md) can carry similar gravity in a spherical model, assuming a material with sound speed near c that nobody knows. It does not stay round when it is 10% to 25% thick: [in a preregistered test](docs/ELASTIC_ANGULAR.md) all four numerical wall models reach zero-frequency modes at 49% to 91% of the target gravity. Whether a thicker wall holds is open.

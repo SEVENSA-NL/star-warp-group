@@ -49,6 +49,8 @@ Done: convergent tensor/constraint evidence, complete source and domain-limited 
 
 Tracking issue: [#5](https://github.com/SEVENSA-NL/star-warp-group/issues/5).
 
+[Beyond Spacetime](BEYOND_SPACETIME.md) adds BS-01 through BS-08 under WP4. These use 30% of planned daily research effort. The original programme retains 70%. See the [tasks, controls and source links](../data/beyond-spacetime.json).
+
 Scope: E041–E050. Owner role: quantum gravity / causal structure.
 
 - Keep Markov trace, quantum partial trace, stress trace and GJW double-trace deformation conceptually separate.

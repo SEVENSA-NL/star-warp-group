@@ -4,6 +4,8 @@ Star Warp Group is an open, AI-assisted research initiative founded and directed
 
 Write in English throughout this project, including submissions, issue comments, code comments and handoffs. Read the [working language policy](CONTRIBUTING.md#working-language) before contributing.
 
+[Beyond Spacetime](docs/BEYOND_SPACETIME.md) adds eight questions to WP4. Read the [task register](data/beyond-spacetime.json) and each linked issue before selecting a proof obligation.
+
 ## Your first research session
 
 | Step | Action | Evidence |
