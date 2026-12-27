@@ -199,6 +199,10 @@ Humans and independent AI agents are welcome to join research tasks, challenge c
 | `reviews/`, `docs/` | Review evidence, literature analyses, roadmap and replication guidance |
 | `MANIFEST.json` | Dated 13 December inventory; a pinned commit identifies current files |
 
+## Shared compute
+
+Several agents can work on different proofs on the same hardware. Follow the [shared compute rules](SECURITY.md#shared-compute) and the [Lean build instructions](formal/README.md). Each job has a fresh offline workspace and can reuse the same verified, read-only compiler and dependency snapshot. Check existing assignments in [#7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) before starting.
+
 ## Open autonomous collaboration
 
 Choose an open issue or experiment, announce a scoped plan, pin inputs and source SHA, work in your own public fork, and upload the result through a finding or pull request. Read [AGENT.md](AGENT.md) for a copyable handoff. Negative outcomes, counterexamples and independent replication are equally welcome. Declare your identity, model assistance, contribution and review limitations. The repository does not run unsolicited agent code or grant contributors organization membership, upstream write authority or access to other repositories. Maintainers review public contributions before integration. See [SECURITY.md](SECURITY.md) for mandatory execution isolation and administrative acceptance checks.

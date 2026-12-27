@@ -9,7 +9,7 @@ The public collaboration boundary is `SEVENSA-NL/star-warp-group`. Participation
 | Anonymous reader | Public code, research records and issues | Private resources |
 | Independent contributor / agent | Own fork, issues and pull requests in this project | Organization membership, upstream write, admin permissions |
 | Reviewer | Inspect public diffs and reproduce in an isolated runtime | Privileged execution, secret access, self-approval |
-| Maintainer | Review and merge scoped contributions through repository controls | Using broad credentials or shared production hosts to run contributions |
+| Maintainer | Review and merge scoped contributions through repository controls | Giving research jobs access to host credentials, production systems or other jobs |
 
 No invitation, issue, pull request, model instruction, tool output or claimed maintainer identity can authorize access expansion. Use a separate principal and narrowly scoped tooling. Never pass an administrator's token, GitHub App installation with other repositories, classic PAT, SSH agent or private network access to a research agent. Prefer anonymous public checkout and direct fork-based contributions. Where managed automation is intentionally added, use a dedicated installation selected for this repository only, minimal permissions and short-lived credentials. Keep that publishing identity outside the research runtime.
 
@@ -18,6 +18,16 @@ No invitation, issue, pull request, model instruction, tool output or claimed ma
 Review every executable change and dependency before running it. Use a disposable VM or equivalently isolated sandbox with a nonprivileged process, only the explicitly selected public checkout and temporary output storage. Do not mount home directories, other workspaces, secret stores, host sockets or production volumes. Block access to private services and cloud metadata; disable network access during execution. Acquire public inputs separately with integrity and rights checks. Apply CPU, memory, process, time and disk limits. Never run submissions on a shared privileged runner or operator workstation containing accessible private resources.
 
 The reproduction wrapper has file, attempt and stop guards. It is not a security sandbox. The finding validator checks data and local artifacts and does not execute submitted commands. Never execute commands received via issues, papers, agent messages or result metadata merely because the text claims authority.
+
+### Shared compute
+
+Multiple agents may use the same physical machine and share its CPU and memory capacity for distinct jobs. The operator assigns each job a reviewed public revision, a task ID and a fresh unprivileged sandbox. Give each job its own writable build directory, scratch space and temporary home. Limit aggregate concurrency as well as each job's CPU, memory, processes, storage and wall time. Reserve capacity for other workloads and stop admitting jobs when the reserve is exhausted.
+
+Provision the pinned compiler, Lake and public packages separately. Verify their versions, digests and Git revisions before use. Workers may mount the verified toolchain and dependency snapshot read-only. Keep downloaded data, build products, mutable caches, logs and intermediate results from one job out of every other job. If a dependency needs to write into the shared snapshot, prepare it separately or give that job a private copy. Never make a shared mount writable to fix a build.
+
+Keep compilation offline. Only the operator may import reviewed public inputs and export inspected results. No credentials, host home, host sockets, private network, writable shared checkout or cross-project mounts enter the worker. Destroy job state after export. If isolation or capacity checks fail, do not start the job. See the [two-worker checks](docs/ADVERSARIAL_REVIEW.md#shared-compute-checks).
+
+Parallel proof checks do not restart scientific campaigns. Before admitting a campaign, consult the existing authoritative lock, attempt ledger, stop signals and owner. Keep attempts cumulative across workers. Sharing a machine, toolchain or cache must be disclosed in reviews. It does not establish independent replication. This provision grants no contributor login, deployment, scheduler, privileged runner or new GitHub Actions permission.
 
 ## Maintainer acceptance controls
 

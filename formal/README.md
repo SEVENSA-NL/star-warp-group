@@ -17,7 +17,7 @@ The grid lower endpoint equals the archived 51505976414337/140737488355328 after
 
 ## Repeat the proof check
 
-Read [security](../SECURITY.md) and review all files and pins first. Use an isolated environment with Lean 4.24.0, no secrets, host mounts or privileged services. From this directory the core check needs only Lean.
+Read [security](../SECURITY.md) and review all files and pins first. Use Lean 4.24.0 in an isolated offline worker without secrets, private mounts or privileged services. [Shared compute](../SECURITY.md#shared-compute) is welcome. Mount a verified compiler and locked packages read-only, with a private writable build directory for each job. From this directory the core check needs only Lean.
 
 ```sh
 lean -DwarningAsError=true Cavity.lean
