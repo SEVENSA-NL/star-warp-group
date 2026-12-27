@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0034",
+  "title": "Can interacting modes select an effective clock and distinguish two coefficients?",
+  "created_at": "2026-12-27T11:00:55Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "The restricted cubic variation has an exact shortcut criterion. Two calibrated responses identify x and L exactly when 2a+bS is nonzero. A stable real linear sector of the flat (10,10) symbol with full spatial projection is a contraction graph. Exact isotropy on all ten spatial directions forces its hidden map to vanish. A rank-one control hides the directional difference on nine spatial directions. Two stable modes can have an unstable sum. The three tests are separate model checks.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Offline isolated Linux worker. Lean 4.24.0 (797c613), Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7. Proof revision e1b965f99905ed7842e07c1d27bd547ccb11adbb, unchanged dependency lock. Exit 0. Standalone axiom lists from lean -DwarningAsError=true Probes.lean on identical source.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Eric Weinstein, 1 April 2021, equations 9.4–10",
+      "publication_status": "working_paper"
+    },
+    {
+      "url": "https://arxiv.org/abs/0812.0210",
+      "title": "On determinism and well-posedness in multiple time dimensions",
+      "version": "Craig and Weinstein, public arXiv record consulted 27 December 2026",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/41",
+      "title": "Shifted torsion variation",
+      "version": "27 December 2026 before compilation",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/42",
+      "title": "Second response",
+      "version": "27 December 2026 before compilation",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/43",
+      "title": "Split signature mode mixing",
+      "version": "27 December 2026 before compilation",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/Probes.lean",
+      "description": "Action variation, coefficient identification and stable sector proofs",
+      "sha256": "f7e228320b61f4af1b64d224abaecb734f6d60f157909a2ccdcad9ab2cac3a19"
+    },
+    {
+      "path": "docs/THREE_PROBES.md",
+      "description": "Assumptions, failure controls and next tests",
+      "sha256": "c1c201920287f6a7f4af3c66d3409f20f1e44856b37e8ea78182e9042927e89d"
+    },
+    {
+      "path": "results/bs-01-probes-20261227/build.json",
+      "description": "Offline build of the proof revision",
+      "sha256": "f57614a4b00320894582f08290331c702ff7bfa1f08444b4716252d6d8df50a5"
+    },
+    {
+      "path": "results/bs-01-probes-20261227/axioms.txt",
+      "description": "Axiom lists for 26 new declarations",
+      "sha256": "d545b7762390addf4b0398045fa4a22d8e14b2896df5a151f15a6a362f89627c"
+    }
+  ],
+  "limitations": [
+    "No derivation of the full integrated gauge action, its boundary conditions or the selection of a preferred clock.",
+    "No physical second channel or control over changes in curvature, x and the metric term has been established.",
+    "The flat symbol sign and mode support do not give a nonlinear existence or stability theorem. The observed directions and coupling amplitudes remain unknown."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
