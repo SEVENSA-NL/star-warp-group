@@ -1,4 +1,4 @@
-# Formal research notes · twelve proof topics
+# Formal research notes · thirteen proof topics
 
 **Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026), [Geometric Unity](../docs/GEOMETRIC_UNITY.md) and the [Einstein coefficient](../docs/EINSTEIN_COEFFICIENT.md).
 
@@ -153,3 +153,11 @@ The [proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/703660
 27 December 2026. In the fixed four-dimensional model, `slot_iff` singles out the first commutator and two successive imaginary anticommutators with $x=1$. The proof derives the coefficients from ordered products and tests them on a single spatial curvature plane. `realized` gives complex matrices satisfying the algebraic assumptions. `source_iff` proves the trace-reversed equation for an externally supplied source. The translation from the full geometry of equation 9.3 is still partial.
 
 The [proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/6a572b9b97eecef8af7db67069aa76b32615a643) passed [all 111 public theorems](../results/bs-01-einstein-20261227/build.json), exit 0, offline Lean 4.24.0 and Mathlib f897ebcf with warnings fatal. The [32 new axiom lists](../results/bs-01-einstein-20261227/axioms.txt) report only propext, Classical.choice and Quot.sound. Both checks shared one installation. Chris Klokkers / Sevensa with OpenAI Codex assistance. External replication remains open.
+
+## Operator selection in fourteen dimensions · BS-01
+
+[Selection.lean](Selection.lean) · [Derivation and assumption audit](../docs/OPERATOR_SELECTION.md) · [SWG-F-0032](../findings/SWG-F-0032.json) · [Open question](https://github.com/SEVENSA-NL/star-warp-group/issues/29)
+
+27 December 2026. The theorem `instantiated` selects CAA with unit relative weight in a 128-component model when the Ricci coefficient is nonzero and the divergence vanishes for every admissible curvature derivative. The full geometric identification remains partial. See `zeroBranch` and `brokenControl` for two failures when premises are removed.
+
+[Proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/8faf378e9cd4aa1206400270d36b5227d657610b) · [165 compiled theorems](../results/bs-01-selection-20261227/build.json) · [54 new axiom lists](../results/bs-01-selection-20261227/axioms.txt). Lean 4.24.0 and Mathlib f897ebcf, offline, exit 0. Both checks shared one installation. Chris Klokkers / Sevensa with OpenAI Codex assistance. External replication remains open.

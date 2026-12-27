@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0032",
+  "title": "Does the fourteen-dimensional geometry determine the products in equation 9.3?",
+  "created_at": "2026-12-27T10:26:46Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "Among eight pure choices in the fixed (7,7) ordered model, nonzero Ricci weight and zero divergence on every algebraic curvature derivative obeying both Bianchi identities select exactly CAA at relative weight one. A 128-component complex representation and a signed contraction witness are explicit. Both products preserve skew-adjointness and conjugation covariance, and an even norm does not fix a sign. Removing the derivative identity admits a failing control. It remains open whether the full theory requires the chosen divergence test.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Offline isolated Linux worker. Lean 4.24.0 (797c613), Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7. Proof revision 8faf378e9cd4aa1206400270d36b5227d657610b, unchanged dependency lock. Exit 0. Standalone axiom lists from lean -DwarningAsError=true Einstein.lean on the byte-identical Selection.lean under a temporary development filename.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Eric Weinstein, author's working draft v1.0, 1 April 2021, equations 8.1, 9.3, 12.25–27",
+      "publication_status": "working_paper"
+    },
+    {
+      "url": "https://github.com/xCatG/geometric-unity-steelman/blob/main/experiments/B02/README.md",
+      "title": "B02 direct check of the Shiab operator",
+      "version": "15 October 2026, transcription revision 2, reported result source d66cd8f, consulted 27 December 2026 for comparison only",
+      "publication_status": "documentation"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8117798981",
+      "title": "Contraction test",
+      "version": "27 December 2026, before the respective check",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8117850002",
+      "title": "Operator extension",
+      "version": "27 December 2026, before the respective check",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8117903825",
+      "title": "Assumption checks",
+      "version": "27 December 2026, before the respective check",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/b42118c65fa887d25c8d3fe9802caa4c40961f2d/formal/Einstein.lean",
+      "title": "Four-dimensional derivation adapted to fourteen dimensions",
+      "version": "PR 38 as merged",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/Selection.lean",
+      "description": "Signed divergence proof, 128-component representation and controls",
+      "sha256": "8fd572488b7676bfecfecafd486a408a30ce1bcb1ac307703094c3aed9714094"
+    },
+    {
+      "path": "docs/OPERATOR_SELECTION.md",
+      "description": "Selection argument, assumptions and unresolved physical interpretation",
+      "sha256": "c1e801cbd5e1fb558a80e6666f4a9d459aca328260331c96f11901b30d3cb158"
+    },
+    {
+      "path": "results/bs-01-selection-20261227/build.json",
+      "description": "Offline build of the proof revision",
+      "sha256": "c46e01358b258b33aa390ec1021648f8aacfda7671649fb80b2cd5bb9e866e96"
+    },
+    {
+      "path": "results/bs-01-selection-20261227/axioms.txt",
+      "description": "Axiom lists for 54 new declarations",
+      "sha256": "d76430e7814fcc794cec05735ecc5c813f8f59304fb9686d780a610f0238bd54"
+    }
+  ],
+  "limitations": [
+    "The fixed pure Clifford maps, ordered Hodge reduction and gauge have not been derived as unique invariant choices of the full bundle.",
+    "The universal conservation requirement, nonzero Ricci coefficient and admissible first derivative space are additional inputs. No proof identifies these with the gauge action, its field equations or the missing historical argument.",
+    "No global geometric realization, four-dimensional reduction, source law or transport claim. External replication remains open."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
