@@ -415,6 +415,70 @@ theorem realized : ∃ (G : Idx → Mat) (J : Mat),
     Clifford G ∧ J * J = -1 ∧ ∀ X, J * X = X * J :=
   ⟨frame, phase, frameClifford, phaseLaws⟩
 
+abbrev RankTwo := Idx → Idx → ℝ
+
+def signedTrace (T : RankTwo) := ∑ b, eta b * T b b
+
+def reverseTrace (T : RankTwo) : RankTwo :=
+  fun b d => T b d - signedTrace T * metric b d / 2
+
+/-- The factor four includes the timelike direction. -/
+theorem metricTrace : signedTrace metric = 4 := by
+  norm_num [signedTrace, Fin.sum_univ_succ, metric, eta]
+
+theorem traceShift (T : RankTwo) (k l : ℝ) :
+    signedTrace (fun b d => k * T b d - l * metric b d) = k * signedTrace T - 4 * l := by
+  rw [← metricTrace]
+  unfold signedTrace
+  rw [Finset.mul_sum, Finset.sum_mul, ← sum_sub_distrib]
+  exact sum_congr rfl fun b _ => by ring
+
+theorem reverseTwice (T : RankTwo) : reverseTrace (reverseTrace T) = T := by
+  have eq : reverseTrace T = fun b d => 1 * T b d - (signedTrace T / 2) * metric b d := by
+    funext b d
+    unfold reverseTrace
+    ring
+  have h : signedTrace (reverseTrace T) = -signedTrace T := by
+    rw [eq, traceShift]
+    ring
+  funext b d
+  change reverseTrace T b d - signedTrace (reverseTrace T) * metric b d / 2 = _
+  rw [h, eq]
+  ring
+
+/-- A supplied source is an input. This equivalence does not derive its dynamics. -/
+theorem source_iff [Nontrivial A] {G : Idx → A} (g : Clifford G)
+    {J : A} (sq : J * J = -1) (central : ∀ X, J * X = X * J)
+    {R : Tensor} (h : Curvature R) (T : RankTwo) (κ Λ : ℝ) :
+    (∀ b, output G R b false true true J 1 =
+      ∑ d, (κ * T b d - Λ * metric b d) • G d) ↔
+    ∀ b d, ric R b d = κ * (T b d - signedTrace T * metric b d / 2) + Λ * metric b d := by
+  let src : RankTwo := fun b d => κ * T b d - Λ * metric b d
+  have encoded (b : Idx) : output G R b false true true J 1 =
+      ∑ d, reverseTrace (ric R) b d • G d := by
+    rw [outputValue g h b false true true sq central]
+    simp [response, reverseTrace, signedTrace, scal]
+  have source (b d : Idx) : reverseTrace src b d =
+      κ * (T b d - signedTrace T * metric b d / 2) + Λ * metric b d := by
+    unfold reverseTrace src
+    rw [traceShift]
+    ring
+  constructor
+  · intro eq
+    have e : reverseTrace (ric R) = src := by
+      funext b
+      exact funext (faithful g _ _ ((encoded b).symm.trans (eq b)))
+    have f := congrArg reverseTrace e
+    rw [reverseTwice] at f
+    intro b d
+    rw [f, source]
+  · intro eq
+    have e : ric R = reverseTrace src := by
+      funext b d
+      rw [eq, source]
+    intro b
+    rw [encoded, e, reverseTwice]
+
 #print axioms planeCurvature
 #print axioms planeValues
 #print axioms einstein_iff
@@ -443,6 +507,10 @@ theorem realized : ∃ (G : Idx → Mat) (J : Mat),
 #print axioms phaseLaws
 #print axioms frameClifford
 #print axioms realized
+#print axioms metricTrace
+#print axioms traceShift
+#print axioms reverseTwice
+#print axioms source_iff
 
 end
 end StarWarp.GeometricUnity.Gate
