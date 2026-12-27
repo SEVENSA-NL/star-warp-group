@@ -1,5 +1,5 @@
 name = "StarWarp"
-defaultTargets = ["Cavity", "Endpoint", "Threshold", "Physics", "Reservoir", "Shell", "CenterTime", "GeometricUnity", "Einstein", "Selection", "Dynamics"]
+defaultTargets = ["Cavity", "Endpoint", "Threshold", "Physics", "Reservoir", "Shell", "CenterTime", "GeometricUnity", "Einstein", "Selection", "Dynamics", "Probes"]
 
 [[require]]
 name = "mathlib"
@@ -39,3 +39,6 @@ name = "Selection"
 
 [[lean_lib]]
 name = "Dynamics"
+
+[[lean_lib]]
+name = "Probes"

@@ -1,4 +1,4 @@
-# Formal research notes · fourteen proof topics
+# Formal research notes · fifteen proof topics
 
 **Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026), [Geometric Unity](../docs/GEOMETRIC_UNITY.md) and the [Einstein coefficient](../docs/EINSTEIN_COEFFICIENT.md).
 
@@ -169,3 +169,11 @@ The [proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/6a572b
 27 December 2026. The theorem `allSplits` classifies split signatures in the specified count. See `rayStationary` for the restricted action, `degeneracy` for indistinguishable coefficients and `evolvingDust` for a separate dynamical example. The interpretation in the full theory remains partial.
 
 [Proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/90b5a5704592a20c1abec81bd421c6c7c9915959) · [186 compiled theorems](../results/bs-01-dynamics-20261227/build.json) · [21 new axiom lists](../results/bs-01-dynamics-20261227/axioms.txt). Lean 4.24.0 and Mathlib f897ebcf, offline, exit 0. Both checks shared one installation. Chris Klokkers / Sevensa with OpenAI Codex assistance. External replication remains open.
+
+## Three tests of the one-clock hypothesis · BS-01
+
+[Probes.lean](Probes.lean) · [Derivation, counterexamples and scope](../docs/THREE_PROBES.md) · [SWG-F-0034](../findings/SWG-F-0034.json)
+
+27 December 2026. See `shortcut_iff` for the first variation at nonzero torsion, `identifiable` for a second measurement and `graphForm`, `isotropy` and `restrictedBlind` for the hidden-time model. The link to the full equations remains partial.
+
+[Proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/e1b965f99905ed7842e07c1d27bd547ccb11adbb) · [212 compiled theorems](../results/bs-01-probes-20261227/build.json) · [26 new axiom lists](../results/bs-01-probes-20261227/axioms.txt). Lean 4.24.0 and Mathlib f897ebcf, offline, exit 0. Both checks shared one installation. Chris Klokkers / Sevensa with OpenAI Codex assistance. External replication remains open.

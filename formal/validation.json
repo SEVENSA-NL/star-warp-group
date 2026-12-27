@@ -397,6 +397,48 @@
         "The restricted ray polynomial is an input. A complete gauge variation and identification of a physical source are open.",
         "The dust model prescribes the expansion history. No dynamics for the coupling, observational evidence or identification with GU is established."
       ]
+    },
+    "SWG-F-0034": {
+      "status": "partial",
+      "claim": "The restricted cubic variation has an exact shortcut criterion. Two calibrated responses identify x and L exactly when 2a+bS is nonzero. A stable real linear sector of the flat (10,10) symbol with full spatial projection is a contraction graph. Exact isotropy on all ten spatial directions forces its hidden map to vanish.",
+      "theorems": [
+        "Probes.variation",
+        "Probes.shortcut_iff",
+        "Probes.cyclicSufficient",
+        "Probes.missedSlot",
+        "Probes.redundancy",
+        "Probes.identifiable",
+        "Probes.recover",
+        "Probes.blindAtZero",
+        "Probes.paired",
+        "Probes.drifting",
+        "Probes.axisPower",
+        "Probes.mixing",
+        "Probes.powerPos",
+        "Probes.noHidden",
+        "Probes.rankBound",
+        "Probes.graphForm",
+        "Probes.closedSector",
+        "Probes.untouched",
+        "Probes.isotropy",
+        "Probes.deficit",
+        "Probes.contrast",
+        "Probes.uniquePartner",
+        "Probes.movingBackground",
+        "Probes.hiddenPower",
+        "Probes.strictControl",
+        "Probes.restrictedBlind"
+      ],
+      "model_inputs": [
+        "Fixed-background real multilinear pairings, and a separate differentiable scalar amplitude model.",
+        "Normalized responses B=L+(1-x)S/2 and Z=ax+bL with known S,a,b.",
+        "A chosen clock, ten spatial and nine hidden frequency coordinates, flat wave symbol and explicit support assumptions."
+      ],
+      "not_proved": [
+        "No derivation of the full integrated gauge action, its boundary conditions or the selection of a preferred clock.",
+        "No physical second channel or control over changes in curvature, x and the metric term has been established.",
+        "The flat symbol sign and mode support do not give a nonlinear existence or stability theorem. The observed directions and coupling amplitudes remain unknown."
+      ]
     }
   }
 }
