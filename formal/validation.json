@@ -244,6 +244,53 @@
         "Identification of the actual invariant fields, gauge, curvature, Hodge pairing and normalization in the Geometric Unity bundle construction with this finite model.",
         "The full outer bracket, Ricci contribution, Einstein coefficient, alternative operator choices, field equations, dynamics and any physical application."
       ]
+    },
+    "SWG-F-0031": {
+      "status": "partial",
+      "claim": "For the specified 4D pointwise ordered sums, a universal nonzero multiple of the Einstein tensor occurs exactly for CAA at x = 1, with normalized multiplier 1. A concrete matrix frame exists. With a supplied source the normalized equation is equivalent to the trace-reversed equation.",
+      "theorems": [
+        "GeometricUnity.Gate.planeCurvature",
+        "GeometricUnity.Gate.planeValues",
+        "GeometricUnity.Gate.einstein_iff",
+        "GeometricUnity.Gate.flipSum",
+        "GeometricUnity.Gate.cycleSum",
+        "GeometricUnity.Gate.altCycle",
+        "GeometricUnity.Gate.wordsAdd",
+        "GeometricUnity.Gate.cliffMove",
+        "GeometricUnity.Gate.reduceRic",
+        "GeometricUnity.Gate.wordsSub",
+        "GeometricUnity.Gate.leftValue",
+        "GeometricUnity.Gate.ricSym",
+        "GeometricUnity.Gate.traceValue",
+        "GeometricUnity.Gate.revValue",
+        "GeometricUnity.Gate.quadValue",
+        "GeometricUnity.Gate.firstValue",
+        "GeometricUnity.Gate.insideValue",
+        "GeometricUnity.Gate.outerValue",
+        "GeometricUnity.Gate.metricValue",
+        "GeometricUnity.Gate.outputValue",
+        "GeometricUnity.Gate.recover",
+        "GeometricUnity.Gate.faithful",
+        "GeometricUnity.Gate.slot_iff",
+        "GeometricUnity.Gate.traceFreeCurvature",
+        "GeometricUnity.Gate.traceFreeValues",
+        "GeometricUnity.Gate.phaseLaws",
+        "GeometricUnity.Gate.frameClifford",
+        "GeometricUnity.Gate.realized",
+        "GeometricUnity.Gate.metricTrace",
+        "GeometricUnity.Gate.traceShift",
+        "GeometricUnity.Gate.reverseTwice",
+        "GeometricUnity.Gate.source_iff"
+      ],
+      "model_inputs": [
+        "All-raised algebraic curvature with both skew symmetries, pair exchange and first Bianchi in one (+++−) frame. Pure matched vectors and bivectors. Coefficients 1/4, −x/8 and 1/2 after an assumed Hodge reduction and common sign removal.",
+        "A nontrivial associative unital real algebra with Clifford generators and central J squared equal to minus one. The slots are fixed commutators or J times anticommutators. Real scale x and comparison factor c are constant across all inputs.",
+        "For the source equivalence only, a real component array T and real constants κ and Λ with κT and Λg in curvature units."
+      ],
+      "not_proved": [
+        "A derivation of these finite sums from the invariant fields, connection, Hodge operator, gauge and higher-dimensional geometry in the working draft.",
+        "Uniqueness for mixed invariant fields or other normalizations. Derivation of the source, constants, dynamics or physical solutions."
+      ]
     }
   }
 }

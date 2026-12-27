@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0031",
+  "title": "Which three Clifford products reproduce the Einstein tensor in a four-dimensional reduction of equation 9.3?",
+  "created_at": "2026-12-27T10:11:33Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "replication",
+  "method": {
+    "summary": "Separate Lean derivation with prior exposure to B02. Use a matched frame with signature (+++−), pure vector and bivector generators, algebraic curvature and the stated Hodge normalization. Of eight pure bracket choices, only a commutator followed by inner and outer i times anticommutators at relative bivector scale one reproduces the Einstein tensor for all inputs up to one fixed nonzero scale. A spatial plane separates the coefficients. Explicit matrices realize the assumptions. With an arbitrary supplied source the pointwise equation is equivalent to its trace-reversed form, including zero coupling. The derivation of the finite sums from the full proposed geometry remains open.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Isolated offline Linux worker. Lean 4.24.0 (797c613), Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7. Reviewed revision 6a572b9b97eecef8af7db67069aa76b32615a643, unchanged dependency pins, exit 0. A separate lean -DwarningAsError=true Einstein.lean on identical source printed the axiom lists.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Eric Weinstein, author's working draft v1.0, 1 April 2021, equations 8.1, 9.3, 12.25–27",
+      "publication_status": "working_paper"
+    },
+    {
+      "url": "https://github.com/xCatG/geometric-unity-steelman/blob/main/experiments/B02/README.md",
+      "title": "B02 direct check of the Shiab operator",
+      "version": "15 October 2026, transcription revision 2, reported result source d66cd8f, consulted 27 December 2026 for comparison only",
+      "publication_status": "documentation"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8117434967",
+      "title": "BS-01 bracket and coefficient test plan",
+      "version": "27 December 2026, before compilation",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8117659224",
+      "title": "BS-01 additional source equivalence check",
+      "version": "27 December 2026, before compiling the corollary",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/9f767092d3ea51075e3e3f29698111f482b45361/findings/SWG-F-0030.json",
+      "title": "SWG-F-0030 inner commutator check",
+      "version": "27 December 2026, merged in PR 37",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/Einstein.lean",
+      "description": "Ordered Clifford products, coefficient equivalence, concrete matrices and supplied-source theorem",
+      "sha256": "4971004c531f5754acc526f9aa4528b223316115981c79b4ab9f43cdb80b5b47"
+    },
+    {
+      "path": "docs/EINSTEIN_COEFFICIENT.md",
+      "description": "Conventions, hand reduction, proof guide and limitations",
+      "sha256": "282e0bd5a6af1d2f58e0b609fe84818adeb284398f0c016bb37b9f2cfbde525d"
+    },
+    {
+      "path": "results/bs-01-einstein-20261227/build.json",
+      "description": "Pinned build result for the proof revision",
+      "sha256": "a1fe5905023c2beec1df37ec9bc3485158361a20ea59433c966e68af0f37f451"
+    },
+    {
+      "path": "results/bs-01-einstein-20261227/axioms.txt",
+      "description": "Standalone axiom report for all 32 new theorems",
+      "sha256": "c4db15783ce36d5be6ac93074cbb30f141ec82b39d28a2f74e21855a5e0e4836"
+    }
+  ],
+  "limitations": [
+    "The formal proof starts at finite sums. The Hodge translation and the identification with the invariant fields and effective four-dimensional geometry of the draft remain unproved.",
+    "Uniqueness covers the eight pure choices with the specified signs and normalization. Mixed fields, other gauges, torsion and different conventions require separate analysis.",
+    "The stress-energy array and constants are inputs. No field dynamics, conservation law, physical transport or empirical validity follows.",
+    "The team knew the earlier B02 result. Separate internal reviews and a shared Lean installation are not external replication."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
