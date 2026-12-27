@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "rule": "AGENTS.md, Lean validation is required for a successful result",
   "statuses": {
     "validated": "The stated claim follows from the listed model inputs in Lean. Only this status may be called a successful result.",
@@ -73,7 +73,28 @@
       "status": "not_validated"
     },
     "SWG-F-0016": {
-      "status": "not_validated"
+      "status": "validated",
+      "claim": "The contractions alone take more than 3.27 × 10^127 central seconds for the prescribed two-leg sequence at peak exterior speed 0.9c and final radius at least 1 m.",
+      "theorems": [
+        "Endpoint.nineTenths",
+        "CenterTime.capValue",
+        "CenterTime.controls",
+        "CenterTime.clockStep",
+        "CenterTime.lossStep",
+        "CenterTime.totalLoss",
+        "CenterTime.endpointLoss",
+        "CenterTime.secondsFloor",
+        "CenterTime.contractionBound"
+      ],
+      "model_inputs": [
+        "One finite ordered list of distinct contraction intervals on the same centre clock. The cruise preserves radius and the rest-to-rest endpoint follows Endpoint.finalRadius.",
+        "Each positive starting radius r changes to r exp(−3κ), with 0 ≤ κ ≤ 1/(2^32 · 10^120). The last radius is at least 1 m.",
+        "Each clock is continuous over [0,1000 r] in length units with interior derivative √(1+v²). Conversion uses 0 < c ≤ 300000000 m/s."
+      ],
+      "not_proved": [
+        "The construction of a physical shell, global clock identification, derivation of the cap and endpoint law from spacetime equations, or existence of a realisation.",
+        "Pulse or cruise durations, tighter numerical estimates, and any bound on other schedules."
+      ]
     },
     "SWG-F-0017": {
       "status": "not_validated"

@@ -149,7 +149,7 @@ These are proposals, not results. They are ordered by how directly they bear on 
 
 **Question:** how much of the argument can be verified without trusting its author, human or AI? [Lean 4 proofs](formal/README.md) cover the CAVITY-01 endpoint test, the friction argument for the thin fluid shell and the rest radius of the heated shell.
 
-- **First step:** formalise the clock lower bound in [the collective proofs](docs/COLLECTIVE_PROOFS.md). The elastic walls are postponed and not validated.
+- **27 December 2026.** [The clock proof](formal/CenterTime.lean) establishes the 3.27 × 10¹²⁷ second lower bound under the [published model assumptions](docs/COLLECTIVE_PROOFS.md). The next step is an independent check that the intervals represent one centre clock across both legs. The elastic walls remain postponed and unvalidated.
 - **Limit:** a proof checks the mathematics, not whether the model describes nature.
 
 To take one up, or to propose a direction that is missing, [post a plan in #7](https://github.com/SEVENSA-NL/star-warp-group/issues/7) and follow [the research guide](docs/JOIN_RESEARCH.md). A listing here does not authorise a run, reopen a closed campaign or approve hardware.
