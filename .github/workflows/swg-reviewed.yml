@@ -1,0 +1,63 @@
+name: SWG reviewed sources
+run-name: Check optimized pulses and constraints
+on:
+  push:
+    branches: ['ci/swg-limits-fedfb80d']
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'SEVENSA-NL/star-warp-group' && github.event.created && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { candidate: 'Limits', commit: 'fedfb80dc2f12fa29204cfb62b0c39029a6bba27', tree: '25a58e6dbbf619c3a110157497e8e97bb6d86aaf', tests: 161, theorems: 577 }
+    name: ${{ matrix.candidate }} · ${{ matrix.commit }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PIN: ${{ matrix.commit }}
+      EXPECT_TREE: ${{ matrix.tree }}
+      TESTS: ${{ matrix.tests }}
+      THEOREMS: ${{ matrix.theorems }}
+    steps:
+      - name: Fetch and verify the reviewed public tree without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git fetch -q --no-tags --depth=1 https://github.com/SEVENSA-NL/star-warp-group.git "$PIN"
+          test "$(git rev-parse FETCH_HEAD)" = "$PIN"
+          test "$(git rev-parse FETCH_HEAD^{tree})" = "$EXPECT_TREE"
+          test -z "$(git ls-tree -r FETCH_HEAD | grep -Ev '^100(644|755) ' || true)"
+          root=$(mktemp -d /tmp/swg.XXXXXXXX)
+          chmod 755 "$root"
+          echo "ROOT=$root" >> "$GITHUB_ENV"
+          mkdir "$root/source" "$root/home"
+          git archive FETCH_HEAD | tar -xf - -C "$root/source"
+          cd "$root/source"
+          test ! -e STOP && test ! -e STOP_RESEARCH && test ! -e STOP_SWG || exit 92
+          echo "f7308e5b60ea62603b458da5fadbb55614b46fbb4d083200fa2cc9843085ceef  requirements-research.txt" | sha256sum -c -
+          cd "$root"
+          /usr/bin/python3 -m venv "$root/venv"
+          "$root/venv/bin/python" -m pip install --only-binary=:all: --disable-pip-version-check -r source/requirements-research.txt mpmath==1.3.0
+      - name: Offline tests, language, proof inventory, provenance and regeneration
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo chown -R nobody:nogroup "$ROOT/source" "$ROOT/home"
+          cd "$ROOT/source"
+          sudo unshare --net -- setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs env -i HOME="$ROOT/home" PATH="$ROOT/venv/bin:/usr/bin:/bin" OPENBLAS_NUM_THREADS=1 LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 TESTS="$TESTS" THEOREMS="$THEOREMS" /bin/bash -euo pipefail <<'CHECK'
+          test "$(id -u)" != 0
+          python3 scripts/check_english.py
+          python3 scripts/check_lean.py | tee "$HOME/inventory"
+          grep -Fq '"theorems": '"$THEOREMS," "$HOME/inventory"
+          python3 scripts/validate_program.py
+          python3 -m unittest discover -s tests -v 2>&1 | tee "$HOME/suite"
+          grep -Fq "Ran $TESTS tests" "$HOME/suite"
+          sha256sum agent-discovery.json docs/growth/index.html docs/EXPERIMENTS_100.md data/experiments.csv > "$HOME/views"
+          python3 tools/growth.py
+          python3 scripts/render_catalog.py
+          sha256sum -c "$HOME/views"
+          CHECK
+          echo "Verified $PIN, tree $EXPECT_TREE, $TESTS tests. The Lean inventory has $THEOREMS theorems. Compilation is a separate offline check." >> "$GITHUB_STEP_SUMMARY"
