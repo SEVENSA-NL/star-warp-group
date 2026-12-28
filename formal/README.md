@@ -1,4 +1,4 @@
-# Formal research notes · sixteen proof topics
+# Formal research notes · nineteen proof topics
 
 **Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026), [Geometric Unity](../docs/GEOMETRIC_UNITY.md) and the [Einstein coefficient](../docs/EINSTEIN_COEFFICIENT.md).
 
@@ -185,3 +185,10 @@ The [proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/6a572b
 27 December 2026. See `commonChannel` and `blind` for the nonzero and zero projections. The `forced` response assumes a separate wave equation. Physical mode selection remains open.
 
 [Proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/a62830ee3f7153678ec234e0e18b21554169ae3b) · [220 compiled theorems](../results/bs-01-cross-20261227/build.json) · [8 new axiom lists](../results/bs-01-cross-20261227/axioms.txt). Lean 4.24.0 and Mathlib f897ebcf, offline, exit 0. Both checks shared one installation. Chris Klokkers / Sevensa with OpenAI Codex assistance. External replication remains open.
+
+## Physical derivations · 28 December 2026
+
+- [SWG-F-0038](../findings/SWG-F-0038.json) extends SWG-F-0036. [Grade.lean](Grade.lean) checks trace transposition, mixed blocks and frame covariance. [Derivation and degree assumption](../docs/Grade.md).
+- [SWG-F-0039](../findings/SWG-F-0039.json) extends SWG-F-0037. [Exterior.lean](Exterior.lean) checks coordinate algebra. [FluxTrip.lean](FluxTrip.lean) connects the radiation integrals to continuous mass loss and a conditional journey bound. [Derivation and scope](../docs/Flux.md).
+
+Both remain partial. Original findings and earlier failed checks are preserved. [Standalone axiom reports](../results/derivations-20261228/). Chris Klokkers / Sevensa with OpenAI Codex assistance.

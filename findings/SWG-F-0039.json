@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0039",
+  "title": "From an exterior metric to an integrated affine recoil bound",
+  "created_at": "2026-12-28T08:33:19Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "The sparse coordinate contractions yield the stated null radiation density. Its angular moments give the local loss inequality. With positive mass and exterior momentum conservation, the rest-to-rest mass ratio is at most 1/6859 at an intervening speed of 0.9c.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Lean 4.24.0, pinned Mathlib f897ebcf. Standalone warnings-fatal offline compilation with axiom reports. See the pull request for full build results. SymPy 1.14.0 for coordinate expansion.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.29547v1",
+      "title": "Accelerating thin shells with geodesic passengers",
+      "version": "arXiv:2612.29547v1, equations (1) to (3) and section 3",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8144211869",
+      "title": "Follow-up scope",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/3b13018be3a9a54ef9cb46d74f0e82b4efa82150/findings/SWG-F-0037.json",
+      "title": "SWG-F-0037",
+      "version": "3b13018be3a9a54ef9cb46d74f0e82b4efa82150",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Flux.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "775592cd539949547832c08481a27dc7eb7bd836fbf15f0f7c8285a33f80fb93"
+    },
+    {
+      "path": "formal/Exterior.lean",
+      "description": "Lean source",
+      "sha256": "af64122fcb7fd86a017140d1bdbdb53e9302ff8f26cfc46ada4101e6d658f26f"
+    },
+    {
+      "path": "results/derivations-20261228/Exterior.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "8221c8e99940b2c47ac7c24d21d69e2e296fdbe1e573a38abd2c3d331006364a"
+    },
+    {
+      "path": "formal/FluxTrip.lean",
+      "description": "Lean source",
+      "sha256": "a4881f5248f0015cffa3d58e22d9792e5fc844589b5bba82f426eab501d9f925"
+    },
+    {
+      "path": "results/derivations-20261228/FluxTrip.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "413e99b3c5ea4df8d81edf905e541a0b51cdf05b817479758f1f4448aee54d90"
+    }
+  ],
+  "limitations": [
+    "Transcription of metric derivatives and index sums into algebra, Einstein equation and physical conservation premise are external inputs.",
+    "No shell junction or material stability proof, new non-affine spacetime or passenger trajectory is claimed."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
