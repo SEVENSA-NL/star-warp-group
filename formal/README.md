@@ -1,4 +1,4 @@
-# Formal research notes · nineteen proof topics
+# Formal research notes · twenty-four proof topics
 
 **Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026), [Geometric Unity](../docs/GEOMETRIC_UNITY.md) and the [Einstein coefficient](../docs/EINSTEIN_COEFFICIENT.md).
 
@@ -192,3 +192,15 @@ The [proof revision](https://github.com/SEVENSA-NL/star-warp-group/commit/6a572b
 - [SWG-F-0039](../findings/SWG-F-0039.json) extends SWG-F-0037. [Exterior.lean](Exterior.lean) checks coordinate algebra. [FluxTrip.lean](FluxTrip.lean) connects the radiation integrals to continuous mass loss and a conditional journey bound. [Derivation and scope](../docs/Flux.md).
 
 Both remain partial. Original findings and earlier failed checks are preserved. [Standalone axiom reports](../results/derivations-20261228/). Chris Klokkers / Sevensa with OpenAI Codex assistance.
+
+## Field equations and angular radiation · 28 December 2026
+
+All three findings are partial. The [register](validation.json) separates model inputs and open physical questions from the checked theorems.
+
+| Finding | Checked scope | Derivation |
+| --- | --- | --- |
+| SWG-F-0040 | [Dressing](Dressing.lean) checks the pulled variation, weak equations, linear quotient and a discrepancy in both transverse tests. | [Moving dressing](../docs/Dressing.md) |
+| SWG-F-0041 | [Modes](Modes.lean) characterizes the vector kernel under frame assumptions and checks the cancellations for three skew CAA slots. | [Vector polarizations](../docs/Modes.md) |
+| SWG-F-0042 | [Bonnor](Bonnor.lean) checks coordinate contractions. [Quadrupole](Quadrupole.lean) and [Launch](Launch.lean) check profiles, bounds and angular integrals. | [Local curvature and evolution](../docs/Bonnor.md) · [Angular moment](../docs/Quadrupole.md) |
+
+Use the full build command above. The [standalone reports](../results/fields-20261228) list the axioms for each new theorem. The reductions from physical fields to the stated algebra need separate scrutiny. No physical stability, recoil gain or transport capability follows from these checks.

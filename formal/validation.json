@@ -599,6 +599,131 @@
         "Transcription of metric derivatives and index sums into algebra, Einstein equation and physical conservation premise are external inputs.",
         "No shell junction or material stability proof, new non-affine spacetime or passenger trajectory is claimed."
       ]
+    },
+    "SWG-F-0040": {
+      "status": "partial",
+      "claim": "The pulled variation is the connection variation minus the covariant gauge variation. In the multilinear model the connection equation implies dressing stationarity. Both reduced transverse tests give Euler minus direct response equal to one half.",
+      "theorems": [
+        "Dressing.composeJet",
+        "Dressing.finitePull",
+        "Dressing.inverseJet",
+        "Dressing.pullJet",
+        "Dressing.variation",
+        "Dressing.moving",
+        "Dressing.noether",
+        "Dressing.stationary",
+        "Dressing.vertical",
+        "Dressing.directInput",
+        "Dressing.reverseInput",
+        "Dressing.mismatch"
+      ],
+      "model_inputs": [
+        "Covariant pullback with a fixed metric, differentiable matrix paths and spatial jets, continuous multilinear coefficients and a linear map of admissible tests.",
+        "Degree-consistent first pairing, positive transverse Clifford generators, graded brackets and the specified period-averaged coefficients."
+      ],
+      "not_proved": [
+        "The identification of the action, gauge domain, integration by parts and reduction to transverse coefficients are external inputs.",
+        "No claim that the full theory admits these physical test fields or that this discrepancy rules it out."
+      ]
+    },
+    "SWG-F-0041": {
+      "status": "partial",
+      "claim": "The signed first-order vector rows are equivalent to simultaneous kernel constraints. Single transverse inputs fail both tests. Skew amplitudes annihilating the momentum pass CAA. The reduced direct and nested contractions vanish for three skew vector slots.",
+      "theorems": [
+        "Modes.noTrace",
+        "Modes.reverseProduct",
+        "Modes.directZero",
+        "Modes.commVector",
+        "Modes.nestedZero",
+        "Modes.traceVector",
+        "Modes.alignmentC",
+        "Modes.alignmentA",
+        "Modes.skewCancel",
+        "Modes.kernelC",
+        "Modes.kernelA",
+        "Modes.skewSector",
+        "Modes.rejectSingle"
+      ],
+      "model_inputs": [
+        "Signed coordinate rows with a nonzero momentum component and spare transverse axes for the kernel characterization.",
+        "The direct contraction uses metric signs, and the nested trace uses cyclicity and vanishing diagonal anticommutators."
+      ],
+      "not_proved": [
+        "The reduction from the draft to the vector rows and cubic contractions and the choice of adapted frame are external inputs.",
+        "No full internal-grade kernel, dynamical propagation, general absence of nonlinear sources or stability claim."
+      ]
+    },
+    "SWG-F-0042": {
+      "status": "partial",
+      "claim": "Explicit local contractions give the reduced radiation coefficient. A fixed deformation has normalized coordinate moment strictly between 2/5 and 1/2. For the time-dependent unit-mass example the initial law is 3(1+q)^2, the coefficient is at least 20u/3 through u = 3/20, and its integral over q is 8. Backward continuation fails positivity.",
+      "theorems": [
+        "Bonnor.inverse00",
+        "Bonnor.inverse10",
+        "Bonnor.inverse11",
+        "Bonnor.inverse12",
+        "Bonnor.inverse20",
+        "Bonnor.inverse22",
+        "Bonnor.inverse33",
+        "Bonnor.connection000",
+        "Bonnor.connection002",
+        "Bonnor.connection022",
+        "Bonnor.connection033",
+        "Bonnor.connection100",
+        "Bonnor.connection101",
+        "Bonnor.connection102",
+        "Bonnor.connection112",
+        "Bonnor.connection122",
+        "Bonnor.connection133",
+        "Bonnor.connection200",
+        "Bonnor.connection201",
+        "Bonnor.connection202",
+        "Bonnor.connection212",
+        "Bonnor.connection222",
+        "Bonnor.connection233",
+        "Bonnor.connection303",
+        "Bonnor.connection313",
+        "Bonnor.connection323",
+        "Bonnor.trace0",
+        "Bonnor.trace1",
+        "Bonnor.trace2",
+        "Bonnor.ricci00",
+        "Bonnor.ricci01",
+        "Bonnor.ricci02",
+        "Bonnor.ricci11",
+        "Bonnor.ricci12",
+        "Bonnor.ricci22",
+        "Bonnor.ricci33",
+        "Quadrupole.angular",
+        "Quadrupole.evaluate",
+        "Quadrupole.roundSlice",
+        "Quadrupole.rigidFails",
+        "Quadrupole.massLaw",
+        "Quadrupole.regular",
+        "Quadrupole.finiteSource",
+        "Quadrupole.positiveLaw",
+        "Quadrupole.shapeLimit",
+        "Quadrupole.polynomial",
+        "Quadrupole.moments",
+        "Quadrupole.window",
+        "Launch.primitiveJet",
+        "Launch.total",
+        "Launch.interval",
+        "Launch.backward",
+        "Launch.temporal",
+        "Launch.angular",
+        "Launch.start",
+        "Launch.poles",
+        "Launch.bend",
+        "Launch.positive"
+      ],
+      "model_inputs": [
+        "Smooth exterior chart with positive radius and angular metric in the interior, zero cosmological constant, compatibility and the specified coordinate derivatives and contractions.",
+        "Geometrized units and the reduced angular equation. Fixed deformation between 0 and 1/4 or the explicit time law with unit initial mass."
+      ],
+      "not_proved": [
+        "The tensor transcription, Einstein equation and physical interpretation of the coordinate measure remain inputs.",
+        "No persistent quadratic profile for this time law, unpowered past, interior matching, inertial recoil, stability or new speed bound is established."
+      ]
     }
   }
 }

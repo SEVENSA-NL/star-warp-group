@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0042",
+  "title": "Bonnor exterior and positive continuation of an initially quadratic radiation law",
+  "created_at": "2026-12-28T09:33:38Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "Explicit local contractions give the reduced radiation coefficient. A fixed deformation has normalized coordinate moment strictly between 2/5 and 1/2. For the time-dependent unit-mass example the initial law is 3(1+q)^2, the coefficient is at least 20u/3 through u = 3/20, and its integral over q is 8. Backward continuation fails positivity.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results. SymPy 1.14.0 for coordinate transcription.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/0806.2966v1",
+      "title": "Photon rockets in (anti-)de Sitter universe",
+      "version": "arXiv:0806.2966v1, equations (6), (7), (18), (20) and (21)",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8145580893",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0039",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e195e53c3f18e2fe910d061f59597b2477d989be/findings/SWG-F-0039.json",
+      "version": "e195e53c3f18e2fe910d061f59597b2477d989be",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Bonnor.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "df486c1df34919c9b0b119664417cf4e206aeecb383068779aeba92570a8ad01"
+    },
+    {
+      "path": "docs/Quadrupole.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "ff10c08acfb504a35160d1c62f7b1dd14406155ad1ae63f467c3ba379f775e0e"
+    },
+    {
+      "path": "formal/Bonnor.lean",
+      "description": "Lean source",
+      "sha256": "6b1c6077249748685a6c4e575fe4d2418c04f0d4729bd6fd05cf7616f7962caf"
+    },
+    {
+      "path": "results/fields-20261228/Bonnor.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "5f79fa13ae2d3cf99d62489543ee506c53e247d6843ccd4a5a30589f3ffa0305"
+    },
+    {
+      "path": "formal/Quadrupole.lean",
+      "description": "Lean source",
+      "sha256": "34e5011858da8ae1b0255e94fb2fd47941070c435b2fde30342e343515a55d32"
+    },
+    {
+      "path": "results/fields-20261228/Quadrupole.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "ce3a0a5cc05c7b939196da35a790dbdc84048acf281751de764e85220faba8b6"
+    },
+    {
+      "path": "formal/Launch.lean",
+      "description": "Lean source",
+      "sha256": "f95d247762df2d59f60f9aaadb56d004f0afe09c3c0502485c6e81b8a6b657c8"
+    },
+    {
+      "path": "results/fields-20261228/Launch.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "68043be598d578e349ddbb0b54f9e000b4026d101e0ab3eed8fc9fd3f8021010"
+    }
+  ],
+  "limitations": [
+    "The tensor transcription, Einstein equation and physical interpretation of the coordinate measure remain inputs.",
+    "No persistent quadratic profile for this time law, unpowered past, interior matching, inertial recoil, stability or new speed bound is established."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

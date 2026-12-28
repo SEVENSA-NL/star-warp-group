@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0040",
+  "title": "Moving dressing and a transverse test of the curvature response",
+  "created_at": "2026-12-28T09:33:38Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "The pulled variation is the connection variation minus the covariant gauge variation. In the multilinear model the connection equation implies dressing stationarity. Both reduced transverse tests give Euler minus direct response equal to one half.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Working draft v1.0, 1 April 2021, pp. 32–34 and 43–45",
+      "publication_status": "working_paper"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/41#issuecomment-8145580293",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0038",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e195e53c3f18e2fe910d061f59597b2477d989be/findings/SWG-F-0038.json",
+      "version": "e195e53c3f18e2fe910d061f59597b2477d989be",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Dressing.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "ac64588f2518eb1360fbeda6f9a07a2139f1eb6bef005ab952da94762cff2b2a"
+    },
+    {
+      "path": "formal/Dressing.lean",
+      "description": "Lean source",
+      "sha256": "23fef2cfaf5fefb1cf4a5c8dc7ab0cd8d2d5a33c4e4334860baa4f9d4d73f058"
+    },
+    {
+      "path": "results/fields-20261228/Dressing.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "6e939f845982b84096ea0e00256b734812eec1776382f8057821d5ccdaebe882"
+    }
+  ],
+  "limitations": [
+    "The identification of the action, gauge domain, integration by parts and reduction to transverse coefficients are external inputs.",
+    "No claim that the full theory admits these physical test fields or that this discrepancy rules it out."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
