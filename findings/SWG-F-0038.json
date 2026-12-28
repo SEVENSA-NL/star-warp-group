@@ -45,7 +45,7 @@
     {
       "path": "formal/Grade.lean",
       "description": "Lean source",
-      "sha256": "9485e2ffa6827b85adf33bc73c7dac2ffbab122b6b9c49c8889c33ae306a55dc"
+      "sha256": "ffb8dcaa2c727f3af64bdcbcdc37cb4fbec151e32c496946b60b3521177dc786"
     },
     {
       "path": "results/derivations-20261228/Grade.txt",

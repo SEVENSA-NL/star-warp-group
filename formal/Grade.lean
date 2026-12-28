@@ -25,7 +25,7 @@ def dual (caa : Bool) (g u b x : A) :=
 def symbol (caa : Bool) (g v a u b x : A) :=
   raw caa g v a x - dual caa g u b x
 
-section Pairing
+section
 variable (tr : A →+ ℝ) (cyc : ∀ a b, tr (a*b) = tr (b*a))
 
 include cyc in
@@ -73,7 +73,7 @@ theorem vary (caa : Bool) (g v a u b x y : A) :
   simpa [mul_sub] using (((hasDerivAt_id' (0 : ℝ)).mul_const
     (tr (x * raw caa g v a y) - tr (x * dual caa g u b y))).div_const 8)
 
-end Pairing
+end
 
 theorem flip (s : A →+* A) (caa : Bool) (g v a u b x : A)
     (hg : s g = -g) (hv : s v = -v) (hu : s u = -u)
