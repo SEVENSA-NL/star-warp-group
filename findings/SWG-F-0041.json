@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0041",
+  "title": "Vector kernel and cancellation of the skew CAA cubic projection",
+  "created_at": "2026-12-28T09:33:38Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "The signed first-order vector rows are equivalent to simultaneous kernel constraints. Single transverse inputs fail both tests. Skew amplitudes annihilating the momentum pass CAA. The reduced direct and nested contractions vanish for three skew vector slots.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Working draft v1.0, 1 April 2021, pp. 32–34 and 43–45",
+      "publication_status": "working_paper"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/43#issuecomment-8145580582",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0038",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e195e53c3f18e2fe910d061f59597b2477d989be/findings/SWG-F-0038.json",
+      "version": "e195e53c3f18e2fe910d061f59597b2477d989be",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Earlier cubic example",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/e195e53c3f18e2fe910d061f59597b2477d989be/docs/CROSS_CHANNEL.md",
+      "version": "e195e53c3f18e2fe910d061f59597b2477d989be",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Modes.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "841737a87f1eda970a08197ab0b7c7824da4865b215c11fa387c4c9d820e93f5"
+    },
+    {
+      "path": "formal/Modes.lean",
+      "description": "Lean source",
+      "sha256": "51fc151f2d1dda14dd7adff9d69b3aaef72eaec85212be46f5248c79fb0f9d21"
+    },
+    {
+      "path": "results/fields-20261228/Modes.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "7c18a66f046a2fe489e24a2906da0f2b0d931e7df81e15b9095d0ffe77a9300a"
+    }
+  ],
+  "limitations": [
+    "The reduction from the draft to the vector rows and cubic contractions and the choice of adapted frame are external inputs.",
+    "No full internal-grade kernel, dynamical propagation, general absence of nonlinear sources or stability claim."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
