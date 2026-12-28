@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0043",
+  "title": "Variation of the lifted metric and the projected base equation",
+  "created_at": "2026-12-28T10:00:42Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "For the selected trace sign and mixed-block lift the coframe shear preserves the volume. The normalized connection discrepancy remains on the independent test subspace. The projected contraction and two unrestricted dilation checks are consistent.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Working draft v1.0, 1 April 2021, pp. 18–22 and 43–45",
+      "publication_status": "working_paper"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/41#issuecomment-8146167076",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0040",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/a9c4e4c876875fbe77e742fa193edc85e4cdf8be/findings/SWG-F-0040.json",
+      "version": "a9c4e4c876875fbe77e742fa193edc85e4cdf8be",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Metric.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "368ffc34f493de8e7c2f4e4330db38663df089a14d398f2a5512065b51529b94"
+    },
+    {
+      "path": "formal/Metric.lean",
+      "description": "Lean source",
+      "sha256": "373d4af71191c51b5650c0d1fa78ffcdff34577b56f42deb6f841a3bc9e0dedd"
+    },
+    {
+      "path": "results/exterior-20261228/Metric.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "65f514bd465d30095b75e9e4173811083bfba6fcb796cae2d85854354ac0ce7a"
+    }
+  ],
+  "limitations": [
+    "The geometric lift, Hodge reduction, spin connection and admissibility of tests need physical justification.",
+    "Projection to the base assumes convergent fiber integrals and boundary conditions. No general conservation or full theory claim."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

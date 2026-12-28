@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0045",
+  "title": "Asymptotic momentum and the matter and gravitational fluxes on deformed cuts",
+  "created_at": "2026-12-28T10:00:42Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "The weighted momentum components factor into a common rest mass and opposite exponentials. A divergence identity yields an integrated flux cancellation under regularity hypotheses. The finite active cut beats the round affine mass benchmark. The first switched control falls short.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/0806.2966v1",
+      "title": "Photon rockets in (anti-)de Sitter universe",
+      "version": "arXiv:0806.2966v1, equations (6), (7), (18), (20) and (21)",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8146167778",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0042",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/a9c4e4c876875fbe77e742fa193edc85e4cdf8be/findings/SWG-F-0042.json",
+      "version": "a9c4e4c876875fbe77e742fa193edc85e4cdf8be",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0203064",
+      "title": "Photon rockets and the Robinson-Trautman geometries",
+      "version": "arXiv:gr-qc/0203064v1, equations (7) to (9)",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/9711001",
+      "title": "Pure and gravitational radiation",
+      "version": "arXiv:gr-qc/9711001v1, equations (49) to (54)",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Affine single-leg benchmark",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/a9c4e4c876875fbe77e742fa193edc85e4cdf8be/formal/FluxTrip.lean",
+      "version": "a9c4e4c876875fbe77e742fa193edc85e4cdf8be",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Bondi.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "f863620c387204c9b3f40e38b519967fb2c45336c9d3d3fab5214aab3d6b7f59"
+    },
+    {
+      "path": "formal/Bondi.lean",
+      "description": "Lean source",
+      "sha256": "2b625368d3594e663887ce56df7f73e6b6e23d08d7d33dce067dfb23a235a302"
+    },
+    {
+      "path": "results/exterior-20261228/Bondi.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "d701ce55496d2db1307fa305d11a37c01be877063475061d30c6233ea65e0df9"
+    },
+    {
+      "path": "formal/Balance.lean",
+      "description": "Lean source",
+      "sha256": "a4006ff2ba7c109db75103e8437a37060062c291fb69f492e474825436cc1fa7"
+    },
+    {
+      "path": "results/exterior-20261228/Balance.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "baec6fdf23e2aadde2542b4e6f4b9f7f8e1d8495f4fc718dce97c230fdadfe51"
+    }
+  ],
+  "limitations": [
+    "The physical interpretation at infinity, change of gauge, spin normalization, identification of regular cuts and passage of derivatives under integrals are external.",
+    "No material payload or operational advantage follows from a comparison on an active cut."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

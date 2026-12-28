@@ -724,6 +724,169 @@
         "The tensor transcription, Einstein equation and physical interpretation of the coordinate measure remain inputs.",
         "No persistent quadratic profile for this time law, unpowered past, interior matching, inertial recoil, stability or new speed bound is established."
       ]
+    },
+    "SWG-F-0043": {
+      "status": "partial",
+      "claim": "For the selected trace sign and mixed-block lift the coframe shear preserves the volume. The normalized connection discrepancy remains on the independent test subspace. The projected contraction and two unrestricted dilation checks are consistent.",
+      "theorems": [
+        "Metric.traceLine",
+        "Metric.koszul",
+        "Metric.spinSkew",
+        "Metric.contact",
+        "Metric.shear",
+        "Metric.shearVolume",
+        "Metric.noDilation",
+        "Metric.rotateSum",
+        "Metric.projected",
+        "Metric.finiteJet",
+        "Metric.realize",
+        "Metric.metricJet",
+        "Metric.inverseJet",
+        "Metric.raised",
+        "Metric.volumeJet",
+        "Metric.densityJet",
+        "Metric.curvatureJet",
+        "Metric.loadJet",
+        "Metric.independent",
+        "Metric.locked",
+        "Metric.obstruction",
+        "Metric.dilation",
+        "Metric.traceTest",
+        "Metric.flatTest",
+        "Metric.gapScale"
+      ],
+      "model_inputs": [
+        "Fixed fiber point, stated vertical pairing, adapted frame and linearized compatibility. Independent admissible connection and metric variations and the transverse test of SWG-F-0040."
+      ],
+      "not_proved": [
+        "The geometric lift, Hodge reduction, spin connection and admissibility of tests need physical justification.",
+        "Projection to the base assumes convergent fiber integrals and boundary conditions. No general conservation or full theory claim."
+      ]
+    },
+    "SWG-F-0044": {
+      "status": "partial",
+      "claim": "Reduced row equivalences and arithmetic give nullity increases of 8190 for CCC and 8166 for CAA under the stated block count. Projecting the kernel by grade leaves the earlier single-vector rejection intact.",
+      "theorems": [
+        "Blades.cccOpposite",
+        "Blades.cccSame",
+        "Blades.caaOpposite",
+        "Blades.caaSame",
+        "Blades.nullCounts",
+        "Blades.transverse",
+        "Blades.sameAxis",
+        "Blades.axial",
+        "Blades.uniformSum",
+        "Blades.resonance",
+        "Blades.cccPlus",
+        "Blades.caaPlus",
+        "Blades.cccMinus",
+        "Blades.caaMinus",
+        "Blades.nonNullCounts"
+      ],
+      "model_inputs": [
+        "One real copy of the full split Clifford algebra. Signed orthogonal adapted frame, nonzero momentum and the given first-order rows, including axial tests."
+      ],
+      "not_proved": [
+        "The Clifford transcription, global parameter count and grade projection argument are hand derivations.",
+        "The principal kernel does not count physical modes. Gauge restrictions, secondary equations, lower orders and stability remain open."
+      ]
+    },
+    "SWG-F-0045": {
+      "status": "partial",
+      "claim": "The weighted momentum components factor into a common rest mass and opposite exponentials. A divergence identity yields an integrated flux cancellation under regularity hypotheses. The finite active cut beats the round affine mass benchmark. The first switched control falls short.",
+      "theorems": [
+        "Bondi.weights",
+        "Bondi.coordinates",
+        "Bondi.signs",
+        "Bondi.spatial",
+        "Bondi.temporal",
+        "Bondi.components",
+        "Bondi.norm",
+        "Bondi.denominator",
+        "Bondi.continuousF",
+        "Bondi.sandwich",
+        "Bondi.tangentIntegral",
+        "Bondi.round",
+        "Bondi.scaleBounds",
+        "Bondi.finiteCut",
+        "Bondi.pulse",
+        "Balance.angularSignal",
+        "Balance.signalInside",
+        "Balance.measure",
+        "Balance.first",
+        "Balance.second",
+        "Balance.signal",
+        "Balance.curvatureJet",
+        "Balance.divergence",
+        "Balance.pole",
+        "Balance.edgeJet",
+        "Balance.integrated",
+        "Balance.equator",
+        "Balance.radiating"
+      ],
+      "model_inputs": [
+        "Translation components on regular Robinson-Trautman cuts at null infinity, positive mass, the specified sky map, angular normalization and the zero cosmological constant exterior.",
+        "The two explicit histories and the round affine one-leg bound at equal final rapidity."
+      ],
+      "not_proved": [
+        "The physical interpretation at infinity, change of gauge, spin normalization, identification of regular cuts and passage of derivatives under integrals are external.",
+        "No material payload or operational advantage follows from a comparison on an active cut."
+      ]
+    },
+    "SWG-F-0046": {
+      "status": "partial",
+      "claim": "The first polynomial pulse has mass at least 19/35 and nonnegative angular radiation, bounded below by one eighth of the loss on the active interval. The drift integrates to log(19/35)/4 and both ends match constant branches.",
+      "theorems": [
+        "Switch.measure",
+        "Switch.window",
+        "Switch.bounds",
+        "Switch.jets",
+        "Switch.compatibility",
+        "Switch.angularBounds",
+        "Switch.motionBound",
+        "Switch.radiation",
+        "Switch.duration",
+        "Switch.integral",
+        "Switch.inside",
+        "Switch.glue",
+        "Switch.higher",
+        "Switch.joins",
+        "Switch.outside",
+        "Switch.globalBounds"
+      ],
+      "model_inputs": [
+        "Explicit time functions and the reduced Bonnor angular equation in initial mass units. The derivative formulas of the earlier exterior are reused."
+      ],
+      "not_proved": [
+        "Joining a material interior and constructing a conformal completion remain open. The exterior regularity argument uses closure of smooth functions on the open chart.",
+        "No persistent quadratic profile or advantage for this control pulse."
+      ]
+    },
+    "SWG-F-0047": {
+      "status": "partial",
+      "claim": "For the modified drift the matter coefficient is at least twice the deformation plus half the loss multiplied by (1+q) on the active interval. It vanishes outside. At equal signed rapidity the endpoint mass divided by the round affine ceiling is exp(1/3360).",
+      "theorems": [
+        "Gain.curveFloor",
+        "Gain.motionFloor",
+        "Gain.floor",
+        "Gain.compatible",
+        "Gain.expansion",
+        "Gain.positive",
+        "Gain.inactive",
+        "Gain.allTimes",
+        "Gain.areaJet",
+        "Gain.boostIntegral",
+        "Gain.boostComparison",
+        "Gain.finalFrame"
+      ],
+      "model_inputs": [
+        "The control time functions in SWG-F-0046, changed angular drift, reduced exterior source and the interpretation of SWG-F-0045 on regular cuts.",
+        "Unit initial mass and rest, the same asymptotic translation axes, no cosmological term and the previous one-leg round affine benchmark."
+      ],
+      "not_proved": [
+        "Conditional exterior comparison only. The asymptotic translation law, regularity and link to physical observables remain inputs.",
+        "No interior junction, material budget, stability, absence of memory, universal optimum, round trip or engineering gain is established."
+      ]
     }
   }
 }
