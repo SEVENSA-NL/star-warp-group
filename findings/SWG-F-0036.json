@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0036",
+  "title": "Conditional internal parity of the frozen kinetic term",
+  "created_at": "2026-12-28T07:08:30Z",
+  "author": {
+    "display_name": "OpenAI ChatGPT with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "The frozen vector-only kinetic trace vanishes if the reduced operator reverses internal Clifford grade, the derivative and Hodge operations preserve internal grade and the trace is grade invariant. The finite controls return 0, 5 and 13.",
+    "command": "Exact integer matrix multiplication or rational polynomial moments, described in the linked note; full project check: python3 scripts/check_lean.py --build",
+    "environment": "Exact arithmetic in an isolated Python environment. No research campaign replay. Standalone Lean 4.24.0 with pinned Mathlib.Tactic, warnings fatal, exit 0. See PR #47 for full project checks.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Working draft v1.0, 1 April 2021, pp. 44–45, equations 9.4 and 9.11–15",
+      "publication_status": "working_paper"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/41#issuecomment-8142507793",
+      "title": "Registered parity test",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/KineticParity.lean",
+      "description": "Compiled module with conditional statements",
+      "sha256": "dfc7e7bd2f386f3904234dc7befbc13dd32a125f7145a86dffe8c40f5c16483d"
+    },
+    {
+      "path": "docs/KINETIC_PARITY.md",
+      "description": "Original derivation",
+      "sha256": "ade8dbd15f9edaaf5af32a9d83c5b8614265d9e1b8b7f174a6babe90807ce445"
+    },
+    {
+      "path": "results/daily-20261228/kinetic-controls.txt",
+      "description": "Exact arithmetic output",
+      "sha256": "012504cc01ba5d2e4170c90bf01c09c09f3fe9078915ca998351fa32687a5475"
+    },
+    {
+      "path": "results/daily-20261228/static-checks.txt",
+      "description": "Shared static verification and incomplete unit-test output, generic paths redacted",
+      "sha256": "2b42f12b6808d8ac9194282c7f575fa65e555beb1976998057dad53c6ade6e86"
+    },
+    {
+      "path": "results/daily-20261228/axioms.txt",
+      "description": "Standalone Lean axiom reports for both modules",
+      "sha256": "589060618b6696fa93c73ff3a3ae21d7ebb7a09a984c89c3f6bcd8ca43a9b9ad"
+    }
+  ],
+  "limitations": [
+    "The full source operator, mixed blocks, gauge quotient and physical spectrum have not been derived."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

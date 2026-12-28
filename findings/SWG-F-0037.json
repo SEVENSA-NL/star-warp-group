@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0037",
+  "title": "Efficiency ceiling for nonnegative affine radiation",
+  "created_at": "2026-12-28T07:08:30Z",
+  "author": {
+    "display_name": "OpenAI ChatGPT with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "negative",
+  "method": {
+    "summary": "For a nonnegative affine rest-frame angular flux with positive total energy, the momentum-to-energy ratio cannot exceed 1/3. Under the source-specific recoil and integrated loss laws the retained mass for a 0.9c rest-to-rest trip cannot exceed 1/6859. A non-affine control reaches 1/2, outside the class.",
+    "command": "Exact integer matrix multiplication or rational polynomial moments, described in the linked note; full project check: python3 scripts/check_lean.py --build",
+    "environment": "Exact arithmetic in an isolated Python environment. No research campaign replay. Standalone Lean 4.24.0 with pinned Mathlib.Tactic, warnings fatal, exit 0. See PR #47 for full project checks.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2612.29547v1",
+      "title": "Accelerating thin shells with geodesic passengers",
+      "version": "arXiv:2612.29547v1, 17 December 2026, section 2.1, equations (2)–(3)",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8142508483",
+      "title": "Registered affine recoil test",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/AffineRecoil.lean",
+      "description": "Compiled module with conditional statements",
+      "sha256": "a9092611be42d4881d47ae3c913e6f99164afe84a87894eea038ea6dbcf9e6e5"
+    },
+    {
+      "path": "docs/AFFINE_RECOIL.md",
+      "description": "Original derivation",
+      "sha256": "27112c844fb5261e60ac4529de50c0d452aa6021ef88a88d4c9e7b9522318958"
+    },
+    {
+      "path": "results/daily-20261228/recoil-controls.txt",
+      "description": "Exact arithmetic output",
+      "sha256": "b8956bb376a6ba72bb552cc4cf5bbfc57ad3c7be56f8b10d2ea88a7e34cf798f"
+    },
+    {
+      "path": "results/daily-20261228/static-checks.txt",
+      "description": "Shared static verification and incomplete unit-test output, generic paths redacted",
+      "sha256": "2b42f12b6808d8ac9194282c7f575fa65e555beb1976998057dad53c6ade6e86"
+    },
+    {
+      "path": "results/daily-20261228/axioms.txt",
+      "description": "Standalone Lean axiom reports for both modules",
+      "sha256": "589060618b6696fa93c73ff3a3ae21d7ebb7a09a984c89c3f6bcd8ca43a9b9ad"
+    }
+  ],
+  "limitations": [
+    "The polynomial moment integrals and continuous log-loss integration are not formalized.",
+    "No non-affine exterior solution, full tensor, source dynamics or material stability established."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
