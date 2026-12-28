@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0044",
+  "title": "All-grade frozen symbols at null and non-null momentum",
+  "created_at": "2026-12-28T10:00:42Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "Reduced row equivalences and arithmetic give nullity increases of 8190 for CCC and 8166 for CAA under the stated block count. Projecting the kernel by grade leaves the earlier single-vector rejection intact.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Working draft v1.0, 1 April 2021, pp. 18–22 and 43–45",
+      "publication_status": "working_paper"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/43#issuecomment-8146167467",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0041",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/a9c4e4c876875fbe77e742fa193edc85e4cdf8be/findings/SWG-F-0041.json",
+      "version": "a9c4e4c876875fbe77e742fa193edc85e4cdf8be",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Earlier cubic example",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/a9c4e4c876875fbe77e742fa193edc85e4cdf8be/docs/CROSS_CHANNEL.md",
+      "version": "a9c4e4c876875fbe77e742fa193edc85e4cdf8be",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Blades.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "cc9369b79b4cc0a94d3755e3b9a1371a332faf7c16cb14821ea78f98b43d8d05"
+    },
+    {
+      "path": "formal/Blades.lean",
+      "description": "Lean source",
+      "sha256": "213b8396e41de7653efa2a02bc0d73b1cb907b6648ea75148984068259447b60"
+    },
+    {
+      "path": "results/exterior-20261228/Blades.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "bb22d629b92aba76bf1564b210623464164c4ffd587c1252ac214e0b58d0acd6"
+    }
+  ],
+  "limitations": [
+    "The Clifford transcription, global parameter count and grade projection argument are hand derivations.",
+    "The principal kernel does not count physical modes. Gauge restrictions, secondary equations, lower orders and stability remain open."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

@@ -1,4 +1,4 @@
-# Formal research notes · twenty-four proof topics
+# Formal research notes · thirty proof topics
 
 **Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026), [Geometric Unity](../docs/GEOMETRIC_UNITY.md) and the [Einstein coefficient](../docs/EINSTEIN_COEFFICIENT.md).
 
@@ -204,3 +204,17 @@ All three findings are partial. The [register](validation.json) separates model 
 | SWG-F-0042 | [Bonnor](Bonnor.lean) checks coordinate contractions. [Quadrupole](Quadrupole.lean) and [Launch](Launch.lean) check profiles, bounds and angular integrals. | [Local curvature and evolution](../docs/Bonnor.md) · [Angular moment](../docs/Quadrupole.md) |
 
 Use the full build command above. The [standalone reports](../results/fields-20261228) list the axioms for each new theorem. The reductions from physical fields to the stated algebra need separate scrutiny. No physical stability, recoil gain or transport capability follows from these checks.
+
+## Metric, all-grade modes and two switched exteriors · 28 December 2026
+
+This follow-up to #49 adds six modules. The [register](validation.json) lists the inputs and exclusions for all five partial findings.
+
+| Finding | Checked scope | Derivation |
+| --- | --- | --- |
+| SWG-F-0043 | [Metric](Metric.lean) checks trace signs, metric jets, the restricted shear and the independent connection test. | [Lifted metric](../docs/Metric.md) |
+| SWG-F-0044 | [Blades](Blades.lean) checks signed block equations and arithmetic for both adapted momentum types. | [All grades](../docs/Blades.md) |
+| SWG-F-0045 | [Bondi](Bondi.lean) checks the weights and invariant mass comparisons. [Balance](Balance.lean) checks flux identities including gravitational radiation. | [Inertial momentum](../docs/Bondi.md) |
+| SWG-F-0046 | [Switch](Switch.lean) checks the positive control pulse, joins, angular integral and drift. | [First pulse](../docs/Switch.md) |
+| SWG-F-0047 | [Gain](Gain.lean) checks the alternative drift, nonnegativity and the endpoint ratio at equal rapidity. | [Second pulse](../docs/Gain.md) |
+
+Use the full build command above. The [standalone reports](../results/exterior-20261228) cover all 96 additions. The comparison in SWG-F-0047 concerns the exterior four-momentum. A material interior, world tube and complete cost accounting remain open.
