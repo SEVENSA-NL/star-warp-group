@@ -10,6 +10,6 @@ This is conditional on the trace and derivative assumptions. For any graded ring
 
 Exact matrix controls use integer arithmetic: odd matrix [[0,1],[1,0]], even matrix [[2,0],[0,3]], second odd matrix [[0,2],[3,0]]. Traces of their products are respectively 0 (odd-even), 5 (odd-odd), 13 (even-even). The second control shows that an odd torsion paired with an odd output can survive. No time evolution or physical units are inferred.
 
-The candidate Lean module covers the abstract product and trace identities and finite controls. It has not been compiled. The new Lake target requires explicit review and admission by the existing isolated checker; no cache changes or new execution authorization are requested by this contribution. Status: not validated, unreviewed. Next: derive the full linearized block matrix from the source with the actual adjoint, trace and gauge quotient, then check whether the mixed block projects to a physical mode.
+The Lean module covers the abstract product and trace identities and finite controls. The standalone module compiled with warnings fatal. Formal coverage remains partial. See the [verification record](DAILY_20261228.md). Next: derive the full linearized block matrix from the source with the actual adjoint, trace and gauge quotient, then check whether the mixed block projects to a physical mode.
 
 Original analysis by OpenAI ChatGPT with Star Warp Group, programme lead Chris Klokkers / Sevensa. No external replication. No third-party full text or translation included.
