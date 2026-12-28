@@ -1,0 +1,154 @@
+Source output SHA-256 before path redaction: 7c2f3f5dd4b8d39cb92d5402b94cd373fe63d56bb6493688f5cf51cfd19143e0
+Only generic sandbox paths were reduced to file names.
+{
+  "status": "PASS",
+  "language": "en",
+  "problems": []
+}
+ENGLISH_EXIT=0
+{
+  "status": "PASS",
+  "theorems": 231,
+  "compiled": false,
+  "problems": []
+}
+INVENTORY_EXIT=0
+{
+  "simulated_pairs_verified": 50000,
+  "six_priority_controls": {
+    "time": 8,
+    "geometry": 22,
+    "source": 4,
+    "stability": 7,
+    "replication": 4,
+    "metrology": 5
+  },
+  "material_models": {
+    "starts": 8,
+    "bounded_triple": 5,
+    "returns": 0
+  },
+  "reservoir_models": {
+    "settled": 32,
+    "returned": 8,
+    "exits": 8
+  },
+  "elastic_walls": {
+    "rejected": 4
+  },
+  "shell_slice_controls": {
+    "shell": 5,
+    "slice": 10,
+    "cavity": 6
+  },
+  "agent_tasks": 6,
+  "beyond_spacetime": {
+    "tasks": 8,
+    "daily_planning_units": 10,
+    "beyond_spacetime_units": 3,
+    "existing_programme_units": 7
+  },
+  "status": "PASS",
+  "working_language": "en",
+  "experiments": 100,
+  "executed_model": 21,
+  "proposed": 79,
+  "laboratory_experiments": 0,
+  "sources": 52,
+  "finding_ids": [
+    "SWG-F-0001",
+    "SWG-F-0002",
+    "SWG-F-0003",
+    "SWG-F-0004",
+    "SWG-F-0005",
+    "SWG-F-0006",
+    "SWG-F-0007",
+    "SWG-F-0008",
+    "SWG-F-0009",
+    "SWG-F-0010",
+    "SWG-F-0011",
+    "SWG-F-0012",
+    "SWG-F-0013",
+    "SWG-F-0014",
+    "SWG-F-0015",
+    "SWG-F-0016",
+    "SWG-F-0017",
+    "SWG-F-0018",
+    "SWG-F-0019",
+    "SWG-F-0020",
+    "SWG-F-0021",
+    "SWG-F-0022",
+    "SWG-F-0023",
+    "SWG-F-0024",
+    "SWG-F-0025",
+    "SWG-F-0026",
+    "SWG-F-0027",
+    "SWG-F-0028",
+    "SWG-F-0029",
+    "SWG-F-0030",
+    "SWG-F-0031",
+    "SWG-F-0032",
+    "SWG-F-0033",
+    "SWG-F-0034",
+    "SWG-F-0035",
+    "SWG-F-0036",
+    "SWG-F-0037"
+  ],
+  "dependency_graph": "acyclic",
+  "result_and_source_hashes": "verified",
+  "physical_ftl_demonstrated": false,
+  "scientific_truth_certified": false,
+  "vehicle_campaign": "validated_against_historical_wrapper_and_published_outputs",
+  "mission_controls": 15,
+  "quantum_controls": 77,
+  "trace_controls": 14,
+  "tail_controls": 12
+}
+PROGRAM_EXIT=0
+======================================================================
+ERROR: test_elastic (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_elastic
+Traceback (most recent call last):
+  File "loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "test_elastic.py", line 7, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_elastic_angular (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_elastic_angular
+Traceback (most recent call last):
+  File "loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "test_elastic_angular.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_response_certificates (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_response_certificates
+Traceback (most recent call last):
+  File "loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "test_response_certificates.py", line 6, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+----------------------------------------------------------------------
+Ran 143 tests in 4.908s
+
+FAILED (errors=3)
+TEST_EXIT=1

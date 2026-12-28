@@ -1,0 +1,1 @@
+BS-01A exact matrix controls: {'odd_even': 0, 'odd_odd': 5, 'even_even': 13}
