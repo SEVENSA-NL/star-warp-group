@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0051",
+  "title": "Massive constrained evolution and fast growth in a two-time sector",
+  "created_at": "2026-12-28T10:31:01Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "In the stated flat reduction the nonzero scalar mass fixes the algebraic components per spatial frequency and rules out real null waves. Both bracket choices retain solutions with arbitrarily fast exponential growth when dependence on a second negative axis is allowed. A high-grade family passes the stated linear metric test.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Working draft v1.0, 1 April 2021, pp. 18–22 and 43–45",
+      "publication_status": "working_paper"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/43#issuecomment-8146946281",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0044",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/1543fb6e7835434343a1ec3f6fd485445cb75e51/findings/SWG-F-0044.json",
+      "version": "1543fb6e7835434343a1ec3f6fd485445cb75e51",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Constraints.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "6b7c0ac354c5804186aafd91b919dd41b18556a36b65d8d81bff0580e642969e"
+    },
+    {
+      "path": "formal/Constraints.lean",
+      "description": "Lean source",
+      "sha256": "b617322928a9ac8c466d1dc24fb5e0be092656e403c43c46a1d3cd91e177ce7c"
+    },
+    {
+      "path": "results/limits-20261228/Constraints.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "ef035d83ad80001de24978763f70512c2203d61848e3c78bbf7a6438303a092f"
+    }
+  ],
+  "limitations": [
+    "Frame conversion, Clifford interpretation, determinant and multiplicity arguments and coupling to the metric use hand derivations.",
+    "Global bundle data, finite energy, physical time, admissible field content, nonlinear sourcing and physical instability remain unresolved."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

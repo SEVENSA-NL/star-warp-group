@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0050",
+  "title": "Restored spatial momentum and persistent shear in a four-pulse exterior",
+  "created_at": "2026-12-28T10:31:01Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "Mass scaling and reflection preserve the source identity. The four matched rapidity changes end at rest with remaining mass (19/35)^4, a factor exp(32/315) above the matched affine ceiling. In the fixed dyad the changes in Bondi shear add with one sign at each interior direction.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/0806.2966v1",
+      "title": "Photon rockets in (anti-)de Sitter universe",
+      "version": "arXiv:0806.2966v1, equations (6), (7), (18), (20) and (21)",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8146946579",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0047",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/1543fb6e7835434343a1ec3f6fd485445cb75e51/findings/SWG-F-0047.json",
+      "version": "1543fb6e7835434343a1ec3f6fd485445cb75e51",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0203064",
+      "title": "Photon rockets and the Robinson-Trautman geometries",
+      "version": "arXiv:gr-qc/0203064v1, equations (7) to (9)",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/9711001",
+      "title": "Pure and gravitational radiation",
+      "version": "arXiv:gr-qc/9711001v1, equations (49) to (54)",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Affine single-leg benchmark",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/1543fb6e7835434343a1ec3f6fd485445cb75e51/formal/FluxTrip.lean",
+      "version": "1543fb6e7835434343a1ec3f6fd485445cb75e51",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Cycle.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "dffea21f589ef93ab6a7765e085209c75a40f1127ec20b201ef30709056a2864"
+    },
+    {
+      "path": "formal/Cycle.lean",
+      "description": "Lean source",
+      "sha256": "aace02016df6f1c743aa7da4664558493a1b03b45c9dd63ba3ea53fca8b77b9b"
+    },
+    {
+      "path": "results/limits-20261228/Cycle.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "1a679b67c35be656beeb8fcdc46d268793dbac221d20f70d4b050e339ea34e3e"
+    }
+  ],
+  "limitations": [
+    "Coordinate and news identifications and physical composition remain hand steps. The comparator fixes all four changes.",
+    "No material trajectory, detector prediction, transport benefit or global solution with an interior follows."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
