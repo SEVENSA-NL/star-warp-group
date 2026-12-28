@@ -1,4 +1,4 @@
-# Formal research notes · thirty proof topics
+# Formal research notes · thirty-five proof topics
 
 **Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026), [Geometric Unity](../docs/GEOMETRIC_UNITY.md) and the [Einstein coefficient](../docs/EINSTEIN_COEFFICIENT.md).
 
@@ -218,3 +218,17 @@ This follow-up to #49 adds six modules. The [register](validation.json) lists th
 | SWG-F-0047 | [Gain](Gain.lean) checks the alternative drift, nonnegativity and the endpoint ratio at equal rapidity. | [Second pulse](../docs/Gain.md) |
 
 Use the full build command above. The [standalone reports](../results/exterior-20261228) cover all 96 additions. The comparison in SWG-F-0047 concerns the exterior four-momentum. A material interior, world tube and complete cost accounting remain open.
+
+## Exterior limits and two Geometric Unity reductions · 28 December 2026
+
+This follow-up to #50 adds five partial findings. The [register](validation.json) separates model inputs from Lean statements. The [individual axiom reports](../results/limits-20261228) cover all 97 additions.
+
+| Finding | Checked scope | Derivation |
+| --- | --- | --- |
+| SWG-F-0048 | [Envelope](Envelope.lean) checks necessity, sufficiency and the maximum ratio to the matched round ceiling in a two-parameter family. | [P0-D4](../docs/Envelope.md) |
+| SWG-F-0049 | [Junction](Junction.lean) checks a static shell, pole growth, a timelike tube, a flat matching obstruction and a cost threshold. | [P0-D5](../docs/Junction.md) |
+| SWG-F-0050 | [Cycle](Cycle.lean) checks rescaling, braking, return to rest and a signed memory integral. | [P0-D6](../docs/Cycle.md) |
+| SWG-F-0051 | [Constraints](Constraints.lean) checks massive block relations and an exact growing family in the flat reduction. | [P0-B3](../docs/Constraints.md) |
+| SWG-F-0052 | [Fiber](Fiber.lean) checks the finite measure obstruction and a localized quadratic current. | [P0-A3](../docs/Fiber.md) |
+
+The exterior still lacks an active material source. The two Geometric Unity tests use specified field and variation choices. The notes identify the hand derivations that remain outside the formal checks.

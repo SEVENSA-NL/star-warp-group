@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0048",
+  "title": "Sharp admissibility and mass comparison in a two-parameter exterior family",
+  "created_at": "2026-12-28T10:31:01Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "For positive amplitude a and nonnegative drift coefficient c the angular denominator stays positive and matter radiation nonnegative everywhere exactly for a at most 1/96 and c at most 2. At equal final rapidity the unique maximum mass ratio to the round affine ceiling is exp(8/315).",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/0806.2966v1",
+      "title": "Photon rockets in (anti-)de Sitter universe",
+      "version": "arXiv:0806.2966v1, equations (6), (7), (18), (20) and (21)",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8146946579",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0047",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/1543fb6e7835434343a1ec3f6fd485445cb75e51/findings/SWG-F-0047.json",
+      "version": "1543fb6e7835434343a1ec3f6fd485445cb75e51",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/0203064",
+      "title": "Photon rockets and the Robinson-Trautman geometries",
+      "version": "arXiv:gr-qc/0203064v1, equations (7) to (9)",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/abs/gr-qc/9711001",
+      "title": "Pure and gravitational radiation",
+      "version": "arXiv:gr-qc/9711001v1, equations (49) to (54)",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Affine single-leg benchmark",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/1543fb6e7835434343a1ec3f6fd485445cb75e51/formal/FluxTrip.lean",
+      "version": "1543fb6e7835434343a1ec3f6fd485445cb75e51",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Envelope.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "8287be262664754e50bfe82b43992dbe86d0fe7e0ff9e734bfa400cf774958f3"
+    },
+    {
+      "path": "formal/Envelope.lean",
+      "description": "Lean source",
+      "sha256": "d438d671710f1efc63c7f5a0da562f38323f1a413a579c1cf004fb9655e337f5"
+    },
+    {
+      "path": "results/limits-20261228/Envelope.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "e27559eb6d4e54c56e25da2b26ef13ac47210e678dbb2dc3115de65dd50208a4"
+    }
+  ],
+  "limitations": [
+    "The metric and its asymptotic interpretation are inputs. The optimum concerns ratios at matched rapidity within this family only.",
+    "No material source, global optimum or feasibility is established."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

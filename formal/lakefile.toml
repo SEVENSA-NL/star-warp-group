@@ -1,5 +1,5 @@
 name = "StarWarp"
-defaultTargets = ["Cavity", "Endpoint", "Threshold", "Physics", "Reservoir", "Shell", "CenterTime", "GeometricUnity", "Einstein", "Selection", "Dynamics", "Probes", "Cross", "KineticParity", "AffineRecoil", "Grade", "FluxTrip", "Exterior", "Dressing", "Modes", "Bonnor", "Quadrupole", "Launch", "Metric", "Blades", "Bondi", "Balance", "Switch", "Gain"]
+defaultTargets = ["Cavity", "Endpoint", "Threshold", "Physics", "Reservoir", "Shell", "CenterTime", "GeometricUnity", "Einstein", "Selection", "Dynamics", "Probes", "Cross", "KineticParity", "AffineRecoil", "Grade", "FluxTrip", "Exterior", "Dressing", "Modes", "Bonnor", "Quadrupole", "Launch", "Metric", "Blades", "Bondi", "Balance", "Switch", "Gain", "Envelope", "Junction", "Cycle", "Constraints", "Fiber"]
 
 [[require]]
 name = "mathlib"
@@ -93,3 +93,18 @@ name = "Switch"
 
 [[lean_lib]]
 name = "Gain"
+
+[[lean_lib]]
+name = "Envelope"
+
+[[lean_lib]]
+name = "Junction"
+
+[[lean_lib]]
+name = "Cycle"
+
+[[lean_lib]]
+name = "Constraints"
+
+[[lean_lib]]
+name = "Fiber"

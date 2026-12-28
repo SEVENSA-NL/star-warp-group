@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0052",
+  "title": "A restriction on finite invariant averages and a localized four-dimensional current",
+  "created_at": "2026-12-28T10:31:01Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "Nine scaling tests force a finite positive Lorentz invariant average on the signature cone to concentrate on the conformal ray. The volume diverges. A specified localized quadratic response gives a continuity equation after projection.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Working draft v1.0, 1 April 2021, pp. 18–22 and 43–45",
+      "publication_status": "working_paper"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/41#issuecomment-8146945940",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0043",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/1543fb6e7835434343a1ec3f6fd485445cb75e51/findings/SWG-F-0043.json",
+      "version": "1543fb6e7835434343a1ec3f6fd485445cb75e51",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Fiber.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "688085464e4b7f919a8262103de2cd3180389101d002399b5831bb766692cbd6"
+    },
+    {
+      "path": "formal/Fiber.lean",
+      "description": "Lean source",
+      "sha256": "722f455c5d5fa6d77508a1b372a6ba365661099c6583fc0791fb3dec4e9ba53e"
+    },
+    {
+      "path": "results/limits-20261228/Fiber.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "3e99166f88b977e35e44dcaf9cecde593481b0e39e0522d61a13d7d76df4c82d"
+    }
+  ],
+  "limitations": [
+    "The geometric measure, identification of boosts, compact support construction and variational domain are hand inputs.",
+    "No full connection solution, reduction of the remaining terms, Einstein equation or propagation speed is derived."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

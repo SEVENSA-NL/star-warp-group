@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0049",
+  "title": "Stationary shells, pole expansion and an obstruction to a flat cavity",
+  "created_at": "2026-12-28T10:31:01Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/0806.2966v1",
+      "title": "Photon rockets in (anti-)de Sitter universe",
+      "version": "arXiv:0806.2966v1, equations (6), (7), (18), (20) and (21)",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Follow-up scope",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8146946579",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0047",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/1543fb6e7835434343a1ec3f6fd485445cb75e51/findings/SWG-F-0047.json",
+      "version": "1543fb6e7835434343a1ec3f6fd485445cb75e51",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Fundamental thermodynamical equation of a self-gravitating system",
+      "url": "https://arxiv.org/abs/gr-qc/9601037v2",
+      "version": "arXiv:gr-qc/9601037v2, equations (2.4) to (2.6)",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Junction.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "e607fd28b89404ed522d114c62872226b41de564588e98af4fba790848224521"
+    },
+    {
+      "path": "formal/Junction.lean",
+      "description": "Lean source",
+      "sha256": "2aa5b302b33a1ab981e228cf9443a51533b7407f64c97f7d2fedf92c1467f522"
+    },
+    {
+      "path": "results/limits-20261228/Junction.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "1240fb98f3f9a63fb07e2f49aaadeb1e244a9fb878a5c5e5b83898200b77bf6e"
+    }
+  ],
+  "limitations": [
+    "The metric differentiation and junction law are hand inputs. The tilted test excludes this witness only.",
+    "No active stress, curved interior, dynamical stability or actual additional cost is derived."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
