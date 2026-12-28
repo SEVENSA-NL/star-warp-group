@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0038",
+  "title": "Mixed kinetic terms and frame covariance in a frozen Clifford sector",
+  "created_at": "2026-12-28T08:33:19Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "With the degree-consistent reading of the first pairing, the reduced transverse mixed traces are -12 and -4. The raw longitudinal rows yield 8 KU and 4 KU. Simultaneous frame rotation preserves the raw pairing.",
+    "command": "python3 scripts/check_lean.py --build",
+    "environment": "Lean 4.24.0, pinned Mathlib f897ebcf. Standalone warnings-fatal offline compilation with axiom reports. See the pull request for full build results.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Working draft v1.0, 1 April 2021, pp. 43–45",
+      "publication_status": "working_paper"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/41#issuecomment-8144211556",
+      "title": "Follow-up scope",
+      "version": "28 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/3b13018be3a9a54ef9cb46d74f0e82b4efa82150/findings/SWG-F-0036.json",
+      "title": "SWG-F-0036",
+      "version": "3b13018be3a9a54ef9cb46d74f0e82b4efa82150",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Grade.md",
+      "description": "Derivation, assumptions and exclusions",
+      "sha256": "47720fd040a5697d62831b1f400820eab2887ef9515721743c8c8726cb63d345"
+    },
+    {
+      "path": "formal/Grade.lean",
+      "description": "Lean source",
+      "sha256": "9485e2ffa6827b85adf33bc73c7dac2ffbab122b6b9c49c8889c33ae306a55dc"
+    },
+    {
+      "path": "results/derivations-20261228/Grade.txt",
+      "description": "Standalone axiom reports",
+      "sha256": "7ca3401a5410ba32efe13d7d97b29704fec1cac7d4a380c260173dd568b8b341"
+    }
+  ],
+  "limitations": [
+    "The form reduction, degree convention, Fourier averaging and boundary assumptions are not formalized as a manifold calculation.",
+    "The full dressing equations, gauge quotient, second-order propagator and physical mode selection remain open."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

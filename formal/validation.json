@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "rule": "AGENTS.md, Lean validation is required for a successful result",
   "statuses": {
     "validated": "The stated claim follows from the listed model inputs in Lean. Only this status may be called a successful result.",
@@ -500,6 +500,104 @@
       "not_proved": [
         "The polynomial moment integrals and continuous log-loss integration are not formalized.",
         "No non-affine exterior solution, full tensor, source dynamics or material stability established."
+      ]
+    },
+    "SWG-F-0038": {
+      "status": "partial",
+      "claim": "With the degree-consistent reading of the first pairing, the reduced transverse mixed traces are -12 and -4. The raw longitudinal rows yield 8 KU and 4 KU. Simultaneous frame rotation preserves the raw pairing.",
+      "theorems": [
+        "Grade.moveC",
+        "Grade.moveP",
+        "Grade.reverseNest",
+        "Grade.transposeBlock",
+        "Grade.vary",
+        "Grade.flip",
+        "Grade.sameGrade",
+        "Grade.commDiff",
+        "Grade.diagonal",
+        "Grade.mixed",
+        "Grade.longitudinal",
+        "Grade.shifted",
+        "Grade.rotateMul",
+        "Grade.traceFrame",
+        "Grade.derivativeFrame",
+        "Grade.blockFrame",
+        "Grade.invariantBlock",
+        "Grade.degreeCheck"
+      ],
+      "model_inputs": [
+        "Positive orthogonal generators, cyclic grade-invariant normalized trace, frozen connections and the explicit reduced blocks.",
+        "Common change of frame for both connections and the pointwise product rule."
+      ],
+      "not_proved": [
+        "The form reduction, degree convention, Fourier averaging and boundary assumptions are not formalized as a manifold calculation.",
+        "The full dressing equations, gauge quotient, second-order propagator and physical mode selection remain open."
+      ]
+    },
+    "SWG-F-0039": {
+      "status": "partial",
+      "claim": "The sparse coordinate contractions yield the stated null radiation density. Its angular moments give the local loss inequality. With positive mass and exterior momentum conservation, the rest-to-rest mass ratio is at most 1/6859 at an intervening speed of 0.9c.",
+      "theorems": [
+        "Exterior.inverse00",
+        "Exterior.inverse10",
+        "Exterior.inverse11",
+        "Exterior.inverse12",
+        "Exterior.inverse20",
+        "Exterior.inverse22",
+        "Exterior.inverse33",
+        "Exterior.connection000",
+        "Exterior.connection002",
+        "Exterior.connection022",
+        "Exterior.connection033",
+        "Exterior.connection100",
+        "Exterior.connection101",
+        "Exterior.connection102",
+        "Exterior.connection112",
+        "Exterior.connection122",
+        "Exterior.connection133",
+        "Exterior.connection200",
+        "Exterior.connection201",
+        "Exterior.connection202",
+        "Exterior.connection212",
+        "Exterior.connection222",
+        "Exterior.connection233",
+        "Exterior.connection313",
+        "Exterior.connection323",
+        "Exterior.trace0",
+        "Exterior.trace1",
+        "Exterior.trace2",
+        "Exterior.ricci00",
+        "Exterior.ricci01",
+        "Exterior.ricci02",
+        "Exterior.ricci11",
+        "Exterior.ricci12",
+        "Exterior.ricci22",
+        "Exterior.ricci33",
+        "Exterior.einsteinDensity",
+        "Flux.cubic",
+        "Flux.moments",
+        "Flux.affine",
+        "Flux.excluded",
+        "Flux.reduce",
+        "Flux.balance",
+        "Flux.sourceLoss",
+        "Flux.saturated",
+        "Trip.boosted",
+        "Trip.fromDensity",
+        "Trip.accumulated",
+        "Trip.acceleration",
+        "Trip.leg",
+        "Trip.trip",
+        "Trip.speed",
+        "Trip.benchmark"
+      ],
+      "model_inputs": [
+        "Explicit coordinate derivatives and contractions of the exterior metric, zero cosmological term, positive radius and the rest-frame angular measure.",
+        "Nonnegative flux, positive differentiable mass, differentiable rapidity, continuous mass derivative and acceleration parameter, conservation of the positive null momentum component, exterior clock and rest endpoints."
+      ],
+      "not_proved": [
+        "Transcription of metric derivatives and index sums into algebra, Einstein equation and physical conservation premise are external inputs.",
+        "No shell junction or material stability proof, new non-affine spacetime or passenger trajectory is claimed."
       ]
     }
   }
