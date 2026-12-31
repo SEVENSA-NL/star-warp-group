@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "campaign": "acoustic-20261231-acoustic",
+      "attempt": 1,
+      "code_digest": "38b9ed4a654b8a0a0f65ceba62b976368845b7b76cc2c97abbbc1c0eabea8c70",
+      "status": "succeeded",
+      "started_at": "2026-12-31T10:53:58Z",
+      "exit_code": 0,
+      "suites": [
+        {
+          "name": "acoustic",
+          "script": "experiments/acoustic/acoustic.py",
+          "output": "run-output/acoustic-20261231-acoustic-1/acoustic.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 600,
+          "output_sha256": "40b86e0aa922fb76a99c9af986c36f24e55618f4ae93555e8401fa1cf2ecf5a9",
+          "duration_seconds": 9.08395
+        }
+      ],
+      "repair_reason": null,
+      "output_dir": "run-output/acoustic-20261231-acoustic-1",
+      "finished_at": "2026-12-31T10:54:08Z"
+    }
+  ]
+}

@@ -378,3 +378,129 @@ theorem spacelikeFailure (q : ℝ) (hq : 0 < q) :
 #print axioms spacelikeFailure
 
 end StarWarp.EGTest
+
+/- SWG-EG-03. Chemical work, normal speed tests and a static reciprocity
+   obstruction. The scalar and fluid equations are model inputs. -/
+namespace StarWarp.EGFluid
+
+/-- After expanding divergences, W is the partial density derivative
+    of the field energy. J is current paired with the potential gradient. -/
+theorem energyBalance (F M ρ v W dρ dj φ J : ℝ)
+    (field : F = -ρ*v + W*dρ) (matter : M = -J) (mass : dρ + dj = 0) :
+    F + M + ρ*v + φ*dρ + (φ+W)*dj + J = 0 := by
+  rw [field, matter]
+  linear_combination (φ+W) * mass
+
+/-- One spatial component. P and Q denote gradients of the potential
+    and of the density derivative W. D is the full field energy gradient
+    excluding kinetic energy. F includes the field kinetic pressure. -/
+theorem momentumBalance (F M ρ W dρ P Q D : ℝ)
+    (field : F = D-W*dρ+ρ*P) (matter : M = -ρ*(P+Q)) :
+    F + M + W*dρ + ρ*Q - D = 0 := by
+  rw [field, matter]
+  ring
+
+/-- f = 1 + u y + v y². The reciprocal force in a uniform core
+    is q minus y f'(y) times the reference gradient divided by three. -/
+theorem coreRatio (u v y q g h : ℝ)
+    (flux : q = (1+u*y+v*y^2)*g)
+    (reciprocal : 3*h = 3*q-y*(u+2*v*y)*g) :
+    3*h = (3+2*u*y+v*y^2)*g := by
+  rw [reciprocal, flux]
+  ring
+
+theorem coreControls :
+    (3+2*(3/2:ℝ))/3 = 2 ∧ (3+(4/3:ℝ)*(3/2)^2)/3 = 2 ∧
+    (3+2*(1:ℝ))/3 = 5/3 ∧ (3+(4/3:ℝ)*1^2)/3 = 13/9 := by
+  norm_num
+
+theorem diluteProbe (g c d : ℝ) (hc : 0 < c) :
+    g+c*d = g ↔ d = 0 := by
+  constructor
+  · intro h
+    have hz : c*d = 0 := by linarith
+    exact (mul_eq_zero.mp hz).resolve_left hc.ne'
+  · intro h
+    rw [h, mul_zero, add_zero]
+
+/-- Difference of the density stiffness and mixed-mode correction,
+    given f and its first two density derivatives d and e. -/
+theorem stiffness (f d e : ℝ) (hf : f ≠ 0) :
+    (6*d^2-2*f*e)/(3*f^4) - 2*d^2/f^4 = -(2*e)/(3*f^3) := by
+  field_simp
+  ring
+
+/-- A is the radial field speed squared, D the fluid diagonal,
+    and A*T the squared radial mixing. z is a squared direction cosine.
+    Check the determinant of the symbol and of its complement. -/
+theorem normalBounds (A D T : ℝ) (ha : 0 ≤ A) (ht : 0 ≤ T) (hd : D ≤ 1) :
+    (∀ z : ℝ, 0 ≤ z → z ≤ 1 →
+      0 ≤ A*(1+z)/2*D - A*T*z ∧
+      0 ≤ (1-A*(1+z)/2)*(1-D) - A*T*z) ↔
+      0 ≤ A*(D-T) ∧ 0 ≤ (1-A)*(1-D)-A*T := by
+  constructor
+  · intro h
+    obtain ⟨hl,hu⟩ := h 1 (by norm_num) le_rfl
+    constructor
+    · linarith only [hl]
+    · linarith only [hu]
+  · rintro ⟨hl,hu⟩ z hz hz1
+    have hu1 : 0 ≤ 1-z := sub_nonneg.mpr hz1
+    have hD : 0 ≤ 1-D := sub_nonneg.mpr hd
+    have h1 := mul_nonneg hl (show 0 ≤ 1+z by linarith)
+    have h2 := mul_nonneg (mul_nonneg ha ht) hu1
+    have h3 := mul_nonneg (mul_nonneg ha hD) hu1
+    constructor
+    · linarith only [h1,h2]
+    · linarith only [hu,h2,h3]
+
+theorem radialMargins (A s T K : ℝ) :
+    A*(s+T-K)-A*T = A*(s-K) ∧
+    (1-A)*(1-(s+T-K))-A*T = (1-A)*(1-s+K)-T := by
+  constructor <;> ring
+
+/-- Given real squared speeds, the cold radial product for K > 0
+    cannot describe two propagating or marginal modes. -/
+theorem coldFailure (A K x y : ℝ) (ha : 0 < A) (hk : 0 < K)
+    (prod : x*y = A*(0-K)) : x < 0 ∨ y < 0 := by
+  by_contra! h
+  have hn := mul_nonneg h.1 h.2
+  linarith only [prod, hn, mul_pos ha hk]
+
+theorem coneControls :
+    0 < (1-1/2:ℝ)*(1-1/4)-1/4 ∧
+    (1-1/2:ℝ)*(1-1/4)-3/8 = 0 ∧
+    (1-1/2:ℝ)*(1-1/4)-1/2 < 0 ∧ (1/4:ℝ)+1/2 < 1 := by
+  norm_num
+
+/-- Vary the radius by p and x*p, with x a translated mass coordinate.
+    The coefficient B of the mass derivative has a fixed negative sign. -/
+theorem skewVariation (A B x p d : ℝ) (hb : B < 0) (hp : 0 < p) :
+    p*(A*(x*p)+B*(p+x*d)) - x*p*(A*p+B*d) < 0 := by
+  have h : p*(A*(x*p)+B*(p+x*d)) - x*p*(A*p+B*d) = B*p^2 := by ring
+  rw [h]
+  exact mul_neg_of_neg_of_pos hb (by positivity)
+
+/-- The area and differentiation under the integral are external.
+    Symmetry is impossible for this pair of compact variations. -/
+theorem mixedWork (ε first second : ℝ) (he : 0 < ε)
+    (pair : first-second = (-8*ε/9)*(1/12012)) :
+    first-second = -2*ε/27027 ∧ first < second := by
+  constructor
+  · rw [pair]
+    ring
+  · linarith only [pair, he]
+
+#print axioms energyBalance
+#print axioms momentumBalance
+#print axioms coreRatio
+#print axioms coreControls
+#print axioms diluteProbe
+#print axioms stiffness
+#print axioms normalBounds
+#print axioms radialMargins
+#print axioms coldFailure
+#print axioms coneControls
+#print axioms skewVariation
+#print axioms mixedWork
+end StarWarp.EGFluid

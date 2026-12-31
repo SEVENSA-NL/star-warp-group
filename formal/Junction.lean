@@ -494,5 +494,103 @@ theorem angularControls :
 #print axioms angularProfile
 #print axioms angularSmoothStart
 #print axioms angularControls
+
+/- P1-3. Right jets at a static round start. Here alpha is the initial
+   squared lapse. f, d and e denote f(q), f'(q), f''(q). -/
+def fourthTerm (r alpha h f d e z : ℝ) :=
+  -4*alpha*(z + 1536*h*r^2*(10*r-1)) + 24*r*(3*d^2-2*f*e)
+
+def fourthNonlinear (q f d e : ℝ) :=
+  -36*f^2 - 24*q*f*d + 36*(1-q^2)*d^2 - 24*(1-q^2)*f*e
+
+theorem fourthReduction (r alpha h q f d e z : ℝ)
+    (hs : r*alpha = r-2) :
+    -alpha*(4*z + 61440*h*r^3 - 6144*h*r^2 + r^2*fourthNonlinear q f d e) +
+      36*r^2*(d^2-alpha*(f+q*d)^2) - 24*r^2*f*e +
+      24*alpha*r^2*q*f*(2*d+q*e) = fourthTerm r alpha h f d e z := by
+  unfold fourthTerm fourthNonlinear
+  linear_combination (-36*r*d^2+24*r*f*e) * hs
+
+theorem fourthProfile (r alpha h q e a b z : ℝ)
+    (ha : alpha ≠ 0) :
+    fourthTerm r alpha h (e*q^2/2+a*q+b) (e*q+a) e z = 0 ↔
+      z = 6*r*(2*e^2*q^2+4*e*a*q+3*a^2-2*b*e)/alpha -
+          1536*h*r^2*(10*r-1) := by
+  unfold fourthTerm
+  rw [eq_sub_iff_add_eq, eq_div_iff ha]
+  constructor
+  · intro hx
+    linear_combination (-1/4) * hx
+  · intro hx
+    linear_combination -4 * hx
+
+theorem fourthControls (q : ℝ) :
+    fourthTerm 4 (1/2) (1/96) (1024*q^2) (2048*q) 2048
+        (12*33554432*q^2-2*4992) = 0 ∧
+    fourthTerm 4 (1/2) (1/96) (1024*q^2) (2048*q) 2048
+        (12*33554432*q^2-2*4992+2) = -4 := by
+  unfold fourthTerm
+  constructor <;> ring
+
+/- Scaled pressure derivative for the two prescribed normal acceleration rates. -/
+theorem onsetPressure (r s f kp km : ℝ)
+    (hp : s^3*kp = 6*f) (hm : s^2*km = 6*f) :
+    s^3*(r*(kp-km)) = 6*r*(1-s)*f := by
+  linear_combination r*hp - r*s*hm
+
+theorem profileNonzero (e a b : ℝ) (he : 0 < e) :
+    ∃ q ∈ Ioo (-1:ℝ) 1, e*q^2/2 + a*q + b ≠ 0 := by
+  by_contra h
+  push_neg at h
+  have hm := h (-1/2) (by constructor <;> norm_num)
+  have hz := h 0 (by constructor <;> norm_num)
+  have hp := h (1/2) (by constructor <;> norm_num)
+  have ez : e = 0 := by
+    linear_combination 4*hm + 4*hp - 8*hz
+  exact (ne_of_gt he) ez
+
+/- The density below can be extended constantly to the inactive side.
+   The right pressure rate p is a supplied jump condition. -/
+theorem onsetLaw (r s f k p : ℝ) (law dens : ℝ → ℝ)
+    (hr : 0 < r) (hs : s < 1) (hf : f ≠ 0)
+    (flat : HasDerivAt dens 0 0) (hl : HasDerivAt law k (dens 0))
+    (jumpRate : s^3*p = 6*r*(1-s)*f) :
+    deriv (law ∘ dens) 0 ≠ p := by
+  have hd : HasDerivAt (law ∘ dens) 0 0 := by
+    simpa only [mul_zero] using hl.comp 0 flat
+  have hn := mul_ne_zero (show 6*r*(1-s) ≠ 0 from
+      ne_of_gt (mul_pos (by positivity) (sub_pos.mpr hs))) hf
+  rw [hd.deriv]
+  intro hp
+  apply hn
+  rw [← jumpRate, ← hp, mul_zero]
+
+theorem dimPoleStart (h : ℝ) (hp : 0 < h) (hb : h ≤ 1/96) :
+    0 < 6*(256*h)*(16-512*h) := by
+  exact mul_pos (by positivity) (by linarith)
+
+#print axioms fourthReduction
+#print axioms fourthProfile
+#print axioms fourthControls
+#print axioms onsetPressure
+#print axioms profileNonzero
+#print axioms onsetLaw
+#print axioms dimPoleStart
+
+/- Time-component balance. The sphere operator on g is x, y = 1-3q^2,
+   v3 = 4*k4, and b is the constant part of the order-three shift.
+   Multiply the coefficient equation by r*s^3 and use 2/r = 1-s^2. -/
+theorem firstTimeBalance (r s q f g x y b k : ℝ) :
+    let density := -s^2*(1-s^2)*g - 2*s^3*(1-s)*g + s^2*(1-s)*x -
+      32*s^2 + 2*r*s^2*(s-1)*y*k - 9*r*f^2*(1-s)
+    let current := 4*s^2*(1-s)*x - 6*q*s^2*b + s^2*(2*r*s-2*r-3)*y*(4*k)
+    let enthalpy := 2*s^3*(1-s) + s^2*(1-s)^2/2
+    let pressureRate := 6*r*(1-s)*f
+    let source := 64 - 3*q*b - 3*y*(4*k)/2
+    (-4*density + current - 8*g*enthalpy - 6*f*pressureRate = 2*s^2*source) := by
+  dsimp only
+  ring
+
+#print axioms firstTimeBalance
 end
 end StarWarp.Junction

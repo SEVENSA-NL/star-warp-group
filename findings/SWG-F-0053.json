@@ -11,8 +11,8 @@
   "claim_level": "toy_model",
   "result_status": "inconclusive",
   "method": {
-    "summary": "SWG-EG-01 tests the 2011 normalization and the 2017 saturated estimator separately. A cumulative counterexample prevents differentiation of the bound alone. Equal enclosed masses give an extra acceleration ratio of two for a uniform interior versus a point source. For each tested relative width in (0,1] the inferred squared apparent mass is smaller at the outer edge than at the midpoint of the cubic ramp. The saturated inverse of a stipulated NFW excess has negative baryon density at seven scale radii. These are conditional analytic obstructions. SWG-EG-02 tests a fixed-background cubic-gradient scalar with a reciprocal one-parameter source correction. It fits the exterior. On the positive-gradient branch the inward core force squared is at most one quarter of the saturated target. The separate spacelike kinetic control fails the radial metric-cone test.",
-    "command": "python3 -m unittest discover -s tests -p test_verlinde.py -v && python3 -m unittest discover -s tests -p test_eg_response.py -v",
+    "summary": "SWG-EG-01 tests the 2011 normalization and the 2017 saturated estimator separately. A cumulative counterexample prevents differentiation of the bound alone. Equal enclosed masses give an extra acceleration ratio of two for a uniform interior versus a point source. For each tested relative width in (0,1] the inferred squared apparent mass is smaller at the outer edge than at the midpoint of the cubic ramp. The saturated inverse of a stipulated NFW excess has negative baryon density at seven scale radii. These are conditional analytic obstructions. SWG-EG-02 tests a fixed-background cubic-gradient scalar with a reciprocal one-parameter source correction. It fits the exterior. On the positive-gradient branch the inward core force squared is at most one quarter of the saturated target. The separate spacelike kinetic control fails the radial metric-cone test. SWG-EG-03 uses a reciprocal barotropic fluid with two density-dependent scalar energies. Both miss one of two uniform cores. The quadratic choice restores the dilute probe law but produces a negative cold radial squared speed. For the saturated force on the stated neighbourhood of mass shells a nonzero mixed-work difference excludes an ordinary twice continuously differentiable reduced potential.",
+    "command": "python3 -m unittest discover -s tests -p test_verlinde.py -v && python3 -m unittest discover -s tests -p test_eg_response.py -v && python3 -m unittest discover -s tests -p test_eg_fluid.py -v",
     "environment": "Python 3.12.16 and SymPy 1.14.0, offline. The recorded execution covers the five symbolic controls. Check the exact revision in the PR for the separate full offline Lean 4.24.0 build with Mathlib f897ebcf. Additional controls in Python 3.12.16 with SymPy 1.14.0 available.",
     "execution_status": "executed"
   },
@@ -88,6 +88,18 @@
       "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/5#issuecomment-8250125567",
       "version": "31 December 2026 on 9e9379c2",
       "publication_status": "original_analysis"
+    },
+    {
+      "title": "Scalar and matter registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/36#issuecomment-8251917759",
+      "version": "31 December 2026 on 3b67b88d",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Reciprocal force registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/5#issuecomment-8251918300",
+      "version": "31 December 2026 on 3b67b88d",
+      "publication_status": "original_analysis"
     }
   ],
   "outputs": [
@@ -99,7 +111,7 @@
     {
       "path": "formal/Physics.lean",
       "description": "Lean source including the Verlinde namespace",
-      "sha256": "7a1596d5a4f23b306e887c41fa652b120e1c88e75308e979f241861c4b535df3"
+      "sha256": "244d538b0c34b680ba3670ed741d980b25fd8b9facd2ef3f66c74eb10ddc46e9"
     },
     {
       "path": "tests/test_verlinde.py",
@@ -125,13 +137,29 @@
       "path": "results/transfer-20261231/eg_response.txt",
       "description": "Offline control output and source digest",
       "sha256": "e24f3f088b6f44b365f76f05f251e795fb9d792117ad914dae5ee6d210447411"
+    },
+    {
+      "path": "docs/EGFluid.md",
+      "description": "P1 derivation and limits",
+      "sha256": "32bd49363c4cb518de98be1cd1f554cba7a010a6677a2e05f5edd2d50a89428a"
+    },
+    {
+      "path": "tests/test_eg_fluid.py",
+      "description": "P1 controls",
+      "sha256": "766c8bad3171eb586e8c3e520819d544b8dbeac4d1841fb17b4cd7df87617c4d"
+    },
+    {
+      "path": "results/acoustic-20261231/eg_fluid.txt",
+      "description": "Offline controls and test digest",
+      "sha256": "e4cd8e05397c7a765720722de629b61f8b7051c35dc6ecb7b40877352348661f"
     }
   ],
   "limitations": [
     "The entropy postulates, strain mapping, saturation and extension to a wall or an extended apparent halo are model choices. The bound alone gives no local law.",
     "The dimensional rescaling, fundamental theorem step, identification of the improper integral, physical density mapping and observational interpretation are external to these proofs. The outer inverse test extrapolates the halo.",
     "No new data fit, independent physical replication, dynamical spacetime, equilibrium stress, signal prediction or faster travel follows.",
-    "The variational derivation, central flux, boundary conditions, matter evolution, identification of the physical gradients, and linearization are external. Neither a full covariant model nor stability or causality of coupled matter is established."
+    "The variational derivation, central flux, boundary conditions, matter evolution, identification of the physical gradients, and linearization are external. Neither a full covariant model nor stability or causality of coupled matter is established.",
+    "The continuum variation, boundary terms, linearization, Hessian identification, spectral mapping, potential regularity and integration are external. Neither global stability nor a general exclusion of emergent gravity follows."
   ],
   "independent_review": {
     "state": "unreviewed",

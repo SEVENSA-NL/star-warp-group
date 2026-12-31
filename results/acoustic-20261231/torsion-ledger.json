@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "campaign": "acoustic-20261231-torsion",
+      "attempt": 1,
+      "code_digest": "fbaf949992b824a3aeec5d3f11706fed31a6769cb6e1c06be5a4d4be4bcb2a3f",
+      "status": "succeeded",
+      "started_at": "2026-12-31T10:55:21Z",
+      "exit_code": 0,
+      "suites": [
+        {
+          "name": "torsion",
+          "script": "experiments/acoustic/torsion.py",
+          "output": "run-output/acoustic-20261231-torsion-1/torsion.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 600,
+          "output_sha256": "fb3122ecc88d88815608aaa878fbd23f5c59b14ca89d5654cf133a9d19ded9f4",
+          "duration_seconds": 1.508662
+        }
+      ],
+      "repair_reason": null,
+      "output_dir": "run-output/acoustic-20261231-torsion-1",
+      "finished_at": "2026-12-31T10:55:22Z"
+    }
+  ]
+}

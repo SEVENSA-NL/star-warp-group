@@ -1,0 +1,12 @@
+Python 3.12.16 and SymPy 1.14.0, offline
+766c8bad3171eb586e8c3e520819d544b8dbeac4d1841fb17b4cd7df87617c4d  tests/test_eg_fluid.py
+test_core_and_dilute_probe (test_eg_fluid.EGFluid.test_core_and_dilute_probe) ... ok
+test_directional_hessian (test_eg_fluid.EGFluid.test_directional_hessian) ... ok
+test_light_cone_and_cold_controls (test_eg_fluid.EGFluid.test_light_cone_and_cold_controls) ... ok
+test_local_balances_and_missing_work (test_eg_fluid.EGFluid.test_local_balances_and_missing_work) ... ok
+test_mixed_work (test_eg_fluid.EGFluid.test_mixed_work) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.715s
+
+OK

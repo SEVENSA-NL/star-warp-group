@@ -511,3 +511,35 @@ theorem bandObstruction (x L Q : ℕ → ℝ) (C B : ℝ) (hc : 0 ≤ C)
 #print axioms bandObstruction
 end
 end StarWarp.MixedTest
+
+namespace StarWarp.ParallelRows
+
+theorem fiberTrace (a b c d : ℝ) :
+    (a-b)^2+(a-c)^2+(a-d)^2+(b-c)^2+(b-d)^2+(c-d)^2 =
+      4*(a^2+b^2+c^2+d^2)-(a+b+c+d)^2 := by
+  ring
+
+theorem projectionGap (h : ℝ) :
+    (-1 + h*(-4))/(-4) - (-2-1/2+h*2)/2 = (3/2:ℝ) := by
+  ring
+
+theorem incompatible (h : ℝ) :
+    ¬ (-1 + h*(-4) = 0 ∧ -2-1/2+h*2 = 0) := by
+  rintro ⟨ht,hd⟩
+  linarith
+
+theorem constantBlock (h : ℝ) :
+    (h*(-4))/(-4) - (-2+h*2)/2 = 1 := by
+  ring
+
+theorem requiredGap (h x y : ℝ) (ht : 1/4+h+x = 0)
+    (hd : -5/4+h+y = 0) : x-y = -3/2 := by
+  linarith
+
+#print axioms fiberTrace
+#print axioms projectionGap
+#print axioms incompatible
+#print axioms constantBlock
+#print axioms requiredGap
+
+end StarWarp.ParallelRows

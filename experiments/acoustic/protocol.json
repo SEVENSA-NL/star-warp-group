@@ -1,0 +1,21 @@
+{
+  "base": "3b67b88d341e9831394addbc7546222577f2501a",
+  "registration": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8251917257",
+  "units": "G=c=relaxed density=1. Time at infinity. C=2M/(inner plus outer face radius).",
+  "budget": "One 600 s suite per stage. One corrective attempt after failed execution and source revision only.",
+  "acoustic": {
+    "input": "Four P0-3 paths, 51 compactness points in the published order. No angular scan replay.",
+    "controls": "Relaxed, indefinite and acausal oblique block, rank-one energy Hessian.",
+    "tolerances": [1e-8,1e-11],
+    "nodes": [65,129,257],
+    "strict_limits": [1e-8,1e-5,1e-5,1e-5,1e-4],
+    "margins": "DEC, inertia, minimum squared speed, one minus maximum squared speed. All must exceed 1e-7. Below -1e-7 rejects, other boundary cases unresolved. Require all path diagnostics."
+  },
+  "torsion": {
+    "input": "Only local_screen_clear paths at C=0.375. Both faces traction free, fixed metric.",
+    "nodes": [65,129,257],
+    "orders": [1,2,3,12,24],
+    "controls": "Rigid rotation and negative stiffness. Independent reduced two-mode test for rotation and thermal relaxation with antidamping control.",
+    "criteria": "Lowest positive frequency final relative grid drift below 0.002. Reject resolved negative squared frequencies. Require 20-period energy drift below 1e-7. No polar, rotating equilibrium or physical stability inference."
+  }
+}

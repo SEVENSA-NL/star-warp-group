@@ -1,0 +1,15 @@
+{
+  "campaign": "acoustic-20261231-torsion",
+  "files": {
+    "scripts/reproduce.py": "99a43bf82924a985d0318e2649a5b45e53695430b4197aa0158e447d030ec2ea",
+    "experiments/acoustic/acoustic.py": "16fb453c9c93f06c0ac0cf0fea5dda38d3e532c53a3d42dc04b0f7966d3ac9e5",
+    "experiments/acoustic/registered.py": "82b97e80e530712820714dd99315df4e15c1323b74c85a4d565dbb966913365a",
+    "experiments/acoustic/protocol.json": "3924dc6572d4c62872a7ae62ad975cd832b6eadc430bea5f2cff1a24ce2b7bb4",
+    "requirements-research.txt": "f7308e5b60ea62603b458da5fadbb55614b46fbb4d083200fa2cc9843085ceef",
+    "results/transfer-20261231/thick.json": "7de89066670cec5301aa400c1d4c0acf4e83979e24b2a52f3ee7477915d3d861",
+    "experiments/acoustic/torsion.py": "8ef915d3d553c8567a07a8eb79913ef5900cc65559d82b27d9909d59b7a135e2",
+    "results/acoustic-20261231/acoustic.json": "40b86e0aa922fb76a99c9af986c36f24e55618f4ae93555e8401fa1cf2ecf5a9",
+    "results/acoustic-20261231/acoustic-ledger.json": "71578522a9ed94b8509904ab8d8f8833bb9e786208b8ca2ea96cc7a844398277"
+  },
+  "digest": "fbaf949992b824a3aeec5d3f11706fed31a6769cb6e1c06be5a4d4be4bcb2a3f"
+}

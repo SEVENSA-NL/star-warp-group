@@ -11,8 +11,8 @@
   "claim_level": "toy_model",
   "result_status": "inconclusive",
   "method": {
-    "summary": "Nine scaling tests force a finite positive Lorentz invariant average on the signature cone to concentrate on the conformal ray. The volume diverges. A specified localized quadratic response gives a continuity equation after projection. Extension of 31 December 2026. In a fixed-field, single odd generator test of the reduced action, the cubic and kinetic contributions vanish. A mixed curvature coefficient distinguishes normalized profiles and auxiliary directions off shell. A separate admissible connection test excludes these fields when the mass coefficient is nonzero. A scale-direction curvature test excludes every compactly supported shifted field in the flat-base lift, including mixed Clifford grades, if the full independent vector tests are admissible. It also excludes summable local norms under the uniform response bounds. No stationary profile comparison follows.",
-    "command": "python3 -m unittest discover -s tests -p test_profile_shear.py -v && python3 scripts/check_lean.py --build && python3 -m unittest discover -s tests -p test_mixed_connection.py -v",
+    "summary": "Nine scaling tests force a finite positive Lorentz invariant average on the signature cone to concentrate on the conformal ray. The volume diverges. A specified localized quadratic response gives a continuity equation after projection. Extension of 31 December 2026. In a fixed-field, single odd generator test of the reduced action, the cubic and kinetic contributions vanish. A mixed curvature coefficient distinguishes normalized profiles and auxiliary directions off shell. A separate admissible connection test excludes these fields when the mass coefficient is nonzero. A scale-direction curvature test excludes every compactly supported shifted field in the flat-base lift, including mixed Clifford grades, if the full independent vector tests are admissible. It also excludes summable local norms under the uniform response bounds. No stationary profile comparison follows. A nondecaying constant combination of the Clifford vector and its volume dual cannot be stationary in the specified lifted model. The two normalized vertical rows differ by three halves.",
+    "command": "python3 -m unittest discover -s tests -p test_profile_shear.py -v && python3 scripts/check_lean.py --build && python3 -m unittest discover -s tests -p test_mixed_connection.py -v && python3 -m unittest discover -s tests -p test_parallel_rows.py -v",
     "environment": "Offline Lean 4.24.0 and Mathlib f897ebcf with warnings fatal. Original execution at 63406cf3. The extended analysis is partial. Check the exact revision in the PR for compiler status. Additional controls in Python 3.12.16 with SymPy 1.14.0 available.",
     "execution_status": "executed"
   },
@@ -58,6 +58,24 @@
       "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8250126500",
       "version": "31 December 2026 on 9e9379c2",
       "publication_status": "original_analysis"
+    },
+    {
+      "title": "Stationary variation registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/41#issuecomment-8251918826",
+      "version": "31 December 2026 on 3b67b88d",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Growth scope registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8251919318",
+      "version": "31 December 2026 on 3b67b88d",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Differential properties of spaces of symmetric real matrices",
+      "url": "https://arxiv.org/abs/1807.01113v1",
+      "version": "arXiv:1807.01113v1, Propositions 2.5 and 2.6. Journal publication 2019.",
+      "publication_status": "peer_reviewed"
     }
   ],
   "outputs": [
@@ -69,7 +87,7 @@
     {
       "path": "formal/Fiber.lean",
       "description": "Lean source",
-      "sha256": "a52ecbcd4bdc37df8184815767f1864ce300e20779895ea2aab28fb0a1ca825d"
+      "sha256": "88b1ebee5d7636d8bef14fb8c2206086aabf051f6e3e9a65e031eff5f4be5e68"
     },
     {
       "path": "results/limits-20261228/Fiber.txt",
@@ -105,12 +123,28 @@
       "path": "results/transfer-20261231/mixed_connection.txt",
       "description": "Offline control output and source digest",
       "sha256": "bfbb40a9ab608ae1ec635f6674484bd6941df98ab09365be88b9b5d997d8787c"
+    },
+    {
+      "path": "docs/Parallel.md",
+      "description": "P1 derivation and limits",
+      "sha256": "3284a349497040b0aef9ebe0a715837e4733532440706a0b2fed40ed353bc2a2"
+    },
+    {
+      "path": "tests/test_parallel_rows.py",
+      "description": "P1 controls",
+      "sha256": "47a7b0f13cc05577d3d3c419e579bc03e3a8615f212670816b583e2332a282ca"
+    },
+    {
+      "path": "results/acoustic-20261231/parallel_rows.txt",
+      "description": "Offline controls and test digest",
+      "sha256": "a70ecdd5c58d53380ccac2134190a63739b19ad126584abb8b78a34fc27204aa"
     }
   ],
   "limitations": [
     "The geometric identifications, trace convention, smooth local frames and bump construction, localization and variational domain are hand inputs.",
     "This off-shell comparison does not show dependence on solutions of the full connection equation, establish the full draft, select physical fields or derive a propagation speed.",
-    "The full metric and Clifford reduction, test admissibility, transport, spin lifts, integration by parts and uniform estimates are external. No conclusion for nonzero stationary backgrounds, unrestricted growth or physical propagation."
+    "The full metric and Clifford reduction, test admissibility, transport, spin lifts, integration by parts and uniform estimates are external. No conclusion for nonzero stationary backgrounds, unrestricted growth or physical propagation.",
+    "The connection and curvature calculation, representation, parallelism and isotropy reduction and admissible test localization are external. No general obstruction to anisotropic backgrounds or a growth conclusion."
   ],
   "independent_review": {
     "state": "unreviewed",
