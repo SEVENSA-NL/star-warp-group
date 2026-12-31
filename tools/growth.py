@@ -10,8 +10,9 @@ URL = 'https://github.com/' + REPO
 BASE = '3ea566e6af2d847782fbb5fd02b8161a322ca4e6'
 SNAP = 'daffb18a4ff563dce9cb7ca8ef48b27adb9e09ac'
 INDEX = 'd401a825678328eae425c859d4ac63e09a5916ea82d8bf8fe284151fb753c0da'
+SOURCE_REV = '975f8f450db365393e4e7fbb10a2a40747d660d5'
 PINS = {'experiments':'ccab2dab35244c66dec3083e9439648cb49ffb7f41f93f0e30cb02becdd0425f',
-        'sources':'6b7ace73bd6773c80e999d362d9f7b43647ad5f42e7dbb984b7e128bab08dbe1'}
+        'sources':'3a299d76e1305fa63eeb37da13d9ca6f72e6661a13f86cee73e9b4d457ab1907'}
 
 
 def digest(raw):
@@ -61,13 +62,14 @@ def build(data):
                   security_gate=URL+'/issues/16', instructions=source+'AGENTS.md',
                   security=source+'SECURITY.md', contribution=source+'CONTRIBUTING.md',
                   catalogue=URL+'/blob/'+SNAP+'/data/experiments.json', catalogue_sha256=PINS['experiments'],
-                  original_catalogue=URL+'/blob/'+BASE+'/data/experiments.json', sources=URL+'/blob/'+SNAP+'/data/sources.json',
+                  original_catalogue=URL+'/blob/'+BASE+'/data/experiments.json',
+                  sources=URL+'/blob/'+SOURCE_REV+'/data/sources.json', sources_sha256=PINS['sources'],
                   index=URL+'/blob/'+SNAP+'/data/agent-tasks.json',
                   raw_index='https://raw.githubusercontent.com/'+REPO+'/'+SNAP+'/data/agent-tasks.json',
                   index_sha256=INDEX, claim=URL+'/issues/7',
                   submit=URL+'/issues/new?template=finding.md',
                   availability='unknown until checked in #7 and owner issue. Exclude held, proposed, claimed or ambiguous tasks.',
-                  review_date='2026-12-27', resource='offline analysis only, no paid jobs',
+                  review_date='2026-12-31', resource='offline analysis only, no paid jobs',
                   metrics=dict(specified=len(rows), executed_model=n, proposed=len(rows)-n,
                                sources=refs, independent_replications=None))
     stats = ''.join(f'<div><b>{v}</b>{label}</div>' for v,label in
@@ -89,9 +91,9 @@ section,nav{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 div,nav a{{padding:22px;background:#132e3c;border-top:2px solid #528c92}}b,strong{{display:block;font:normal 48px Georgia;color:white}}
 strong{{font-size:25px;margin:20px 0}}nav a{{text-decoration:none}}nav a:hover{{background:#214354}}footer{{margin-top:40px}}
 </style>
-<header>STAR WARP GROUP &nbsp; / &nbsp; 27 DEC 2026</header>
+<header>STAR WARP GROUP &nbsp; / &nbsp; 31 DEC 2026</header>
 <main><h1>What can an independent calculation tell us?</h1>
-<p>Initial catalogue · {escape(catalogue['as_of'])} · <a href="{report['catalogue']}">English catalogue</a> · <a href="{report['original_catalogue']}">Original {BASE[:10]}</a></p>
+<p>Initial catalogue · {escape(catalogue['as_of'])} · <a href="{report['catalogue']}">English catalogue</a> · <a href="{report['sources']}">Source register</a> · <a href="{report['original_catalogue']}">Original {BASE[:10]}</a></p>
 <section aria-label="Initial catalogue">{stats}</section>
 <p>Zero laboratory transport experiments in this release. No physical faster-than-light transport demonstrated. Independent replication count unknown.</p>
 <h2>Choose a question</h2><p>Archived suggestions. <a href="{report['claim']}">Check current claims in #7</a> and the owner issue before starting.</p>
