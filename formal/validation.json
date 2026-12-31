@@ -1073,6 +1073,37 @@
         "The geometric identifications, trace convention, smooth local frames and bump construction, localization and variational domain are hand inputs.",
         "This off-shell comparison does not show dependence on solutions of the full connection equation, establish the full draft, select physical fields or derive a propagation speed."
       ]
+    },
+    "SWG-F-0053": {
+      "status": "partial",
+      "claim": "Screen force normalization, failure of slope ordering, product derivative and core contrast, finite ramp obstruction for widths through one core radius, opposite signs of the inverse NFW slopes at three and seven scale radii.",
+      "theorems": [
+        "Verlinde.screenForce",
+        "Verlinde.cumulativeControl",
+        "Verlinde.saturatedResponse",
+        "Verlinde.coreContrast",
+        "Verlinde.stepSlope",
+        "Verlinde.stepIncreasing",
+        "Verlinde.wallGap",
+        "Verlinde.wallDrop",
+        "Verlinde.noPositiveMassProfile",
+        "Verlinde.constantMassControl",
+        "Verlinde.nfwPrimitiveJet",
+        "Verlinde.nfwPrimitiveBounds",
+        "Verlinde.nfwSlope",
+        "Verlinde.nfwMargins",
+        "Verlinde.nfwDerivativeSigns",
+        "Verlinde.nfwDensityAtSeven"
+      ],
+      "model_inputs": [
+        "Rescaled screen equations, positive physical scales, spherical symmetry, isolation and static weak gravity. For the local estimator assume saturation and supply the derivative of the integral side.",
+        "Equal core and ramp masses, cubic mass fraction and dimensionless responses as specified. In the separate inverse test use the exact NFW apparent excess profile and dimensionless density relation."
+      ],
+      "not_proved": [
+        "The entropy postulates, strain mapping, saturation and extension to a wall or an extended apparent halo are model choices. The bound alone gives no local law.",
+        "The dimensional rescaling, fundamental theorem step, identification of the improper integral, physical density mapping and observational interpretation are external to these proofs. The outer inverse test extrapolates the halo.",
+        "No new data fit, independent physical replication, dynamical spacetime, equilibrium stress, signal prediction or faster travel follows."
+      ]
     }
   }
 }

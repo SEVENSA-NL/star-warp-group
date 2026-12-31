@@ -1,0 +1,12 @@
+3.12.16 1.14.0
+b92422e900311cd96be7351387debdea1197465543c273b51abb0de0b967e672  tests/test_verlinde.py
+test_apparent_nfw_inverse (test_verlinde.EmergentGravity.test_apparent_nfw_inverse) ... ok
+test_bound_and_slope (test_verlinde.EmergentGravity.test_bound_and_slope) ... ok
+test_entropy_and_area_normalizations (test_verlinde.EmergentGravity.test_entropy_and_area_normalizations) ... ok
+test_point_and_core_with_the_same_enclosed_mass (test_verlinde.EmergentGravity.test_point_and_core_with_the_same_enclosed_mass) ... ok
+test_smooth_mass_ramp (test_verlinde.EmergentGravity.test_smooth_mass_ramp) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.643s
+
+OK

@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0053",
+  "title": "Testing two entropy proposals for gravity with a finite wall and an inverse halo profile",
+  "created_at": "2026-12-31T08:17:10Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "SWG-EG-01 tests the 2011 normalization and the 2017 saturated estimator separately. A cumulative counterexample prevents differentiation of the bound alone. Equal enclosed masses give an extra acceleration ratio of two for a uniform interior versus a point source. For each tested relative width in (0,1] the inferred squared apparent mass drops across the outer half of the cubic ramp. The saturated inverse of a stipulated NFW excess has negative baryon density at seven scale radii. These are conditional analytic obstructions.",
+    "command": "python3 -m unittest discover -s tests -p test_verlinde.py -v",
+    "environment": "Python 3.12.16 and SymPy 1.14.0, offline. The recorded execution covers the five symbolic controls. Check the exact revision in the PR for the separate full offline Lean 4.24.0 build with Mathlib f897ebcf.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "title": "On the Origin of Gravity and the Laws of Newton",
+      "url": "https://arxiv.org/abs/1001.0785v1",
+      "version": "arXiv:1001.0785v1",
+      "publication_status": "peer_reviewed"
+    },
+    {
+      "title": "Emergent Gravity and the Dark Universe",
+      "url": "https://arxiv.org/abs/1611.02269v2",
+      "version": "arXiv:1611.02269v2",
+      "publication_status": "peer_reviewed"
+    },
+    {
+      "title": "First test of Verlinde's theory of Emergent Gravity using Weak Gravitational Lensing measurements",
+      "url": "https://arxiv.org/abs/1612.03034v2",
+      "version": "arXiv:1612.03034v2",
+      "publication_status": "peer_reviewed"
+    },
+    {
+      "title": "Testing Emergent Gravity with Optical, X-ray, and Weak Lensing Measurements in Massive, Relaxed Galaxy Clusters",
+      "url": "https://arxiv.org/abs/1905.03832v2",
+      "version": "arXiv:1905.03832v2",
+      "publication_status": "peer_reviewed"
+    },
+    {
+      "title": "Scope and base",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/7#issuecomment-8248474210",
+      "version": "31 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Source comparison",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/5#issuecomment-8248477161",
+      "version": "31 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Cumulative control",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/36#issuecomment-8248479567",
+      "version": "31 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Finite wall test",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8248481845",
+      "version": "31 December 2026",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/Verlinde.md",
+      "description": "Derivations, scope and proposed falsification",
+      "sha256": "d41eb544f1b2fa27f30794fcf79f4fb9e0dd6a5c8e7916576a8e33c0da93e018"
+    },
+    {
+      "path": "formal/Physics.lean",
+      "description": "Lean source including the Verlinde namespace",
+      "sha256": "bc374c0f1a566c26b66e2357b6a0ee4587b7cb2ba790ef808fe74af093dd5492"
+    },
+    {
+      "path": "tests/test_verlinde.py",
+      "description": "Symbolic controls",
+      "sha256": "b92422e900311cd96be7351387debdea1197465543c273b51abb0de0b967e672"
+    },
+    {
+      "path": "results/verlinde-20261231/checks.txt",
+      "description": "Interpreter and package versions, test digest and unedited control output",
+      "sha256": "861f1dd975070757d958afab6ec082daed5d66943e73fa15c2a81cda074e49bf"
+    }
+  ],
+  "limitations": [
+    "The entropy postulates, strain mapping, saturation and extension to a wall or an extended apparent halo are model choices. The bound alone gives no local law.",
+    "The dimensional rescaling, fundamental theorem step, identification of the improper integral, physical density mapping and observational interpretation are external to these proofs. The outer inverse test extrapolates the halo.",
+    "No new data fit, independent physical replication, dynamical spacetime, equilibrium stress, signal prediction or faster travel follows."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
