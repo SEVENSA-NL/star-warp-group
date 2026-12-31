@@ -511,4 +511,118 @@ theorem matMissedZero {a b : ℝ} (hab : a < b) :
 #print axioms matCrossing
 #print axioms matThreshold
 #print axioms matMissedZero
+
+/- P1-1. The energy law, principal stresses and normalized acoustic
+   symbol in Acoustic.md are inputs. These are pointwise implications. -/
+
+theorem acousticStored (α β g t : ℝ) (hb : 0 ≤ β) (ha : β ≤ α) :
+    1 ≤ 1 + α*(g^2/2+t^2) + β*(2*g*t+t^2) := by
+  have bulk := mul_nonneg hb (sq_nonneg (g+2*t))
+  have shear := mul_nonneg (sub_nonneg.mpr ha)
+    (add_nonneg (sq_nonneg g) (mul_nonneg (show (0:ℝ) ≤ 2 by norm_num) (sq_nonneg t)))
+  linarith only [bulk, shear]
+
+theorem acousticLongitudinal (α w p : ℝ)
+    (ha : α ≤ 1) (hw : 1 ≤ w) (hi : 0 < w+p) :
+    (α+p)/(w+p) ≤ 1 := by
+  apply (div_le_iff₀ hi).mpr
+  linarith
+
+/-- The oblique determinant after the off-diagonal entry is squared. -/
+theorem acousticDet (u v d e k z : ℝ) :
+    (u+d*z)*(v+e*z) - k^2*z*(1-z) =
+      (d*e+k^2)*z^2 + (u*e+v*d-k^2)*z + u*v := by
+  ring
+
+/-- Endpoint tests suffice unless a convex quadratic has an interior minimum. -/
+theorem acousticVertex (a b c z : ℝ) (hz : 0 ≤ z) (hz' : z ≤ 1)
+    (h₀ : 0 ≤ c) (h₁ : 0 ≤ a+b+c)
+    (hv : 0 < a → b < 0 → -2*a < b → b^2 ≤ 4*a*c) :
+    0 ≤ a*z^2 + b*z + c := by
+  have ht := sub_nonneg.mpr hz'
+  rcases le_or_gt a 0 with ha | ha
+  · have bend := mul_nonpos_of_nonpos_of_nonneg ha (mul_nonneg hz ht)
+    linarith only [bend, mul_nonneg ht h₀, mul_nonneg hz h₁]
+  rcases le_or_gt 0 b with hb | hb
+  · exact add_nonneg (add_nonneg (mul_nonneg ha.le (sq_nonneg z)) (mul_nonneg hb hz)) h₀
+  rcases le_or_gt b (-2*a) with he | he
+  · have tail := mul_nonneg (sub_nonneg.mpr he) ht
+    linarith only [h₁, tail, mul_nonneg ha.le (sq_nonneg (z-1))]
+  have prod : 0 ≤ 4*a*(a*z^2+b*z+c) := by
+    linarith only [hv ha hb he, sq_nonneg (2*a*z+b)]
+  by_contra neg
+  exact (not_lt_of_ge prod) (mul_neg_of_pos_of_neg (by positivity) (lt_of_not_ge neg))
+
+/-- The shifted symbol is nonnegative on every polarization. -/
+theorem acousticBlock (a b k s x y w : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hs : 0 ≤ s) (hd : 0 ≤ a*b-k^2) :
+    0 ≤ a*x^2 + 2*k*x*y + b*y^2 + s*w^2 := by
+  apply add_nonneg _ (mul_nonneg hs (sq_nonneg w))
+  rcases ha.eq_or_lt with h | h
+  · have hk : k = 0 := by
+      by_contra hn
+      rw [← h, zero_mul] at hd
+      linarith only [hd, sq_pos_of_ne_zero hn]
+    rw [← h, hk]
+    simpa using mul_nonneg hb (sq_nonneg y)
+  have prod : 0 ≤ a*(a*x^2+2*k*x*y+b*y^2) := by
+    linarith only [sq_nonneg (a*x+k*y), mul_nonneg hd (sq_nonneg y)]
+  by_contra neg
+  exact (not_lt_of_ge prod) (mul_neg_of_pos_of_neg h (lt_of_not_ge neg))
+
+/-- A synthetic oblique mode violates both limits despite passing each axis. -/
+theorem acousticControl :
+    (1/2:ℝ) - (6/5)*(1/2) < 0 ∧ 1 < (1/2:ℝ) + (6/5)*(1/2) := by
+  norm_num
+
+#print axioms acousticStored
+#print axioms acousticLongitudinal
+#print axioms acousticDet
+#print axioms acousticVertex
+#print axioms acousticBlock
+#print axioms acousticControl
+
+/- P1-2. Positive radial edge terms and a lower potential bound for the
+   lumped axial equations. The spectral identification is a model input. -/
+theorem torsionEdge (s x y v w : ℝ) :
+    v*(s*(x-y)) + w*(s*(y-x)) = s*(x-y)*(v-w) := by
+  ring
+
+theorem torsionFactor (l : ℝ) (hl : 2 ≤ l) : 0 < (l-1)*(l+2) := by
+  exact mul_pos (by linarith) (by linarith)
+
+theorem torsionFloor (n : ℕ) (w q x : ℕ → ℝ)
+    (floor flux val : ℝ) (hf : 0 < floor) (hs : 0 ≤ flux)
+    (hw : ∀ i, 0 ≤ w i) (hq : ∀ i, floor ≤ q i)
+    (hm : 0 < ∑ i ∈ Finset.range n, w i * (x i)^2)
+    (eigen : val * (∑ i ∈ Finset.range n, w i * (x i)^2) =
+       flux + ∑ i ∈ Finset.range n, q i * (w i * (x i)^2)) :
+    0 < val ∧ floor ≤ val := by
+  have bound : (∑ i ∈ Finset.range n, floor * (w i * (x i)^2)) ≤
+      ∑ i ∈ Finset.range n, q i * (w i * (x i)^2) := by
+    exact Finset.sum_le_sum fun i _ =>
+      mul_le_mul_of_nonneg_right (hq i) (mul_nonneg (hw i) (sq_nonneg _))
+  rw [← Finset.mul_sum] at bound
+  have h : floor ≤ val := by
+    by_contra ht
+    have lt := mul_lt_mul_of_pos_right (lt_of_not_ge ht) hm
+    rw [eigen] at lt
+    exact (not_lt_of_ge (bound.trans (le_add_of_nonneg_left hs))) lt
+  exact ⟨hf.trans_le h, h⟩
+
+theorem torsionPower (x y v w a b g k rot : ℝ) :
+    x*v+y*w + v*(-x+2*rot*w-g*a) + w*(-y-2*rot*v-g*b) +
+      a*(g*v-k*a) + b*(g*w-k*b) = -k*(a^2+b^2) := by
+  ring
+
+theorem torsionDamping (a b k : ℝ) (hk : 0 ≤ k) :
+    -k*(a^2+b^2) ≤ 0 := by
+  exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hk)
+    (add_nonneg (sq_nonneg _) (sq_nonneg _))
+
+#print axioms torsionEdge
+#print axioms torsionFactor
+#print axioms torsionFloor
+#print axioms torsionPower
+#print axioms torsionDamping
 end StarWarp.Shell

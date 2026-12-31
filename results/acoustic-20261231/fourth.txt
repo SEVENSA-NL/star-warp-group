@@ -1,0 +1,11 @@
+Python 3.12.16 and SymPy 1.14.0, offline
+3204b8698de9179c12ac22f6758481d76445e5a6401df7b9dd188d2cd8f0493d  tests/test_fourth.py
+test_leading_time_balance (test_fourth.FourthOrder.test_leading_time_balance) ... ok
+test_normal_acceleration_and_barotrope (test_fourth.FourthOrder.test_normal_acceleration_and_barotrope) ... ok
+test_polar_radiation (test_fourth.FourthOrder.test_polar_radiation) ... ok
+test_pullback_and_profiles (test_fourth.FourthOrder.test_pullback_and_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.053s
+
+OK

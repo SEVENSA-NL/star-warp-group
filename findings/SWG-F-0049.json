@@ -11,8 +11,8 @@
   "claim_level": "toy_model",
   "result_status": "inconclusive",
   "method": {
-    "summary": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage. Extension of 31 December 2026. At switch-on the equatorial flatness polynomial has a strictly positive cubic coefficient for any smooth positive angle-independent radius timelike at the switch in the stated nonround family. This rules out a regular rotation-preserving flat filling through the switch even for tilted time cuts. An initially static radius with cubic angular opening needs a precise second angular derivative in the cosine coordinate. It can pass the leading test at C2, but cannot join the constant past at C3 for a positive pulse amplitude.",
-    "command": "python3 -m unittest discover -s tests -p test_switch_flatness.py -v && python3 scripts/check_lean.py --build && python3 -m unittest discover -s tests -p test_angular_jet.py -v",
+    "summary": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage. Extension of 31 December 2026. At switch-on the equatorial flatness polynomial has a strictly positive cubic coefficient for any smooth positive angle-independent radius timelike at the switch in the stated nonround family. This rules out a regular rotation-preserving flat filling through the switch even for tilted time cuts. An initially static radius with cubic angular opening needs a precise second angular derivative in the cosine coordinate. It can pass the leading test at C2, but cannot join the constant past at C3 for a positive pulse amplitude. A quartic correction can cancel the next angular obstruction. A regular matched thin shell in this class would need a nonzero first pressure rate somewhere while the density rate vanishes. This excludes a differentiable pressure law depending only on density under the stated assumptions.",
+    "command": "python3 -m unittest discover -s tests -p test_switch_flatness.py -v && python3 scripts/check_lean.py --build && python3 -m unittest discover -s tests -p test_angular_jet.py -v && python3 -m unittest discover -s tests -p test_fourth.py -v",
     "environment": "Offline Lean 4.24.0 and Mathlib f897ebcf with warnings fatal. Original execution at 63406cf3. The extended analysis is partial. Check the exact revision in the PR for compiler status. Additional controls in Python 3.12.16 with SymPy 1.14.0 available.",
     "execution_status": "executed"
   },
@@ -58,6 +58,12 @@
       "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8250124643",
       "version": "31 December 2026 on 9e9379c2",
       "publication_status": "original_analysis"
+    },
+    {
+      "title": "Acoustic, axial and fourth-order registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8251917257",
+      "version": "31 December 2026 on 3b67b88d",
+      "publication_status": "original_analysis"
     }
   ],
   "outputs": [
@@ -69,7 +75,7 @@
     {
       "path": "formal/Junction.lean",
       "description": "Lean source",
-      "sha256": "50702eb0d2551b26d13b5bbe067978b34aee975dde74924b395f3d21e05b626c"
+      "sha256": "56b621b1cff5f191721ecbd6fcb52b13e8ea1df61f00b517a7443731dc034093"
     },
     {
       "path": "results/limits-20261228/Junction.txt",
@@ -105,12 +111,28 @@
       "path": "results/transfer-20261231/angular_jet.txt",
       "description": "Offline control output and source digest",
       "sha256": "4cc4ab2ab9b411b56dafc67a43d6305fea644a115d66f558e9ba1a77281b12fc"
+    },
+    {
+      "path": "docs/Fourth.md",
+      "description": "P1 derivation and limits",
+      "sha256": "0456718020d7870c753cb305f6ca14858228f66f2610fe4a83f24cc344f21222"
+    },
+    {
+      "path": "tests/test_fourth.py",
+      "description": "P1 controls",
+      "sha256": "3204b8698de9179c12ac22f6758481d76445e5a6401df7b9dd188d2cd8f0493d"
+    },
+    {
+      "path": "results/acoustic-20261231/fourth.txt",
+      "description": "Offline controls and test digest",
+      "sha256": "76c0ec6271139202f255219364b745c875f6713ed7b8d52388ffecbb622812a0"
     }
   ],
   "limitations": [
     "The metric and differentiated entries, smooth extension and their identification with the formal coefficients are external inputs. The earlier midpoint test concerned the 4/m witness only.",
     "The original D7 test alone gives no conclusion about angle-dependent radii, null starts, curved fillings, active stress, dynamical stability or extra cost.",
-    "No full angle-dependent match is established. Pullback, regularity, timelikeness, order estimates and identification of the coefficient remain external."
+    "No full angle-dependent match is established. Pullback, regularity, timelikeness, order estimates and identification of the coefficient remain external.",
+    "Geometric expansion, embedding, stress and flux identification and conservation beyond cubic order remain external. No full junction or dynamical stability is established."
   ],
   "independent_review": {
     "state": "unreviewed",

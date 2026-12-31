@@ -40,7 +40,7 @@
     {
       "path": "formal/Shell.lean",
       "description": "Conditional statements for the static test",
-      "sha256": "6cb74cba394711dffa09bbf7058cd8539277b23efb38972b21ec5a5d781e304d"
+      "sha256": "74f6dacb8d53595bc0443c5140dfbc2d396b79fc610b3c2d6b236d65762e5320"
     },
     {
       "path": "experiments/transfer/compute.py",

@@ -1,0 +1,20 @@
+Python 3.12.16 and SymPy 1.14.0, offline
+ff32459e9b0172a4cb94463f7298996338631cfb1d4f9541fa0116c36bf15ae8  tests/test_acoustic.py
+test_controls_and_path_gates (test_acoustic.AcousticArchive.test_controls_and_path_gates) ... ok
+test_receipt_and_source (test_acoustic.AcousticArchive.test_receipt_and_source) ... ok
+test_target_states_and_all_angle_bounds (test_acoustic.AcousticArchive.test_target_states_and_all_angle_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.013s
+
+OK
+Python 3.12.16 and SymPy 1.14.0, offline
+f1951fe4c06d698016208bc94de9ea5dd79246a10222fec20a2580277c0d56a6  tests/test_torsion.py
+test_receipt_chain (test_torsion.Torsion.test_receipt_chain) ... ok
+test_relaxation_controls (test_torsion.Torsion.test_relaxation_controls) ... ok
+test_spectrum_and_energy (test_torsion.Torsion.test_spectrum_and_energy) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.056s
+
+OK

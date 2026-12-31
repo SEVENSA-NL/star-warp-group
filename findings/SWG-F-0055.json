@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0055",
+  "title": "Local energy, all-direction characteristics and fixed-metric torsional modes of four thicker walls",
+  "created_at": "2026-12-31T10:55:22Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "Four paths clear a sampled dominant energy, inertia and all-direction acoustic test at 51 compactness points. Sixteen torsional cases have positive discrete lowest squared frequencies at C=0.375 with a fixed metric. The separate thermal and gyroscopic controls are synthetic. Both registered stages are closed.",
+    "command": "python3 -B -m experiments.acoustic.registered acoustic && python3 -B -m experiments.acoustic.registered torsion && python3 -m unittest discover -s tests -p test_acoustic.py -v && python3 -m unittest discover -s tests -p test_torsion.py -v",
+    "environment": "Offline CPython 3.12.16, NumPy 2.3.5, SciPy 1.17.0, single BLAS thread. Both stages closed. Between stages archive the first result and receipt and freeze the second registration. Inspect the records only. Additional controls in Python 3.12.16 with SymPy 1.14.0 available.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "title": "Acoustic, axial and fourth-order registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8251917257",
+      "version": "31 December 2026 on 3b67b88d",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Four screened static paths",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/3b67b88d341e9831394addbc7546222577f2501a/results/transfer-20261231/thick.json",
+      "version": "31 December 2026 on 3b67b88d",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Elastic Stars in General Relativity: I. Foundations and Equilibrium Models",
+      "url": "https://arxiv.org/abs/gr-qc/0211026v2",
+      "version": "arXiv:gr-qc/0211026v2, equations 108 to 114 and section 7",
+      "publication_status": "peer_reviewed"
+    },
+    {
+      "title": "Relativistic elastic shells: material support and cavity geometry",
+      "url": "https://arxiv.org/abs/2605.25417v3",
+      "version": "arXiv:2605.25417v3, 17 September 2026",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Neutron Star Asteroseismology. Axial Crust Oscillations in the Cowling Approximation",
+      "url": "https://arxiv.org/abs/astro-ph/0609265",
+      "version": "arXiv:astro-ph/0609265v2, equations 2 to 5. DOI 10.1111/j.1365-2966.2006.11147.x",
+      "publication_status": "peer_reviewed"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/Shell.lean",
+      "description": "Conditional local and axial checks",
+      "sha256": "74f6dacb8d53595bc0443c5140dfbc2d396b79fc610b3c2d6b236d65762e5320"
+    },
+    {
+      "path": "results/acoustic-20261231/materials.txt",
+      "description": "Offline archive tests and their source digests",
+      "sha256": "79b7c93a4cbf4528ad23f6fe13ecdec82ec44a529e745dfc3cc5772aa475ab0c"
+    },
+    {
+      "path": "experiments/acoustic/acoustic.py",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "16fb453c9c93f06c0ac0cf0fea5dda38d3e532c53a3d42dc04b0f7966d3ac9e5"
+    },
+    {
+      "path": "experiments/acoustic/protocol.json",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "3924dc6572d4c62872a7ae62ad975cd832b6eadc430bea5f2cff1a24ce2b7bb4"
+    },
+    {
+      "path": "experiments/acoustic/registered.py",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "82b97e80e530712820714dd99315df4e15c1323b74c85a4d565dbb966913365a"
+    },
+    {
+      "path": "experiments/acoustic/torsion.py",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "8ef915d3d553c8567a07a8eb79913ef5900cc65559d82b27d9909d59b7a135e2"
+    },
+    {
+      "path": "results/acoustic-20261231/acoustic-ledger.json",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "71578522a9ed94b8509904ab8d8f8833bb9e786208b8ca2ea96cc7a844398277"
+    },
+    {
+      "path": "results/acoustic-20261231/acoustic-registration.json",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "4a5c31c947583e7a82a9c999ed1e9f48ebd10ab43fe18bb2fb7b03ba7e6da403"
+    },
+    {
+      "path": "results/acoustic-20261231/acoustic.json",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "40b86e0aa922fb76a99c9af986c36f24e55618f4ae93555e8401fa1cf2ecf5a9"
+    },
+    {
+      "path": "results/acoustic-20261231/torsion-ledger.json",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "3e55d4d072f0db829170b466b2318c91973bede9ec267d5f6977bc2010d5bd54"
+    },
+    {
+      "path": "results/acoustic-20261231/torsion-registration.json",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "86c96492276ac275bd2f5ac1a5f31a54e511a0105c04ba736c34c15611f0e6b1"
+    },
+    {
+      "path": "results/acoustic-20261231/torsion.json",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "fb3122ecc88d88815608aaa878fbd23f5c59b14ca89d5654cf133a9d19ded9f4"
+    },
+    {
+      "path": "docs/Acoustic.md",
+      "description": "P1 derivation and limits",
+      "sha256": "bc15bb91a91e6cd43b766706a6d4ad329685b2efbe5293c13a68f20fa6397b19"
+    },
+    {
+      "path": "tests/test_acoustic.py",
+      "description": "P1 controls",
+      "sha256": "ff32459e9b0172a4cb94463f7298996338631cfb1d4f9541fa0116c36bf15ae8"
+    },
+    {
+      "path": "docs/Torsion.md",
+      "description": "P1 derivation and limits",
+      "sha256": "5607360b6afca3120c0529a5ad9248a176a8f10f15753fd3ac7bbd37d0cd9606"
+    },
+    {
+      "path": "tests/test_torsion.py",
+      "description": "P1 controls",
+      "sha256": "f1951fe4c06d698016208bc94de9ea5dd79246a10222fec20a2580277c0d56a6"
+    }
+  ],
+  "limitations": [
+    "No formal certification of the numerics, characteristic tensor derivation, background, continuum spectrum, material existence or unsampled states. No metric feedback, rotating equilibrium, measured heat model or polar stability result. No external replication."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
