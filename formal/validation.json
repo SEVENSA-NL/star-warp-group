@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "rule": "AGENTS.md, Lean validation is required for a successful result",
   "statuses": {
     "validated": "The stated claim follows from the listed model inputs in Lean. Only this status may be called a successful result.",
@@ -923,7 +923,7 @@
     },
     "SWG-F-0049": {
       "status": "partial",
-      "claim": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage.",
+      "claim": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage. Extension of 31 December 2026. At switch-on the equatorial flatness polynomial has a strictly positive cubic coefficient for any smooth positive angle-independent radius timelike at the switch in the stated nonround family. This rules out a regular rotation-preserving flat filling through the switch even for tilted time cuts.",
       "theorems": [
         "Junction.flatJet",
         "Junction.tiltedFails",
@@ -942,14 +942,24 @@
         "Junction.poleGrowth",
         "Junction.accumulated",
         "Junction.cannotReset",
-        "Junction.flatMismatch"
+        "Junction.flatMismatch",
+        "Junction.equatorMixed",
+        "Junction.equatorCancel",
+        "Junction.equatorSplit",
+        "Junction.inactiveJet",
+        "Junction.initialSign",
+        "Junction.openingFactor",
+        "Junction.openingLimit",
+        "Junction.switchObstruction",
+        "Junction.movingControl"
       ],
       "model_inputs": [
-        "Stated metric pullback, sign of extrinsic curvature, static shell junction law and regular axis. Tilted matching assumes ordinary equivariant rotations and the stated midpoint derivatives."
+        "Stated metric pullback, sign of extrinsic curvature, static shell junction law and regular axis. Tilted matching assumes ordinary equivariant rotations and the stated midpoint derivatives.",
+        "Equatorial jets from the stated pullback in initial mass units. Continuous extensions of the active coefficients and a strictly timelike start. The deformation amplitude is positive."
       ],
       "not_proved": [
-        "The metric differentiation and junction law are hand inputs. The tilted test excludes this witness only.",
-        "No active stress, curved interior, dynamical stability or actual additional cost is derived."
+        "The metric and differentiated entries, smooth extension and their identification with the formal coefficients are external inputs. The earlier midpoint test concerned the 4/m witness only.",
+        "No conclusion about angle-dependent radii, null starts, curved fillings, active stress, dynamical stability or extra cost."
       ]
     },
     "SWG-F-0050": {
@@ -1018,7 +1028,7 @@
     },
     "SWG-F-0052": {
       "status": "partial",
-      "claim": "Nine scaling tests force a finite positive Lorentz invariant average on the signature cone to concentrate on the conformal ray. The volume diverges. A specified localized quadratic response gives a continuity equation after projection.",
+      "claim": "Nine scaling tests force a finite positive Lorentz invariant average on the signature cone to concentrate on the conformal ray. The volume diverges. A specified localized quadratic response gives a continuity equation after projection. Extension of 31 December 2026. In a fixed-field, single odd generator test of the reduced action, the cubic and kinetic contributions vanish. A mixed curvature coefficient distinguishes normalized profiles and auxiliary directions off shell. A separate admissible connection test excludes these fields when the mass coefficient is nonzero.",
       "theorems": [
         "Fiber.massJet",
         "Fiber.massSum",
@@ -1040,14 +1050,28 @@
         "Fiber.contract",
         "Fiber.integrated",
         "Fiber.reduce",
-        "Fiber.normalFrame"
+        "Fiber.normalFrame",
+        "Fiber.collinear",
+        "Fiber.parityTrace",
+        "Fiber.kineticTrace",
+        "Fiber.mixedShear",
+        "Fiber.shearPath",
+        "Fiber.inducedRicci",
+        "Fiber.shearValues",
+        "Fiber.boostInverse",
+        "Fiber.directionChange",
+        "Fiber.profileIntegral",
+        "Fiber.oppositeProfiles",
+        "Fiber.separatedProfiles",
+        "Fiber.connectionFailure"
       ],
       "model_inputs": [
-        "Covariance from the pointwise metric alone for the obstruction. Stated lift, congruence action and volume density. The localized example uses an auxiliary timelike direction, a normalized profile, fixed shifted torsion and admissible integration by parts."
+        "Covariance from the pointwise metric alone for the obstruction. Stated lift, congruence action and volume density. The localized example uses an auxiliary timelike direction, a normalized profile, fixed shifted torsion and admissible integration by parts.",
+        "Parity-preserving spin connection, signed curvature contraction, mixed Ricci variation in the specified lift, smooth local profiles, fixed coordinate field and admissible compact independent tests."
       ],
       "not_proved": [
-        "The geometric measure, identification of boosts, compact support construction and variational domain are hand inputs.",
-        "No full connection solution, reduction of the remaining terms, Einstein equation or propagation speed is derived."
+        "The geometric identifications, trace convention, smooth local frames and bump construction, localization and variational domain are hand inputs.",
+        "This off-shell comparison does not show dependence on solutions of the full connection equation, establish the full draft, select physical fields or derive a propagation speed."
       ]
     }
   }

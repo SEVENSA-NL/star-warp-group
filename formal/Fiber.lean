@@ -274,5 +274,163 @@ theorem massTrace (c F ρ : ℝ) (X : Vector) (Y Z : Pair) (hc : c ≠ 0)
 #print axioms integrated
 #print axioms reduce
 #print axioms normalFrame
+
+/- P0-A4. Fixed-coordinate one-form with one homogeneous internal
+   generator. The connection and its metric variation are even. -/
+theorem collinear {A : Type*} [Ring A] [Algebra ℝ A] (g : A) (a b : ℝ) :
+    (a • g) * (b • g) - (b • g) * (a • g) = 0 := by
+  rw [smul_mul_assoc, mul_smul_comm, smul_mul_assoc, mul_smul_comm,
+    smul_smul, smul_smul, mul_comm a, sub_self]
+
+theorem parityTrace {A : Type*} [Ring A] (s : A →+* A) (tr : A →+ ℝ)
+    (inv : ∀ a, tr (s a) = tr a) (x y : A)
+    (h : (s x = x ∧ s y = -y) ∨ (s x = -x ∧ s y = y)) :
+    tr (x*y) = 0 := by
+  have e := inv (x*y)
+  rw [map_mul] at e
+  rcases h with ⟨hx,hy⟩ | ⟨hx,hy⟩
+  · rw [hx,hy,mul_neg,map_neg] at e
+    linarith
+  · rw [hx,hy,neg_mul,map_neg] at e
+    linarith
+
+/- An odd amplitude paired with either ordered contraction on an odd
+   input. This also covers the metric-induced connection insertion. -/
+theorem kineticTrace {A : Type*} [Ring A] (s : A →+* A) (tr : A →+ ℝ)
+    (inv : ∀ a, tr (s a) = tr a) (x y k v b : A)
+    (hx : s x = -x) (hy : s y = -y) (hk : s k = -k)
+    (hv : s v = -v) (hb : s b = b) :
+    tr (x * (k*y - y*k)) = 0 ∧
+    tr (x * (v*(b*y-y*b) - (b*y-y*b)*v)) = 0 ∧
+    tr (x * (v*(b*y+y*b) + (b*y+y*b)*v)) = 0 := by
+  have hc : s (b*y-y*b) = -(b*y-y*b) := by
+    rw [map_sub,map_mul,map_mul,hb,hy,mul_neg,neg_mul]
+    abel
+  have hp : s (b*y+y*b) = -(b*y+y*b) := by
+    rw [map_add,map_mul,map_mul,hb,hy,mul_neg,neg_mul]
+    abel
+  refine ⟨parityTrace s tr inv _ _ (.inr ⟨hx,?_⟩),
+    parityTrace s tr inv _ _ (.inr ⟨hx,?_⟩),
+    parityTrace s tr inv _ _ (.inr ⟨hx,?_⟩)⟩
+  · rw [map_sub,map_mul,map_mul,hk,hy,neg_mul_neg,neg_mul_neg]
+  · rw [map_sub,map_mul,map_mul,hv,hc,neg_mul_neg,neg_mul_neg]
+  · rw [map_add,map_mul,map_mul,hv,hp,neg_mul_neg,neg_mul_neg]
+
+/- At the two types of centers used below, only the 02 block of the
+   background can have off-diagonal entries. (a,b) is its first row,
+   (q,r) the inverse first row. l and z are the 11 entries of the metric
+   and inverse. The vertical test has entries A₀₁ = A₁₀ = d. -/
+def shearPair (a b l q r z d : ℝ) :=
+  2*z*d*(q*((a+l)/2) + r*(b/2))
+
+theorem mixedShear (a b l q r z d : ℝ) (h : q*a+r*b = 1) (hz : z*l = 1) :
+    shearPair a b l q r z d = d*(q+z) := by
+  unfold shearPair
+  linear_combination z*d*h + d*q*hz
+
+/- w₁₁ = t³/6, h₁A = m t²/2. For the cubic test at t = 0 only
+   the highest derivative part of the linearized curvature remains. -/
+theorem shearPath (t m : ℝ) :
+    HasDerivAt (fun u : ℝ => u^3/6) (t^2/2) t ∧
+    HasDerivAt (fun u : ℝ => m*(u^2/2)) (m*t) t := by
+  constructor
+  · convert (((hasDerivAt_id' t).pow 3).div_const 6) using 1
+    ring
+  · convert ((((hasDerivAt_id' t).pow 2).div_const 2).const_mul m) using 1
+    ring
+
+theorem inducedRicci (q m : ℝ) :
+    deriv (fun u : ℝ => -(q/2) * deriv (fun v : ℝ => m*(v^2/2)) u) 0 =
+      -q*m/2 := by
+  simp_rw [fun u => (shearPath u m).2.deriv]
+  rw [(((hasDerivAt_id' (0:ℝ)).const_mul m).const_mul (-(q/2))).deriv]
+  ring
+
+def mixedValue (q z d : ℝ) := -q*(d*(q+z))/2
+
+theorem shearValues :
+    (∀ d : ℝ, mixedValue 1 (-1) d = 0) ∧
+    shearPair 1 0 (-9/8) 1 0 (-8/9) (3/4) = 1/12 ∧
+    2 * (1:ℝ) * (-8/9) * (3/4)^2 = -1 ∧
+    mixedValue 1 (-8/9) (3/4) = -1/24 := by
+  norm_num [mixedValue, shearPair]
+
+/- y = p + T_flat ⊗ T_flat / 8, T = (t,0,u,0). -/
+theorem boostInverse (t u : ℝ) (ht : t^2-u^2 = 1) :
+    (1-t^2/9)*(1+t^2/8) + (-t*u/9)*(-t*u/8) = 1 ∧
+    (1-t^2/9)*(-t*u/8) + (-t*u/9)*(-1+u^2/8) = 0 := by
+  constructor
+  · linear_combination -(t^2/72)*ht
+  · linear_combination (t*u/72)*ht
+
+theorem directionChange (d e : ℝ) (hd : 2*(8/9)*d^2 = 1)
+    (he : 2*(119/144)*e^2 = 1) :
+    mixedValue (1-1^2/9) (-1) d ≠ mixedValue (1-(5/4)^2/9) (-1) e := by
+  intro h
+  unfold mixedValue at h
+  have h2 := congrArg (fun x : ℝ => x^2) h
+  ring_nf at h2 hd he
+  linarith only [h2,hd,he]
+
+/- For fixed base test, C is the linear curvature coefficient. M is
+   the quadratic projection, constant on the fiber in the chosen family. -/
+def weakValue (μ : Measure Ω) (C f : Ω → ℝ) (M : ℝ) :=
+  ∫ y, (C y * f y + M * (f y)^2) ∂μ
+
+theorem profileIntegral (μ : Measure Ω) (C f : Ω → ℝ) (M : ℝ)
+    (hc : Integrable (fun y => C y * f y) μ)
+    (hf : Integrable (fun y => (f y)^2) μ) (hn : (∫ y, (f y)^2 ∂μ) = 1) :
+    weakValue μ C f M = (∫ y, C y * f y ∂μ) + M := by
+  unfold weakValue
+  rw [integral_add hc (hf.const_mul M), integral_const_mul, hn, mul_one]
+
+theorem oppositeProfiles (μ : Measure Ω) (C f : Ω → ℝ) (M : ℝ)
+    (hc : Integrable (fun y => C y * f y) μ)
+    (hf : Integrable (fun y => (f y)^2) μ) (hn : (∫ y, (f y)^2 ∂μ) = 1) :
+    weakValue μ C f M = weakValue μ C (fun y => -f y) M ↔
+      (∫ y, C y * f y ∂μ) = 0 := by
+  have h : Integrable (fun y => C y * -f y) μ := by
+    simpa only [mul_neg] using hc.neg
+  rw [profileIntegral μ C f M hc hf hn,
+    profileIntegral μ C (fun y => -f y) M h (by simpa only [neg_sq] using hf)
+      (by simpa only [neg_sq] using hn)]
+  simp only [mul_neg,integral_neg]
+  constructor <;> intro e <;> linarith
+
+theorem separatedProfiles (μ : Measure Ω) (C f g : Ω → ℝ) (lo hi : ℝ)
+    (hf : Integrable f μ) (hg : Integrable g μ)
+    (hc : Integrable (fun y => C y * f y) μ)
+    (hd : Integrable (fun y => C y * g y) μ)
+    (upper : ∀ y, C y * f y ≤ lo * f y)
+    (lower : ∀ y, hi * g y ≤ C y * g y)
+    (gap : lo * (∫ y, f y ∂μ) < hi * (∫ y, g y ∂μ)) :
+    (∫ y, C y * f y ∂μ) < ∫ y, C y * g y ∂μ := by
+  have a := integral_mono hc (hf.const_mul lo) upper
+  have b := integral_mono (hg.const_mul hi) hd lower
+  rw [integral_const_mul] at a b
+  exact lt_of_le_of_lt a (lt_of_lt_of_le gap b)
+
+theorem connectionFailure (μ : Measure Ω) (f weight : Ω → ℝ) (c : ℝ) (hc : c ≠ 0)
+    (hf : Integrable (fun y => (f y)^2) μ) (hn : (∫ y, (f y)^2 ∂μ) = 1)
+    (hw : Integrable (fun y => weight y * (f y)^2) μ)
+    (lb : ∀ y, (1/2 : ℝ) * (f y)^2 ≤ weight y * (f y)^2) :
+    c * (∫ y, weight y * (f y)^2 ∂μ) ≠ 0 := by
+  have h := integral_mono (hf.const_mul (1/2)) hw lb
+  rw [integral_const_mul, hn] at h
+  exact mul_ne_zero hc (ne_of_gt (by linarith))
+
+#print axioms collinear
+#print axioms parityTrace
+#print axioms kineticTrace
+#print axioms mixedShear
+#print axioms shearPath
+#print axioms inducedRicci
+#print axioms shearValues
+#print axioms boostInverse
+#print axioms directionChange
+#print axioms profileIntegral
+#print axioms oppositeProfiles
+#print axioms separatedProfiles
+#print axioms connectionFailure
 end
 end StarWarp.Fiber
