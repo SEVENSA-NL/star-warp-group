@@ -1,8 +1,12 @@
-# Formal research notes · thirty-five proof topics
+# Formal research notes · thirty-six proof topics
 
 **Rule since 25 December 2026:** [a result is successful only when its claim is proved in Lean and compiles](../AGENTS.md#lean-validation-is-required-for-a-successful-result). The [register](validation.json) lists the status of every finding. Recent checks cover the [central clock](#central-clock--27-december-2026), [Geometric Unity](../docs/GEOMETRIC_UNITY.md) and the [Einstein coefficient](../docs/EINSTEIN_COEFFICIENT.md).
 
 [Finding SWG-F-0013](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/findings/SWG-F-0013.json) · [Protocol](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/experiments/shell_slice/protocol.json) · [Exact output](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/results/shell-slice-20261222/cavity.json) · [Owner #6](https://github.com/SEVENSA-NL/star-warp-group/issues/6)
+
+## Emergent gravity · 31 December 2026
+
+[Physics.lean](Physics.lean) contains the `StarWarp.Verlinde` namespace for [SWG-F-0053](../docs/Verlinde.md). It checks the screen normalization, a counterexample to slope ordering, the conditional local estimator, a finite-wall obstruction and the signs of two inverse density tests. The analysis assumes the physical mapping and leaves the integral identification and dynamics open. See [validation.json](validation.json) for the exact statements and limits.
 
 ## Model boundary
 

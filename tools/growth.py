@@ -10,9 +10,9 @@ URL = 'https://github.com/' + REPO
 BASE = '3ea566e6af2d847782fbb5fd02b8161a322ca4e6'
 SNAP = 'daffb18a4ff563dce9cb7ca8ef48b27adb9e09ac'
 INDEX = 'd401a825678328eae425c859d4ac63e09a5916ea82d8bf8fe284151fb753c0da'
-SOURCE_REV = '975f8f450db365393e4e7fbb10a2a40747d660d5'
+SOURCE_REV = 'd94918788f42acba9cbc7787f2f781da759c2e6a'
 PINS = {'experiments':'ccab2dab35244c66dec3083e9439648cb49ffb7f41f93f0e30cb02becdd0425f',
-        'sources':'3a299d76e1305fa63eeb37da13d9ca6f72e6661a13f86cee73e9b4d457ab1907'}
+        'sources':'8212288ccdf8c3b06817e57ad9900b2b524efefcecef40ce253a1c3c69267bd4'}
 
 
 def digest(raw):

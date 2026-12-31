@@ -1,3 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -80,3 +83,206 @@ theorem traceReversal (a b c d t x y z : ℚ) (hk : metric t x y z = 0) :
 #print axioms antiTelephone
 #print axioms traceReversal
 end StarWarp.Physics
+
+/- SWG-F-0053. Static spherical inputs only. See docs/Verlinde.md. -/
+namespace StarWarp.Verlinde
+noncomputable section
+
+/-- Screen normalization after rescaling temperature to acceleration units. -/
+theorem screenForce (α β θ G M m r F : ℝ)
+    (screen : β * θ * r^2 = G*M) (force : F = α*m*θ) :
+    β * r^2 * F = α * G * M * m := by
+  rw [force]
+  linear_combination α*m*screen
+
+/-- A cumulative upper bound does not imply the corresponding slope bound. -/
+theorem cumulativeControl :
+    (∀ x : ℝ, 0 ≤ x → x ≤ 1 → x*x ≤ x) ∧
+    deriv (fun x : ℝ => x*x) (3/4) > deriv (fun x : ℝ => x) (3/4) := by
+  constructor
+  · intro x lo hi
+    calc
+      x*x ≤ x*1 := mul_le_mul_of_nonneg_left hi lo
+      _ = x := mul_one x
+  · have d := hasDerivAt_id' (3/4 : ℝ)
+    have q : HasDerivAt (fun x : ℝ => x*x) (3/2) (3/4) := by
+      convert d.fun_mul d using 1
+      norm_num
+    rw [q.deriv, d.deriv]
+    norm_num
+
+/-- At a regular radius the first derivative of the saturated right side
+    determines the integrand. The fundamental theorem input is explicit. -/
+theorem saturatedResponse (b : ℝ → ℝ) (r p G D a : ℝ)
+    (db : HasDerivAt b p r)
+    (sat : HasDerivAt (fun x => a * (x * b x)) (G*D^2/r^2) r) :
+    G*D^2/r^2 = a * (b r + r*p) := by
+  have d := ((hasDerivAt_id' r).mul db).const_mul a
+  simpa only [one_mul] using sat.unique d
+
+/-- The extra contribution is four times as large in squared units for
+    a uniform interior as for an equal enclosed mass in vacuum. -/
+theorem coreContrast (M r p : ℝ) (uniform : r*p = 3*M) :
+    M + r*p = 4*(M + r*0) := by
+  rw [uniform]
+  ring
+
+def stepMass (t : ℝ) := 3*t^2 - 2*t^3
+def wallResponse (w t : ℝ) :=
+  (1+w*t)^2 * (1 + stepMass t + (1+w*t)*(6*t*(1-t))/w)
+
+theorem stepSlope (t : ℝ) : HasDerivAt stepMass (6*t*(1-t)) t := by
+  have d := hasDerivAt_id' t
+  unfold stepMass
+  convert ((d.pow 2).const_mul 3).sub ((d.pow 3).const_mul 2) using 1
+  ring
+
+theorem stepIncreasing (t : ℝ) (lo : 0 ≤ t) (hi : t ≤ 1) :
+    0 ≤ deriv stepMass t := by
+  rw [(stepSlope t).deriv]
+  exact mul_nonneg (by positivity) (sub_nonneg.mpr hi)
+
+theorem wallGap (w : ℝ) (hw : 0 < w) :
+    16*w*(wallResponse w (1/2) - wallResponse w 1) =
+      7 + (1-w)*(23*w^2+45*w+17) := by
+  unfold wallResponse stepMass
+  field_simp
+  ring
+
+theorem wallDrop (w : ℝ) (hw : 0 < w) (hi : w ≤ 1) :
+    wallResponse w 1 < wallResponse w (1/2) := by
+  have pos : 0 ≤ (1-w)*(23*w^2+45*w+17) :=
+    mul_nonneg (sub_nonneg.mpr hi) (by positivity)
+  by_contra! h
+  have neg := mul_nonpos_of_nonneg_of_nonpos
+    (show 0 ≤ 16*w by positivity) (sub_nonpos.mpr h)
+  linarith [wallGap w hw]
+
+theorem noPositiveMassProfile (w : ℝ) (hw : 0 < w) (hi : w ≤ 1)
+    (mid edge : ℝ) (hm : 0 ≤ mid) (he : mid ≤ edge)
+    (m : mid^2 = wallResponse w (1/2)) (e : edge^2 = wallResponse w 1) : False := by
+  have k := wallDrop w hw hi
+  rw [← m, ← e] at k
+  exact (not_lt_of_ge (pow_le_pow_left₀ hm he 2)) k
+
+theorem constantMassControl (w : ℝ) (hw : 0 < w) :
+    2*(1+w/2)^2 < 2*(1+w)^2 := by
+  nlinarith [sq_nonneg w]
+
+#print axioms screenForce
+#print axioms cumulativeControl
+#print axioms saturatedResponse
+#print axioms coreContrast
+#print axioms stepSlope
+#print axioms stepIncreasing
+#print axioms wallGap
+#print axioms wallDrop
+#print axioms noPositiveMassProfile
+#print axioms constantMassControl
+
+/- The Navarro–Frenk–White profile here describes the apparent excess mass.
+   The inverse formula uses the equality in Verlinde (7.40). -/
+def nfwMass (x : ℝ) := Real.log (1+x) - x/(1+x)
+
+def nfwPrimitive (x : ℝ) :=
+  x/(1+x) - Real.log (1+x) * Real.log (1+x) / x
+
+def nfwBaryon (x : ℝ) := nfwPrimitive x / x
+
+def nfwSign (x L : ℝ) := 2*L^2/x - 2*L/(1+x) - (x/(1+x))^2
+
+theorem nfwPrimitiveJet (x : ℝ) (hx : 0 < x) :
+    HasDerivAt nfwPrimitive (nfwMass x ^ 2 / x^2) x := by
+  have h : 1 + x ≠ 0 := by positivity
+  have d := hasDerivAt_id' x
+  have t : HasDerivAt (fun y : ℝ => 1+y) 1 x := d.const_add 1
+  have l : HasDerivAt (fun y : ℝ => Real.log (1+y)) (1/(1+x)) x := t.log h
+  have alg (u : ℝ) :
+      (u - x/(1+x))^2 / x^2 =
+        (1*(1+x)-x*1)/(1+x)^2 -
+        ((1/(1+x)*u + u*(1/(1+x)))*x - u*u*1)/x^2 := by
+    field_simp
+    ring
+  unfold nfwMass
+  rw [alg (Real.log (1+x))]
+  exact (d.fun_div t h).fun_sub ((l.fun_mul l).fun_div d hx.ne')
+
+theorem nfwPrimitiveBounds (x : ℝ) (hx : 0 < x) :
+    -x ≤ nfwPrimitive x ∧ nfwPrimitive x ≤ x := by
+  have lo : 0 ≤ Real.log (1+x) := Real.log_nonneg (by linarith)
+  have hi : Real.log (1+x) ≤ x := by
+    linarith [Real.log_le_sub_one_of_pos (show 0 < 1+x by positivity)]
+  have h : Real.log (1+x) * Real.log (1+x) / x ≤ x :=
+    (div_le_iff₀ hx).mpr (mul_self_le_mul_self lo hi)
+  have k : x/(1+x) ≤ x := by
+    rw [div_le_iff₀ (by positivity)]
+    nlinarith [sq_nonneg x]
+  unfold nfwPrimitive
+  constructor
+  · linarith [show 0 ≤ x/(1+x) by positivity]
+  · linarith [show 0 ≤ Real.log (1+x) * Real.log (1+x) / x by positivity]
+
+theorem nfwSlope (x : ℝ) (hx : 0 < x) :
+    HasDerivAt nfwBaryon (nfwSign x (Real.log (1+x)) / x^2) x := by
+  have alg : nfwSign x (Real.log (1+x)) / x^2 =
+      (nfwMass x ^ 2 / x^2 * x - nfwPrimitive x * 1) / x^2 := by
+    unfold nfwMass nfwSign nfwPrimitive
+    field_simp
+    ring
+  rw [alg]
+  exact (nfwPrimitiveJet x hx).fun_div (hasDerivAt_id' x) hx.ne'
+
+theorem nfwMargins (u : ℝ) (lo : 69/100 < u) (hi : u < 7/10) :
+    171/10000 < nfwSign 3 (2*u) ∧ nfwSign 7 (3*u) < -(49/1600) := by
+  unfold nfwSign
+  constructor
+  · nlinarith [sq_nonneg (u-69/100)]
+  · nlinarith [mul_pos (sub_pos.mpr hi) (sub_pos.mpr lo)]
+
+theorem nfwDerivativeSigns :
+    0 < deriv nfwBaryon 3 ∧ deriv nfwBaryon 7 < 0 := by
+  have lo : 69/100 < Real.log 2 := by
+    have p : (139/138 : ℝ)^96 < 2 := by norm_num
+    have l := Real.log_lt_log (by positivity) p
+    have b := Real.log_le_sub_one_of_pos (show (0:ℝ) < (139/138 : ℝ)⁻¹ by norm_num)
+    rw [Real.log_pow] at l
+    rw [Real.log_inv] at b
+    norm_num at l b
+    linarith
+  have hi : Real.log 2 < 7/10 := by
+    have p : (2 : ℝ) < (144/143 : ℝ)^100 := by norm_num
+    have l := Real.log_lt_log (by norm_num) p
+    have b := Real.log_le_sub_one_of_pos (show (0:ℝ) < 144/143 by norm_num)
+    rw [Real.log_pow] at l
+    norm_num at l b
+    linarith
+  have bounds := nfwMargins (Real.log 2) lo hi
+  have four : Real.log (1+3) = 2 * Real.log 2 := by
+    have h := Real.log_pow (2 : ℝ) 2
+    norm_num at h ⊢
+    exact h
+  have eight : Real.log (1+7) = 3 * Real.log 2 := by
+    have h := Real.log_pow (2 : ℝ) 3
+    norm_num at h ⊢
+    exact h
+  rw [(nfwSlope 3 (by norm_num)).deriv, (nfwSlope 7 (by norm_num)).deriv, four, eight]
+  constructor
+  · exact div_pos (lt_trans (by norm_num) bounds.1) (by norm_num)
+  · exact div_neg_of_neg_of_pos (lt_trans bounds.2 (by norm_num)) (by norm_num)
+
+theorem nfwDensityAtSeven (ρ : ℝ)
+    (link : deriv nfwBaryon 7 = 4 * Real.pi * 7^2 * ρ) : ρ < 0 := by
+  by_contra! h
+  have d := nfwDerivativeSigns.2
+  rw [link] at d
+  exact (not_lt_of_ge (by positivity)) d
+
+#print axioms nfwPrimitiveJet
+#print axioms nfwPrimitiveBounds
+#print axioms nfwSlope
+#print axioms nfwMargins
+#print axioms nfwDerivativeSigns
+#print axioms nfwDensityAtSeven
+
+end
+end StarWarp.Verlinde

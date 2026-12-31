@@ -19,6 +19,10 @@ These eight tasks extend the [100-experiment catalogue](../data/experiments.json
 | [BS-07 · Physical clocks](https://github.com/SEVENSA-NL/star-warp-group/issues/35) | Predict a difference between two clock responses after calibration. | A common shift cancels or the residual is below the measurement uncertainty. |
 | [BS-08 · Energy, stability and causality](https://github.com/SEVENSA-NL/star-warp-group/issues/36) | Check each candidate for its energy sources, growing perturbations and event order. | Any failed check excludes the proposed operating point. Missing inputs leave it unresolved. |
 
+## BS-08 · Candidate gravity model
+
+[SWG-EG-01](Verlinde.md) takes Verlinde’s entropy screen and proposed de Sitter response as separate inputs. A cumulative bound alone cannot determine the local force. The saturated relation gives testable static profiles, including a finite-wall obstruction. To assess stability and causality we still need dynamics, a stress tensor and a propagation law. [Test and scope](../findings/SWG-F-0053.json).
+
 ## Daily allocation
 
 Reserve **30%** of each daily research plan for Beyond Spacetime and **70%** for the existing programme. Divide the available effort into ten comparable units before selecting work. Assign three to one bounded BS question and seven to the established priorities including matter dynamics. Include verification and documentation in each share. Count shared work once. These units describe planned effort. They do not measure processor time, spending or the number of completed findings.
