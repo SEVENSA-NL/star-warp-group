@@ -11,7 +11,7 @@
   "claim_level": "toy_model",
   "result_status": "inconclusive",
   "method": {
-    "summary": "SWG-EG-01 tests the 2011 normalization and the 2017 saturated estimator separately. A cumulative counterexample prevents differentiation of the bound alone. Equal enclosed masses give an extra acceleration ratio of two for a uniform interior versus a point source. For each tested relative width in (0,1] the inferred squared apparent mass drops across the outer half of the cubic ramp. The saturated inverse of a stipulated NFW excess has negative baryon density at seven scale radii. These are conditional analytic obstructions.",
+    "summary": "SWG-EG-01 tests the 2011 normalization and the 2017 saturated estimator separately. A cumulative counterexample prevents differentiation of the bound alone. Equal enclosed masses give an extra acceleration ratio of two for a uniform interior versus a point source. For each tested relative width in (0,1] the inferred squared apparent mass is smaller at the outer edge than at the midpoint of the cubic ramp. The saturated inverse of a stipulated NFW excess has negative baryon density at seven scale radii. These are conditional analytic obstructions.",
     "command": "python3 -m unittest discover -s tests -p test_verlinde.py -v",
     "environment": "Python 3.12.16 and SymPy 1.14.0, offline. The recorded execution covers the five symbolic controls. Check the exact revision in the PR for the separate full offline Lean 4.24.0 build with Mathlib f897ebcf.",
     "execution_status": "executed"
@@ -70,12 +70,12 @@
     {
       "path": "docs/Verlinde.md",
       "description": "Derivations, scope and proposed falsification",
-      "sha256": "d41eb544f1b2fa27f30794fcf79f4fb9e0dd6a5c8e7916576a8e33c0da93e018"
+      "sha256": "8f6cfe76f7d12d7d91b4202ef06778f55fa70b2961b9438477c7fd08f6f1cfbf"
     },
     {
       "path": "formal/Physics.lean",
       "description": "Lean source including the Verlinde namespace",
-      "sha256": "bc374c0f1a566c26b66e2357b6a0ee4587b7cb2ba790ef808fe74af093dd5492"
+      "sha256": "512287dce48a32609057cd66b2f51032aa53f8034ffc8d2ab7c0649a4e5ae418"
     },
     {
       "path": "tests/test_verlinde.py",

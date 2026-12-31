@@ -1,4 +1,3 @@
-import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
@@ -230,8 +229,21 @@ theorem nfwMargins (u : ℝ) (lo : 69/100 < u) (hi : u < 7/10) :
 
 theorem nfwDerivativeSigns :
     0 < deriv nfwBaryon 3 ∧ deriv nfwBaryon 7 < 0 := by
-  have lo : 69/100 < Real.log 2 := by linarith [Real.log_two_gt_d9]
-  have hi : Real.log 2 < 7/10 := by linarith [Real.log_two_lt_d9]
+  have lo : 69/100 < Real.log 2 := by
+    have p : (139/138 : ℝ)^96 < 2 := by norm_num
+    have l := Real.log_lt_log (by positivity) p
+    have b := Real.log_le_sub_one_of_pos (show (0:ℝ) < (139/138 : ℝ)⁻¹ by norm_num)
+    rw [Real.log_pow] at l
+    rw [Real.log_inv] at b
+    norm_num at l b
+    linarith
+  have hi : Real.log 2 < 7/10 := by
+    have p : (2 : ℝ) < (144/143 : ℝ)^100 := by norm_num
+    have l := Real.log_lt_log (by norm_num) p
+    have b := Real.log_le_sub_one_of_pos (show (0:ℝ) < 144/143 by norm_num)
+    rw [Real.log_pow] at l
+    norm_num at l b
+    linarith
   have bounds := nfwMargins (Real.log 2) lo hi
   have four : Real.log (1+3) = 2 * Real.log 2 := by
     have h := Real.log_pow (2 : ℝ) 2

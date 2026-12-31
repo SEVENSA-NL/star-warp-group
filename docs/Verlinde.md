@@ -111,7 +111,7 @@ This follows from $dM_B/dr=4\pi r^2\rho_B$ and the positive scales. For $u=\ln 2
 
 Both quadratics in $u$ increase throughout $(69/100,7/10)$. Evaluate the first at the lower endpoint and the second at the upper endpoint. For a hand check, integrate $2/(1-t^2)$ from zero to $1/3$. The first two terms $2(1+t^2)$ contribute $56/81$. The remainder $2t^4/(1-t^2)$ contributes at most $1/540$, so $69/100<56/81<\ln 2\le1123/1620<7/10$.
 
-In Lean, `nfwPrimitiveJet` and `nfwPrimitiveBounds` cover the derivative and endpoint bounds. `nfwSlope`, `nfwMargins` and `nfwDerivativeSigns` give the slope and exact signs using Mathlib bounds on $\ln 2$. `nfwDensityAtSeven` assumes the dimensionless spherical density relation. The identification with the improper integral, dimensional rescaling, NFW input and observational interpretation remain external.
+In Lean, `nfwPrimitiveJet` and `nfwPrimitiveBounds` cover the derivative and endpoint bounds. `nfwSlope`, `nfwMargins` and `nfwDerivativeSigns` give the slope and exact signs using the exact comparisons $(139/138)^{96}<2<(144/143)^{100}$ and $\log y\le y-1$ for positive $y$. Applying that inequality to $138/139$ and $144/143$ gives $96/139<\ln 2<100/143$. `nfwDensityAtSeven` assumes the dimensionless spherical density relation. The identification with the improper integral, dimensional rescaling, NFW input and observational interpretation remain external.
 
 For Figure 9's concentration $r_{200}/r_s=4$, the two test radii are $0.75r_{200}$ and $1.75r_{200}$. The latter is an extrapolation. Changing the outer profile or abandoning saturation changes the test. The sign argument does not differentiate the weaker integral inequality or exclude a general theory of emergent gravity.
 
