@@ -286,3 +286,95 @@ theorem nfwDensityAtSeven (ρ : ℝ)
 
 end
 end StarWarp.Verlinde
+
+/- SWG-EG-02. Local scalar completion test in docs/EGTest.md. -/
+namespace StarWarp.EGTest
+
+/-- Derivative of the enclosed source. k is 4 pi in this statement. -/
+theorem sourceJet (M ρ : ℝ → ℝ) (r k d b : ℝ)
+    (mass : HasDerivAt M (k*r^2*ρ r) r) (density : HasDerivAt ρ d r) :
+    HasDerivAt (fun x => M x + b*k*(x^3*ρ x))
+      (k*r^2*((1+3*b)*ρ r + b*r*d)) r := by
+  have cube : HasDerivAt (fun x : ℝ => x^3) (3*r^2) r := by
+    convert (hasDerivAt_id' r).pow 3 using 1
+    ring
+  have alg : k*r^2*((1+3*b)*ρ r + b*r*d) =
+      k*r^2*ρ r + b*k*((3*r^2)*ρ r + r^3*d) := by ring
+  rw [alg]
+  exact mass.add ((cube.fun_mul density).const_mul (b*k))
+
+/-- The reciprocal potential includes the gradient of the field. -/
+theorem potentialJet (φ q : ℝ → ℝ) (r d b : ℝ)
+    (grad : HasDerivAt φ (q r) r) (slope : HasDerivAt q d r) :
+    HasDerivAt (fun x => φ x - b*(x*q x)) (q r - b*(q r+r*d)) r := by
+  simpa only [one_mul] using grad.sub (((hasDerivAt_id' r).mul slope).const_mul b)
+
+/-- Local energy balance after expanding the product rules in the fixed frame.
+    B is the flux divergence, P the flux paired with grad v, k is 4 pi G. -/
+theorem energyExchange (χ v w P B k ρ b D X kin J dρ dj U : ℝ)
+    (field : χ*w = B-k*(ρ+b*D)) (continuity : dρ+dj = 0)
+    (work : kin = -J) :
+    χ*v*w+P-(v*B+P)+k*b*(D*v+ρ*X) +
+      k*(kin+(dρ+dj)*U+ρ*(v-b*X)+J) = 0 := by
+  rw [work, continuity]
+  linear_combination v * field
+
+theorem exteriorForce (q r d b : ℝ) (jet : r*d = -q) :
+    q - b*(q+r*d) = q := by
+  rw [jet]
+  ring
+
+theorem coreForce (q r d b : ℝ) (jet : 2*(r*d) = q) :
+    2*(q - b*(q+r*d)) = (2-3*b)*q := by
+  linear_combination -b * jet
+
+/-- With s = a times baryonic acceleration, the saturated target is 4s.
+    No positive-gradient member with nonnegative inward force can reach it. -/
+theorem coreObstruction (b s q h : ℝ) (hs : 0 < s) (hq : 0 < q) (hh : 0 ≤ h)
+    (source : q^2 = (1+3*b)*s) (force : 2*h = (2-3*b)*q) :
+    h^2 ≤ s ∧ h^2 < 4*s := by
+  have hb : 0 ≤ 1-b := by
+    by_contra! contra
+    have neg := mul_neg_of_neg_of_pos (show 2-3*b < 0 by linarith) hq
+    linarith
+  have loss : 0 ≤ 27*b^2*(1-b)*s :=
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg b)) hb) hs.le
+  have balance : 4*h^2 + 27*b^2*(1-b)*s = 4*s := by
+    have sq : (2*h)^2 = ((2-3*b)*q)^2 := congrArg (fun t : ℝ => t^2) force
+    rw [mul_pow (2-3*b) q 2, source] at sq
+    linear_combination sq
+  constructor <;> linarith only [balance, loss, hs]
+
+/-- Equality of the sums of squared magnitudes would require a zero factor. -/
+theorem additionGap (g h : ℝ) (hg : 0 < g) (hh : 0 < h) :
+    g^2+h^2 < (g+h)^2 := by
+  linarith [mul_pos hg hh]
+
+/-- Squared parallel and transverse wavenumbers are R and T.
+    The positive inertia scale is a times chi. -/
+theorem metricCone (q I : ℝ) (hq : 0 ≤ q) :
+    (∀ R T : ℝ, 0 ≤ R → 0 ≤ T → q*(4*R+T) ≤ I*(2*R+T)) ↔ 2*q ≤ I := by
+  constructor
+  · intro test
+    have radial := test 1 0 (by norm_num) (by norm_num)
+    linarith
+  · intro bound R T hR hT
+    have scale := mul_le_mul_of_nonneg_right bound (show 0 ≤ 2*R+T by linarith)
+    linarith [mul_nonneg hq hT]
+
+theorem spacelikeFailure (q : ℝ) (hq : 0 < q) :
+    ¬ (∀ R T : ℝ, 0 ≤ R → 0 ≤ T → q*(4*R+T) ≤ q*(2*R+T)) := by
+  rw [metricCone q q hq.le]
+  linarith
+
+#print axioms sourceJet
+#print axioms potentialJet
+#print axioms energyExchange
+#print axioms exteriorForce
+#print axioms coreForce
+#print axioms coreObstruction
+#print axioms additionGap
+#print axioms metricCone
+#print axioms spacelikeFailure
+
+end StarWarp.EGTest

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "campaign": "transfer-20261231-thick",
+      "attempt": 1,
+      "code_digest": "fca493154ba4d622ce7622f66de678328db4c682e228c9238773888606032b97",
+      "status": "succeeded",
+      "started_at": "2026-12-31T09:35:00Z",
+      "exit_code": 0,
+      "suites": [
+        {
+          "name": "thick",
+          "script": "experiments/transfer/compute.py",
+          "output": "run-output/transfer-20261231-thick-1/thick.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 600,
+          "output_sha256": "7de89066670cec5301aa400c1d4c0acf4e83979e24b2a52f3ee7477915d3d861",
+          "duration_seconds": 9.682611
+        }
+      ],
+      "repair_reason": null,
+      "output_dir": "run-output/transfer-20261231-thick-1",
+      "finished_at": "2026-12-31T09:35:10Z"
+    }
+  ]
+}

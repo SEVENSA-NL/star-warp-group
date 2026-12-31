@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "campaign": "transfer-20261231-reproduce",
+      "attempt": 1,
+      "code_digest": "6c7de116249c603a04414bd31d74cfe822c5424cd51463293d890adf39b923d3",
+      "status": "succeeded",
+      "started_at": "2026-12-31T09:34:43Z",
+      "exit_code": 0,
+      "suites": [
+        {
+          "name": "reproduce",
+          "script": "experiments/transfer/compute.py",
+          "output": "run-output/transfer-20261231-reproduce-1/reproduce.json",
+          "status": "succeeded",
+          "exit_code": 0,
+          "timeout_seconds": 600,
+          "output_sha256": "848c87fe1dde99f9df35f3ac07041bffeba4a6033f5a7fceee318cd4a642dd09",
+          "duration_seconds": 5.011054
+        }
+      ],
+      "repair_reason": null,
+      "output_dir": "run-output/transfer-20261231-reproduce-1",
+      "finished_at": "2026-12-31T09:34:48Z"
+    }
+  ]
+}

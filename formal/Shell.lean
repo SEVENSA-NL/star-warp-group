@@ -464,4 +464,51 @@ theorem compactnessLimits {e C : ℝ} (hC : 0 < C) (sound : e*C ≤ 26/35) :
 #print axioms onePercent
 #print axioms tenthPercent
 #print axioms compactnessLimits
+
+/- Independent static screen. The geometry, material law, admissible domain,
+   continuity of the exact determinant and rigorous numerical enclosures are inputs. -/
+
+/-- The jump in the numerator of K vanishes at a free face. The variables
+    z, j and h denote the matter minus vacuum jumps of r Z, r H0' and H2.
+    The two hypotheses use dimensionless U, Q, W and the free tractions. -/
+theorem matFaceCancellation (a f u q w z j h : ℝ)
+    (hz : f*z = (a+1)*f*h - 4*q*w)
+    (hj : f*j = a*f*h - 2*w*(u+2*q)) :
+    2*f*(a*(z-j)+z-(2*a+1)*h) - 4*w*(a*u-2*q) = 0 := by
+  linear_combination 2*(a+1)*hz - 2*a*hj
+
+/-- Opposite endpoint signs of a continuous real determinant suffice.
+    This does not certify the signs of floating point samples. -/
+theorem matCrossing {a b : ℝ} (hab : a ≤ b) {F : ℝ → ℝ}
+    (hc : ContinuousOn F (Icc a b))
+    (hs : (F a ≤ 0 ∧ 0 ≤ F b) ∨ (F b ≤ 0 ∧ 0 ≤ F a)) :
+    ∃ c ∈ Icc a b, F c = 0 := by
+  rcases hs with h | h
+  · exact intermediate_value_Icc hab hc (show (0:ℝ) ∈ Icc (F a) (F b) from h)
+  · exact intermediate_value_Icc' hab hc (show (0:ℝ) ∈ Icc (F b) (F a) from h)
+
+/-- If the fine bracket belongs to the exact determinant, its root is
+    below the target and within the predeclared absolute tolerance. -/
+theorem matThreshold {a b : ℝ} (hab : a ≤ b) {F : ℝ → ℝ}
+    (hc : ContinuousOn F (Icc a b))
+    (hs : (F a ≤ 0 ∧ 0 ≤ F b) ∨ (F b ≤ 0 ∧ 0 ≤ F a))
+    (ha : 340766/1000000 ≤ a) (hb : b ≤ 340769/1000000) :
+    ∃ c, F c = 0 ∧ c < 3/8 ∧ |c - 34076739/100000000| < 1/10000 := by
+  obtain ⟨c, ⟨h₁,h₂⟩, hr⟩ := matCrossing hab hc hs
+  exact ⟨c, hr, by linarith, abs_lt.mpr ⟨by linarith, by linarith⟩⟩
+
+/-- Even a smooth determinant positive at both ends can vanish inside. -/
+theorem matMissedZero {a b : ℝ} (hab : a < b) :
+    ∃ F : ℝ → ℝ, Continuous F ∧ 0 < F a ∧ 0 < F b ∧
+      ∃ c ∈ Ioo a b, F c = 0 := by
+  refine ⟨fun x => (x-(a+b)/2)^2, by fun_prop, ?_, ?_, (a+b)/2,
+    ⟨by linarith, by linarith⟩, ?_⟩
+  · exact sq_pos_of_ne_zero (by linarith)
+  · exact sq_pos_of_ne_zero (by linarith)
+  · simp
+
+#print axioms matFaceCancellation
+#print axioms matCrossing
+#print axioms matThreshold
+#print axioms matMissedZero
 end StarWarp.Shell

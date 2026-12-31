@@ -1,0 +1,8 @@
+Python 3.12.16, SymPy 1.14.0, offline
+f606ce385cb4f1ebc4ede46eac031bc985707aae6bedcdc8492b9c82007b6082  tests/test_angular_jet.py
+test_regularized_pullback (test_angular_jet.AngularJet.test_regularized_pullback) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.476s
+
+OK

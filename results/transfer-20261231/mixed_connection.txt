@@ -1,0 +1,10 @@
+Python 3.12.16, SymPy 1.14.0, offline
+3b04a15ffee8864c298b34bdcce2c28650fd500815c3bc7d2862d408b546aee9  tests/test_mixed_connection.py
+test_scale_and_shape (test_mixed_connection.MixedConnection.test_scale_and_shape) ... ok
+test_scale_ricci (test_mixed_connection.MixedConnection.test_scale_ricci) ... ok
+test_trace_test_and_wrong_weight (test_mixed_connection.MixedConnection.test_trace_test_and_wrong_weight) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.345s
+
+OK

@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0054",
+  "title": "A second static wall calculation resolves the baseline crossing and screens four thicker profiles",
+  "created_at": "2026-12-31T09:35:10Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "A collocated background and an implicit transfer locate the first sampled sign-changing static mode at 0.3407675840, order 3. None of four thicker cases show a sampled sign change up to 0.375. Internal calculation with prior exposure. No external replication.",
+    "command": "python3 -B -m experiments.transfer.registered reproduce && python3 -B -m experiments.transfer.registered thick && python3 -m unittest discover -s tests -p test_transfer.py -v",
+    "environment": "Offline CPython 3.12.16, NumPy 2.3.5, SciPy 1.17.0, single BLAS thread. Both stages closed. Between stages archive the first result and receipt and freeze the second registration. Inspect the records only. Additional controls in Python 3.12.16 with SymPy 1.14.0 available.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "title": "Transfer and angular radius registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8250124643",
+      "version": "31 December 2026 on 9e9379c2",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Earlier static equations",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/9e9379c214cb70c672d89eaa2bab5aef9f9a1225/docs/ELASTIC_ANGULAR_METHOD.md",
+      "version": "31 December 2026 on 9e9379c2",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Known reference value, MAT-04",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/9e9379c214cb70c672d89eaa2bab5aef9f9a1225/docs/ELASTIC_ANGULAR.md",
+      "version": "31 December 2026 on 9e9379c2",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/Shell.lean",
+      "description": "Conditional statements for the static test",
+      "sha256": "6cb74cba394711dffa09bbf7058cd8539277b23efb38972b21ec5a5d781e304d"
+    },
+    {
+      "path": "experiments/transfer/compute.py",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "35d20e4fd793468405204628b3428575e3ff75d19dca5ea628e65449f92a79c8"
+    },
+    {
+      "path": "experiments/transfer/protocol.json",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "063c24df54d676a8800251282d804580269e6d77046dcb409ca93af9d08692a4"
+    },
+    {
+      "path": "experiments/transfer/registered.py",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "a7a1430feac5de05c956531b5e5edffa812c1d7f21ff727a18d0cc0cd1aae773"
+    },
+    {
+      "path": "experiments/transfer/wall_check.py",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "9f96325c3ca38ea3285b73cdad2310660fe71b6200a8f677ee09d02a063c8b30"
+    },
+    {
+      "path": "results/transfer-20261231/reproduce-ledger.json",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "8a691f3b190338536f2747f84e5ba534e267e1b7420acb7042553291b4046895"
+    },
+    {
+      "path": "results/transfer-20261231/reproduce-registration.json",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "22d7be0eab917cf3a0ad2c4a410fd12a7c22db5e07c1706717fdf108bb2bf13b"
+    },
+    {
+      "path": "results/transfer-20261231/reproduce.json",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "848c87fe1dde99f9df35f3ac07041bffeba4a6033f5a7fceee318cd4a642dd09"
+    },
+    {
+      "path": "results/transfer-20261231/smoke.json",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "fc25774d9b4969eff1d98075f45d8fe69ad93c97171aab85c2f9791528a64272"
+    },
+    {
+      "path": "results/transfer-20261231/thick-ledger.json",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "0b646296b560de13e37f1fa2393102ec896bfff33594596ffff676b76826050e"
+    },
+    {
+      "path": "results/transfer-20261231/thick-registration.json",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "28011a798713af3eba3d266bfffeed39315b6073365c586060c7abe14e3965c5"
+    },
+    {
+      "path": "results/transfer-20261231/thick.json",
+      "description": "Frozen wall study input or output for the two closed stages",
+      "sha256": "7de89066670cec5301aa400c1d4c0acf4e83979e24b2a52f3ee7477915d3d861"
+    },
+    {
+      "path": "docs/Transfer.md",
+      "description": "Follow-up derivation and decision limits",
+      "sha256": "4abb0aae02bdab5ea70386c146430c35cef906912fd5b38e44a727ec5a12b61e"
+    },
+    {
+      "path": "tests/test_transfer.py",
+      "description": "New controls",
+      "sha256": "15c1481df56f51e5684d1042863210e46343dc8da2b4c894b367e89c103f522e"
+    },
+    {
+      "path": "results/transfer-20261231/transfer.txt",
+      "description": "Offline control output and source digest",
+      "sha256": "683463285dc7b4e10257bf12161df19e22296fc685ad634704cdc6e108c9d351"
+    }
+  ],
+  "limitations": [
+    "No proof of the numerical values, bracket signs, first mode, background equations or completeness of the scan. The numerical results are not validated in Lean.",
+    "The shared model and collocated backgrounds can carry systematic errors. No material admissibility, strained speeds, energy, dynamical stability or physical transport established."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

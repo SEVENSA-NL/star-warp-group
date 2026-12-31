@@ -1,0 +1,12 @@
+{
+  "campaign": "transfer-20261231-reproduce",
+  "files": {
+    "scripts/reproduce.py": "99a43bf82924a985d0318e2649a5b45e53695430b4197aa0158e447d030ec2ea",
+    "experiments/transfer/compute.py": "35d20e4fd793468405204628b3428575e3ff75d19dca5ea628e65449f92a79c8",
+    "experiments/transfer/wall_check.py": "9f96325c3ca38ea3285b73cdad2310660fe71b6200a8f677ee09d02a063c8b30",
+    "experiments/transfer/registered.py": "a7a1430feac5de05c956531b5e5edffa812c1d7f21ff727a18d0cc0cd1aae773",
+    "experiments/transfer/protocol.json": "063c24df54d676a8800251282d804580269e6d77046dcb409ca93af9d08692a4",
+    "requirements-research.txt": "f7308e5b60ea62603b458da5fadbb55614b46fbb4d083200fa2cc9843085ceef"
+  },
+  "digest": "6c7de116249c603a04414bd31d74cfe822c5424cd51463293d890adf39b923d3"
+}
