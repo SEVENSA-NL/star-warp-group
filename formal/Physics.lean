@@ -295,9 +295,13 @@ theorem sourceJet (M ρ : ℝ → ℝ) (r k d b : ℝ)
     (mass : HasDerivAt M (k*r^2*ρ r) r) (density : HasDerivAt ρ d r) :
     HasDerivAt (fun x => M x + b*k*(x^3*ρ x))
       (k*r^2*((1+3*b)*ρ r + b*r*d)) r := by
-  have term := (((hasDerivAt_id' r).pow 3).mul density).const_mul (b*k)
-  convert mass.add term using 1
-  ring
+  have cube : HasDerivAt (fun x : ℝ => x^3) (3*r^2) r := by
+    convert (hasDerivAt_id' r).pow 3 using 1
+    ring
+  have alg : k*r^2*((1+3*b)*ρ r + b*r*d) =
+      k*r^2*ρ r + b*k*((3*r^2)*ρ r + r^3*d) := by ring
+  rw [alg]
+  exact mass.add ((cube.fun_mul density).const_mul (b*k))
 
 /-- The reciprocal potential includes the gradient of the field. -/
 theorem potentialJet (φ q : ℝ → ℝ) (r d b : ℝ)
