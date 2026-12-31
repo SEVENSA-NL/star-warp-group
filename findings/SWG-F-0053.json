@@ -75,7 +75,7 @@
     {
       "path": "formal/Physics.lean",
       "description": "Lean source including the Verlinde namespace",
-      "sha256": "512287dce48a32609057cd66b2f51032aa53f8034ffc8d2ab7c0649a4e5ae418"
+      "sha256": "f621fd7c3e9992eb5205afd2c0c1578264030d4f4b18adbd5fa49dfc09bf9944"
     },
     {
       "path": "tests/test_verlinde.py",

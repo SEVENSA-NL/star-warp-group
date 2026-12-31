@@ -101,9 +101,14 @@ theorem cumulativeControl :
     deriv (fun x : ℝ => x*x) (3/4) > deriv (fun x : ℝ => x) (3/4) := by
   constructor
   · intro x lo hi
-    nlinarith
+    calc
+      x*x ≤ x*1 := mul_le_mul_of_nonneg_left hi lo
+      _ = x := mul_one x
   · have d := hasDerivAt_id' (3/4 : ℝ)
-    rw [(d.mul d).deriv, d.deriv]
+    have q : HasDerivAt (fun x : ℝ => x*x) (3/2) (3/4) := by
+      convert d.fun_mul d using 1
+      norm_num
+    rw [q.deriv, d.deriv]
     norm_num
 
 /-- At a regular radius the first derivative of the saturated right side
@@ -190,12 +195,17 @@ theorem nfwPrimitiveJet (x : ℝ) (hx : 0 < x) :
     HasDerivAt nfwPrimitive (nfwMass x ^ 2 / x^2) x := by
   have h : 1 + x ≠ 0 := by positivity
   have d := hasDerivAt_id' x
-  have t := d.const_add 1
-  have l := t.log h
-  unfold nfwPrimitive nfwMass
-  convert (d.div t h).sub ((l.mul l).div d hx.ne') using 1
-  field_simp
-  ring
+  have t : HasDerivAt (fun y : ℝ => 1+y) 1 x := d.const_add 1
+  have l : HasDerivAt (fun y : ℝ => Real.log (1+y)) (1/(1+x)) x := t.log h
+  have alg (u : ℝ) :
+      (u - x/(1+x))^2 / x^2 =
+        (1*(1+x)-x*1)/(1+x)^2 -
+        ((1/(1+x)*u + u*(1/(1+x)))*x - u*u*1)/x^2 := by
+    field_simp
+    ring
+  unfold nfwMass
+  rw [alg (Real.log (1+x))]
+  exact (d.fun_div t h).fun_sub ((l.fun_mul l).fun_div d hx.ne')
 
 theorem nfwPrimitiveBounds (x : ℝ) (hx : 0 < x) :
     -x ≤ nfwPrimitive x ∧ nfwPrimitive x ≤ x := by
@@ -214,11 +224,13 @@ theorem nfwPrimitiveBounds (x : ℝ) (hx : 0 < x) :
 
 theorem nfwSlope (x : ℝ) (hx : 0 < x) :
     HasDerivAt nfwBaryon (nfwSign x (Real.log (1+x)) / x^2) x := by
-  unfold nfwBaryon
-  convert (nfwPrimitiveJet x hx).div (hasDerivAt_id' x) hx.ne' using 1
-  unfold nfwMass nfwSign nfwPrimitive
-  field_simp
-  ring
+  have alg : nfwSign x (Real.log (1+x)) / x^2 =
+      (nfwMass x ^ 2 / x^2 * x - nfwPrimitive x * 1) / x^2 := by
+    unfold nfwMass nfwSign nfwPrimitive
+    field_simp
+    ring
+  rw [alg]
+  exact (nfwPrimitiveJet x hx).fun_div (hasDerivAt_id' x) hx.ne'
 
 theorem nfwMargins (u : ℝ) (lo : 69/100 < u) (hi : u < 7/10) :
     171/10000 < nfwSign 3 (2*u) ∧ nfwSign 7 (3*u) < -(49/1600) := by
