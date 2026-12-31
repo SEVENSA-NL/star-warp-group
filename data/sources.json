@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-31",
   "coverage": "Selected primary literature; reading depth disclosed per record; not an exhaustive field review.",
   "sources": [
     {
@@ -961,11 +961,160 @@
       "accessed_date": "2026-12-13",
       "version": "arXiv:gr-qc/0211054v2;Class.QuantumGrav.20(2003)889-904",
       "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "MANZO_DIAZ_UNRUH_2026",
+      "title": "Spacetime states, temporal entanglement and the Unruh effect",
+      "authors": [
+        "L. Manzo",
+        "N. L. Diaz"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.49144v1",
+      "doi": "10.48550/arXiv.2612.49144",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.49144v1"
+      ],
+      "version": "arXiv:2612.49144v1",
+      "arxiv_submitted": "2026-12-30",
+      "discovered_date": "2026-12-31",
+      "retrieved": "2026-12-31",
+      "accessed_date": "2026-12-31",
+      "reading_depth": "Full 69-page v1 reviewed, including the numerical fits and appendices. No numerical replication.",
+      "read_depth": "Full 69-page v1 reviewed, including the numerical fits and appendices. No numerical replication.",
+      "locator": "Table 1, Sections 4.2–4.3.1, Eq. (4.97), Figs. 8–10, Appendices C–E",
+      "claim_summary": "For Gaussian spatial packets along a uniformly accelerated worldline in a free massless scalar model in 1+1 dimensions, the real part of the second Rényi pseudo-entropy saturates for endpoints at fixed nonzero infrared cutoff. With the full trajectory it grows numerically as a linear function of proper duration and a logarithmic function of inertial elapsed time.",
+      "claim": "For Gaussian spatial packets along a uniformly accelerated worldline in a free massless scalar model in 1+1 dimensions, the real part of the second Rényi pseudo-entropy saturates for endpoints at fixed nonzero infrared cutoff. With the full trajectory it grows numerically as a linear function of proper duration and a logarithmic function of inertial elapsed time.",
+      "limitation": "The fitted coefficient B near 0.1155 at σ T_R = 1/4 does not establish a universal 1/8. A quantum partial trace supplies no clock map for Hoffman first-return steps or evidence of faster signalling.",
+      "proposed_control": "For BS-03, BS-04, BS-06 and BS-07, vary ray spacing, fit interval and infrared cutoff. Compare both reductions at the same endpoints and report both clocks separately.",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "PEREZ_SUDARSKY_CAUSALITY_2026",
+      "title": "Quantum measurements, causality, and semiclassical gravity",
+      "authors": [
+        "Alejandro Perez",
+        "Daniel Sudarsky"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.48355v1",
+      "doi": "10.48550/arXiv.2612.48355",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.48355v1"
+      ],
+      "version": "arXiv:2612.48355v1",
+      "arxiv_submitted": "2026-12-30",
+      "discovered_date": "2026-12-31",
+      "retrieved": "2026-12-31",
+      "accessed_date": "2026-12-31",
+      "reading_depth": "Full 12-page v1 reviewed, including the detector calculation and appendices. No independent field-theory derivation.",
+      "read_depth": "Full 12-page v1 reviewed, including the detector calculation and appendices. No independent field-theory derivation.",
+      "locator": "Eqs. (1)–(5), (24), (32)–(35), Appendices A and B, Eqs. (C3)–(C4)",
+      "claim_summary": "For a local two-level Unruh–DeWitt detector weakly coupled to a scalar field in the Minkowski vacuum, conditional renormalized stresses can differ. The probability-weighted mean for a commuting spacelike probe retains its vacuum value.",
+      "claim": "For a local two-level Unruh–DeWitt detector weakly coupled to a scalar field in the Minkowski vacuum, conditional renormalized stresses can differ. The probability-weighted mean for a commuting spacelike probe retains its vacuum value.",
+      "limitation": "The explicit fluctuation example treats the normal-ordered field square. It does not evaluate the full stress noise. Postselection gives no controllable spacelike signal.",
+      "proposed_control": "For BS-08, check completeness of detector outcomes and subtract the vacuum contribution through second order in the coupling. Reject any residual in the unconditional mean at that order.",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "EIROA_MARTINEZ_RAMIREZ_JUNCTION_2026",
+      "title": "Gibbons-Hawking-York boundary action and junction conditions for scalar-tensor 4D Einstein-Gauss-Bonnet gravity",
+      "authors": [
+        "Ernesto F. Eiroa",
+        "Cristián Martínez",
+        "Marcos A. Ramirez"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.49066v1",
+      "doi": "10.48550/arXiv.2612.49066",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.49066v1"
+      ],
+      "version": "arXiv:2612.49066v1",
+      "arxiv_submitted": "2026-12-30",
+      "discovered_date": "2026-12-31",
+      "retrieved": "2026-12-31",
+      "accessed_date": "2026-12-31",
+      "reading_depth": "Full 17-page v1 reviewed, including the boundary variations in Appendices A–D. No independent proof audit.",
+      "read_depth": "Full 17-page v1 reviewed, including the boundary variations in Appendices A–D. No independent proof audit.",
+      "locator": "Sections 2–6, Eqs. (18)–(23), (30)–(35), (39)–(47), Appendices A–D",
+      "claim_summary": "For a timelike shell with a shared induced metric and matter independent of the scalar, the variational conditions separate metric and scalar jumps. Continuous extrinsic curvature forces trace-free surface stress. A nonzero jump in the normal scalar derivative requires positive Δ.",
+      "claim": "For a timelike shell with a shared induced metric and matter independent of the scalar, the variational conditions separate metric and scalar jumps. Continuous extrinsic curvature forces trace-free surface stress. A nonzero jump in the normal scalar derivative requires positive Δ.",
+      "limitation": "The action includes a scalar and Gauss–Bonnet coupling. Its jump laws cannot substitute for general relativity or repair a mismatch of induced metrics in P0-D7.",
+      "proposed_control": "Match the induced metric first. Check the zero-coupling limit of the metric equation. With continuous extrinsic curvature, reject nonzero surface trace by Eq. (35) and test nonzero scalar derivative jumps against Eq. (44).",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "HAMILTON_MCMAKEN_STRINGS_2027",
+      "title": "Clifford(11,1) String Theory II: Strings",
+      "authors": [
+        "Andrew J. S. Hamilton",
+        "Tyler McMaken"
+      ],
+      "year": 2027,
+      "status": "peer_reviewed",
+      "publication_status": "peer_reviewed",
+      "url": "https://arxiv.org/abs/2612.48727v1",
+      "doi": "10.1007/s00006-026-01474-2",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.48727v1",
+        "https://doi.org/10.1007/s00006-026-01474-2",
+        "https://doi.org/10.48550/arXiv.2612.48727"
+      ],
+      "version": "arXiv:2612.48727v1",
+      "arxiv_submitted": "2026-12-30",
+      "published_online": "2026-11-11",
+      "journal_reference": "Advances in Applied Clifford Algebras 37, article 2 (2027)",
+      "discovered_date": "2026-12-31",
+      "retrieved": "2026-12-31",
+      "accessed_date": "2026-12-31",
+      "reading_depth": "Full 34-page arXiv v1 reviewed, including Appendices A–B. Journal metadata checked with Springer. No independent spectrum derivation.",
+      "read_depth": "Full 34-page arXiv v1 reviewed, including Appendices A–B. Journal metadata checked with Springer. No independent spectrum derivation.",
+      "locator": "Sections 3.2–3.6, 4.2–4.4 and 6, Eqs. (19), (28)–(29), (49), (76)–(79), Appendix A",
+      "claim_summary": "A single chirality solves the local string wave equation. In a model with a curved Cl(11,1) fermionic brane and a 14-dimensional torus, the authors count four massless closed-string polarizations using level matching and a gauge-singlet trace.",
+      "claim": "A single chirality solves the local string wave equation. In a model with a curved Cl(11,1) fermionic brane and a 14-dimensional torus, the authors count four massless closed-string polarizations using level matching and a gauge-singlet trace.",
+      "limitation": "The curved-coordinate mode expansion is assumed in the normal-ordering argument. The geometry and operator differ from Geometric Unity. No profile cancellation in P0-A4 or physical faster-than-light transport follows.",
+      "proposed_control": "For BS-01, check the curved mode expansion and test the proposed trace under independent transformations of both SU(8) factors before comparing projections.",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "YONG_DISSIPATIVITY_2026",
+      "title": "Dissipativity Criterion for Moment Closure Systems of Kinetic Equations",
+      "authors": [
+        "Wen-An Yong"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.48420v1",
+      "doi": "10.48550/arXiv.2612.48420",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.48420v1"
+      ],
+      "version": "arXiv:2612.48420v1",
+      "arxiv_submitted": "2026-12-30",
+      "discovered_date": "2026-12-31",
+      "retrieved": "2026-12-31",
+      "accessed_date": "2026-12-31",
+      "reading_depth": "Full 14-page v1 reviewed, including the change of variables proof and counterexamples. The prior quadrature results were not independently reproduced.",
+      "read_depth": "Full 14-page v1 reviewed, including the change of variables proof and counterexamples. The prior quadrature results were not independently reproduced.",
+      "locator": "Sections 4–6, Eqs. (4.1)–(4.2), Theorem 4.1, Section 5.3 citing reference [32]",
+      "claim_summary": "Yong proposes a dissipativity test for smooth hyperbolic relaxation systems. Source splitting and coupling are checked at equilibrium, with a positive symmetrizer throughout the domain. The test is invariant under smooth invertible changes of variables.",
+      "claim": "Yong proposes a dissipativity test for smooth hyperbolic relaxation systems. Source splitting and coupling are checked at equilibrium, with a positive symmetrizer throughout the domain. The test is invariant under smooth invertible changes of variables.",
+      "limitation": "The frozen linear energy estimate controls relaxing modes for periodic or sufficiently decaying perturbations. It does not guarantee decay of conserved modes, relativistic causality or stability of a specific wall.",
+      "proposed_control": "For E075, reject damping inferred from hyperbolicity or nonincreasing entropy alone. Use normalized even two-node kernels with 5 ≤ m4 < 6 and the undamped source (z, −w) in Section 6 as separate controls.",
+      "full_text_redistribution": "link_only_unless_license_verified"
     }
   ],
   "summary": {
-    "records": 52,
-    "unique_urls": 52,
+    "records": 57,
+    "unique_urls": 57,
     "full_paper_independent_proof_audit": false
   }
 }
