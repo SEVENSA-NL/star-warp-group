@@ -11,9 +11,9 @@
   "claim_level": "toy_model",
   "result_status": "inconclusive",
   "method": {
-    "summary": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage. Extension of 31 December 2026. At switch-on the equatorial flatness polynomial has a strictly positive cubic coefficient for any smooth positive angle-independent radius timelike at the switch in the stated nonround family. This rules out a regular rotation-preserving flat filling through the switch even for tilted time cuts.",
-    "command": "python3 -m unittest discover -s tests -p test_switch_flatness.py -v && python3 scripts/check_lean.py --build",
-    "environment": "Offline Lean 4.24.0 and Mathlib f897ebcf with warnings fatal. Original execution at 63406cf3. The extended analysis is partial. Check the exact revision in the PR for compiler status.",
+    "summary": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage. Extension of 31 December 2026. At switch-on the equatorial flatness polynomial has a strictly positive cubic coefficient for any smooth positive angle-independent radius timelike at the switch in the stated nonround family. This rules out a regular rotation-preserving flat filling through the switch even for tilted time cuts. An initially static radius with cubic angular opening needs a precise second angular derivative in the cosine coordinate. It can pass the leading test at C2, but cannot join the constant past at C3 for a positive pulse amplitude.",
+    "command": "python3 -m unittest discover -s tests -p test_switch_flatness.py -v && python3 scripts/check_lean.py --build && python3 -m unittest discover -s tests -p test_angular_jet.py -v",
+    "environment": "Offline Lean 4.24.0 and Mathlib f897ebcf with warnings fatal. Original execution at 63406cf3. The extended analysis is partial. Check the exact revision in the PR for compiler status. Additional controls in Python 3.12.16 with SymPy 1.14.0 available.",
     "execution_status": "executed"
   },
   "sources": [
@@ -52,6 +52,12 @@
       "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/63406cf3084398cf4adf03eaed6191854db6579a/findings/SWG-F-0049.json",
       "version": "63406cf3084398cf4adf03eaed6191854db6579a · prior Junction.lean SHA-256 2aa5b302b33a1ab981e228cf9443a51533b7407f64c97f7d2fedf92c1467f522",
       "publication_status": "original_analysis"
+    },
+    {
+      "title": "Transfer and angular radius registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8250124643",
+      "version": "31 December 2026 on 9e9379c2",
+      "publication_status": "original_analysis"
     }
   ],
   "outputs": [
@@ -63,7 +69,7 @@
     {
       "path": "formal/Junction.lean",
       "description": "Lean source",
-      "sha256": "d64fcd67879a0b0117ee98b6ffb658e01c7963eedb236b56e21c52385327e89f"
+      "sha256": "50702eb0d2551b26d13b5bbe067978b34aee975dde74924b395f3d21e05b626c"
     },
     {
       "path": "results/limits-20261228/Junction.txt",
@@ -84,11 +90,27 @@
       "path": "results/switch-20261231/derivatives.txt",
       "description": "Offline symbolic test output with dependency version and test digest",
       "sha256": "51bd87a7a39b041d7db93a111791da00ad367806b94f58e5e92ba2f13cf68bef"
+    },
+    {
+      "path": "docs/Angular.md",
+      "description": "Follow-up derivation and decision limits",
+      "sha256": "3ca3944c09705ec45541e03e293b6020e67cf5dfcf96ba28d905bd242de071ea"
+    },
+    {
+      "path": "tests/test_angular_jet.py",
+      "description": "New controls",
+      "sha256": "f606ce385cb4f1ebc4ede46eac031bc985707aae6bedcdc8492b9c82007b6082"
+    },
+    {
+      "path": "results/transfer-20261231/angular_jet.txt",
+      "description": "Offline control output and source digest",
+      "sha256": "4cc4ab2ab9b411b56dafc67a43d6305fea644a115d66f558e9ba1a77281b12fc"
     }
   ],
   "limitations": [
     "The metric and differentiated entries, smooth extension and their identification with the formal coefficients are external inputs. The earlier midpoint test concerned the 4/m witness only.",
-    "No conclusion about angle-dependent radii, null starts, curved fillings, active stress, dynamical stability or extra cost."
+    "The original D7 test alone gives no conclusion about angle-dependent radii, null starts, curved fillings, active stress, dynamical stability or extra cost.",
+    "No full angle-dependent match is established. Pullback, regularity, timelikeness, order estimates and identification of the coefficient remain external."
   ],
   "independent_review": {
     "state": "unreviewed",

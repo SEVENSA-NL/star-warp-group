@@ -923,7 +923,7 @@
     },
     "SWG-F-0049": {
       "status": "partial",
-      "claim": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage. Extension of 31 December 2026. At switch-on the equatorial flatness polynomial has a strictly positive cubic coefficient for any smooth positive angle-independent radius timelike at the switch in the stated nonround family. This rules out a regular rotation-preserving flat filling through the switch even for tilted time cuts.",
+      "claim": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage. Extension of 31 December 2026. At switch-on the equatorial flatness polynomial has a strictly positive cubic coefficient for any smooth positive angle-independent radius timelike at the switch in the stated nonround family. This rules out a regular rotation-preserving flat filling through the switch even for tilted time cuts. For the supplied cubic jet at r > 2 the coefficient vanishes exactly for angular curvature 3072 h r cubed. The polynomial derivatives realize it and the zero profile fails for positive h.",
       "theorems": [
         "Junction.flatJet",
         "Junction.tiltedFails",
@@ -951,15 +951,23 @@
         "Junction.openingFactor",
         "Junction.openingLimit",
         "Junction.switchObstruction",
-        "Junction.movingControl"
+        "Junction.movingControl",
+        "Junction.angularDerivatives",
+        "Junction.angularCoefficient",
+        "Junction.angularCondition",
+        "Junction.angularProfile",
+        "Junction.angularSmoothStart",
+        "Junction.angularControls"
       ],
       "model_inputs": [
         "Stated metric pullback, sign of extrinsic curvature, static shell junction law and regular axis. Tilted matching assumes ordinary equivariant rotations and the stated midpoint derivatives.",
-        "Equatorial jets from the stated pullback in initial mass units. Continuous extensions of the active coefficients and a strictly timelike start. The deformation amplitude is positive."
+        "Equatorial jets from the stated pullback in initial mass units. Continuous extensions of the active coefficients and a strictly timelike start. The deformation amplitude is positive.",
+        "An initially round and static timelike radius. Smooth one-sided expansions with the differentiated terms and remainders in Angular.md."
       ],
       "not_proved": [
         "The metric and differentiated entries, smooth extension and their identification with the formal coefficients are external inputs. The earlier midpoint test concerned the 4/m witness only.",
-        "No conclusion about angle-dependent radii, null starts, curved fillings, active stress, dynamical stability or extra cost."
+        "The original D7 test alone gives no conclusion about angle-dependent radii, null starts, curved fillings, active stress, dynamical stability or extra cost.",
+        "No full angle-dependent match is established. Pullback, regularity, timelikeness, order estimates and identification of the coefficient remain external."
       ]
     },
     "SWG-F-0050": {
@@ -1028,7 +1036,7 @@
     },
     "SWG-F-0052": {
       "status": "partial",
-      "claim": "Nine scaling tests force a finite positive Lorentz invariant average on the signature cone to concentrate on the conformal ray. The volume diverges. A specified localized quadratic response gives a continuity equation after projection. Extension of 31 December 2026. In a fixed-field, single odd generator test of the reduced action, the cubic and kinetic contributions vanish. A mixed curvature coefficient distinguishes normalized profiles and auxiliary directions off shell. A separate admissible connection test excludes these fields when the mass coefficient is nonzero.",
+      "claim": "Nine scaling tests force a finite positive Lorentz invariant average on the signature cone to concentrate on the conformal ray. The volume diverges. A specified localized quadratic response gives a continuity equation after projection. Extension of 31 December 2026. In a fixed-field, single odd generator test of the reduced action, the cubic and kinetic contributions vanish. A mixed curvature coefficient distinguishes normalized profiles and auxiliary directions off shell. A separate admissible connection test excludes these fields when the mass coefficient is nonzero. In the reduced scale-jet equations the normalized curvature test gives minus one for CCC and unit CAA. The stated uniform response bounds preclude stationarity with bounded sums of squared local norms.",
       "theorems": [
         "Fiber.massJet",
         "Fiber.massSum",
@@ -1063,20 +1071,29 @@
         "Fiber.profileIntegral",
         "Fiber.oppositeProfiles",
         "Fiber.separatedProfiles",
-        "Fiber.connectionFailure"
+        "Fiber.connectionFailure",
+        "MixedTest.verticalSplit",
+        "MixedTest.scaleJet",
+        "MixedTest.productControl",
+        "MixedTest.cancelScalar",
+        "MixedTest.exteriorPatch",
+        "MixedTest.stationaryCost",
+        "MixedTest.bandObstruction"
       ],
       "model_inputs": [
         "Covariance from the pointwise metric alone for the obstruction. Stated lift, congruence action and volume density. The localized example uses an auxiliary timelike direction, a normalized profile, fixed shifted torsion and admissible integration by parts.",
-        "Parity-preserving spin connection, signed curvature contraction, mixed Ricci variation in the specified lift, smooth local profiles, fixed coordinate field and admissible compact independent tests."
+        "Parity-preserving spin connection, signed curvature contraction, mixed Ricci variation in the specified lift, smooth local profiles, fixed coordinate field and admissible compact independent tests.",
+        "Exponential horizontal scale and the four-slot Ricci formula. Full independent vector tests with the stated trace, no source subtraction, fixed coefficients and disjoint transported patches with uniform linear and quadratic estimates."
       ],
       "not_proved": [
         "The geometric identifications, trace convention, smooth local frames and bump construction, localization and variational domain are hand inputs.",
-        "This off-shell comparison does not show dependence on solutions of the full connection equation, establish the full draft, select physical fields or derive a propagation speed."
+        "This off-shell comparison does not show dependence on solutions of the full connection equation, establish the full draft, select physical fields or derive a propagation speed.",
+        "The full metric and Clifford reduction, test admissibility, transport, spin lifts, integration by parts and uniform estimates are external. No conclusion for nonzero stationary backgrounds, unrestricted growth or physical propagation."
       ]
     },
     "SWG-F-0053": {
       "status": "partial",
-      "claim": "Screen force normalization, failure of slope ordering, product derivative and core contrast, finite ramp obstruction for widths through one core radius, opposite signs of the inverse NFW slopes at three and seven scale radii.",
+      "claim": "Screen force normalization, failure of slope ordering, product derivative and core contrast, finite ramp obstruction for widths through one core radius, opposite signs of the inverse NFW slopes at three and seven scale radii. Effective mass and potential jets, local energy cancellation after expansion, reciprocal force reductions, core bound, addition gap and a frozen scalar cone test.",
       "theorems": [
         "Verlinde.screenForce",
         "Verlinde.cumulativeControl",
@@ -1093,16 +1110,44 @@
         "Verlinde.nfwSlope",
         "Verlinde.nfwMargins",
         "Verlinde.nfwDerivativeSigns",
-        "Verlinde.nfwDensityAtSeven"
+        "Verlinde.nfwDensityAtSeven",
+        "EGTest.sourceJet",
+        "EGTest.potentialJet",
+        "EGTest.energyExchange",
+        "EGTest.exteriorForce",
+        "EGTest.coreForce",
+        "EGTest.coreObstruction",
+        "EGTest.additionGap",
+        "EGTest.metricCone",
+        "EGTest.spacelikeFailure"
       ],
       "model_inputs": [
         "Rescaled screen equations, positive physical scales, spherical symmetry, isolation and static weak gravity. For the local estimator assume saturation and supply the derivative of the integral side.",
-        "Equal core and ramp masses, cubic mass fraction and dimensionless responses as specified. In the separate inverse test use the exact NFW apparent excess profile and dimensionless density relation."
+        "Equal core and ramp masses, cubic mass fraction and dimensionless responses as specified. In the separate inverse test use the exact NFW apparent excess profile and dimensionless density relation.",
+        "A cubic-gradient scalar in a fixed frame. Supply the expanded energy and matter work laws, spherical positive-gradient jets and squared wavevector components in the frozen scalar symbol. The density coupling with nonzero coefficient selects an origin."
       ],
       "not_proved": [
         "The entropy postulates, strain mapping, saturation and extension to a wall or an extended apparent halo are model choices. The bound alone gives no local law.",
         "The dimensional rescaling, fundamental theorem step, identification of the improper integral, physical density mapping and observational interpretation are external to these proofs. The outer inverse test extrapolates the halo.",
-        "No new data fit, independent physical replication, dynamical spacetime, equilibrium stress, signal prediction or faster travel follows."
+        "No new data fit, independent physical replication, dynamical spacetime, equilibrium stress, signal prediction or faster travel follows.",
+        "The variational derivation, central flux, boundary conditions, matter evolution, identification of the physical gradients, and linearization are external. Neither a full covariant model nor stability or causality of coupled matter is established."
+      ]
+    },
+    "SWG-F-0054": {
+      "status": "partial",
+      "claim": "Free-face cancellation and a continuous bracket imply the stated conditional conclusions. Same-sign samples can miss a zero.",
+      "model_inputs": [
+        "The rescaled face relations, real continuous determinant and exact signs on a sufficiently narrow bracket are inputs to the implication. The missed-root example needs only an ordered interval."
+      ],
+      "not_proved": [
+        "No proof of the numerical values, bracket signs, first mode, background equations or completeness of the scan. The numerical results are not validated in Lean.",
+        "The shared model and collocated backgrounds can carry systematic errors. No material admissibility, strained speeds, energy, dynamical stability or physical transport established."
+      ],
+      "theorems": [
+        "Shell.matFaceCancellation",
+        "Shell.matCrossing",
+        "Shell.matThreshold",
+        "Shell.matMissedZero"
       ]
     }
   }

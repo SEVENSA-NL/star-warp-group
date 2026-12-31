@@ -1,0 +1,15 @@
+{
+  "base": "9e9379c214cb70c672d89eaa2bab5aef9f9a1225",
+  "registration": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8250124643",
+  "scope": "New static transfer implementation with prior exposure. Never re-open MAT-04.",
+  "units": "G=c=reference density=1. Compactness uses mean face radius.",
+  "grids": [16,32,64],
+  "compactness": [0.01,0.375,51],
+  "angular_orders_inclusive": [2,12],
+  "reproduce": [0.8,0,1],
+  "thick": [[0.60,0.20,1],[0.65,0.20,1],[0.75,0.20,1],[0.65,0.20,0.89]],
+  "gate": "First mode 3 at 0.34076739 within 0.0001, consistent orders and counts, finest absolute drift under 0.0001, increasing scale, free-face residual under 1e-9, RMS below 1.1e-8, reduced differential defect, no close-minimum flags and bracketed roots with residual under 1e-6.",
+  "decision": "Zero by 0.375 rejects a path. Unresolved on failed checks. A clear finite sign scan does not establish stability. No time evolution or transport.",
+  "prior_exposure": "All four MAT-04 limits and the exploratory 0.70 case are known. Shared session. Smoke case 0.83,0.12,1 outside the test set.",
+  "limit": "One 600 s suite per stage and at most one source-corrected attempt after a failed execution, separate ledgers under a shared checkout lock."
+}

@@ -1,0 +1,12 @@
+Python 3.12.16, SymPy 1.14.0, offline
+15c1481df56f51e5684d1042863210e46343dc8da2b4c894b367e89c103f522e  tests/test_transfer.py
+test_baseline_against_prior_result (test_transfer.TransferTests.test_baseline_against_prior_result) ... ok
+test_follow_up_only_if_admitted (test_transfer.TransferTests.test_follow_up_only_if_admitted) ... ok
+test_free_faces_and_wrong_sign_control (test_transfer.TransferTests.test_free_faces_and_wrong_sign_control) ... ok
+test_quadrature_on_cubic (test_transfer.TransferTests.test_quadrature_on_cubic) ... ok
+test_registration_receipts (test_transfer.TransferTests.test_registration_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+OK

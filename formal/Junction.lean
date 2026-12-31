@@ -443,5 +443,56 @@ theorem movingControl :
 #print axioms openingLimit
 #print axioms switchObstruction
 #print axioms movingControl
+
+/- Cubic jet for an initially static, angular radius. In the scaled
+   expression r²C, U is delta_uqq, V is delta_uu + q delta_uuq,
+   T is r²(1 + 3q²)v', and H is delta_qq. Higher terms are external. -/
+theorem angularDerivatives (r U V T H v : ℝ) :
+    r^2*(4*(-U+r*V-T/2) - 2*(-2*U+6*r*v) - 2*(2*r*V-T)) + 4*H =
+      4*H - 12*r^3*v := by
+  ring
+
+def angularLead (r h d : ℝ) := (1-2/r)*(12288*h*r^3-4*d)
+
+theorem angularCoefficient (r h d : ℝ) :
+    (-1+2/r)*(4*d-12*r^3*(1024*h)) = angularLead r h d := by
+  unfold angularLead
+  ring
+
+theorem angularCondition (r h d : ℝ) (hr : 2 < r) :
+    angularLead r h d = 0 ↔ d = 3072*h*r^3 := by
+  have hp : 0 < 1-2/r := sub_pos.mpr
+    ((div_lt_iff₀ (show 0 < r by linarith)).mpr (by linarith))
+  unfold angularLead
+  rw [mul_eq_zero, or_iff_right (ne_of_gt hp)]
+  constructor <;> intro he <;> linarith
+
+theorem angularProfile (r h A B q : ℝ) :
+    HasDerivAt (fun x : ℝ => 1536*h*r^3*x^2 + A*x + B) (3072*h*r^3*q + A) q ∧
+    HasDerivAt (fun x : ℝ => 3072*h*r^3*x + A) (3072*h*r^3) q := by
+  constructor
+  · convert (((((hasDerivAt_id' q).pow 2).const_mul (1536*h*r^3)).add
+      ((hasDerivAt_id' q).const_mul A)).add_const B) using 1
+    ring
+  · simpa only [mul_one] using
+      (((hasDerivAt_id' q).const_mul (3072*h*r^3)).add_const A)
+
+theorem angularSmoothStart (r h : ℝ) (hr : 2 < r) (hh : 0 < h) :
+    angularLead r h 0 ≠ 0 := by
+  rw [Ne, angularCondition r h 0 hr]
+  have hr0 : 0 < r := by linarith
+  exact ne_of_lt (by positivity)
+
+theorem angularControls :
+    angularLead 4 (1/96) 0 = 4096 ∧ angularLead 4 (1/96) 2048 = 0 ∧
+      angularLead 4 0 0 = 0 := by
+  norm_num [angularLead]
+
+#print axioms angularDerivatives
+#print axioms angularCoefficient
+#print axioms angularCondition
+#print axioms angularProfile
+#print axioms angularSmoothStart
+#print axioms angularControls
 end
 end StarWarp.Junction

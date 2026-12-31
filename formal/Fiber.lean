@@ -434,3 +434,80 @@ theorem connectionFailure (μ : Measure Ω) (f weight : Ω → ℝ) (c : ℝ) (h
 #print axioms connectionFailure
 end
 end StarWarp.Fiber
+
+namespace StarWarp.MixedTest
+noncomputable section
+
+/- Scalar reduction in the logarithmic scale coordinate. The geometric
+   identification and the test domain are separate model inputs. -/
+theorem verticalSplit (u v shape : ℝ) :
+    shape + 4*u*v - (4*u)*(4*v)/2 = shape - 4*u*v := by
+  ring
+
+/- a is the horizontal scale, d and e its first and second jets.
+   There are four scaled slots. The nine shape slots have zero rate. -/
+def scaleRic (a d e : ℝ) : ℝ :=
+  -4 * ((e*a - d*d)/(2*a^2) + (d/(2*a))^2)
+
+theorem scaleJet (a : ℝ) (ha : a ≠ 0) : scaleRic a a a = -1 := by
+  have h : a/(2*a) = 1/2 := by
+    apply (div_eq_iff (mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) ha)).mpr
+    ring
+  unfold scaleRic
+  rw [h, sub_self, zero_div]
+  norm_num
+
+theorem productControl (a : ℝ) : scaleRic a 0 0 = 0 := by
+  simp [scaleRic]
+
+/- Pair D with the scale vector twice, then add b/3 of the trace. -/
+def contract (b r s : ℝ) : ℝ :=
+  (r - b*s*(-4)/2) + b/3 * (s - 14*b*s/2)
+
+theorem cancelScalar (b r s : ℝ) (hb : b = 0 ∨ b = 1) :
+    contract b r s = r := by
+  rcases hb with h | h <;> rw [h] <;> unfold contract <;> ring
+
+theorem exteriorPatch (b a s : ℝ) (hb : b = 0 ∨ b = 1) (ha : a ≠ 0) :
+    contract b (scaleRic a a a) s = -1 := by
+  rw [cancelScalar b _ _ hb, scaleJet a ha]
+
+theorem stationaryCost (x C L Q : ℝ) (hx : 0 ≤ x) (hc : 0 ≤ C)
+    (hl : L ≤ C*x) (hq : Q ≤ C*x^2) (he : -1 + L + Q = 0) :
+    1 ≤ (2*C+1)^2 * x^2 := by
+  have h : 1 ≤ (2*C+1)*x := by
+    have hcx := mul_nonneg hc hx
+    by_cases h : x ≤ 1
+    · have hsq : x^2 ≤ x := by nlinarith
+      have hq' := hq.trans (mul_le_mul_of_nonneg_left hsq hc)
+      linarith
+    · linarith
+  rw [← mul_pow]
+  nlinarith [sq_nonneg ((2*C+1)*x-1)]
+
+/- Bounded partial sums of squared local norms are incompatible with
+   a uniform response bound and stationarity on every band. -/
+theorem bandObstruction (x L Q : ℕ → ℝ) (C B : ℝ) (hc : 0 ≤ C)
+    (hx : ∀ n, 0 ≤ x n) (hl : ∀ n, L n ≤ C*x n)
+    (hq : ∀ n, Q n ≤ C*(x n)^2)
+    (budget : ∀ N : ℕ, (∑ n ∈ Finset.range N, (x n)^2) ≤ B) :
+    ¬ (∀ n, -1 + L n + Q n = 0) := by
+  intro he
+  obtain ⟨N, hN⟩ := exists_nat_gt ((2*C+1)^2 * B)
+  have lower : (∑ _n ∈ Finset.range N, (1 : ℝ)) ≤
+      ∑ n ∈ Finset.range N, (2*C+1)^2 * (x n)^2 := by
+    exact Finset.sum_le_sum fun n _ =>
+      stationaryCost (x n) C (L n) (Q n) (hx n) hc (hl n) (hq n) (he n)
+  rw [← Finset.mul_sum] at lower
+  have upper := lower.trans (mul_le_mul_of_nonneg_left (budget N) (sq_nonneg (2*C+1)))
+  exact (not_le_of_gt hN) (by simpa using upper)
+
+#print axioms verticalSplit
+#print axioms scaleJet
+#print axioms productControl
+#print axioms cancelScalar
+#print axioms exteriorPatch
+#print axioms stationaryCost
+#print axioms bandObstruction
+end
+end StarWarp.MixedTest

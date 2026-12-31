@@ -11,9 +11,9 @@
   "claim_level": "toy_model",
   "result_status": "inconclusive",
   "method": {
-    "summary": "SWG-EG-01 tests the 2011 normalization and the 2017 saturated estimator separately. A cumulative counterexample prevents differentiation of the bound alone. Equal enclosed masses give an extra acceleration ratio of two for a uniform interior versus a point source. For each tested relative width in (0,1] the inferred squared apparent mass is smaller at the outer edge than at the midpoint of the cubic ramp. The saturated inverse of a stipulated NFW excess has negative baryon density at seven scale radii. These are conditional analytic obstructions.",
-    "command": "python3 -m unittest discover -s tests -p test_verlinde.py -v",
-    "environment": "Python 3.12.16 and SymPy 1.14.0, offline. The recorded execution covers the five symbolic controls. Check the exact revision in the PR for the separate full offline Lean 4.24.0 build with Mathlib f897ebcf.",
+    "summary": "SWG-EG-01 tests the 2011 normalization and the 2017 saturated estimator separately. A cumulative counterexample prevents differentiation of the bound alone. Equal enclosed masses give an extra acceleration ratio of two for a uniform interior versus a point source. For each tested relative width in (0,1] the inferred squared apparent mass is smaller at the outer edge than at the midpoint of the cubic ramp. The saturated inverse of a stipulated NFW excess has negative baryon density at seven scale radii. These are conditional analytic obstructions. SWG-EG-02 tests a fixed-background cubic-gradient scalar with a reciprocal one-parameter source correction. It fits the exterior. On the positive-gradient branch the inward core force squared is at most one quarter of the saturated target. The separate spacelike kinetic control fails the radial metric-cone test.",
+    "command": "python3 -m unittest discover -s tests -p test_verlinde.py -v && python3 -m unittest discover -s tests -p test_eg_response.py -v",
+    "environment": "Python 3.12.16 and SymPy 1.14.0, offline. The recorded execution covers the five symbolic controls. Check the exact revision in the PR for the separate full offline Lean 4.24.0 build with Mathlib f897ebcf. Additional controls in Python 3.12.16 with SymPy 1.14.0 available.",
     "execution_status": "executed"
   },
   "sources": [
@@ -64,6 +64,30 @@
       "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8248481845",
       "version": "31 December 2026",
       "publication_status": "original_analysis"
+    },
+    {
+      "title": "Relativistic gravitation theory for the MOND paradigm",
+      "url": "https://arxiv.org/abs/astro-ph/0403694v6",
+      "version": "arXiv:astro-ph/0403694v6, Appendix A, equations A5-A7",
+      "publication_status": "peer_reviewed"
+    },
+    {
+      "title": "Comparison of MOND and Verlinde's emergent gravity in dwarf spheroidals",
+      "url": "https://arxiv.org/abs/2601.01715v1",
+      "version": "arXiv:2601.01715v1, equation 3",
+      "publication_status": "preprint"
+    },
+    {
+      "title": "Scalar and cone registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/36#issuecomment-8250125120",
+      "version": "31 December 2026 on 9e9379c2",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Gravity comparison registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/5#issuecomment-8250125567",
+      "version": "31 December 2026 on 9e9379c2",
+      "publication_status": "original_analysis"
     }
   ],
   "outputs": [
@@ -75,7 +99,7 @@
     {
       "path": "formal/Physics.lean",
       "description": "Lean source including the Verlinde namespace",
-      "sha256": "f621fd7c3e9992eb5205afd2c0c1578264030d4f4b18adbd5fa49dfc09bf9944"
+      "sha256": "68632f707c42dc2b15308ec71953ff05b528ffcac1b679c7d62750defc169f79"
     },
     {
       "path": "tests/test_verlinde.py",
@@ -86,12 +110,28 @@
       "path": "results/verlinde-20261231/checks.txt",
       "description": "Interpreter and package versions, test digest and unedited control output",
       "sha256": "861f1dd975070757d958afab6ec082daed5d66943e73fa15c2a81cda074e49bf"
+    },
+    {
+      "path": "docs/EGTest.md",
+      "description": "Follow-up derivation and decision limits",
+      "sha256": "f9f5a33d02b5696024d8aeb093ec69dd0bc5a3ce67044e270b211385a646d9dd"
+    },
+    {
+      "path": "tests/test_eg_response.py",
+      "description": "New controls",
+      "sha256": "a88a793579ab46d6790d7905aa9bf30053749e30bea6187076fa1db9834ef2cd"
+    },
+    {
+      "path": "results/transfer-20261231/eg_response.txt",
+      "description": "Offline control output and source digest",
+      "sha256": "e24f3f088b6f44b365f76f05f251e795fb9d792117ad914dae5ee6d210447411"
     }
   ],
   "limitations": [
     "The entropy postulates, strain mapping, saturation and extension to a wall or an extended apparent halo are model choices. The bound alone gives no local law.",
     "The dimensional rescaling, fundamental theorem step, identification of the improper integral, physical density mapping and observational interpretation are external to these proofs. The outer inverse test extrapolates the halo.",
-    "No new data fit, independent physical replication, dynamical spacetime, equilibrium stress, signal prediction or faster travel follows."
+    "No new data fit, independent physical replication, dynamical spacetime, equilibrium stress, signal prediction or faster travel follows.",
+    "The variational derivation, central flux, boundary conditions, matter evolution, identification of the physical gradients, and linearization are external. Neither a full covariant model nor stability or causality of coupled matter is established."
   ],
   "independent_review": {
     "state": "unreviewed",

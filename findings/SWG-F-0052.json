@@ -11,9 +11,9 @@
   "claim_level": "toy_model",
   "result_status": "inconclusive",
   "method": {
-    "summary": "Nine scaling tests force a finite positive Lorentz invariant average on the signature cone to concentrate on the conformal ray. The volume diverges. A specified localized quadratic response gives a continuity equation after projection. Extension of 31 December 2026. In a fixed-field, single odd generator test of the reduced action, the cubic and kinetic contributions vanish. A mixed curvature coefficient distinguishes normalized profiles and auxiliary directions off shell. A separate admissible connection test excludes these fields when the mass coefficient is nonzero.",
-    "command": "python3 -m unittest discover -s tests -p test_profile_shear.py -v && python3 scripts/check_lean.py --build",
-    "environment": "Offline Lean 4.24.0 and Mathlib f897ebcf with warnings fatal. Original execution at 63406cf3. The extended analysis is partial. Check the exact revision in the PR for compiler status.",
+    "summary": "Nine scaling tests force a finite positive Lorentz invariant average on the signature cone to concentrate on the conformal ray. The volume diverges. A specified localized quadratic response gives a continuity equation after projection. Extension of 31 December 2026. In a fixed-field, single odd generator test of the reduced action, the cubic and kinetic contributions vanish. A mixed curvature coefficient distinguishes normalized profiles and auxiliary directions off shell. A separate admissible connection test excludes these fields when the mass coefficient is nonzero. A scale-direction curvature test excludes every compactly supported shifted field in the flat-base lift, including mixed Clifford grades, if the full independent vector tests are admissible. It also excludes summable local norms under the uniform response bounds. No stationary profile comparison follows.",
+    "command": "python3 -m unittest discover -s tests -p test_profile_shear.py -v && python3 scripts/check_lean.py --build && python3 -m unittest discover -s tests -p test_mixed_connection.py -v",
+    "environment": "Offline Lean 4.24.0 and Mathlib f897ebcf with warnings fatal. Original execution at 63406cf3. The extended analysis is partial. Check the exact revision in the PR for compiler status. Additional controls in Python 3.12.16 with SymPy 1.14.0 available.",
     "execution_status": "executed"
   },
   "sources": [
@@ -46,6 +46,18 @@
       "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/63406cf3084398cf4adf03eaed6191854db6579a/findings/SWG-F-0052.json",
       "version": "63406cf3084398cf4adf03eaed6191854db6579a · prior Fiber.lean SHA-256 722f455c5d5fa6d77508a1b372a6ba365661099c6583fc0791fb3dec4e9ba53e",
       "publication_status": "original_analysis"
+    },
+    {
+      "title": "Mixed variation registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/41#issuecomment-8250126037",
+      "version": "31 December 2026 on 9e9379c2",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "Growth scope registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8250126500",
+      "version": "31 December 2026 on 9e9379c2",
+      "publication_status": "original_analysis"
     }
   ],
   "outputs": [
@@ -57,7 +69,7 @@
     {
       "path": "formal/Fiber.lean",
       "description": "Lean source",
-      "sha256": "39f23b6c5da0fb3cb3eb0a2703614ae7d176a4c685cba7e666db1526b008d8bd"
+      "sha256": "a52ecbcd4bdc37df8184815767f1864ce300e20779895ea2aab28fb0a1ca825d"
     },
     {
       "path": "results/limits-20261228/Fiber.txt",
@@ -78,11 +90,27 @@
       "path": "results/switch-20261231/profiles.txt",
       "description": "Symbolic test output and test digest",
       "sha256": "3815afe3cc5d0ec5f37cf82e53130e406b8ee6c5c897ef8d2785711f68824caa"
+    },
+    {
+      "path": "docs/MixedTest.md",
+      "description": "Follow-up derivation and decision limits",
+      "sha256": "16659ca9e7eae196648c6f1123000fcac5fa9e35e581b8a69daf32a6fad17058"
+    },
+    {
+      "path": "tests/test_mixed_connection.py",
+      "description": "New controls",
+      "sha256": "3b04a15ffee8864c298b34bdcce2c28650fd500815c3bc7d2862d408b546aee9"
+    },
+    {
+      "path": "results/transfer-20261231/mixed_connection.txt",
+      "description": "Offline control output and source digest",
+      "sha256": "bfbb40a9ab608ae1ec635f6674484bd6941df98ab09365be88b9b5d997d8787c"
     }
   ],
   "limitations": [
     "The geometric identifications, trace convention, smooth local frames and bump construction, localization and variational domain are hand inputs.",
-    "This off-shell comparison does not show dependence on solutions of the full connection equation, establish the full draft, select physical fields or derive a propagation speed."
+    "This off-shell comparison does not show dependence on solutions of the full connection equation, establish the full draft, select physical fields or derive a propagation speed.",
+    "The full metric and Clifford reduction, test admissibility, transport, spin lifts, integration by parts and uniform estimates are external. No conclusion for nonzero stationary backgrounds, unrestricted growth or physical propagation."
   ],
   "independent_review": {
     "state": "unreviewed",

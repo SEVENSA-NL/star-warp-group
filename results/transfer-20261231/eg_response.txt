@@ -1,0 +1,10 @@
+Python 3.12.16, SymPy 1.14.0, offline
+a88a793579ab46d6790d7905aa9bf30053749e30bea6187076fa1db9834ef2cd  tests/test_eg_response.py
+test_gradient_and_time_hessians (test_eg_response.ScalarResponse.test_gradient_and_time_hessians) ... ok
+test_group_speed_and_controls (test_eg_response.ScalarResponse.test_group_speed_and_controls) ... ok
+test_interior_and_reciprocal_force (test_eg_response.ScalarResponse.test_interior_and_reciprocal_force) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.288s
+
+OK
