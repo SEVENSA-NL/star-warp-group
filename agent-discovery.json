@@ -13,8 +13,8 @@
   "catalogue": "https://github.com/SEVENSA-NL/star-warp-group/blob/daffb18a4ff563dce9cb7ca8ef48b27adb9e09ac/data/experiments.json",
   "catalogue_sha256": "ccab2dab35244c66dec3083e9439648cb49ffb7f41f93f0e30cb02becdd0425f",
   "original_catalogue": "https://github.com/SEVENSA-NL/star-warp-group/blob/3ea566e6af2d847782fbb5fd02b8161a322ca4e6/data/experiments.json",
-  "sources": "https://github.com/SEVENSA-NL/star-warp-group/blob/975f8f450db365393e4e7fbb10a2a40747d660d5/data/sources.json",
-  "sources_sha256": "3a299d76e1305fa63eeb37da13d9ca6f72e6661a13f86cee73e9b4d457ab1907",
+  "sources": "https://github.com/SEVENSA-NL/star-warp-group/blob/d94918788f42acba9cbc7787f2f781da759c2e6a/data/sources.json",
+  "sources_sha256": "8212288ccdf8c3b06817e57ad9900b2b524efefcecef40ce253a1c3c69267bd4",
   "index": "https://github.com/SEVENSA-NL/star-warp-group/blob/daffb18a4ff563dce9cb7ca8ef48b27adb9e09ac/data/agent-tasks.json",
   "raw_index": "https://raw.githubusercontent.com/SEVENSA-NL/star-warp-group/daffb18a4ff563dce9cb7ca8ef48b27adb9e09ac/data/agent-tasks.json",
   "index_sha256": "d401a825678328eae425c859d4ac63e09a5916ea82d8bf8fe284151fb753c0da",
@@ -27,7 +27,7 @@
     "specified": 100,
     "executed_model": 21,
     "proposed": 79,
-    "sources": 57,
+    "sources": 61,
     "independent_replications": null
   }
 }
