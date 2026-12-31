@@ -338,5 +338,110 @@ theorem tiltedFails :
 #print axioms accumulated
 #print axioms cannotReset
 #print axioms flatMismatch
+
+/- D7. At the equator z = 1-k. Keep R, d = R', e = R'' arbitrary.
+   The metric differentiation is checked separately from the algebra. -/
+def equatorC (R d e z B v K : ℝ) :=
+  4*B^2*R^2/z^2 + 2*K*R^2*(1/z^3-1) - 4*d^2*z +
+  4*R*e*(1/z^2-z) + R^2*v^2*(3/z^4-4/z) +
+  v*(4*R*d/z^3-12*R/z^2) - 24*(1-z)/z^3
+
+def shapeD (R d e z v K : ℝ) :=
+  (1+z+z^2)*(2*K*R^4/z^2 + 4*R^3*e/z + 3*R^4*v^2/z^3 +
+    4*R^3*d*v/z^2) - 24*R^2/z^2
+
+theorem equatorMixed (R d z v : ℝ) (hz : z ≠ 0) :
+    2*(R*d/z^2 + v*(-R^2 + R^2/(2*z^3))) - (2*R*d*z - R^2*v) =
+      (1-z)*((1+z+z^2)*(2*R*d/z^2+R^2*v/z^3)) := by
+  field_simp
+  ring
+
+set_option maxHeartbeats 1000000 in
+theorem equatorCancel (R d e z B v K : ℝ) (hz : z ≠ 0) :
+    R^2*z * equatorC R d e z B v K + (2*R*d*z-R^2*v)^2 =
+      (1-z)*shapeD R d e z v K + B^2*(4*R^4/z) - 12*v*R^3/z := by
+  unfold equatorC shapeD
+  field_simp
+  ring
+
+/- Q = E_q / B and J = (2F_q - W_u) / k denote the factored
+   coefficients, also defined when B or k vanishes. -/
+theorem equatorSplit (E W Eu Fu Fq Wu C R z B Q J A : ℝ)
+    (v : ℝ) (hm : 2*Fq-Wu = (1-z)*J)
+    (hd : W*C+Wu^2 = (1-z)*A+B^2*(4*R^4/z)-12*v*R^3/z) :
+    obstruction E (R^2*B) W Eu (B*Q) Fu Fq Wu 0 C =
+      (1-z)*(E*A-(W*Eu-R^2*B*(2*Fu-B*Q))*J) +
+      B^2*(E*(4*R^4/z)-R^4*C+W*Q^2-2*R^2*Q*Wu) +
+      v*(-12*E*R^3/z) := by
+  unfold obstruction cof
+  rw [hm]
+  linear_combination E * hd
+
+theorem inactiveJet (E Eu Fu R d : ℝ) :
+    obstruction E 0 (R^2) Eu 0 Fu (R*d) (2*R*d) 0 (-4*d^2) = 0 := by
+  unfold obstruction cof
+  ring
+
+theorem initialSign (R d : ℝ) (hr : 0 < R) (ht : 0 < 1-2/R+2*d) :
+    0 < -12*(-1+2/R-2*d-d^2)*R^3 := by
+  have hp : 0 < -12*(-1+2/R-2*d-d^2) := by nlinarith [sq_nonneg d]
+  exact mul_pos hp (by positivity)
+
+open Filter Topology
+
+/- The rescaled shift b, the shape coefficient a, the shift coefficient f
+   and the slope s have continuous right extensions. Only s(0) matters. -/
+def opening (h : ℝ) (a f b s : ℝ → ℝ) (u : ℝ) :=
+  h*(4*u*(1-u))^4*a u + (u^3*b u)^2*f u +
+    16*h*(4*u*(1-u))^3*(1-2*u)*s u
+
+def openingRatio (h : ℝ) (a f b s : ℝ → ℝ) (u : ℝ) :=
+  u*h*(4*(1-u))^4*a u + u^3*(b u)^2*f u +
+    16*h*(4*(1-u))^3*(1-2*u)*s u
+
+theorem openingFactor (h : ℝ) (a f b s : ℝ → ℝ) (u : ℝ) :
+    opening h a f b s u = u^3 * openingRatio h a f b s u := by
+  unfold opening openingRatio
+  ring
+
+theorem openingLimit (h : ℝ) (a f b s : ℝ → ℝ)
+    (ha : ContinuousAt a 0) (hf : ContinuousAt f 0)
+    (hb : ContinuousAt b 0) (hs : ContinuousAt s 0) :
+    Tendsto (openingRatio h a f b s) (𝓝 0) (𝓝 (1024*h*s 0)) := by
+  have hc : ContinuousAt (openingRatio h a f b s) 0 := by
+    unfold openingRatio
+    fun_prop
+  have he : openingRatio h a f b s 0 = 1024*h*s 0 := by
+    unfold openingRatio
+    ring
+  rw [← he]
+  exact hc
+
+theorem switchObstruction (h R d : ℝ) (a f b s : ℝ → ℝ)
+    (hh : 0 < h) (hr : 0 < R) (ht : 0 < 1-2/R+2*d)
+    (ha : ContinuousAt a 0) (hf : ContinuousAt f 0)
+    (hb : ContinuousAt b 0) (hs : ContinuousAt s 0)
+    (h0 : s 0 = -12*(-1+2/R-2*d-d^2)*R^3) :
+    ∀ᶠ u in 𝓝[>] (0:ℝ), 0 < opening h a f b s u := by
+  have hs0 : 0 < s 0 := by rw [h0]; exact initialSign R d hr ht
+  have hp : 0 < 1024*h*s 0 := by positivity
+  have lim : Tendsto (openingRatio h a f b s) (𝓝[>] (0:ℝ)) (𝓝 (1024*h*s 0)) :=
+    (openingLimit h a f b s ha hf hb hs).mono_left nhdsWithin_le_nhds
+  filter_upwards [self_mem_nhdsWithin, lim.eventually (lt_mem_nhds hp)] with u hu hx
+  rw [openingFactor]
+  exact mul_pos (pow_pos (show 0 < u from hu) 3) hx
+
+theorem movingControl :
+    1024*(1/96:ℝ)*(-12*(-1+2/4-2*0-0^2)*4^3) = 4096 := by norm_num
+
+#print axioms equatorMixed
+#print axioms equatorCancel
+#print axioms equatorSplit
+#print axioms inactiveJet
+#print axioms initialSign
+#print axioms openingFactor
+#print axioms openingLimit
+#print axioms switchObstruction
+#print axioms movingControl
 end
 end StarWarp.Junction

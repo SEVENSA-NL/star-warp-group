@@ -11,9 +11,9 @@
   "claim_level": "toy_model",
   "result_status": "inconclusive",
   "method": {
-    "summary": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage.",
-    "command": "python3 scripts/check_lean.py --build",
-    "environment": "Standalone offline Lean 4.24.0 with pinned Mathlib f897ebcf and warnings treated as errors. See the pull request for full build results.",
+    "summary": "The static end shells pass the dominant energy test. A smooth timelike radial graph must expand at the positive pole by shutdown. The specified 4/m moving tube stays timelike but its equatorial jet at the maximizing parameters fails a necessary flat matching identity even with tilted cuts. An extra cost must stay below the mass difference to retain the advantage. Extension of 31 December 2026. At switch-on the equatorial flatness polynomial has a strictly positive cubic coefficient for any smooth positive angle-independent radius timelike at the switch in the stated nonround family. This rules out a regular rotation-preserving flat filling through the switch even for tilted time cuts.",
+    "command": "python3 -m unittest discover -s tests -p test_switch_flatness.py -v && python3 scripts/check_lean.py --build",
+    "environment": "Offline Lean 4.24.0 and Mathlib f897ebcf with warnings fatal. Original execution at 63406cf3. The extended analysis is partial. Check the exact revision in the PR for compiler status.",
     "execution_status": "executed"
   },
   "sources": [
@@ -40,6 +40,18 @@
       "url": "https://arxiv.org/abs/gr-qc/9601037v2",
       "version": "arXiv:gr-qc/9601037v2, equations (2.4) to (2.6)",
       "publication_status": "preprint"
+    },
+    {
+      "title": "P0-D7 registration",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8247363322",
+      "version": "31 December 2026",
+      "publication_status": "original_analysis"
+    },
+    {
+      "title": "SWG-F-0049 before this extension",
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/63406cf3084398cf4adf03eaed6191854db6579a/findings/SWG-F-0049.json",
+      "version": "63406cf3084398cf4adf03eaed6191854db6579a · prior Junction.lean SHA-256 2aa5b302b33a1ab981e228cf9443a51533b7407f64c97f7d2fedf92c1467f522",
+      "publication_status": "original_analysis"
     }
   ],
   "outputs": [
@@ -51,17 +63,32 @@
     {
       "path": "formal/Junction.lean",
       "description": "Lean source",
-      "sha256": "2aa5b302b33a1ab981e228cf9443a51533b7407f64c97f7d2fedf92c1467f522"
+      "sha256": "d64fcd67879a0b0117ee98b6ffb658e01c7963eedb236b56e21c52385327e89f"
     },
     {
       "path": "results/limits-20261228/Junction.txt",
-      "description": "Standalone axiom reports",
+      "description": "Original standalone axiom report for Junction at 63406cf3 only. See PR verification for the extended source.",
       "sha256": "1240fb98f3f9a63fb07e2f49aaadeb1e244a9fb878a5c5e5b83898200b77bf6e"
+    },
+    {
+      "path": "docs/SwitchFlatness.md",
+      "description": "P0-D7 derivation and scope",
+      "sha256": "763abd5908c1cb5a03eab58f1f0fbeaaeab61a8ed6186b62e3cd9b2095ce97eb"
+    },
+    {
+      "path": "tests/test_switch_flatness.py",
+      "description": "Independent differentiation from the induced metric and switch controls",
+      "sha256": "b81facfe732545f9553a9df7a2c07a8cc14e19323e4f0bd6ec9e9b61bfbf37a2"
+    },
+    {
+      "path": "results/switch-20261231/derivatives.txt",
+      "description": "Offline symbolic test output with dependency version and test digest",
+      "sha256": "51bd87a7a39b041d7db93a111791da00ad367806b94f58e5e92ba2f13cf68bef"
     }
   ],
   "limitations": [
-    "The metric differentiation and junction law are hand inputs. The tilted test excludes this witness only.",
-    "No active stress, curved interior, dynamical stability or actual additional cost is derived."
+    "The metric and differentiated entries, smooth extension and their identification with the formal coefficients are external inputs. The earlier midpoint test concerned the 4/m witness only.",
+    "No conclusion about angle-dependent radii, null starts, curved fillings, active stress, dynamical stability or extra cost."
   ],
   "independent_review": {
     "state": "unreviewed",

@@ -232,3 +232,9 @@ This follow-up to #50 adds five partial findings. The [register](validation.json
 | SWG-F-0052 | [Fiber](Fiber.lean) checks the finite measure obstruction and a localized quadratic current. | [P0-A3](../docs/Fiber.md) |
 
 The exterior still lacks an active material source. The two Geometric Unity tests use specified field and variation choices. The notes identify the hand derivations that remain outside the formal checks.
+
+## Two extensions to existing findings · 31 December 2026
+
+[Switch-on](../docs/SwitchFlatness.md) extends [Junction](Junction.lean) for SWG-F-0049. It tests a free radial history and finds an obstruction immediately after the switch. [Projection](../docs/Projection.md) extends [Fiber](Fiber.lean) for SWG-F-0052. It tests the whole reduced response on a restricted family and checks the independent connection equation separately.
+
+Both entries remain partial. Their earlier standalone reports cover the versions at [63406cf3](https://github.com/SEVENSA-NL/star-warp-group/tree/63406cf3084398cf4adf03eaed6191854db6579a). Each amended finding retains the prior source digest and links its original record. Consult the review and full offline build on the current revision for compilation evidence.
