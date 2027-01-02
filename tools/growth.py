@@ -10,9 +10,9 @@ URL = 'https://github.com/' + REPO
 BASE = '3ea566e6af2d847782fbb5fd02b8161a322ca4e6'
 SNAP = 'daffb18a4ff563dce9cb7ca8ef48b27adb9e09ac'
 INDEX = 'd401a825678328eae425c859d4ac63e09a5916ea82d8bf8fe284151fb753c0da'
-SOURCE_REV = 'd94918788f42acba9cbc7787f2f781da759c2e6a'
+SOURCE_REV = '3ffd16c6bef94fc81d294c277964827a21fd2be6'
 PINS = {'experiments':'ccab2dab35244c66dec3083e9439648cb49ffb7f41f93f0e30cb02becdd0425f',
-        'sources':'8212288ccdf8c3b06817e57ad9900b2b524efefcecef40ce253a1c3c69267bd4'}
+        'sources':'7b0f9ab1e39e261c7e2f72b01facfaf2c37dc4ff41e5f96ea1195d7fc2036d8a'}
 
 
 def digest(raw):
@@ -69,7 +69,7 @@ def build(data):
                   index_sha256=INDEX, claim=URL+'/issues/7',
                   submit=URL+'/issues/new?template=finding.md',
                   availability='unknown until checked in #7 and owner issue. Exclude held, proposed, claimed or ambiguous tasks.',
-                  review_date='2026-12-31', resource='offline analysis only, no paid jobs',
+                  review_date='2027-01-02', resource='offline analysis only, no paid jobs',
                   metrics=dict(specified=len(rows), executed_model=n, proposed=len(rows)-n,
                                sources=refs, independent_replications=None))
     stats = ''.join(f'<div><b>{v}</b>{label}</div>' for v,label in
@@ -91,7 +91,7 @@ section,nav{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 div,nav a{{padding:22px;background:#132e3c;border-top:2px solid #528c92}}b,strong{{display:block;font:normal 48px Georgia;color:white}}
 strong{{font-size:25px;margin:20px 0}}nav a{{text-decoration:none}}nav a:hover{{background:#214354}}footer{{margin-top:40px}}
 </style>
-<header>STAR WARP GROUP &nbsp; / &nbsp; 31 DEC 2026</header>
+<header>STAR WARP GROUP &nbsp; / &nbsp; 02 JAN 2027</header>
 <main><h1>What can an independent calculation tell us?</h1>
 <p>Initial catalogue · {escape(catalogue['as_of'])} · <a href="{report['catalogue']}">English catalogue</a> · <a href="{report['sources']}">Source register</a> · <a href="{report['original_catalogue']}">Original {BASE[:10]}</a></p>
 <section aria-label="Initial catalogue">{stats}</section>

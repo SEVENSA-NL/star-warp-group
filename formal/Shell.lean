@@ -626,3 +626,312 @@ theorem torsionDamping (a b k : ℝ) (hk : 0 ≤ k) :
 #print axioms torsionPower
 #print axioms torsionDamping
 end StarWarp.Shell
+
+
+/- SWG-20270101-POLAR-INNER. First-order quadrupole matching.
+   The source equations and constitutive differential are model inputs.
+   The real linear identities apply to each quadrature of the amplitudes. -/
+namespace StarWarp.Polar
+noncomputable section
+
+/-- Zero-frequency flat vacuum. Use a strictly positive matching radius. -/
+theorem cavityFirst (a b r : ℝ) (hr : 0 < r) :
+    HasDerivAt (fun x : ℝ => a*x^3 + b/x^2) (3*a*r^2 - 2*b/r^3) r := by
+  have h := (((hasDerivAt_id' r).pow 3).const_mul a).add
+    ((hasDerivAt_const r b).div ((hasDerivAt_id' r).pow 2) (pow_ne_zero 2 hr.ne'))
+  apply h.congr_deriv
+  norm_num
+  field_simp; ring
+
+theorem cavitySecond (a b r : ℝ) (hr : 0 < r) :
+    HasDerivAt (fun x : ℝ => 3*a*x^2 - 2*b/x^3) (6*a*r + 6*b/r^4) r := by
+  have h := (((hasDerivAt_id' r).pow 2).const_mul (3*a)).sub
+    ((hasDerivAt_const r (2*b)).div ((hasDerivAt_id' r).pow 3) (pow_ne_zero 3 hr.ne'))
+  apply h.congr_deriv
+  norm_num
+  field_simp; ring
+
+theorem cavityEquation (a b r : ℝ) (hr : 0 < r) :
+    r^2*(6*a*r + 6*b/r^4) - 6*(a*r^3 + b/r^2) = 0 := by
+  field_simp
+  ring
+
+theorem cavityResidual (a b r : ℝ) (hr : 0 < r) :
+    r*(3*a*r^2 - 2*b/r^3) - 3*(a*r^3 + b/r^2) = -5*b/r^2 := by
+  field_simp
+  ring
+
+theorem cavityRegular (a b r : ℝ) (hr : 0 < r) :
+    r*(3*a*r^2 - 2*b/r^3) - 3*(a*r^3 + b/r^2) = 0 ↔ b = 0 := by
+  rw [cavityResidual a b r hr]
+  constructor
+  · intro h
+    have hb := (div_eq_iff (pow_ne_zero 2 hr.ne')).mp h
+    linarith only [hb]
+  · intro h
+    rw [h, mul_zero, zero_div]
+
+/-- For nonzero frequency use x = ωr/Nin. Jets of x² Z with s = sin x,
+    c = cos x. Both basis functions solve x u'' - 4 u' + x u = 0. -/
+theorem dynamicJets {L : Type*} [Field L] (x s c : L) :
+    x*((1+x^2)*s-x*c) - 4*(x*s-x^2*c) + x*((3-x^2)*s-3*x*c) = 0 ∧
+    x*((1+x^2)*c+x*s) - 4*(x*c+x^2*s) + x*((3-x^2)*c+3*x*s) = 0 ∧
+    ((3-x^2)*s-3*x*c)*(x*c+x^2*s) - ((3-x^2)*c+3*x*s)*(x*s-x^2*c) =
+      -(x^4)*(s^2+c^2) := by
+  exact ⟨by ring, by ring, by ring⟩
+
+/-- Reject the unwanted amplitude without dividing by the desired wave.
+    Use regular/singular in the cavity, outgoing/incoming outside. -/
+theorem rejectUnwanted {L : Type*} [Field L] (u du v dv a b : L)
+    (basis : u*dv-v*du ≠ 0) :
+    u*(a*du+b*dv) - (a*u+b*v)*du = 0 ↔ b = 0 := by
+  rw [show u*(a*du+b*dv) - (a*u+b*v)*du = b*(u*dv-v*du) by ring,
+      mul_eq_zero, or_iff_left basis]
+
+/-- At each face, remove the normal orientation only after forming the
+    flux. Independent residuals cannot be cancelled across the wall. -/
+def free (dp shear flux u speed slope pt rho : ℝ) : Prop :=
+  dp + u*slope = 0 ∧ shear - u*pt = 0 ∧ flux + speed*rho = 0
+
+theorem twoFaces (ni ti fi no' to' fo : ℝ) :
+    ((-ni)^2+(-ti)^2+(-fi)^2 + no'^2+to'^2+fo^2 = 0) ↔
+      (ni = 0 ∧ ti = 0 ∧ fi = 0 ∧ no' = 0 ∧ to' = 0 ∧ fo = 0) := by
+  constructor
+  · intro h
+    rw [neg_sq, neg_sq, neg_sq] at h
+    have parts : ∀ x : ℝ, x^2 ≤ 0 → x = 0 := by
+      intro x hx
+      by_contra hn
+      exact (not_lt_of_ge hx) (sq_pos_of_ne_zero hn)
+    have h1 := sq_nonneg ni
+    have h2 := sq_nonneg ti
+    have h3 := sq_nonneg fi
+    have h4 := sq_nonneg no'
+    have h5 := sq_nonneg to'
+    have h6 := sq_nonneg fo
+    refine ⟨parts ni ?_, parts ti ?_, parts fi ?_, parts no' ?_, parts to' ?_, parts fo ?_⟩
+    all_goals linarith
+  · rintro ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+    norm_num
+
+theorem tractionGauge (dp shear flux u speed slope pt rho z dz : ℝ) :
+    free (dp-z*slope) (shear+z*pt) (flux-dz*rho) (u+z) (speed+dz) slope pt rho ↔
+      free dp shear flux u speed slope pt rho := by
+  unfold free
+  rw [show dp-z*slope+(u+z)*slope = dp+u*slope by ring,
+      show shear+z*pt-(u+z)*pt = shear-u*pt by ring,
+      show flux-dz*rho+(speed+dz)*rho = flux+speed*rho by ring]
+
+theorem fixedFaceFails (u speed slope pt rho : ℝ) (hu : u ≠ 0) (hp : slope ≠ 0) :
+    free (-(u*slope)) (u*pt) (-(speed*rho)) u speed slope pt rho ∧
+    ¬ free 0 (u*pt) (-(speed*rho)) u speed slope pt rho := by
+  constructor
+  · exact ⟨by ring, by ring, by ring⟩
+  · intro h
+    exact (mul_ne_zero hu hp) ((zero_add _).symm.trans h.1)
+
+/-- The Eulerian amplitudes of Le et al. give the same displaced tractions. -/
+theorem eulerianMap (r F W X T₁ T₂ slope pt : ℝ) (hr : 0 < r) (hf : 0 < F) :
+    -(r^2*X+T₁) + (r*F*W)*slope = -r^2*(X + T₁/r^2 - (F/r)*slope*W) ∧
+    r*F^2*T₂ - (r*F*W)*pt = r*F^2*(T₂ - pt/F*W) := by
+  constructor
+  · field_simp; ring
+  · field_simp; ring
+
+/-- Divide out the nonzero density and the shear coefficient first.
+    This same elimination applies at the two distinct face radii. -/
+theorem elasticSlopes (r F α β W V H₂ K dW dV : ℝ)
+    (hr : 0 < r) (hf : 0 < F) (ha : 0 < α) :
+    (α*(F*(W+r*dW)-r^2*H₂/2) + β*(2*F*W+6*V-r^2*K) = 0 ∧
+     r*F*W - F^2*r^2*dV = 0) ↔
+    (dW = (α*(r^2*H₂/2-F*W)-β*(2*F*W+6*V-r^2*K))/(α*r*F) ∧
+     dV = W/(r*F)) := by
+  have hrf : r*F ≠ 0 := by positivity
+  have hd : α*r*F ≠ 0 := by positivity
+  rw [eq_div_iff hd, eq_div_iff hrf,
+      show r*F*W - F^2*r^2*dV = r*F*(W-dV*(r*F)) by ring,
+      mul_eq_zero, or_iff_right hrf, sub_eq_zero]
+  constructor
+  · rintro ⟨h,k⟩
+    exact ⟨by linear_combination h, k.symm⟩
+  · rintro ⟨h,k⟩
+    exact ⟨by linear_combination h, k.symm⟩
+
+/-- Components of the perturbed first form and 4 A³ times the perturbed
+    second form. The plus normal points toward increasing radius. -/
+def forms (A dA q₁ q₂ h dh hrr shift u hess : ℝ) : ℝ × ℝ :=
+  (h+u*q₁, 2*A^2*(dh-shift) - hrr*q₁ + u*(2*A^2*q₂-2*A*dA*q₁) - 4*A^4*hess)
+
+theorem matchingGauge (A dA q₁ q₂ h dh hrr shift u hess z dz hz : ℝ) :
+    forms A dA q₁ q₂ (h-z*q₁) (dh-dz*q₁-z*q₂) (hrr-2*A*dA*z-2*A^2*dz)
+      (shift-2*A^2*hz) (u+z) (hess+hz) = forms A dA q₁ q₂ h dh hrr shift u hess := by
+  unfold forms
+  congr 1 <;> ring
+
+/-- Cleared numerator of g k - h for the quadrupole Zerilli map. -/
+theorem exteriorRegular (r m : ℝ) (hm : 0 ≤ m) (hr : 2*m < r) :
+    -(6*r^2+6*m*r+6*m^2) - (-2*r^2+6*m*r+3*m^2) = -(2*r+3*m)^2 ∧
+    -(2*r+3*m)^2 < 0 ∧ 0 < (r-2*m)*(2*r+3*m) := by
+  have hp : 0 < 2*r+3*m := by linarith
+  exact ⟨by ring, neg_neg_of_pos (pow_pos hp 2), mul_pos (sub_pos.mpr hr) hp⟩
+
+theorem exteriorInverse {L : Type*} [Field L] (g h k z dz : L) (hd : g*k-h ≠ 0) :
+    (k*(g*z+dz) - (h*z+k*dz))/(g*k-h) = z ∧
+    (g*(h*z+k*dz) - h*(g*z+dz))/(g*k-h) = dz := by
+  exact ⟨(div_eq_iff hd).mpr (by ring), (div_eq_iff hd).mpr (by ring)⟩
+
+#print axioms cavityFirst
+#print axioms cavitySecond
+#print axioms cavityEquation
+#print axioms cavityResidual
+#print axioms cavityRegular
+#print axioms dynamicJets
+#print axioms rejectUnwanted
+#print axioms twoFaces
+#print axioms tractionGauge
+#print axioms fixedFaceFails
+#print axioms eulerianMap
+#print axioms elasticSlopes
+#print axioms matchingGauge
+#print axioms exteriorRegular
+#print axioms exteriorInverse
+end
+end StarWarp.Polar
+
+
+namespace StarWarp.Polar
+noncomputable section
+
+/-- One-sided metric data for a fixed pair of world-tube indices. -/
+structure MetricJet where
+  dA : ℝ
+  q₁ : ℝ
+  q₂ : ℝ
+  h : ℝ
+  dh : ℝ
+  hrr : ℝ
+  shift : ℝ
+
+def onGraph (A u hes : ℝ) (j : MetricJet) : ℝ × ℝ :=
+  forms A j.dA j.q₁ j.q₂ j.h j.dh j.hrr j.shift u hes
+
+/-- One quadrature of the reconstructed data at one face. -/
+structure Face where
+  r : ℝ
+  F : ℝ
+  α : ℝ
+  β : ℝ
+  n : ℝ
+  R : ℝ
+  rho : ℝ
+  pt : ℝ
+  slope : ℝ
+  W : ℝ
+  V : ℝ
+  H₂ : ℝ
+  K : ℝ
+  dW : ℝ
+  dV : ℝ
+  flux : ℝ
+  speed : ℝ
+  hess : Fin 3 → Fin 3 → ℝ
+  wall : Fin 3 → Fin 3 → MetricJet
+  vacuum : Fin 3 → Fin 3 → MetricJet
+  hr : 0 < r
+  hf : 0 < F
+  ha : 0 < α
+  hn : 0 < n
+  hs : 0 < R
+
+def junction (b : Face) : Prop :=
+  ∀ i j, onGraph (1/b.F) (b.r*b.F*b.W) (b.hess i j) (b.wall i j) =
+    onGraph (1/b.F) (b.r*b.F*b.W) (b.hess i j) (b.vacuum i j)
+
+def surface (b : Face) : Prop :=
+  let u := b.r*b.F*b.W
+  let radial := b.α*(b.F*(b.W+b.r*b.dW)-b.r^2*b.H₂/2) +
+    b.β*(2*b.F*b.W+6*b.V-b.r^2*b.K)
+  let angular := u-b.F^2*b.r^2*b.dV
+  free (-b.n*radial-u*b.slope) (-(b.n*b.R)*angular+u*b.pt)
+    b.flux u b.speed b.slope b.pt b.rho ∧ junction b
+
+def solvedSurface (b : Face) : Prop :=
+  (b.dW = (b.α*(b.r^2*b.H₂/2-b.F*b.W)-b.β*(2*b.F*b.W+6*b.V-b.r^2*b.K))/(b.α*b.r*b.F) ∧
+   b.dV = b.W/(b.r*b.F)) ∧ b.flux + b.speed*b.rho = 0 ∧ junction b
+
+theorem surfaceElimination (b : Face) : surface b ↔ solvedSurface b := by
+  have hn : -b.n ≠ 0 := neg_ne_zero.mpr b.hn.ne'
+  have hs : -(b.n*b.R) ≠ 0 := neg_ne_zero.mpr (mul_pos b.hn b.hs).ne'
+  dsimp only [surface, solvedSurface, free]
+  rw [sub_add_cancel, add_sub_cancel_right, mul_eq_zero, or_iff_right hn,
+    mul_eq_zero, or_iff_right hs,
+    ← elasticSlopes b.r b.F b.α b.β b.W b.V b.H₂ b.K b.dW b.dV b.hr b.hf b.ha]
+  constructor
+  · rintro ⟨⟨a,d,f⟩,j⟩
+    exact ⟨⟨a,d⟩,f,j⟩
+  · rintro ⟨⟨a,d⟩,f,j⟩
+    exact ⟨⟨a,d,f⟩,j⟩
+
+/-- At the cavity take the regular and singular basis. In the exterior take
+    the outgoing and incoming basis, or decreasing and growing for static data. -/
+structure Projection (L : Type*) [Field L] where
+  u : L
+  du : L
+  v : L
+  dv : L
+  a : L
+  b : L
+  basis : u*dv-v*du ≠ 0
+
+def projects {L : Type*} [Field L] (p : Projection L) : Prop :=
+  p.u*(p.a*p.du+p.b*p.dv) - (p.a*p.u+p.b*p.v)*p.du = 0
+
+theorem bothInterfaces {L : Type*} [Field L] (i o : Face) (c e : Projection L) :
+    (i.r < o.r ∧ surface i ∧ surface o ∧ projects c ∧ projects e) ↔
+      (i.r < o.r ∧ solvedSurface i ∧ solvedSurface o ∧ c.b = 0 ∧ e.b = 0) := by
+  unfold projects
+  rw [surfaceElimination i, surfaceElimination o,
+      rejectUnwanted c.u c.du c.v c.dv c.a c.b c.basis,
+      rejectUnwanted e.u e.du e.v e.dv e.a e.b e.basis]
+
+#print axioms surfaceElimination
+#print axioms bothInterfaces
+end
+end StarWarp.Polar
+
+
+/- Archived-wall diagnostics. The shell theorem's field hypotheses are
+   outside these comparisons. The outer value need not be the supremum. -/
+namespace StarWarp.Compact
+
+theorem outerBridge (m ri ro : ℝ) (hi : 0 < ri) (ho : 0 < ro) :
+    2*m/(ri+ro) * (1+ri/ro) = 2*m/ro := by
+  have hs : ri+ro ≠ 0 := by positivity
+  field_simp
+  ring
+
+theorem traceFloor (rho p q a : ℝ) (hr : 0 < rho) :
+    a ≤ (-rho+p+2*q)/rho ↔ (1+a)*rho ≤ p+2*q := by
+  rw [le_div_iff₀ hr]
+  constructor <;> intro h <;> linarith
+
+theorem lowerMonotone (a b : ℝ) (ha : -1 < a) (hab : a ≤ b) :
+    2*(1+a)/(3+2*a) ≤ 2*(1+b)/(3+2*b) := by
+  rw [div_le_div_iff₀ (by linarith : 0 < 3+2*a) (by linarith : 0 < 3+2*b)]
+  linarith
+
+theorem commonFloor : (2*(1+(-2/3))/(3+2*(-2/3)) : ℝ) = 2/5 := by
+  norm_num
+
+/-- Sufficient local diagnostic for an increasing 2m/r, given the mass law. -/
+theorem massSlope (r m dm : ℝ) (hr : 0 < r) :
+    0 < 2*(r*dm-m)/r^2 ↔ m < r*dm := by
+  rw [lt_div_iff₀ (by positivity : 0 < r^2), zero_mul]
+  constructor <;> intro h <;> linarith
+
+#print axioms outerBridge
+#print axioms traceFloor
+#print axioms lowerMonotone
+#print axioms commonFloor
+#print axioms massSlope
+end StarWarp.Compact

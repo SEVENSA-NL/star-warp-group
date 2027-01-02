@@ -4,6 +4,12 @@
 
 [Finding SWG-F-0013](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/findings/SWG-F-0013.json) · [Protocol](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/experiments/shell_slice/protocol.json) · [Exact output](https://github.com/SEVENSA-NL/star-warp-group/blob/5d7cc309f6b33ed9738aeac83ce49aba594d25b8/results/shell-slice-20261222/cavity.json) · [Owner #6](https://github.com/SEVENSA-NL/star-warp-group/issues/6)
 
+## 2 January 2027 · Two moving surfaces and two curvature tests
+
+[Fourteen reconstructed obligations and trace tests](../docs/Boundary.md) · [Both wall interfaces](../docs/Polar.md) · [Which coefficients are identifiable?](../docs/Dual.md)
+
+Both archived walls require pressure corrections at both faces. The two curvature responses constrain the ordinary bivector weight. A separate pairing is needed to constrain the dual weight. These are conditional model results. The coupled polar spectrum and the source-specific normalization remain open.
+
 ## Emergent gravity · 31 December 2026
 
 [Physics.lean](Physics.lean) contains the `StarWarp.Verlinde` namespace for [SWG-F-0053](../docs/Verlinde.md). It checks the screen normalization, a counterexample to slope ordering, the conditional local estimator, a finite-wall obstruction and the signs of two inverse density tests. The analysis assumes the physical mapping and leaves the integral identification and dynamics open. See [validation.json](validation.json) for the exact statements and limits.

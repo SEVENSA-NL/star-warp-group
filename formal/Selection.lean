@@ -750,3 +750,295 @@ theorem variableScale (S dx : ℝ) (hs : S ≠ 0) (hd : dx ≠ 0) :
 
 end
 end StarWarp.Selection
+
+
+namespace StarWarp.Dual
+noncomputable section
+open StarWarp.Selection Finset
+
+/-- An orientation operator on the existing seven-bit fibre. -/
+def signBit (z : Bits) : ℂ := ∏ i : Fin 7, if z i then (-1 : ℂ) else 1
+
+def volOp : Op where
+  toFun w z := signBit z * w z
+  map_add' w v := by funext z; simp [mul_add]
+  map_smul' c w := by funext z; simp; ring
+
+theorem flipBit (a : I) (z : Bits) : signBit (toggle a z) = -signBit z := by
+  let f := fun (i : Fin 7) => if i = pos a then (-1 : ℂ) else 1
+  have e : (∏ i, f i) = -1 := by simp [f]
+  rw [← neg_one_mul, ← e]
+  unfold signBit
+  rw [← prod_mul_distrib]
+  refine prod_congr rfl fun i _ => ?_
+  by_cases eq : i = pos a
+  · subst i
+    cases hz : z (pos a) <;> simp [toggle, f, hz]
+  · simp [toggle, f, eq]
+
+theorem volSquare : volOp * volOp = 1 := by
+  apply LinearMap.ext
+  intro w
+  funext z
+  have e : signBit z * signBit z = 1 := by
+    unfold signBit
+    rw [← prod_mul_distrib]
+    exact prod_eq_one fun i _ => by split <;> simp
+  change signBit z * (signBit z * w z) = w z
+  rw [← mul_assoc, e, one_mul]
+
+theorem volOdd (a : I) : volOp * gamma a = -(gamma a * volOp) := by
+  apply LinearMap.ext
+  intro w
+  funext z
+  change signBit z * (coeff a z * w (toggle a z)) =
+    -(coeff a z * (signBit (toggle a z) * w (toggle a z)))
+  rw [flipBit]
+  ring
+
+theorem volSkew (v w : Fibre) : form (volOp v) w = -form v (volOp w) := by
+  unfold form
+  rw [← sum_neg_distrib]
+  refine sum_congr rfl fun z _ => ?_
+  have realSign : star (signBit z) = signBit z := by
+    unfold signBit
+    rw [star_prod]
+    exact prod_congr rfl fun i _ => by split <;> simp
+  have e : signBit (opposite z) = -signBit z := by
+    have m : (∏ _i : Fin 7, (-1 : ℂ)) = -1 := by norm_num [Fin.prod_univ_succ]
+    rw [← neg_one_mul, ← m]
+    unfold signBit
+    rw [← prod_mul_distrib]
+    exact prod_congr rfl fun i _ => by cases h : z i <;> simp [opposite, h]
+  change star (signBit z * v z) * weight z * w (opposite z) =
+    -(star (v z) * weight z * (signBit (opposite z) * w (opposite z)))
+  rw [star_mul, realSign, e]
+  ring
+
+/-- Two odd factors commute with the orientation operator. -/
+theorem evenWord {A : Type} [Ring A] (W U V : A)
+    (hu : W * U = -(U * W)) (hv : W * V = -(V * W)) :
+    W * (U * V) = U * V * W := by
+  rw [← mul_assoc, hu, neg_mul, mul_assoc, hv, mul_neg, neg_neg, mul_assoc]
+
+/-- The unphased dual is self-adjoint. Multiplication by J restores skewness. -/
+theorem dualPhase {A : Type} [Ring A] [StarRing A] (J W B : A)
+    (hj : star J = -J) (hw : star W = -W) (hb : star B = -B)
+    (cent : ∀ X, J * X = X * J) (evenB : W * B = B * W) :
+    star (W * B) = W * B ∧ star (J * (W * B)) = -(J * (W * B)) := by
+  have e : star (W * B) = W * B := by rw [star_mul, hb, hw, neg_mul_neg, evenB]
+  exact ⟨e, by rw [star_mul, e, hj, mul_neg, cent (W * B)]⟩
+
+theorem dualSquare {A : Type} [Ring A] (J W : A)
+    (hj : J * J = -1) (hw : W * W = 1) (cent : ∀ X, J * X = X * J) :
+    J * W * (J * W) = -1 := by
+  rw [mul_assoc, ← mul_assoc W J W, ← cent W, mul_assoc J W W, hw, mul_one, hj]
+
+theorem dualCovariance {A : Type} [Ring A] (f : A ≃+* A) (J W B : A)
+    (hj : f J = J) (hw : f W = W) :
+    f (J * (W * B)) = J * (W * f B) := by rw [map_mul, map_mul, hj, hw]
+
+/-- The dual factor pulls through both ordered products of the inner A slot. -/
+theorem dualInner {A : Type} [Ring A] (J D B C : A)
+    (cent : ∀ X, J * X = X * J) (evenC : D * C = C * D) :
+    J * (D * B * C + C * (D * B)) = D * (J * (B * C + C * B)) := by
+  rw [mul_assoc D B C, ← mul_assoc C D B, ← evenC, mul_assoc D C B,
+    ← mul_add, ← mul_assoc, cent D, mul_assoc]
+
+variable {A : Type} [Ring A] [Algebra ℝ A]
+
+/-- Keep the spin curvature fixed and vary the contracting two-form alone. -/
+def mixed (G : I → A) (R : Tensor) (b : I) (J W : A) (x y : ℝ) :=
+  let U := eta b • G b
+  let Q := inside G R true J x + J * W * inside G R true J y
+  firstTerm G R b false J + (1 / 2 : ℝ) • pick true J (U * Q) (Q * U)
+
+theorem invisible {G : I → A} (g : Clifford G) {R : Tensor} (h : Curvature R)
+    (b : I) {J W : A} (sq : J * J = -1) (cent : ∀ X, J * X = X * J)
+    (oddW : ∀ a, W * G a = -(G a * W)) (x y : ℝ) :
+    mixed G R b J W x y = output G R b false true true J x := by
+  let U := eta b • G b
+  have hu : W * U = -(U * W) := by
+    unfold U
+    rw [mul_smul_comm, smul_mul_assoc, oddW, smul_neg]
+  have e : J * W * inside G R true J y = -((y * scal R / 2) • W) := by
+    rw [insideValue g h true J y, if_pos rfl, mul_smul_comm, cent W,
+      mul_assoc W J J, sq, mul_neg_one, smul_neg]
+  have cancel (Q : A) (z : ℝ) :
+      U * (Q + -(z • W)) + (Q + -(z • W)) * U = U * Q + Q * U := by
+    rw [mul_add, add_mul, mul_neg, neg_mul, mul_smul_comm, smul_mul_assoc, hu, smul_neg]
+    abel
+  simp only [mixed, output, pick, if_true, e]
+  exact congrArg (fun Z => firstTerm G R b false J + (1 / 2 : ℝ) • (J * Z))
+    (cancel (inside G R true J x) (y * scal R / 2))
+
+theorem scaledOdd {R : Type} [Ring R] (U q W : R)
+    (comm : U * q = q * U) (anti : U * W = -(W * U)) :
+    U * (q * W) + q * W * U = 0 := by
+  rw [← mul_assoc U q W, comm, mul_assoc q U W, anti, mul_neg, ← mul_assoc q W U, neg_add_cancel]
+
+theorem wrongParity (U W : A) (comm : W * U = U * W) (nz : U * W ≠ 0) :
+    U * W + W * U ≠ 0 := by
+  rw [comm, ← two_smul ℝ]
+  intro h
+  exact nz ((smul_eq_zero.mp h).resolve_left (by norm_num))
+
+/-- A cyclic functional kills D if a unit positive generator reverses D. -/
+theorem traceOdd (t : A →ₗ[ℝ] ℝ) (cyc : ∀ a b : A, t (a * b) = t (b * a))
+    (U D : A) (sq : U * U = 1) (anti : U * D = -(D * U)) : t D = 0 := by
+  have e := cyc U (D * U)
+  have left : U * (D * U) = -D := by rw [← mul_assoc, anti, neg_mul, mul_assoc, sq, mul_one]
+  have right : D * U * U = D := by rw [mul_assoc, sq, mul_one]
+  rw [left, right, map_neg] at e
+  linarith
+
+/-- Relative bilinear trace on a positive coordinate plane. -/
+theorem traceScale (t : A →ₗ[ℝ] ℝ) (D B : A)
+    (unit : t 1 = 1) (zero : t D = 0) (sq : D * D = -1)
+    (planeSq : B * B = -1) (comm : D * B = B * D) (x y : ℝ) :
+    -t ((x • B + y • (D * B)) * (x • B + y • (D * B))) = x^2 - y^2 := by
+  have cross : B * (D * B) = -D := by rw [← mul_assoc, ← comm, mul_assoc, planeSq, mul_neg_one]
+  have diag : D * B * (D * B) = 1 := by rw [mul_assoc, cross, mul_neg, sq, neg_neg]
+  have op : D * B * B = -D := by rw [mul_assoc, planeSq, mul_neg_one]
+  simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, diag, cross, op,
+    planeSq, map_add, map_smul, map_neg, smul_eq_mul, unit, zero]
+  ring
+
+/-- Extra condition if the map is also required to respect a nonzero Lie
+    bracket with independent original and dual directions. -/
+theorem idempotentCondition (x y : ℝ) :
+    (x^2 - y^2 = x ∧ 2*x*y = y) ↔ (x = 0 ∨ x = 1) ∧ y = 0 := by
+  constructor
+  · rintro ⟨hx, hy⟩
+    have z : y = 0 := by
+      have e : (2*x - 1)*y = 0 := by linarith
+      rcases mul_eq_zero.mp e with h | h
+      · have he : x = 1/2 := by linarith
+        rw [he] at hx
+        nlinarith [sq_nonneg y]
+      · exact h
+    subst y
+    have e : x*(x - 1) = 0 := by nlinarith
+    rcases mul_eq_zero.mp e with h | h
+    · exact ⟨Or.inl h, rfl⟩
+    · exact ⟨Or.inr (sub_eq_zero.mp h), rfl⟩
+  · rintro ⟨rfl | rfl, rfl⟩ <;> norm_num
+
+def pinAxis (k i : I) : ℝ := if i = k then 1 else 0
+def area (k a b : I) := pinAxis 0 a * pinAxis k b - pinAxis k a * pinAxis 0 b
+def planeR (k : I) : Tensor := fun a b c d => area k a b * area k c d
+def sample (z : ℝ) : Tensor := fun a b c d => planeR 1 a b c d + z * planeR 2 a b c d
+
+set_option maxHeartbeats 600000 in
+theorem sampleLaws (z : ℝ) : Curvature (sample z) := by
+  constructor <;> intros <;> unfold sample planeR area <;> ring
+
+theorem planeDiag (k : I) (hk : k ≠ 0) (h : eta k = 1) (b : I) :
+    ric (planeR k) b b = pinAxis k b + pinAxis 0 b := by
+  have e (a : I) : eta a * planeR k a b a b =
+      (if a = 0 then pinAxis k b else 0) + (if a = k then pinAxis 0 b else 0) := by
+    by_cases h0 : a = 0
+    · subst a
+      by_cases hb : b = k <;> simp [planeR, area, pinAxis, hb, Ne.symm hk, eta, s]
+    · by_cases ha : a = k
+      · subst a
+        by_cases hb : b = 0 <;> simp [planeR, area, pinAxis, hb, hk, h]
+      · simp [planeR, area, pinAxis, h0, ha]
+  unfold ric
+  simp_rw [e]
+  simp [sum_add_distrib]
+
+theorem planeScalar (k : I) (hk : k ≠ 0) (h : eta k = 1) : scal (planeR k) = 2 := by
+  have hz : eta 0 = 1 := by norm_num [eta, s]
+  unfold scal
+  simp_rw [planeDiag k hk h]
+  norm_num [pinAxis, mul_add, sum_add_distrib, mul_ite, h, hz]
+
+theorem sampleValues (z : ℝ) :
+    scal (sample z) = 2 + z * 2 ∧ ric (sample z) 1 1 = 1 ∧ ric (sample z) 3 3 = 0 := by
+  have h1 : eta 1 = 1 := by norm_num [eta, s]
+  have h2 : eta 2 = 1 := by norm_num [eta, s]
+  have move (a : I) (r : ℝ) : eta a * (z * r) = z * (eta a * r) := mul_left_comm _ _ _
+  have e (b : I) : ric (sample z) b b = ric (planeR 1) b b + z * ric (planeR 2) b b := by
+    simp only [ric, sample, mul_add, Finset.mul_sum, sum_add_distrib, move]
+  constructor
+  · calc
+      _ = scal (planeR 1) + z * scal (planeR 2) := by
+        simp only [scal, e, mul_add, Finset.mul_sum, sum_add_distrib, move]
+      _ = _ := by rw [planeScalar 1 (by decide) h1, planeScalar 2 (by decide) h2]
+  · norm_num [e, planeDiag 1 (by decide) h1, planeDiag 2 (by decide) h2, pinAxis]
+
+def reading (R : Tensor) (b : I) (r x : ℝ) :=
+  response false true true x (r * ric R b b) (metric b b) (scal R)
+
+theorem twoOutputs (r x : ℝ) :
+    reading (sample (-1)) 1 r x = r ∧ reading (sample 1) 3 r x = -2*x := by
+  rcases sampleValues (-1) with ⟨a, b, _⟩
+  rcases sampleValues 1 with ⟨c, _, d⟩
+  norm_num [reading, response, a, b, c, d, metric, eta, s] <;> ring
+
+/-- Compare the full mixed output at both probes with the unit CAA output. -/
+theorem pairClassifies (x y : ℝ) :
+    (mixed gamma (sample (-1)) 1 imaginary volOp x y =
+      output gamma (sample (-1)) 1 false true true imaginary 1 ∧
+     mixed gamma (sample 1) 3 imaginary volOp x y =
+      output gamma (sample 1) 3 false true true imaginary 1) ↔ x = 1 := by
+  rw [invisible gammaRelations (sampleLaws (-1)) 1 imaginaryLaws.1 imaginaryLaws.2 volOdd,
+    invisible gammaRelations (sampleLaws 1) 3 imaginaryLaws.1 imaginaryLaws.2 volOdd]
+  constructor
+  · intro h
+    have e := h.2
+    rw [outputValue gammaRelations (sampleLaws 1) 3 false true true imaginaryLaws.1 imaginaryLaws.2 x,
+      outputValue gammaRelations (sampleLaws 1) 3 false true true imaginaryLaws.1 imaginaryLaws.2 1] at e
+    have q := faithful gammaRelations _ _ e 3
+    rcases sampleValues 1 with ⟨a, _, b⟩
+    norm_num [response, a, b, metric, eta, s] at q
+    linarith
+  · rintro rfl
+    exact ⟨rfl, rfl⟩
+
+theorem traceAndResponse (x y : ℝ) :
+    (x^2 - y^2 = 1 ∧ reading (sample 1) 3 1 x = -2) ↔ x = 1 ∧ y = 0 := by
+  rw [(twoOutputs 1 x).2]
+  constructor
+  · rintro ⟨h, e⟩
+    have hx : x = 1 := by linarith
+    rw [hx] at h
+    have e0 : y * y = 0 := by nlinarith
+    exact ⟨hx, (mul_eq_zero.mp e0).elim id id⟩
+  · rintro ⟨rfl, rfl⟩
+    norm_num
+
+theorem controlWeights :
+    (5/4 : ℝ)^2 - (3/4 : ℝ)^2 = 1 ∧ (5/4 : ℝ)^2 + (3/4 : ℝ)^2 ≠ 1 ∧
+    reading (sample 1) 3 1 (5/4) - (-2) = -1/2 ∧
+    reading (sample 1) 3 1 1 = -2 := by
+  rw [(twoOutputs 1 (5/4)).2, (twoOutputs 1 1).2]
+  norm_num
+
+#print axioms flipBit
+#print axioms volSquare
+#print axioms volOdd
+#print axioms volSkew
+#print axioms evenWord
+#print axioms dualPhase
+#print axioms dualSquare
+#print axioms dualCovariance
+#print axioms dualInner
+#print axioms invisible
+#print axioms scaledOdd
+#print axioms wrongParity
+#print axioms traceOdd
+#print axioms traceScale
+#print axioms idempotentCondition
+#print axioms sampleLaws
+#print axioms planeDiag
+#print axioms planeScalar
+#print axioms sampleValues
+#print axioms twoOutputs
+#print axioms pairClassifies
+#print axioms traceAndResponse
+#print axioms controlWeights
+
+end
+end StarWarp.Dual

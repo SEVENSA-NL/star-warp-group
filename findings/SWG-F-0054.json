@@ -39,8 +39,8 @@
   "outputs": [
     {
       "path": "formal/Shell.lean",
-      "description": "Conditional statements for the static test",
-      "sha256": "74f6dacb8d53595bc0443c5140dfbc2d396b79fc610b3c2d6b236d65762e5320"
+      "description": "Conditional statements for the static test (extended file, original bytes retained as prefix from 93a51866)",
+      "sha256": "80061b78b83ed467f151b43be46e197f6af5a923112fd9767220ab6c12eb656f"
     },
     {
       "path": "experiments/transfer/compute.py",

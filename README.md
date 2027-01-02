@@ -24,6 +24,12 @@ The published studies are mathematical models, made with AI assistance. As of 25
 
 **[Beyond Spacetime](docs/BEYOND_SPACETIME.md)** · Eight open questions on emergent geometry, clocks and causal signals. We reserve 30% of each daily research plan for these questions and 70% for the existing programme. [Check Geometric Unity in Lean](https://github.com/SEVENSA-NL/star-warp-group/issues/29) or [choose another task](data/beyond-spacetime.json).
 
+## 2 January 2027 · Two moving surfaces and two curvature tests
+
+[Fourteen reconstructed obligations and trace tests](docs/Boundary.md) · [Both wall interfaces](docs/Polar.md) · [Which coefficients are identifiable?](docs/Dual.md)
+
+Both archived walls require pressure corrections at both faces. The two curvature responses constrain the ordinary bivector weight. A separate pairing is needed to constrain the dual weight. These are conditional model results. The coupled polar spectrum and the source-specific normalization remain open.
+
 ## Gravity from entropy · 31 December 2026
 
 [Erik Verlinde’s proposals](docs/Verlinde.md) now form a candidate foundation for the gravity branch. We compare the 2011 entropy screen and the 2017 de Sitter response with Newtonian gravity and retain general relativity for spacetime dynamics. An exact finite-wall test shows why an apparent force cannot always be represented by an ordinary positive mass distribution. The result requires the saturated, static spherical relation. [Check the assumptions and proofs](formal/validation.json) · [Run the five controls](tests/test_verlinde.py).

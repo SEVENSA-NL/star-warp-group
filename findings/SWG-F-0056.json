@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0056",
+  "title": "Identifiability of the dual bivector in two curvature responses",
+  "created_at": "2027-01-02T09:29:00Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "The fixed CAA mixed map agrees with the unit response on two curvature tensors exactly when x = 1. Its dual weight is invisible. The extra signed trace fixes y = 0 at unit response.",
+    "command": "python3 scripts/check_lean.py --build\npython3 -m unittest discover -s tests -p test_dual.py -v",
+    "environment": "Offline standard-library readback and algebraic controls executed. Lean 4.24.0 and Mathlib f897ebcf are required. See the January pull request for current build and test evidence.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://geometricunity.nyc3.digitaloceanspaces.com/Geometric_Unity-Draft-April-1st-2021.pdf",
+      "title": "Geometric Unity",
+      "version": "Eric Weinstein, author's working draft v1.0, 1 April 2021, equations 8.1, 9.3, 12.25–27",
+      "publication_status": "working_paper"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/93a51866f451636fe63a88c29bd653f5ed721a52/findings/SWG-F-0032.json",
+      "title": "Earlier model and data",
+      "version": "93a51866f451636fe63a88c29bd653f5ed721a52",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/29#issuecomment-8303673078",
+      "title": "Bounded January continuation",
+      "version": "2 January 2027 on 93a51866",
+      "publication_status": "original_analysis"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/Selection.lean",
+      "description": "January proof extensions and the preceding model",
+      "sha256": "2f9ee2ebe0eab31ae144cbfdbe5277f12b18dad9eda707ddb3b27280c73a055d"
+    },
+    {
+      "path": "docs/Boundary.md",
+      "description": "January extension, derivation and controls",
+      "sha256": "cab9f4dac34ca6c9df2685bf21ed8e7e0223b0d3ca05ad27da5e7acc7e26079d"
+    },
+    {
+      "path": "docs/Dual.md",
+      "description": "January extension, derivation and controls",
+      "sha256": "fedfc5572569a593c94f61abef1cfaa00c3e039011b869c78050612c5d5858a3"
+    },
+    {
+      "path": "tests/test_dual.py",
+      "description": "January regression checks",
+      "sha256": "65b6caa9f7a58e23abdc437108efad9c762a956c149e1d9c202c122c02fcbad6"
+    }
+  ],
+  "limitations": [
+    "Internal model checks with prior exposure. No external replication or physical transport result.",
+    "No unique source normalization or full Spin bundle is derived. Historical compilation receipts apply to their earlier revisions. See the January review for this extension."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}
