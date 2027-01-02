@@ -734,9 +734,12 @@ theorem fixedFaceFails (u speed slope pt rho : ℝ) (hu : u ≠ 0) (hp : slope �
 theorem eulerianMap (r F W X T₁ T₂ slope pt : ℝ) (hr : 0 < r) (hf : 0 < F) :
     -(r^2*X+T₁) + (r*F*W)*slope = -r^2*(X + T₁/r^2 - (F/r)*slope*W) ∧
     r*F^2*T₂ - (r*F*W)*pt = r*F^2*(T₂ - pt/F*W) := by
+  have hT : T₁ / r^2 * r^2 = T₁ := div_mul_cancel₀ _ (pow_ne_zero 2 hr.ne')
+  have hF : F / r * r = F := div_mul_cancel₀ _ hr.ne'
+  have hp : pt / F * F = pt := div_mul_cancel₀ _ hf.ne'
   constructor
-  · field_simp; ring
-  · field_simp; ring
+  · linear_combination hT - r * W * slope * hF
+  · linear_combination r * F * W * hp
 
 /-- Divide out the nonzero density and the shear coefficient first.
     This same elimination applies at the two distinct face radii. -/

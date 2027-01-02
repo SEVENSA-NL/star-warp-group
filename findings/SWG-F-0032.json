@@ -58,7 +58,7 @@
     {
       "path": "formal/Selection.lean",
       "description": "Signed divergence proof, 128-component representation and controls (extended file, original bytes retained as prefix from 93a51866)",
-      "sha256": "2f9ee2ebe0eab31ae144cbfdbe5277f12b18dad9eda707ddb3b27280c73a055d"
+      "sha256": "0c68d1801697eada0f0f4dcd7e97c7701d024067d890f94c4ba736ae3a605e98"
     },
     {
       "path": "docs/OPERATOR_SELECTION.md",

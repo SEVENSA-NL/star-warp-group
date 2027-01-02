@@ -857,20 +857,29 @@ theorem invisible {G : I → A} (g : Clifford G) {R : Tensor} (h : Curvature R)
     (b : I) {J W : A} (sq : J * J = -1) (cent : ∀ X, J * X = X * J)
     (oddW : ∀ a, W * G a = -(G a * W)) (x y : ℝ) :
     mixed G R b J W x y = output G R b false true true J x := by
-  let U := eta b • G b
+  let U : A := eta b • G b
+  let V : A := J * W * inside G R true J y
   have hu : W * U = -(U * W) := by
-    unfold U
-    rw [mul_smul_comm, smul_mul_assoc, oddW, smul_neg]
-  have e : J * W * inside G R true J y = -((y * scal R / 2) • W) := by
-    rw [insideValue g h true J y, if_pos rfl, mul_smul_comm, cent W,
-      mul_assoc W J J, sq, mul_neg_one, smul_neg]
-  have cancel (Q : A) (z : ℝ) :
-      U * (Q + -(z • W)) + (Q + -(z • W)) * U = U * Q + Q * U := by
-    rw [mul_add, add_mul, mul_neg, neg_mul, mul_smul_comm, smul_mul_assoc, hu, smul_neg]
+    change W * (eta b • G b) = -((eta b • G b) * W)
+    rw [mul_smul_comm, smul_mul_assoc, oddW b, smul_neg]
+  have hsource : inside G R true J y = (y * scal R / 2) • J :=
+    insideValue g h true J y
+  have phase : J * W * J = -W := by rw [cent W, mul_assoc, sq, mul_neg_one]
+  have scaled : V = (-(y * scal R / 2)) • W := by
+    change J * W * inside G R true J y = _
+    rw [hsource, mul_smul_comm, phase, neg_smul, smul_neg]
+  have scaleOdd (p : ℝ) (X Y : A) (a : X * Y = -(Y * X)) :
+      (p • X) * Y = -(Y * (p • X)) := by
+    rw [smul_mul_assoc, mul_smul_comm, a, smul_neg]
+  have hv : V * U = -(U * V) := by
+    rw [scaled]
+    exact scaleOdd _ W U hu
+  have cancel (Q : A) :
+      U * (Q + V) + (Q + V) * U = U * Q + Q * U := by
+    rw [mul_add, add_mul, hv]
     abel
-  simp only [mixed, output, pick, if_true, e]
-  exact congrArg (fun Z => firstTerm G R b false J + (1 / 2 : ℝ) • (J * Z))
-    (cancel (inside G R true J x) (y * scal R / 2))
+  exact congrArg (fun Z : A => firstTerm G R b false J + (1 / 2 : ℝ) • (J * Z))
+    (cancel (inside G R true J x))
 
 theorem scaledOdd {R : Type} [Ring R] (U q W : R)
     (comm : U * q = q * U) (anti : U * W = -(W * U)) :
@@ -956,26 +965,43 @@ theorem planeScalar (k : I) (hk : k ≠ 0) (h : eta k = 1) : scal (planeR k) = 2
 
 theorem sampleValues (z : ℝ) :
     scal (sample z) = 2 + z * 2 ∧ ric (sample z) 1 1 = 1 ∧ ric (sample z) 3 3 = 0 := by
-  have h1 : eta 1 = 1 := by norm_num [eta, s]
-  have h2 : eta 2 = 1 := by norm_num [eta, s]
-  have move (a : I) (r : ℝ) : eta a * (z * r) = z * (eta a * r) := mul_left_comm _ _ _
+  have h1 : eta 1 = 1 := by unfold eta s; rw [if_pos (by decide)]
+  have h2 : eta 2 = 1 := by unfold eta s; rw [if_pos (by decide)]
   have e (b : I) : ric (sample z) b b = ric (planeR 1) b b + z * ric (planeR 2) b b := by
-    simp only [ric, sample, mul_add, Finset.mul_sum, sum_add_distrib, move]
-  constructor
-  · calc
-      _ = scal (planeR 1) + z * scal (planeR 2) := by
-        simp only [scal, e, mul_add, Finset.mul_sum, sum_add_distrib, move]
-      _ = _ := by rw [planeScalar 1 (by decide) h1, planeScalar 2 (by decide) h2]
-  · norm_num [e, planeDiag 1 (by decide) h1, planeDiag 2 (by decide) h2, pinAxis]
+    unfold ric sample
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    ring
+  have t : scal (sample z) = scal (planeR 1) + z * scal (planeR 2) := by
+    unfold scal
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    rw [e b]
+    ring
+  have p (i j : I) (h : j ≠ i) : pinAxis i j = 0 := by rw [pinAxis, if_neg h]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [t, planeScalar 1 (by decide) h1, planeScalar 2 (by decide) h2]
+  · have one : pinAxis 1 1 = 1 := by rw [pinAxis, if_pos rfl]
+    rw [e 1, planeDiag 1 (by decide) h1 1, planeDiag 2 (by decide) h2 1,
+      one, p 0 1 (by decide), p 2 1 (by decide)]
+    ring
+  · rw [e 3, planeDiag 1 (by decide) h1 3, planeDiag 2 (by decide) h2 3,
+      p 0 3 (by decide), p 1 3 (by decide), p 2 3 (by decide)]
+    ring
 
 def reading (R : Tensor) (b : I) (r x : ℝ) :=
   response false true true x (r * ric R b b) (metric b b) (scal R)
 
 theorem twoOutputs (r x : ℝ) :
     reading (sample (-1)) 1 r x = r ∧ reading (sample 1) 3 r x = -2*x := by
-  rcases sampleValues (-1) with ⟨a, b, _⟩
-  rcases sampleValues 1 with ⟨c, _, d⟩
-  norm_num [reading, response, a, b, c, d, metric, eta, s] <;> ring
+  constructor
+  · change r * ric (sample (-1)) 1 1 - x * scal (sample (-1)) * metric 1 1 / 2 = r
+    rw [(sampleValues (-1)).2.1, (sampleValues (-1)).1]
+    ring
+  · have m : metric 3 3 = 1 := by rw [metric, if_pos rfl]; unfold eta s; rw [if_pos (by decide)]
+    change r * ric (sample 1) 3 3 - x * scal (sample 1) * metric 3 3 / 2 = -2*x
+    rw [(sampleValues 1).2.2, (sampleValues 1).1, m]
+    ring
 
 /-- Compare the full mixed output at both probes with the unit CAA output. -/
 theorem pairClassifies (x y : ℝ) :
@@ -987,12 +1013,20 @@ theorem pairClassifies (x y : ℝ) :
     invisible gammaRelations (sampleLaws 1) 3 imaginaryLaws.1 imaginaryLaws.2 volOdd]
   constructor
   · intro h
-    have e := h.2
-    rw [outputValue gammaRelations (sampleLaws 1) 3 false true true imaginaryLaws.1 imaginaryLaws.2 x,
-      outputValue gammaRelations (sampleLaws 1) 3 false true true imaginaryLaws.1 imaginaryLaws.2 1] at e
-    have q := faithful gammaRelations _ _ e 3
-    rcases sampleValues 1 with ⟨a, _, b⟩
-    norm_num [response, a, b, metric, eta, s] at q
+    let weights (t : ℝ) (d : I) := response false true true t
+      (ric (sample 1) 3 d) (metric 3 d) (scal (sample 1))
+    have expansion (t : ℝ) :
+        output gamma (sample 1) 3 false true true imaginary t =
+        ∑ d, weights t d • gamma d :=
+      outputValue gammaRelations (sampleLaws 1) 3 false true true imaginaryLaws.1 imaginaryLaws.2 t
+    have atThree (t : ℝ) : weights t 3 = -2*t := by
+      have e := (twoOutputs 1 t).2
+      unfold reading at e
+      rw [one_mul] at e
+      exact e
+    have q := faithful gammaRelations (weights x) (weights 1)
+      ((expansion x).symm.trans (h.2.trans (expansion 1))) 3
+    rw [atThree x, atThree 1] at q
     linarith
   · rintro rfl
     exact ⟨rfl, rfl⟩

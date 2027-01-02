@@ -40,7 +40,7 @@
     {
       "path": "formal/Shell.lean",
       "description": "Conditional statements for the static test (extended file, original bytes retained as prefix from 93a51866)",
-      "sha256": "80061b78b83ed467f151b43be46e197f6af5a923112fd9767220ab6c12eb656f"
+      "sha256": "12a7c72835198e814f29df20f31269a811d19e8a315fb07413e6aafec686c7d2"
     },
     {
       "path": "experiments/transfer/compute.py",
