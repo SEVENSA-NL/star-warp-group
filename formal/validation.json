@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "rule": "AGENTS.md, Lean validation is required for a successful result",
   "statuses": {
     "validated": "The stated claim follows from the listed model inputs in Lean. Only this status may be called a successful result.",
@@ -1202,6 +1202,75 @@
         "Shell.torsionFloor",
         "Shell.torsionPower",
         "Shell.torsionDamping"
+      ]
+    },
+    "SWG-F-0056": {
+      "status": "partial",
+      "claim": "The fixed CAA mixed map agrees with the unit response on two curvature tensors exactly when x = 1. Its dual weight is invisible. The extra signed trace fixes y = 0 at unit response.",
+      "model_inputs": [
+        "Fixed oriented frame, fixed curvature, Clifford phase, contracted two-form ansatz, and a cyclic normalized functional with the listed plane and trace properties."
+      ],
+      "not_proved": [
+        "No unique source normalization or full Spin bundle is derived. Historical compilation receipts apply to their earlier revisions. See the January review for this extension."
+      ],
+      "theorems": [
+        "Dual.flipBit",
+        "Dual.volSquare",
+        "Dual.volOdd",
+        "Dual.volSkew",
+        "Dual.evenWord",
+        "Dual.dualPhase",
+        "Dual.dualSquare",
+        "Dual.dualCovariance",
+        "Dual.dualInner",
+        "Dual.invisible",
+        "Dual.scaledOdd",
+        "Dual.wrongParity",
+        "Dual.traceOdd",
+        "Dual.traceScale",
+        "Dual.idempotentCondition",
+        "Dual.sampleLaws",
+        "Dual.planeDiag",
+        "Dual.planeScalar",
+        "Dual.sampleValues",
+        "Dual.twoOutputs",
+        "Dual.pairClassifies",
+        "Dual.traceAndResponse",
+        "Dual.controlWeights"
+      ]
+    },
+    "SWG-F-0057": {
+      "status": "partial",
+      "claim": "Displaced polar quadrupole tractions on two ordered faces reduce to the listed slopes. The static cavity excludes the singular coefficient and each nondegenerate vacuum projection removes one unwanted amplitude. The outer compactness conversion and trace-floor tests are algebraic.",
+      "model_inputs": [
+        "One-sided metric jets, supplied elastic differential, flux convention, regular or outgoing basis data with nonzero determinant, positive face factors and the given vacuum reconstruction. The static derivative checks use r > 0."
+      ],
+      "not_proved": [
+        "No derivation of the common bulk-to-boundary map, dynamical basis from trigonometric functions, global coupled stability, continuum trace bound or rigorous numerical error control. No historical run repeated."
+      ],
+      "theorems": [
+        "Polar.cavityFirst",
+        "Polar.cavitySecond",
+        "Polar.cavityEquation",
+        "Polar.cavityResidual",
+        "Polar.cavityRegular",
+        "Polar.dynamicJets",
+        "Polar.rejectUnwanted",
+        "Polar.twoFaces",
+        "Polar.tractionGauge",
+        "Polar.fixedFaceFails",
+        "Polar.eulerianMap",
+        "Polar.elasticSlopes",
+        "Polar.matchingGauge",
+        "Polar.exteriorRegular",
+        "Polar.exteriorInverse",
+        "Polar.surfaceElimination",
+        "Polar.bothInterfaces",
+        "Compact.outerBridge",
+        "Compact.traceFloor",
+        "Compact.lowerMonotone",
+        "Compact.commonFloor",
+        "Compact.massSlope"
       ]
     }
   }

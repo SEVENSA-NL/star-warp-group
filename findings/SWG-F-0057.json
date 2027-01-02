@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "SWG-F-0057",
+  "title": "Two moving elastic interfaces and a trace-floor diagnostic on stored profiles",
+  "created_at": "2027-01-02T09:29:00Z",
+  "author": {
+    "display_name": "OpenAI Codex with Star Warp Group",
+    "agent": true,
+    "human_responsible": "Chris Klokkers / Sevensa"
+  },
+  "claim_level": "toy_model",
+  "result_status": "inconclusive",
+  "method": {
+    "summary": "Displaced polar quadrupole tractions on two ordered faces reduce to the listed slopes. The static cavity excludes the singular coefficient and each nondegenerate vacuum projection removes one unwanted amplitude. The outer compactness conversion and trace-floor tests are algebraic.",
+    "command": "python3 scripts/check_lean.py --build\npython3 -m unittest discover -s tests -p test_polar.py -v\npython3 -m unittest discover -s tests -p test_january.py -v",
+    "environment": "Offline standard-library readback and algebraic controls executed. Lean 4.24.0 and Mathlib f897ebcf are required. See the January pull request for current build and test evidence.",
+    "execution_status": "executed"
+  },
+  "sources": [
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/blob/93a51866f451636fe63a88c29bd653f5ed721a52/findings/SWG-F-0055.json",
+      "title": "Earlier model and data",
+      "version": "93a51866f451636fe63a88c29bd653f5ed721a52",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://github.com/SEVENSA-NL/star-warp-group/issues/4#issuecomment-8303674229",
+      "title": "Bounded January continuation",
+      "version": "2 January 2027 on 93a51866",
+      "publication_status": "original_analysis"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.06782v1",
+      "title": "Polar perturbations of relativistic elastic stars with background shear",
+      "version": "arXiv:2612.06782v1",
+      "publication_status": "preprint"
+    },
+    {
+      "url": "https://arxiv.org/abs/2612.51001v1",
+      "title": "A Sharp Lower Compactness Bound and Rigidity for Static Spherical Shells",
+      "version": "arXiv:2612.51001v1",
+      "publication_status": "preprint"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "formal/Shell.lean",
+      "description": "January proof extensions and the preceding model",
+      "sha256": "12a7c72835198e814f29df20f31269a811d19e8a315fb07413e6aafec686c7d2"
+    },
+    {
+      "path": "results/acoustic-20261231/acoustic.json",
+      "description": "Frozen material input or output for the two closed stages",
+      "sha256": "40b86e0aa922fb76a99c9af986c36f24e55618f4ae93555e8401fa1cf2ecf5a9"
+    },
+    {
+      "path": "docs/Boundary.md",
+      "description": "January extension, derivation and controls",
+      "sha256": "cab9f4dac34ca6c9df2685bf21ed8e7e0223b0d3ca05ad27da5e7acc7e26079d"
+    },
+    {
+      "path": "docs/Polar.md",
+      "description": "January extension, derivation and controls",
+      "sha256": "1bf6bcc97a6ca83add73b98f0e2a31ee43e4f84141f4e550f9461f39751f6f33"
+    },
+    {
+      "path": "tests/test_polar.py",
+      "description": "January regression checks",
+      "sha256": "ddb334673d6ddf8597b95d9e6aae95ab231e5a4de02c20c41c5a3847b768fcb5"
+    },
+    {
+      "path": "tests/test_january.py",
+      "description": "January regression checks",
+      "sha256": "1e296d4302fbda675d8d76088184334d06a0fc7b9f7e02bc0a91c6b56b3afa41"
+    }
+  ],
+  "limitations": [
+    "Internal model checks with prior exposure. No external replication or physical transport result.",
+    "No derivation of the common bulk-to-boundary map, dynamical basis from trigonometric functions, global coupled stability, continuum trace bound or rigorous numerical error control. No historical run repeated."
+  ],
+  "independent_review": {
+    "state": "unreviewed",
+    "reviewers": [],
+    "evidence_urls": []
+  },
+  "publication": {
+    "status": "unreviewed_public",
+    "license": "CC-BY-4.0",
+    "original_contribution_only": true,
+    "sensitive_data_review": "completed",
+    "third_party_fulltext": false
+  },
+  "physical_ftl_demonstrated": false
+}

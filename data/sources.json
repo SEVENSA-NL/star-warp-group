@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-02",
   "coverage": "Selected primary literature; reading depth disclosed per record; not an exhaustive field review.",
   "sources": [
     {
@@ -1260,11 +1260,222 @@
       "limitation": "The test assumes spherical symmetry, hydrostatic equilibrium and the standard mapping of total mass to weak lensing. Outer gas profiles are poorly constrained. The result challenges the tested estimator for these clusters and cannot exclude all emergent gravity models.",
       "proposed_control": "Check both directions of the mass relation with and without the brightest galaxy. Compare radial residuals through r₅₀₀ and flag any negative reconstructed baryon density. Keep the covariant variant in Eq. (6) separate.",
       "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "ANDREASSON_RIOJAS_LOWER_2026",
+      "title": "A Sharp Lower Compactness Bound and Rigidity for Static Spherical Shells",
+      "authors": [
+        "Håkan Andréasson",
+        "Marcos Riojas"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.51001v1",
+      "doi": "10.48550/arXiv.2612.51001",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.51001v1",
+        "https://doi.org/10.48550/arXiv.2612.51001"
+      ],
+      "version": "arXiv:2612.51001v1",
+      "arxiv_submitted": "2026-12-31",
+      "discovered_date": "2027-01-01",
+      "retrieved": "2027-01-02",
+      "accessed_date": "2027-01-02",
+      "reading_depth": "Read the finite-shell assumptions, inequality, equality case and massless specialization. Applied the diagnostic to archived samples only.",
+      "read_depth": "Read the finite-shell assumptions, inequality, equality case and massless specialization. Applied the diagnostic to archived samples only.",
+      "locator": "Definition 4.1, Theorem 4.2, Eq. (22), Corollary 5.1",
+      "claim_summary": "For an admissible static spherical shell with T ≥ aρ almost everywhere and a > −1, the supremum of 2m/r is at least 2(1+a)/(3+2a). Finite equality requires m proportional to r and zero radial pressure.",
+      "claim": "For an admissible static spherical shell with T ≥ aρ almost everywhere and a > −1, the supremum of 2m/r is at least 2(1+a)/(3+2a). Finite equality requires m proportional to r and zero radial pressure.",
+      "limitation": "The bound concerns a supremum. A boundary value or a sampled minimum of the trace ratio does not certify continuum hypotheses or dynamical stability.",
+      "proposed_control": "Compare the full stored mass profile with both faces. Introduce an interior maximum and test a negative trace floor before using the traceless limit.",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "KRUGER_EVOLUTION_2026",
+      "title": "Stable time evolution of perturbations of rapidly rotating neutron stars in full general relativity",
+      "authors": [
+        "C. J. Krüger"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.51083v1",
+      "doi": "10.48550/arXiv.2612.51083",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.51083v1",
+        "https://doi.org/10.48550/arXiv.2612.51083"
+      ],
+      "version": "arXiv:2612.51083v1",
+      "arxiv_submitted": "2026-12-31",
+      "discovered_date": "2027-01-01",
+      "retrieved": "2027-01-02",
+      "accessed_date": "2027-01-02",
+      "reading_depth": "Read the energy argument, surface cancellation problem and numerical comparisons. No evolution repeated.",
+      "read_depth": "Read the energy argument, surface cancellation problem and numerical comparisons. No evolution repeated.",
+      "locator": "Sections III–V, energy functional, dissipation and gauge comparisons, pp. 3–11",
+      "claim_summary": "An unweighted artificial viscosity can feed a perturbation. The author combines weighted fourth-order dissipation, a reformulation near the surface and separate constraint and gauge damping.",
+      "claim": "An unweighted artificial viscosity can feed a perturbation. The author combines weighted fourth-order dissipation, a reformulation near the surface and separate constraint and gauge damping.",
+      "limitation": "These fluid variables, weights and regular centre do not define the elastic wall energy or either vacuum interface. Damping can obscure real growth.",
+      "proposed_control": "Before interpreting a mode, test the symmetric part of the discrete dissipation in the chosen energy norm. Vary grid spacing, gauge and damping independently with a known growing control.",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "GAO_REGGE_2026",
+      "title": "Auxiliary-Field Discretization of Four-Dimensional R² Regge Gravity: Variational Response and Lorentzian Dynamics",
+      "authors": [
+        "Zhifu Gao",
+        "Hui Wang",
+        "Luiz C. Garcia de Andrade",
+        "Na Wang"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.51094v1",
+      "doi": "10.48550/arXiv.2612.51094",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.51094v1",
+        "https://doi.org/10.48550/arXiv.2612.51094"
+      ],
+      "version": "arXiv:2612.51094v1",
+      "arxiv_submitted": "2026-12-31",
+      "discovered_date": "2027-01-01",
+      "retrieved": "2027-01-02",
+      "accessed_date": "2027-01-02",
+      "reading_depth": "Read the projection identity and the gauge and tensor response comparisons. No mesh computation repeated.",
+      "read_depth": "Read the projection identity and the gauge and tensor response comparisons. No mesh computation repeated.",
+      "locator": "Sections 2.2–2.3 and 3.2–3.3, periodic four-torus comparison",
+      "claim_summary": "A barycentric residual separates squared hinge curvature from the scalar projected onto a continuous linear field. Nominally identical backgrounds can have different second variations, including spurious transverse traceless response.",
+      "claim": "A barycentric residual separates squared hinge curvature from the scalar projected onto a continuous linear field. Nominally identical backgrounds can have different second variations, including spurious transverse traceless response.",
+      "limitation": "The reported comparisons concern particular triangulations and a higher-curvature action. They do not select a continuum Clifford contraction.",
+      "proposed_control": "At fixed coupling compare gauge, scalar and transverse traceless Hessian projections on one background, then refine the same mesh family.",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "HOLLAND_SPARLING_PLANE_2026",
+      "title": "Plane waves from commuting observables",
+      "authors": [
+        "Jonathan Holland",
+        "George Sparling"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.50365v1",
+      "doi": "10.48550/arXiv.2612.50365",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.50365v1",
+        "https://doi.org/10.48550/arXiv.2612.50365"
+      ],
+      "version": "arXiv:2612.50365v1",
+      "arxiv_submitted": "2026-12-31",
+      "discovered_date": "2027-01-01",
+      "retrieved": "2027-01-02",
+      "accessed_date": "2027-01-02",
+      "reading_depth": "Read the construction and incidence assumptions and checked the stated frequency restriction. No independent operator-domain proof.",
+      "read_depth": "Read the construction and incidence assumptions and checked the stated frequency restriction. No independent operator-domain proof.",
+      "locator": "Introduction and Section 3, contact condition, regularity and Theorem 3.9",
+      "claim_summary": "The authors obtain conformal plane waves by imposing a compatibility condition on families of commuting operator algebras. The field interpretation excludes zero frequency along the parallel null direction.",
+      "claim": "The authors obtain conformal plane waves by imposing a compatibility condition on families of commuting operator algebras. The field interpretation excludes zero frequency along the parallel null direction.",
+      "limitation": "Regularity and maximality restrict the geometries. A represented point or a null ray does not supply a proper clock, a general spacetime reconstruction or a transport mechanism.",
+      "proposed_control": "Use a flat Rosen chart to check null incidence before testing a curved wave. Isolate the zero-frequency sector instead of dividing by its frequency.",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "BYUN_ION_SYK_2026",
+      "title": "Trapped-ion quantum simulation of the traversable wormhole protocol in a binary sparse SYK model with symmetry verification",
+      "authors": [
+        "Moongul Byun",
+        "Hyeonsoo Lee",
+        "Keun-Young Kim"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.50811v1",
+      "doi": "10.48550/arXiv.2612.50811",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.50811v1",
+        "https://doi.org/10.48550/arXiv.2612.50811"
+      ],
+      "version": "arXiv:2612.50811v1",
+      "arxiv_submitted": "2026-12-31",
+      "discovered_date": "2027-01-02",
+      "retrieved": "2027-01-02",
+      "accessed_date": "2027-01-02",
+      "reading_depth": "Read the circuit, symmetry post-processing and state comparison. No hardware run or independent shot analysis.",
+      "read_depth": "Read the circuit, symmetry post-processing and state comparison. No hardware run or independent shot analysis.",
+      "locator": "Sections II–V, parity projection and Figs. 4–5, including both coupling signs",
+      "claim_summary": "In a sparse N = 8 SYK simulation, the authors report a sign-dependent mutual information signal. Symmetry projection reuses measured data and can improve agreement with ideal states.",
+      "claim": "In a sparse N = 8 SYK simulation, the authors report a sign-dependent mutual information signal. Symmetry projection reuses measured data and can improve agreement with ideal states.",
+      "limitation": "Post-processing can change the estimator. This is a gate-based teleportation protocol with explicit coupling and no measured passage through a spacetime throat.",
+      "proposed_control": "Hold the shots fixed and compare raw, correct-parity and wrong-parity estimates for both signs and zero coupling. Include fidelity and uncertainty as well as mutual information.",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "WEI_COMPLEX_CFT_2026",
+      "title": "de Sitter holography from a complex conjugate pair of CFTs",
+      "authors": [
+        "Zixia Wei"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.51176v1",
+      "doi": "10.48550/arXiv.2612.51176",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.51176v1",
+        "https://doi.org/10.48550/arXiv.2612.51176"
+      ],
+      "version": "arXiv:2612.51176v1",
+      "arxiv_submitted": "2026-12-31",
+      "discovered_date": "2027-01-02",
+      "retrieved": "2027-01-02",
+      "accessed_date": "2027-01-02",
+      "reading_depth": "Read the state preparation, near-collision approximation and limitations of the continuation. No independent duality derivation.",
+      "read_depth": "Read the state preparation, near-collision approximation and limitations of the continuation. No independent duality derivation.",
+      "locator": "Sections 3.1–3.4, especially Eq. (3.23) and the duration in proper time",
+      "claim_summary": "Conjugate Euclidean sources prepare a state with an interface description. Near collision of the complex fixed points the proposed slow-roll regime has about 2π/|Im Δ| e-folds.",
+      "claim": "Conjugate Euclidean sources prepare a state with an interface description. Near collision of the complex fixed points the proposed slow-roll regime has about 2π/|Im Δ| e-folds.",
+      "limitation": "The leading estimate depends on the interval and the potential outside the near-collision region. An e-fold count is dimensionless and supplies no transit time.",
+      "proposed_control": "Vary the imaginary part at fixed potential family. Compare the scaled e-fold count with 2π and track the separate proper-time integral and both endpoints.",
+      "full_text_redistribution": "link_only_unless_license_verified"
+    },
+    {
+      "id": "DJORDJEVIC_TORSION_2026",
+      "title": "Spherical reduction of five-dimensional Chern-Simons gravity with torsion: black holes, cosmology, and semiclassical backreaction",
+      "authors": [
+        "Stefan Đorđević",
+        "Dušan Đorđević"
+      ],
+      "year": 2026,
+      "status": "preprint",
+      "publication_status": "preprint",
+      "url": "https://arxiv.org/abs/2612.51198v1",
+      "doi": "10.48550/arXiv.2612.51198",
+      "aliases": [
+        "https://arxiv.org/pdf/2612.51198v1",
+        "https://doi.org/10.48550/arXiv.2612.51198"
+      ],
+      "version": "arXiv:2612.51198v1",
+      "arxiv_submitted": "2026-12-31",
+      "discovered_date": "2027-01-02",
+      "retrieved": "2027-01-02",
+      "accessed_date": "2027-01-02",
+      "reading_depth": "Read the source ansatz, matching and collapse branches. No independent check of the quantum backreaction.",
+      "read_depth": "Read the source ansatz, matching and collapse branches. No independent check of the quantum backreaction.",
+      "locator": "Section V, ordinary and distributional null-shell junctions and the two collapse cases in V.3",
+      "claim_summary": "In the reduced five-dimensional theory the ordinary ingoing shell can change the mass while preserving squared axial torsion. A change in that square requires more singular source structure in the examples studied.",
+      "claim": "In the reduced five-dimensional theory the ordinary ingoing shell can change the mass while preserving squared axial torsion. A change in that square requires more singular source structure in the examples studied.",
+      "limitation": "The interface is null and the connection is independent. A timelike elastic face in metric relativity has different matching data. Squared torsion does not fix a sign.",
+      "proposed_control": "Separate the mass and torsion jumps. Remove the derivative-of-delta stress and check whether any proposed squared-torsion jump still solves the junction equations.",
+      "full_text_redistribution": "link_only_unless_license_verified"
     }
   ],
   "summary": {
-    "records": 61,
-    "unique_urls": 61,
+    "records": 68,
+    "unique_urls": 68,
     "full_paper_independent_proof_audit": false
   }
 }

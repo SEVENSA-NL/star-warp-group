@@ -51,8 +51,8 @@
   "outputs": [
     {
       "path": "formal/Shell.lean",
-      "description": "Conditional local and axial checks",
-      "sha256": "74f6dacb8d53595bc0443c5140dfbc2d396b79fc610b3c2d6b236d65762e5320"
+      "description": "Conditional local and axial checks (extended file, original bytes retained as prefix from 93a51866)",
+      "sha256": "12a7c72835198e814f29df20f31269a811d19e8a315fb07413e6aafec686c7d2"
     },
     {
       "path": "results/acoustic-20261231/materials.txt",
